@@ -52,6 +52,10 @@
     regions[id] = r;
   });
   const G = DATA.global || null;
+  const trackables = window.OTProgress.collect(regions, G, DATA.details);
+  const trackableByKey = new Map(trackables.map((entry) => [entry.key, entry]));
+  const progressView = { status: "all", region: "all", kind: "all" };
+  let progressReturn = null;
 
   function bboxOf(shapes) {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -62,22 +66,55 @@
   // ---------------- 进度存储 ----------------
   const PROGRESS_KEY = "ot2-guide-progress-v1";
   let progress = {};
-  try { progress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}"); } catch (e) { progress = {}; }
-  const saveProgress = () => { try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch (e) { /* 隐私模式下忽略 */ } };
+  let storagePersistent = true;
+  try { progress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}"); }
+  catch (e) { progress = {}; storagePersistent = false; }
+  function saveProgress() {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); storagePersistent = true; }
+    catch (e) { storagePersistent = false; }
+    return storagePersistent;
+  }
+  // 细节地图沿用此兼容入口；主线、支线、重点道具与宝箱键格式不变。
   const pkey = (rid, kind, name) => rid + "|" + kind + "|" + name;
 
   function regionTrackables(r) {
-    const keys = [];
-    r.story.forEach((s) => keys.push(pkey(r.id, "story", s.title)));
-    r.sidequests.forEach((s) => keys.push(pkey(r.id, "sq", s.name)));
-    r.items.forEach((s) => keys.push(pkey(r.id, "item", s.name + "@" + (s.location || ""))));
-    r.locations.forEach((l) => l.treasures.forEach((t, i) => keys.push(pkey(r.id, "tr", l.id + "#" + i + ":" + t.item))));
-    return keys;
+    return trackables.filter((entry) => !entry.global && entry.rid === r.id).map((entry) => entry.key);
   }
   function regionProgress(r) {
-    const keys = regionTrackables(r);
-    const done = keys.filter((k) => progress[k]).length;
-    return { done, total: keys.length };
+    return window.OTProgress.count(regionTrackables(r).map((key) => trackableByKey.get(key)), progress);
+  }
+  function announceProgress(key, checked) {
+    const entry = trackableByKey.get(key);
+    const live = document.getElementById("progressStatus");
+    if (live && entry) live.textContent = `${checked ? "已完成" : "已取消"}：${entry.label}`;
+  }
+  function refreshProgressSummaries() {
+    const head = document.querySelector(".p-head .progress");
+    if (head && state.region) {
+      const p = regionProgress(regions[state.region]);
+      head.firstElementChild.style.width = `${p.percent}%`;
+      head.title = `已完成 ${p.done}/${p.total}`;
+      if (head.nextElementSibling) head.nextElementSibling.textContent = window.OTProgress.progressText(p.done, p.total, storagePersistent);
+    }
+    document.querySelectorAll("[data-progress-total]").forEach((el) => {
+      const total = window.OTProgress.count(trackables, progress);
+      el.textContent = window.OTProgress.progressText(total.done, total.total, storagePersistent);
+    });
+  }
+  function setProgress(key, checked) {
+    if (checked) progress[key] = 1; else delete progress[key];
+    saveProgress();
+    document.querySelectorAll("[data-pkey],[data-dp-key]").forEach((box) => {
+      if (box.dataset.pkey !== key && box.dataset.dpKey !== key) return;
+      box.checked = checked;
+      const card = box.closest(".card,.progress-item,tr");
+      if (card) card.classList.toggle("done", checked);
+    });
+    if (window.OTDetail) window.OTDetail.onProgress();
+    announceProgress(key, checked);
+    if (state.globalTab === "progress") {
+      rerenderProgress();
+    } else refreshProgressSummaries();
   }
 
   // ---------------- 几何工具 ----------------
@@ -278,7 +315,14 @@
       const geo = r.geo;
       const groups = [];
       const bind = (g) => {
+        g.setAttribute("tabindex", 0);
+        g.setAttribute("role", "button");
+        g.setAttribute("aria-label", `查看${r.name}地区攻略`);
         g.addEventListener("click", (e) => { if (dragMoved) return; e.stopPropagation(); focusRegion(id); });
+        g.addEventListener("keydown", (e) => {
+          if ((e.key !== "Enter" && e.key !== " ") || dragMoved) return;
+          e.preventDefault(); e.stopPropagation(); focusRegion(id);
+        });
         g.addEventListener("mousemove", (e) => showRegionTip(e, r));
         g.addEventListener("mouseleave", hideTip);
         groups.push(g);
@@ -338,12 +382,16 @@
       const r = regions[id];
       r.locations.forEach((loc) => {
         const meta = TYPE_META[loc.type];
-        const g = svgEl("g", { class: "marker type-" + loc.type, "data-region": id, "data-loc": loc.id }, layers.markers);
+        const g = svgEl("g", { class: "marker type-" + loc.type, "data-region": id, "data-loc": loc.id, tabindex: 0, role: "button", "aria-label": `查看${loc.name}地点攻略` }, layers.markers);
         svgEl("circle", { class: "m-halo", r: 10 }, g);
         markerShape(loc.type, meta.color, g);
         const label = svgEl("text", { class: "m-label", x: 11, y: 4 }, g);
         label.textContent = loc.name;
         g.addEventListener("click", (e) => { if (dragMoved) return; e.stopPropagation(); openLocation(id, loc.id); });
+        g.addEventListener("keydown", (e) => {
+          if ((e.key !== "Enter" && e.key !== " ") || dragMoved) return;
+          e.preventDefault(); e.stopPropagation(); openLocation(id, loc.id);
+        });
         g.addEventListener("mousemove", (e) => showLocTip(e, r, loc));
         g.addEventListener("mouseleave", hideTip);
         markerEls[id + "/" + loc.id] = g;
@@ -507,6 +555,12 @@
   function worldView() { return fitView(GEO.worldFit, 0.01); }
   function animateView(target, dur = 650) {
     if (state.anim) cancelAnimationFrame(state.anim);
+    state.anim = null;
+    if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      state.view = target.slice();
+      applyView();
+      return;
+    }
     const from = state.view.slice();
     const t0 = performance.now();
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -711,10 +765,11 @@
     const w = Math.min(base[2], Math.max(260, base[2] * 0.75)), h = w * (base[3] / base[2]);
     return [loc._x - w / 2, loc._y - h / 2, w, h];
   }
-  function openLocation(rid, lid) {
+  function openLocation(rid, lid, options = {}) {
     const r = regions[rid];
     if (!r || !r.locById[lid]) return;
     state.globalTab = null; state.region = rid; state.location = lid;
+    state.suppressDetail = !!options.suppressDetail;
     animateView(locationView(rid, lid));
     refresh();
     $("#sidePane").scrollTop = 0;
@@ -731,7 +786,12 @@
     updateBreadcrumb();
     updateMarkerVisibility();
     renderPanel();
-    $$("[data-global-tab]").forEach((b) => b.classList.toggle("active", b.dataset.globalTab === state.globalTab));
+    $$("[data-global-tab]").forEach((b) => {
+      const current = b.dataset.globalTab === state.globalTab;
+      b.classList.toggle("active", current);
+      if (current) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
     setHash();
     if (window.OTDetail) window.OTDetail.onRefresh();
   }
@@ -740,10 +800,11 @@
   const panel = $("#panel");
 
   function renderPanel() {
-    if (state.globalTab) return renderGlobal();
-    if (!state.region) return renderHome();
-    if (state.location) return renderLocation();
-    return renderRegion();
+    if (state.globalTab) renderGlobal();
+    else if (!state.region) renderHome();
+    else if (state.location) renderLocation();
+    else renderRegion();
+    enhanceTrackableLabels();
   }
 
   function locLink(r, lid) {
@@ -756,7 +817,30 @@
     return `<a href="javascript:void 0" data-open-region="${esc(rid)}">${esc(text || regions[rid].name)}</a>`;
   }
   function chips(list) { return list.filter(Boolean).map(([t, cls]) => `<span class="chip ${cls || ""}">${t}</span>`).join(""); }
-  function checkbox(key) { return `<input type="checkbox" class="check" data-pkey="${esc(key)}" ${progress[key] ? "checked" : ""} title="标记为已完成">`; }
+  function checkbox(key, label) {
+    const entry = trackableByKey.get(key);
+    const name = label || (entry && entry.label) || "该条目";
+    return `<input type="checkbox" class="check" data-pkey="${esc(key)}" ${progress[key] ? "checked" : ""} aria-label="${esc(`标记${name}为已完成或已取得`)}">`;
+  }
+  function enhanceTrackableLabels() {
+    const wrap = (input, node) => {
+      if (!node || node.closest("label") || node.querySelector("label,a,button,input,select,textarea")) return;
+      const label = document.createElement("label");
+      label.htmlFor = input.id;
+      label.className = node.className;
+      label.innerHTML = node.innerHTML;
+      node.replaceWith(label);
+    };
+    $$("input[data-pkey]", panel).forEach((input, index) => {
+      if (input.closest("label")) return;
+      if (!input.id) input.id = `trackable-check-${index}`;
+      const card = input.closest(".card");
+      const title = card && card.querySelector(".card-title > .ttl");
+      if (title) { wrap(input, title); return; }
+      const row = input.closest("tr[data-progress-key]");
+      if (row) wrap(input, row.cells[1]);
+    });
+  }
   function list(items) { const a = arr(items).filter(Boolean); return a.length ? "<ul>" + a.map((x) => `<li>${esc(x)}</li>`).join("") + "</ul>" : ""; }
   function olist(items) { const a = arr(items).filter(Boolean); return a.length ? "<ol>" + a.map((x) => `<li>${esc(x)}</li>`).join("") + "</ol>" : ""; }
   function row(label, val, raw) { if (!val || (Array.isArray(val) && !val.length)) return ""; return `<div class="row"><b>${label}</b>${raw ? val : esc(val)}</div>`; }
@@ -769,11 +853,10 @@
       (b.tips ? `<div><b>打法：</b>${esc(b.tips)}</div>` : "") + "</div>";
   }
   function progressBar(p) {
-    const pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
-    return `<div class="progress" title="已完成 ${p.done}/${p.total}"><i style="width:${pct}%"></i></div><div class="muted" style="margin-top:3px">完成进度 ${p.done}/${p.total}（${pct}%）· 勾选记录保存在本机浏览器</div>`;
+    return `<div class="progress" title="已完成 ${p.done}/${p.total}"><i style="width:${p.percent}%"></i></div><div class="muted" style="margin-top:3px">${window.OTProgress.progressText(p.done, p.total, storagePersistent)}</div>`;
   }
-  function filterBox(key, ph) {
-    return `<input class="filter-input" data-filter="${key}" placeholder="${ph}" value="${esc(state.filters[key] || "")}">`;
+  function filterBox(key, ph, current, total) {
+    return `<input class="filter-input" data-filter="${key}" placeholder="${ph}" value="${esc(state.filters[key] || "")}"><div class="filter-feedback"><span>匹配 ${current}/${total}</span><button type="button" class="btn filter-clear" data-filter-clear="${key}">清除筛选</button></div>`;
   }
   function matchFilter(key, obj) {
     const f = (state.filters[key] || "").trim().toLowerCase();
@@ -795,7 +878,7 @@
     REGION_ORDER.forEach((id) => {
       const r = regions[id];
       const p = regionProgress(r);
-      html += `<div class="region-tile" data-open-region="${id}" style="background:${r.geo.color}${r.geo.isSea ? ";color:#eaf6ff" : ""}">` +
+      html += `<div class="region-tile" data-open-region="${id}" tabindex="0" role="button" style="background:${r.geo.color}${r.geo.isSea ? ";color:#eaf6ff" : ""}">` +
         `<b>${esc(r.name)}</b><span>${esc(r.en)}${r.levelRange ? " · Lv " + esc(r.levelRange) : ""}</span><br>` +
         `<span>${r.starter ? "★ " + esc(r.starter) : CONTINENT_NAME[r.continent]}</span>` +
         `<span style="float:right">${p.total ? Math.round((p.done / p.total) * 100) + "%" : r.missing ? "整理中" : ""}</span></div>`;
@@ -814,7 +897,7 @@
       <li>在大地图上放大到很近时，各地点周围会浮现缩略路网，方便看清小路与分支走向。</li>
       <li>隐藏 / 特殊地点带有彩色角标（隐 / 舟 / 船 / 传 / 剧 …），大地图上用彩色虚线标出隐蔽入口、水路、航线或快速旅行路线；打开地点可在顶部「如何前往」看到解锁条件与具体走法。</li>
       <li>顶部搜索框可跨地区搜索地点、支线、道具、Boss、职业。</li>
-      <li>勾选框记录完成情况（保存在本机浏览器），地区卡片显示完成百分比。</li></ul>`;
+      <li>勾选框记录完成情况（${storagePersistent ? "保存在本机浏览器" : "仅在本次会话有效"}），地区卡片显示完成百分比。</li></ul>`;
     html += `</div>`;
     panel.innerHTML = html;
   }
@@ -829,10 +912,10 @@
       ["sidequests", "支线", r.sidequests.length],
       ["items", "道具", r.items.length]
     ];
-    let html = `<div class="p-head"><h2>${esc(r.name)}<small>${esc(r.en)}</small></h2><div class="p-meta">` +
+    let html = `<div class="p-head">${returnProgressButton()}<h2>${esc(r.name)}<small>${esc(r.en)}</small></h2><div class="p-meta">` +
       chips([[CONTINENT_NAME[r.continent] || "", ""], r.levelRange && ["敌人 Lv " + esc(r.levelRange), "red"], r.starter && ["★ " + esc(r.starter), "blue"]]) +
-      `</div>${progressBar(p)}<div class="tabs">` +
-      tabs.map(([k, t, n]) => `<button class="tab ${state.tab === k ? "active" : ""}" data-tab="${k}">${t}${n !== "" ? `<span class="count">${n}</span>` : ""}</button>`).join("") +
+      `</div>${progressBar(p)}<div class="tabs" role="tablist">` +
+      tabs.map(([k, t, n]) => `<button role="tab" aria-selected="${state.tab === k}" class="tab ${state.tab === k ? "active" : ""}" data-tab="${k}">${t}${n !== "" ? `<span class="count">${n}</span>` : ""}</button>`).join("") +
       `</div></div><div class="p-body">`;
     if (r.missing) html += `<p class="empty">该地区的数据仍在整理中。</p>`;
     html += ({ overview: regionOverview, locations: regionLocations, story: regionStory, sidequests: regionSidequests, items: regionItems }[state.tab] || regionOverview)(r);
@@ -851,8 +934,11 @@
     if (towns.length) h += `<h3>城镇</h3>` + towns.map((l) => locationCardMini(r, l)).join("");
     const bosses = r.locations.flatMap((l) => l.boss.map((b) => ({ b, l })));
     if (bosses.length) h += `<h3>本区 Boss 一览</h3>` + bosses.map(({ b, l }) => bossBox(b).replace("</div>", ` <span class="muted">— ${locLink(r, l.id)}</span></div>`)).join("");
-    if (r.jobs.length) h += `<h3>职业证</h3><table class="kv"><tr><th>职业</th><th>地点</th><th>获得方式</th></tr>` +
-      r.jobs.map((j) => `<tr><td><b>${esc(j.name)}</b><br><span class="muted">${esc(j.en || "")}</span></td><td>${locLink(r, j.location)}</td><td>${esc(j.how)}</td></tr>`).join("") + `</table>`;
+    if (r.jobs.length) h += `<h3>职业证</h3><table class="kv trackable-table"><tr><th style="width:32px"></th><th>职业</th><th>地点</th><th>获得方式</th></tr>` +
+      r.jobs.map((j) => {
+        const key = window.OTProgress.jobKey(r.id, j);
+        return `<tr class="${progress[key] ? "done" : ""}" data-progress-key="${esc(key)}" data-anchor="job-${esc(trackableByKey.get(key).label)}"><td>${checkbox(key, j.name)}</td><td><b>${esc(j.name)}</b><br><span class="muted">${esc(j.en || "")}</span></td><td>${locLink(r, j.location)}</td><td>${esc(j.how)}</td></tr>`;
+      }).join("") + `</table>`;
     if (r.tips.length) h += `<h3>探索提示</h3>${list(r.tips)}`;
     if (G) {
       const chars = arr(G.characters).filter((c) => arr(c.chapters).some((ch) => ch.region === r.id));
@@ -872,7 +958,7 @@
     if (l.boss.length) extra.push("Boss " + l.boss.length);
     if (l.treasures.length) extra.push("宝箱 " + l.treasures.length);
     if (l.npcs.length) extra.push("NPC " + l.npcs.length);
-    return `<div class="card clickable" data-open-loc="${r.id}/${esc(l.id)}"><div class="card-title">` +
+    return `<div class="card clickable" data-open-loc="${r.id}/${esc(l.id)}" tabindex="0" role="button"><div class="card-title">` +
       `<span class="type-dot" style="background:${TYPE_META[l.type].color}"></span><span class="ttl">${esc(l.name)}</span><span class="en">${esc(l.en || "")}</span><span class="spacer"></span>` +
       (l.level ? `<span class="chip">Lv ${esc(l.level)}</span>` : "") + `</div>` +
       (l.desc ? `<div class="row">${esc(l.desc)}</div>` : "") +
@@ -880,10 +966,12 @@
   }
 
   function regionLocations(r) {
-    let h = filterBox("loc-" + r.id, "筛选地点（名称、Boss、宝箱内容…）");
+    const key = "loc-" + r.id;
+    const matches = r.locations.filter((l) => matchFilter(key, l));
+    let h = filterBox(key, "筛选地点（名称、Boss、宝箱内容…）", matches.length, r.locations.length);
     let any = false;
     TYPE_ORDER.forEach((t) => {
-      const ls = r.locations.filter((l) => l.type === t && matchFilter("loc-" + r.id, l));
+      const ls = matches.filter((l) => l.type === t);
       if (!ls.length) return;
       any = true;
       h += `<h3>${TYPE_META[t].label}（${ls.length}）</h3>` + ls.map((l) => locationCardMini(r, l)).join("");
@@ -892,29 +980,40 @@
   }
 
   function storyCard(r, s) {
-    const key = pkey(r.id, "story", s.title);
-    return `<div class="card ${progress[key] ? "done" : ""}"><div class="card-title">${checkbox(key)}<span class="ttl">${esc(s.title)}</span></div>` +
+    const key = window.OTProgress.storyKey(r.id, s);
+    return `<div class="card ${progress[key] ? "done" : ""}" data-anchor="story-${esc(s.title)}"><div class="card-title">${checkbox(key)}<span class="ttl">${esc(s.title)}</span></div>` +
       `<div class="row">${chips([s.character && ["👤 " + esc(s.character), "blue"], s.level && ["推荐 Lv " + esc(s.level), "red"]])} ${locLink(r, s.location)}</div>` +
       row("概要：", s.summary) + (arr(s.steps).length ? `<div class="row"><b>流程：</b></div>${olist(s.steps)}` : "") +
       (s.boss ? bossBox(s.boss) : "") + row("要点：", s.tips) + `</div>`;
   }
   function regionStory(r) {
     const ls = r.story.filter((s) => matchFilter("story-" + r.id, s));
-    return filterBox("story-" + r.id, "筛选主线（角色名、章节、Boss…）") + (ls.length ? ls.map((s) => storyCard(r, s)).join("") : `<p class="empty">暂无主线数据</p>`);
+    return filterBox("story-" + r.id, "筛选主线（角色名、章节、Boss…）", ls.length, r.story.length) + (ls.length ? ls.map((s) => storyCard(r, s)).join("") : `<p class="empty">暂无主线数据</p>`);
   }
 
   function sqCard(r, q) {
     const key = pkey(r.id, "sq", q.name);
     const diffCls = { 易: "green", 中: "blue", 难: "red" }[q.difficulty] || "";
-    return `<div class="card ${progress[key] ? "done" : ""}" data-anchor="sq-${esc(q.name)}"><div class="card-title">${checkbox(key)}<span class="ttl">${esc(q.name)}</span><span class="en">${esc(q.en || "")}</span><span class="spacer"></span>` +
+    const giver = window.OTQuest.targetOf(q.giver, r.id);
+    const giverHtml = giver ? `<button type="button" class="quest-target" data-quest-target="${esc(giver.rid)}/${esc(giver.lid)}"${giver.path === undefined ? "" : ` data-quest-path="${giver.path}"`}${giver.poi === undefined ? "" : ` data-quest-poi="${giver.poi}"`}>${esc(q.giver.label || "查看委托人地图位置")}</button>` : "";
+    const steps = arr(q.steps).map((s) => window.OTQuest.stepHtml(s, r.id)).join("");
+    return `<div class="card ${progress[key] ? "done" : ""}" data-anchor="sq-${esc(q.name)}" data-quest-name="${esc(q.name)}"><div class="card-title">${checkbox(key)}<span class="ttl">${esc(q.name)}</span><span class="en">${esc(q.en || "")}</span><span class="spacer"></span>` +
       (q.difficulty ? `<span class="chip ${diffCls}">${esc(q.difficulty)}</span>` : "") + `</div>` +
       `<div class="row">${locLink(r, q.location)}</div>` +
-      row("触发：", q.trigger) + (arr(q.steps).length ? `<div class="row"><b>完成方式：</b></div>${olist(q.steps)}` : "") +
-      row("奖励：", q.reward) + `</div>`;
+      row("触发：", q.trigger) + row("前置：", arr(q.prerequisites).join("；")) + row("时段：", q.time) + row("委托人：", giverHtml, true) +
+      (steps ? `<div class="row"><b>完成方式：</b></div><ol class="quest-steps">${steps}</ol>` : "") +
+      row("奖励：", q.reward) + (arr(q.sources).length ? `<div class="quest-sources"><b>来源：</b>${window.OTAtlas.sourcesHtml(q.sources)}</div>` : "") + `</div>`;
   }
   function regionSidequests(r) {
     const ls = r.sidequests.filter((q) => matchFilter("sq-" + r.id, q));
-    return filterBox("sq-" + r.id, "筛选支线（名称、NPC、奖励…）") + (ls.length ? ls.map((q) => sqCard(r, q)).join("") : `<p class="empty">暂无支线数据</p>`);
+    return filterBox("sq-" + r.id, "筛选支线（名称、NPC、奖励…）", ls.length, r.sidequests.length) + (ls.length ? ls.map((q) => sqCard(r, q)).join("") : `<p class="empty">暂无支线数据</p>`);
+  }
+  function openQuest(rid, questName) {
+    focusRegion(rid, "sidequests");
+    setTimeout(() => {
+      const card = $$("[data-quest-name]", panel).find((el) => el.dataset.questName === questName);
+      if (card) { card.scrollIntoView({ behavior: "instant", block: "center" }); card.style.outline = "3px solid #c9a24a"; setTimeout(() => (card.style.outline = ""), 1800); }
+    }, 60);
   }
 
   function itemCard(r, it) {
@@ -926,7 +1025,7 @@
   function regionItems(r) {
     const ls = r.items.filter((it) => matchFilter("item-" + r.id, it));
     const types = [...new Set(ls.map((i) => i.type || "其他"))];
-    let h = filterBox("item-" + r.id, "筛选道具（名称、类型、获取方式…）");
+    let h = filterBox("item-" + r.id, "筛选道具（名称、类型、获取方式…）", ls.length, r.items.length);
     if (!ls.length) return h + `<p class="empty">暂无道具数据</p>`;
     types.forEach((t) => { h += `<h3>${esc(t)}</h3>` + ls.filter((i) => (i.type || "其他") === t).map((it) => itemCard(r, it)).join(""); });
     return h;
@@ -940,7 +1039,7 @@
     const relSq = r.sidequests.filter((q) => q.location === l.id);
     const relItems = r.items.filter((it) => it.location === l.id);
     const relJobs = r.jobs.filter((j) => j.location === l.id);
-    let html = `<div class="p-head"><span class="back-link" data-open-region="${r.id}">← 返回 ${esc(r.name)}</span>` +
+    let html = `<div class="p-head">${returnProgressButton()}<span class="back-link" data-open-region="${r.id}">← 返回 ${esc(r.name)}</span>` +
       `<h2>${esc(l.name)}<small>${esc(l.en || "")}</small></h2><div class="p-meta">` +
       chips([[`<span class="type-dot" style="background:${TYPE_META[l.type].color}"></span>${TYPE_META[l.type].label}`, ""], l.level && ["推荐 Lv " + esc(l.level), "red"], [esc(r.name), "blue"]]) +
       `</div></div><div class="p-body">`;
@@ -950,15 +1049,21 @@
     if (l.boss.length) html += `<h3>Boss</h3>` + l.boss.map(bossBox).join("");
     if (l.treasures.length) {
       html += `<h3>宝箱 / 拾取（${l.treasures.length}）</h3><table class="kv"><tr><th style="width:24px"></th><th>道具</th><th>位置 / 开启方式</th></tr>` +
-        l.treasures.map((t, i) => { const k = pkey(r.id, "tr", l.id + "#" + i + ":" + t.item); return `<tr><td>${checkbox(k)}</td><td><b>${esc(t.item)}</b></td><td>${esc(t.how || "")}</td></tr>`; }).join("") + `</table>`;
+        l.treasures.map((t, i) => { const k = pkey(r.id, "tr", l.id + "#" + i + ":" + t.item); return `<tr class="${progress[k] ? "done" : ""}" data-progress-key="${esc(k)}"><td>${checkbox(k)}</td><td><b>${esc(t.item)}</b></td><td>${esc(t.how || "")}</td></tr>`; }).join("") + `</table>`;
     }
     if (l.npcs.length) {
-      html += `<h3>NPC 道具 / 地图指令</h3><table class="kv"><tr><th>NPC</th><th>物品 / 效果</th><th>方式</th></tr>` +
-        l.npcs.map((n) => `<tr><td>${esc(n.name)}</td><td><b>${esc(n.item || "")}</b>${n.note ? `<div class="muted">${esc(n.note)}</div>` : ""}</td><td>${esc(n.method || "")}</td></tr>`).join("") + `</table>`;
+      html += `<h3>NPC 道具 / 地图指令</h3><table class="kv trackable-table"><tr><th style="width:32px"></th><th>NPC</th><th>物品 / 效果</th><th>方式</th></tr>` +
+        l.npcs.map((n, i) => {
+          const key = window.OTProgress.npcKey(r.id, l.id, i, n);
+          return `<tr class="${progress[key] ? "done" : ""}" data-progress-key="${esc(key)}"><td>${checkbox(key, `${n.name} ${n.item || ""}`)}</td><td>${esc(n.name)}</td><td><b>${esc(n.item || "")}</b>${n.note ? `<div class="muted">${esc(n.note)}</div>` : ""}</td><td>${esc(n.method || "")}</td></tr>`;
+        }).join("") + `</table>`;
     }
     if (l.shops.length) html += `<h3>商店推荐</h3>${list(l.shops)}`;
     if (l.tips) html += `<h3>探索提示</h3><p>${esc(l.tips)}</p>`;
-    if (relJobs.length) html += `<h3>职业证</h3>` + relJobs.map((j) => `<div class="card"><div class="card-title">🎓 ${esc(j.name)} <span class="en">${esc(j.en || "")}</span></div>${row("获得方式：", j.how)}</div>`).join("");
+    if (relJobs.length) html += `<h3>职业证</h3>` + relJobs.map((j) => {
+      const key = window.OTProgress.jobKey(r.id, j);
+      return `<div class="card ${progress[key] ? "done" : ""}" data-progress-key="${esc(key)}" data-anchor="job-${esc(trackableByKey.get(key).label)}"><div class="card-title">${checkbox(key, j.name)}<span class="ttl">🎓 ${esc(j.name)}</span> <span class="en">${esc(j.en || "")}</span></div>${row("获得方式：", j.how)}</div>`;
+    }).join("");
     if (relStory.length) html += `<h3>相关主线攻略</h3>` + relStory.map((s) => storyCard(r, s)).join("");
     if (relSq.length) html += `<h3>在此触发的支线</h3>` + relSq.map((q) => sqCard(r, q)).join("");
     if (relItems.length) html += `<h3>在此获得的重点道具</h3>` + relItems.map((it) => itemCard(r, it)).join("");
@@ -968,17 +1073,35 @@
   }
 
   // ---------------- 全局面板 ----------------
-  const GLOBAL_TABS = [["characters", "角色"], ["jobs", "职业"], ["crossed", "交汇篇"], ["finale", "终章 / EX"], ["routes", "路线 / 技巧"]];
+  const GLOBAL_TABS = [["progress", "进度"], ["characters", "角色"], ["jobs", "职业"], ["crossed", "交汇篇"], ["finale", "终章 / EX"], ["routes", "路线 / 技巧"]];
   function renderGlobal() {
     const tab = state.globalTab;
-    let html = `<div class="p-head"><span class="back-link" data-nav-back="1">← 返回${state.region ? " " + esc(regions[state.region].name) : "世界地图"}</span>` +
-      `<h2>${esc((GLOBAL_TABS.find((t) => t[0] === tab) || [, ""])[1])}<small>全局攻略</small></h2><div class="tabs">` +
-      GLOBAL_TABS.map(([k, t]) => `<button class="tab ${tab === k ? "active" : ""}" data-gtab="${k}">${t}</button>`).join("") +
+    let html = `<div class="p-head">${returnProgressButton()}<span class="back-link" data-nav-back="1">← 返回${state.region ? " " + esc(regions[state.region].name) : "世界地图"}</span>` +
+      `<h2>${esc((GLOBAL_TABS.find((t) => t[0] === tab) || [, ""])[1])}<small>全局攻略</small></h2><div class="tabs" role="tablist">` +
+      GLOBAL_TABS.map(([k, t]) => `<button role="tab" aria-selected="${tab === k}" class="tab ${tab === k ? "active" : ""}" data-gtab="${k}">${t}</button>`).join("") +
       `</div></div><div class="p-body">`;
-    if (!G) html += `<p class="empty">全局数据仍在整理中。</p>`;
-    else html += ({ characters: gCharacters, jobs: gJobs, crossed: gCrossed, finale: gFinale, routes: gRoutes }[tab] || gCharacters)();
+    if (!G && tab !== "progress") html += `<p class="empty">全局数据仍在整理中。</p>`;
+    else html += ({ characters: gCharacters, jobs: gJobs, crossed: gCrossed, finale: gFinale, routes: gRoutes, progress: gProgress }[tab] || gCharacters)();
     html += `</div>`;
     panel.innerHTML = html;
+    if (tab === "progress") $$("[data-progress-filter]", panel).forEach((control) => { control.value = progressView[control.dataset.progressFilter]; });
+  }
+  function progressRegionName(entry) {
+    if (entry.global) return "全局";
+    const r = regions[entry.rid];
+    const l = r && r.locById[entry.lid];
+    return `${r ? r.name : entry.rid}${l ? ` / ${l.name}` : ""}`;
+  }
+  function gProgress() {
+    const visible = window.OTProgress.filter(trackables, progress, progressView);
+    const total = window.OTProgress.count(trackables, progress);
+    const regionsSummary = window.OTProgress.group(trackables, progress, "region").map((group) => `<span class="chip">${esc(group.id === "global" ? "全局" : regions[group.id].name)} ${group.done}/${group.total}</span>`).join("");
+    const kindsSummary = window.OTProgress.group(trackables, progress, "kind").map((group) => `<span class="chip">${esc(window.OTProgress.labels[group.id])} ${group.done}/${group.total}</span>`).join("");
+    return `<section class="progress-dashboard"><div class="progress-total" data-progress-total>${window.OTProgress.progressText(total.done, total.total, storagePersistent)}</div><div class="progress-groups" aria-label="按地区统计">${regionsSummary}</div><div class="progress-groups" aria-label="按类型统计">${kindsSummary}</div><div class="progress-filters"><label>状态<select data-progress-filter="status"><option value="all">全部</option><option value="undone">未完成</option><option value="done">已完成</option></select></label><label>地区<select data-progress-filter="region"><option value="all">全部地区</option>${REGION_ORDER.map((id) => `<option value="${id}">${esc(regions[id].name)}</option>`).join("")}<option value="global">全局</option></select></label><label>类型<select data-progress-filter="kind"><option value="all">全部类型</option>${Object.entries(window.OTProgress.labels).map(([id, label]) => `<option value="${id}">${esc(label)}</option>`).join("")}</select></label><button type="button" class="btn" data-progress-clear>清除筛选</button></div><p class="muted">匹配 ${visible.length}/${trackables.length}</p>${window.OTProgress.listHtml(visible, progress, progressRegionName)}</section>`;
+  }
+  function openProgress() { openGlobal("progress"); }
+  function returnProgressButton() {
+    return progressReturn && state.globalTab !== "progress" ? `<button type="button" class="btn source-link" data-progress-return>← 返回进度</button>` : "";
   }
   function gCharacters() {
     return arr(G.characters).map((c) => `<div class="card"><div class="card-title"><span class="ttl">${esc(c.name)}</span><span class="en">${esc(c.en || "")}</span><span class="spacer"></span><span class="chip blue">${esc(c.job || "")}</span></div>` +
@@ -994,24 +1117,34 @@
   }
   function gJobs() {
     const kinds = [...new Set(arr(G.jobs).map((j) => j.kind || "其他"))];
-    return kinds.map((k) => `<h3>${esc(k)}职业</h3>` + arr(G.jobs).filter((j) => (j.kind || "其他") === k).map((j) =>
-      `<div class="card"><div class="card-title"><span class="ttl">${esc(j.name)}</span><span class="en">${esc(j.en || "")}</span><span class="spacer"></span>${j.region ? regionLink(j.region) : ""}</div>` +
-      row("公会 / 地点：", j.where) + row("获得方式：", j.how) + row("武器：", j.weapons) + row("特色：", j.features) + `</div>`).join("")).join("") || `<p class="empty">暂无</p>`;
+    return kinds.map((k) => `<h3>${esc(k)}职业</h3>` + arr(G.jobs).filter((j) => (j.kind || "其他") === k).map((j) => {
+      const key = window.OTProgress.jobKey(j.region, j);
+      return `<div class="card ${progress[key] ? "done" : ""}" data-progress-key="${esc(key)}" data-anchor="job-${esc(trackableByKey.get(key).label)}"><div class="card-title">${checkbox(key, j.name)}<span class="ttl">${esc(j.name)}</span><span class="en">${esc(j.en || "")}</span><span class="spacer"></span>${j.region ? regionLink(j.region) : ""}</div>` +
+        row("公会 / 地点：", j.where) + row("获得方式：", j.how) + row("武器：", j.weapons) + row("特色：", j.features) + `</div>`;
+    }).join("")).join("") || `<p class="empty">暂无</p>`;
   }
   function gCrossed() {
-    return arr(G.crossedPaths).map((c) => `<div class="card"><div class="card-title"><span class="ttl">${esc(c.name)}</span><span class="spacer"></span><span class="chip blue">${esc(c.characters || "")}</span></div>` +
-      (arr(c.parts).length ? `<table class="kv"><tr><th>部</th><th>地点</th><th>Lv</th></tr>` + c.parts.map((p) => `<tr><td>${esc(p.part)}</td><td>${regionLink(p.region, p.location)}</td><td>${esc(p.level || "")}</td></tr>`).join("") + `</table>` : "") +
-      row("奖励：", c.reward) + `</div>`).join("") || `<p class="empty">暂无</p>`;
+    return arr(G.crossedPaths).map((c) => {
+      const key = window.OTProgress.crossedKey(c);
+      return `<div class="card ${progress[key] ? "done" : ""}" data-progress-key="${esc(key)}" data-anchor="crossed-${esc(c.name)}"><div class="card-title">${checkbox(key, c.name)}<span class="ttl">${esc(c.name)}</span><span class="spacer"></span><span class="chip blue">${esc(c.characters || "")}</span></div>` +
+        (arr(c.parts).length ? `<table class="kv"><tr><th>部</th><th>地点</th><th>Lv</th></tr>` + c.parts.map((p) => `<tr><td>${esc(p.part)}</td><td>${regionLink(p.region, p.location)}</td><td>${esc(p.level || "")}</td></tr>`).join("") + `</table>` : "") +
+        row("奖励：", c.reward) + `</div>`;
+    }).join("") || `<p class="empty">暂无</p>`;
   }
   function gFinale() {
     let h = "";
     const f = G.finale;
     if (f) {
-      h += `<h3>${esc(f.title || "最终章")}</h3>` + row("解锁条件：", f.unlock) + (arr(f.steps).length ? `<div class="row"><b>流程：</b></div>${olist(f.steps)}` : "") +
-        arr(f.bosses).map(bossBox).join("") + row("奖励：", f.rewards);
+      const key = window.OTProgress.finaleKey(f);
+      h += `<div class="card ${progress[key] ? "done" : ""}" data-progress-key="${esc(key)}" data-anchor="finale-main"><div class="card-title">${checkbox(key, f.title || "最终章")}<span class="ttl">${esc(f.title || "最终章")}</span></div>` +
+        row("解锁条件：", f.unlock) + (arr(f.steps).length ? `<div class="row"><b>流程：</b></div>${olist(f.steps)}` : "") +
+        arr(f.bosses).map(bossBox).join("") + row("奖励：", f.rewards) + `</div>`;
     }
-    if (arr(G.exBosses).length) h += `<h3>EX / 隐藏 Boss</h3>` + G.exBosses.map((b) => `<div class="card"><div class="card-title"><span class="ttl">⚔ ${esc(b.name)}</span><span class="spacer"></span>${b.level ? `<span class="chip red">Lv ${esc(b.level)}</span>` : ""}</div>` +
-      `<div class="row"><b>地点：</b>${regionLink(b.region, b.location || "")}</div>` + row("触发：", b.how) + row("打法：", b.tips) + `</div>`).join("");
+    if (arr(G.exBosses).length) h += `<h3>EX / 隐藏 Boss</h3>` + G.exBosses.map((b) => {
+      const key = window.OTProgress.exBossKey(b);
+      return `<div class="card ${progress[key] ? "done" : ""}" data-progress-key="${esc(key)}" data-anchor="exboss-${esc(b.name)}"><div class="card-title">${checkbox(key, b.name)}<span class="ttl">⚔ ${esc(b.name)}</span><span class="spacer"></span>${b.level ? `<span class="chip red">Lv ${esc(b.level)}</span>` : ""}</div>` +
+        `<div class="row"><b>地点：</b>${regionLink(b.region, b.location || "")}</div>` + row("触发：", b.how) + row("打法：", b.tips) + `</div>`;
+    }).join("");
     return h || `<p class="empty">暂无</p>`;
   }
   function gRoutes() {
@@ -1022,9 +1155,111 @@
     return h || `<p class="empty">暂无</p>`;
   }
 
+  function captureProgressScroll() {
+    const sidePane = document.getElementById("sidePane");
+    return { sidePane: sidePane ? sidePane.scrollTop : 0, window: window.scrollY || 0 };
+  }
+  function restoreProgressScroll(scroll) {
+    requestAnimationFrame(() => {
+      const sidePane = document.getElementById("sidePane");
+      if (sidePane) sidePane.scrollTop = scroll.sidePane;
+      window.scrollTo(0, scroll.window);
+    });
+  }
+  function rerenderProgress() {
+    const active = document.activeElement;
+    const focus = active && active.dataset ? { filter: active.dataset.progressFilter, key: active.dataset.pkey } : {};
+    const scroll = captureProgressScroll();
+    renderPanel();
+    restoreProgressScroll(scroll);
+    if (!focus.filter && !focus.key) return;
+    requestAnimationFrame(() => {
+      const selector = focus.filter ? "[data-progress-filter]" : "[data-pkey]";
+      const field = focus.filter ? "progressFilter" : "pkey";
+      const value = focus.filter || focus.key;
+      let target = Array.from(document.querySelectorAll(selector)).find((el) => el.dataset[field] === value);
+      if (!target && focus.key) target = document.querySelector("[data-progress-clear]");
+      if (target) target.focus({ preventScroll: true });
+    });
+  }
+  function focusSourceAnchor(anchor) {
+    requestAnimationFrame(() => {
+      const el = Array.from(panel.querySelectorAll("[data-anchor]")).find((node) => node.dataset.anchor === anchor);
+      if (!el) return;
+      const target = el.querySelector(".ttl") || el;
+      target.setAttribute("tabindex", "-1");
+      el.scrollIntoView({ behavior: "instant", block: "center" });
+      target.focus({ preventScroll: true });
+      el.classList.add("source-highlight");
+      setTimeout(() => el.classList.remove("source-highlight"), 1800);
+    });
+  }
+  function openTrackable(key) {
+    const entry = trackableByKey.get(key);
+    if (!entry || !entry.source) return false;
+    const s = entry.source;
+    progressReturn = { filters: { ...progressView }, scroll: captureProgressScroll(), key };
+    if (s.view === "region") { focusRegion(s.rid, s.tab); focusSourceAnchor(s.anchor); return true; }
+    if (s.view === "global") { openGlobal(s.tab); focusSourceAnchor(s.anchor); return true; }
+    if (s.view === "location") {
+      if (s.poi !== undefined && window.OTDetail && window.OTDetail.has(s.rid, s.lid)) {
+        openLocation(s.rid, s.lid);
+        window.OTDetail.focusTarget(s.rid, s.lid, { poi: s.poi }, { type: "progress" });
+      } else {
+        openLocation(s.rid, s.lid, { suppressDetail: true });
+        focusSourceAnchor(s.anchor);
+      }
+      return true;
+    }
+    progressReturn = null;
+    return false;
+  }
+  function returnToProgress() {
+    if (!progressReturn) { openProgress(); return; }
+    const saved = progressReturn;
+    progressReturn = null;
+    Object.assign(progressView, saved.filters);
+    openProgress();
+    restoreProgressScroll(saved.scroll);
+    requestAnimationFrame(() => {
+      const source = Array.from(document.querySelectorAll("[data-progress-source]")).find((el) => el.dataset.progressSource === saved.key);
+      const target = source || document.querySelector("[data-progress-clear]");
+      if (target) target.focus({ preventScroll: true });
+    });
+  }
+
   // ---------------- 面板事件 ----------------
   panel.addEventListener("click", (e) => {
+    const clear = e.target.closest("[data-filter-clear]");
+    if (clear) {
+      const key = clear.dataset.filterClear;
+      delete state.filters[key];
+      renderPanel();
+      const input = $(`[data-filter="${key}"]`, panel);
+      if (input) input.focus({ preventScroll: true });
+      return;
+    }
+    const source = e.target.closest("[data-progress-source]");
+    if (source) { openTrackable(source.dataset.progressSource); return; }
+    if (e.target.closest("[data-progress-return]")) { returnToProgress(); return; }
+    if (e.target.closest("[data-progress-clear]")) {
+      Object.assign(progressView, { status: "all", region: "all", kind: "all" });
+      rerenderProgress();
+      return;
+    }
     if (e.target.closest("[data-detail-open]")) { if (window.OTDetail) window.OTDetail.openCurrent(); return; }
+    const quest = e.target.closest("[data-quest-target]");
+    if (quest) {
+      const [rid, lid] = quest.dataset.questTarget.split("/");
+      const card = quest.closest("[data-quest-name]");
+      const back = card ? { rid: state.region, questName: card.dataset.questName } : null;
+      const target = {};
+      if (quest.dataset.questPath !== undefined) target.path = Number(quest.dataset.questPath);
+      if (quest.dataset.questPoi !== undefined) target.poi = Number(quest.dataset.questPoi);
+      openLocation(rid, lid);
+      if (window.OTDetail && window.OTDetail.has(rid, lid)) window.OTDetail.focusTarget(rid, lid, target, back);
+      return;
+    }
     const t = e.target.closest("[data-tab],[data-gtab],[data-open-loc],[data-open-region],[data-nav-back]");
     if (!t || e.target.classList.contains("check")) return;
     if (t.dataset.tab) { state.tab = t.dataset.tab; renderPanel(); setHash(); return; }
@@ -1033,30 +1268,51 @@
     if (t.dataset.openRegion) { focusRegion(t.dataset.openRegion); return; }
     if (t.dataset.navBack) { state.globalTab = null; refresh(); }
   });
-  panel.addEventListener("change", (e) => {
-    const k = e.target.dataset.pkey;
-    if (!k) return;
-    if (e.target.checked) progress[k] = 1; else delete progress[k];
-    saveProgress();
-    if (window.OTDetail) window.OTDetail.onProgress();
-    const card = e.target.closest(".card");
-    if (card) card.classList.toggle("done", e.target.checked);
-    const head = $(".p-head .progress", panel);
-    if (head && state.region) {
-      const p = regionProgress(regions[state.region]);
-      const pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
-      head.firstElementChild.style.width = pct + "%";
-      head.nextElementSibling.textContent = `完成进度 ${p.done}/${p.total}（${pct}%）· 勾选记录保存在本机浏览器`;
+  panel.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest('.card.clickable[data-open-loc]');
+    if (card && e.target === card) {
+      e.preventDefault();
+      const [rid, lid] = card.dataset.openLoc.split("/");
+      openLocation(rid, lid);
+      return;
     }
+    const tile = e.target.closest('.region-tile[data-open-region]');
+    if (!tile || e.target !== tile) return;
+    e.preventDefault();
+    focusRegion(tile.dataset.openRegion);
   });
-  panel.addEventListener("input", (e) => {
-    const k = e.target.dataset.filter;
+  panel.addEventListener("change", (e) => {
+    const filter = e.target.dataset.progressFilter;
+    if (filter) {
+      progressView[filter] = e.target.value;
+      rerenderProgress();
+      return;
+    }
+    const key = e.target.dataset.pkey;
+    if (key) setProgress(key, e.target.checked);
+  });
+  let filterComposing = false;
+  function applyPanelFilter(input) {
+    const k = input.dataset.filter;
     if (!k) return;
-    state.filters[k] = e.target.value;
-    const pos = e.target.selectionStart;
+    state.filters[k] = input.value;
+    const pos = input.selectionStart;
     renderPanel();
     const inp = $(`[data-filter="${k}"]`, panel);
     if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  }
+  panel.addEventListener("compositionstart", (e) => {
+    if (e.target.dataset.filter) filterComposing = true;
+  });
+  panel.addEventListener("compositionend", (e) => {
+    if (!e.target.dataset.filter) return;
+    filterComposing = false;
+    applyPanelFilter(e.target);
+  });
+  panel.addEventListener("input", (e) => {
+    if (!e.target.dataset.filter || filterComposing) return;
+    applyPanelFilter(e.target);
   });
 
   // ---------------- 全局搜索 ----------------
@@ -1074,7 +1330,7 @@
       if (window.OTAtlas) (window.OTAtlas.area(id, l.id)?.enemies || []).forEach((e) => addIdx(e.name, `区域怪物 · ${l.name}`, [e.weakness.join(" "), e.condition].join(" "), { region: id, loc: l.id }));
     });
     r.story.forEach((s) => addIdx(s.title, `主线 · ${r.name}`, [s.character, s.summary, typeof s.boss === "string" ? s.boss : ""].join(" "), { region: id, tab: "story" }));
-    r.sidequests.forEach((q) => addIdx(q.name, `支线 · ${r.name}`, [q.en, q.trigger, q.reward].join(" "), { region: id, tab: "sidequests", anchor: "sq-" + q.name }));
+    r.sidequests.forEach((q) => addIdx(q.name, `支线 · ${r.name}`, window.OTQuest.searchText(q), { region: id, tab: "sidequests", anchor: "sq-" + q.name }));
     r.items.forEach((it) => addIdx(it.name, `${it.type || "道具"} · ${r.name}`, [it.en, it.how, it.effect].join(" "), { region: id, tab: "items", anchor: "item-" + it.name }));
     r.jobs.forEach((j) => addIdx(j.name, `职业证 · ${r.name}`, [j.en, j.how].join(" "), j.location && r.locById[j.location] ? { region: id, loc: j.location } : { region: id }));
   });
@@ -1086,22 +1342,43 @@
   }
 
   const sInput = $("#globalSearch"), sBox = $("#searchResults");
-  let sResults = [], sActive = -1;
+  let sResults = [], sActive = -1, searchComposing = false;
+  function setSearchOpen(open) {
+    sBox.hidden = !open;
+    sInput.setAttribute("aria-expanded", String(open));
+    if (!open) {
+      sActive = -1;
+      sInput.removeAttribute("aria-activedescendant");
+    }
+  }
+  function setSearchActive(index) {
+    const items = $$(".sr-item", sBox);
+    sActive = index;
+    items.forEach((item, i) => {
+      const active = i === sActive;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-selected", String(active));
+    });
+    if (items[sActive]) {
+      sInput.setAttribute("aria-activedescendant", items[sActive].id);
+      items[sActive].scrollIntoView({ block: "nearest" });
+    } else sInput.removeAttribute("aria-activedescendant");
+  }
   function runSearch() {
     const q = sInput.value.trim().toLowerCase();
-    if (!q) { sBox.hidden = true; return; }
+    if (!q) { sResults = []; sBox.innerHTML = ""; setSearchOpen(false); return; }
     sResults = searchIndex.filter((e) => e.text.includes(q))
       .sort((a, b) => (b.t.startsWith(q) - a.t.startsWith(q)) || (b.t.includes(q) - a.t.includes(q)) || a.title.length - b.title.length)
       .slice(0, 60);
-    sActive = -1;
     const hl = (s) => esc(s).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), (m) => `<mark>${m}</mark>`);
-    sBox.innerHTML = sResults.length ? sResults.map((r, i) => `<div class="sr-item" data-i="${i}"><div class="sr-title">${hl(r.title)}</div><div class="sr-meta">${esc(r.meta)}</div></div>`).join("") : `<div class="sr-empty">没有找到“${esc(sInput.value)}”</div>`;
-    sBox.hidden = false;
+    sBox.innerHTML = sResults.length ? sResults.map((r, i) => `<div id="search-option-${i}" class="sr-item" role="option" aria-selected="false" data-i="${i}"><div class="sr-title">${hl(r.title)}</div><div class="sr-meta">${esc(r.meta)}</div></div>`).join("") : `<div class="sr-empty">没有找到“${esc(sInput.value)}”</div>`;
+    setSearchOpen(true);
+    setSearchActive(-1);
   }
   function pickResult(i) {
     const r = sResults[i];
     if (!r) return;
-    sBox.hidden = true;
+    setSearchOpen(false);
     const a = r.action;
     if (a.global) return openGlobal(a.global);
     if (a.loc) return openLocation(a.region, a.loc);
@@ -1109,23 +1386,31 @@
     if (a.anchor) {
       setTimeout(() => {
         const el = $$("[data-anchor]", panel).find((x) => x.dataset.anchor === a.anchor);
-        if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "3px solid #c9a24a"; setTimeout(() => (el.style.outline = ""), 1800); }
+        if (el) { el.scrollIntoView({ behavior: "instant", block: "center" }); el.style.outline = "3px solid #c9a24a"; setTimeout(() => (el.style.outline = ""), 1800); }
       }, 60);
     }
   }
-  sInput.addEventListener("input", runSearch);
+  sInput.addEventListener("compositionstart", () => { searchComposing = true; });
+  sInput.addEventListener("compositionend", () => { searchComposing = false; runSearch(); });
+  sInput.addEventListener("input", () => { if (!searchComposing) runSearch(); });
   sInput.addEventListener("focus", runSearch);
   sInput.addEventListener("keydown", (e) => {
-    const items = $$(".sr-item", sBox);
-    if (e.key === "ArrowDown") { sActive = Math.min(items.length - 1, sActive + 1); e.preventDefault(); }
-    else if (e.key === "ArrowUp") { sActive = Math.max(0, sActive - 1); e.preventDefault(); }
-    else if (e.key === "Enter") { pickResult(sActive >= 0 ? sActive : 0); return; }
-    else if (e.key === "Escape") { sBox.hidden = true; return; }
-    items.forEach((it, i) => it.classList.toggle("active", i === sActive));
-    if (items[sActive]) items[sActive].scrollIntoView({ block: "nearest" });
+    if (searchComposing || e.isComposing || e.keyCode === 229) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (sBox.hidden) return;
+      const items = $$(".sr-item", sBox);
+      if (!items.length) return;
+      e.preventDefault();
+      if (e.key === "ArrowDown") sActive = Math.min(items.length - 1, sActive + 1);
+      else sActive = Math.max(0, sActive - 1);
+      setSearchActive(sActive);
+      return;
+    }
+    if (e.key === "Enter") { if (!sBox.hidden) pickResult(sActive >= 0 ? sActive : 0); return; }
+    if (e.key === "Escape") { setSearchOpen(false); }
   });
   sBox.addEventListener("mousedown", (e) => { const it = e.target.closest(".sr-item"); if (it) { e.preventDefault(); pickResult(+it.dataset.i); } });
-  document.addEventListener("click", (e) => { if (!e.target.closest(".search-wrap")) sBox.hidden = true; });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".search-wrap")) setSearchOpen(false); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && document.activeElement !== sInput) {
       if (window.OTDetail && window.OTDetail.handleEscape()) return;
@@ -1140,17 +1425,9 @@
   buildMap();
   if (window.OTDetail) {
     window.OTDetail.init({
-      regions, state, markerEls, pkey, openLocation, focusRegion,
+      regions, state, markerEls, pkey, openLocation, focusRegion, openQuest, returnToProgress,
       getProgress: (k) => !!progress[k],
-      setProgress(k, v) {
-        if (v) progress[k] = 1; else delete progress[k];
-        saveProgress();
-        $$("[data-pkey]", panel).filter((x) => x.dataset.pkey === k).forEach((x) => {
-          x.checked = !!v;
-          const card = x.closest(".card");
-          if (card) card.classList.toggle("done", !!v);
-        });
-      }
+      setProgress
     });
   }
   state.view = worldView();

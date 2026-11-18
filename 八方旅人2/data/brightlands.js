@@ -681,102 +681,392 @@ OT2.addRegion({
       "name": "旅人的包",
       "en": "The Traveler's Bag",
       "location": "eastern_nd_highroad",
-      "trigger": "以索洛奈作为开局主角时，离开新德尔斯塔后在东新德尔斯塔街道与旅行者阿尔对话",
-      "steps": ["切换到夜晚，与附近出现的「眼神锐利的男子」对话进入战斗", "获胜后取得「旅行者阿尔的包」", "交还给阿尔"],
+      "trigger": "以索洛奈作为开局主角时，离开新德尔斯塔后在东新德尔斯塔街道与旅行者阿尔对话。",
+      "giver": { "label": "旅行者阿尔（西侧路旁）", "location": "eastern_nd_highroad", "poi": 8 },
+      "prerequisites": ["以索洛奈为开局主角"],
+      "time": "夜晚才会出现偷包的盗贼",
+      "steps": [
+        {
+          "text": "从阿尔处向东北到路标，转入北上新德尔斯塔平原的道路；在篝火、货车和箱子旁找到眼神锐利的男子",
+          "location": "eastern_nd_highroad",
+          "path": 1
+        },
+        {
+          "text": "与男子交谈并选择夺回背包，击败盗贼后取得「旅行者阿尔的包」",
+          "location": "eastern_nd_highroad",
+          "poi": 9,
+          "caution": "盗贼弱短剑；以索洛奈开局时约 5 级即可应对。"
+        },
+        {
+          "text": "沿原路南返，把背包交还阿尔",
+          "location": "eastern_nd_highroad",
+          "poi": 8
+        }
+      ],
       "reward": "1500叶、轻身坚果×1、治愈葡萄×3",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "Siliconera · 盗贼位置与战斗", "url": "https://www.siliconera.com/how-to-retrieve-the-traveler-als-bag-in-octopath-traveler-2/" },
+        { "label": "ArrPeeGeeZ · 东新德尔斯塔街道", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area.html" }
+      ]
     },
     {
       "name": "任性的富家子弟",
       "en": "The Bourgeois Boy",
       "location": "new_delsta",
-      "trigger": "完成开局主角第1章后，与旅店左侧屋内的「任性的富家子弟」对话",
-      "steps": ["前往港湾之地卡纳尔布来因，在地图右上方的教堂里找到「富家子弟的父亲」", "用「引导」「诱惑」「雇佣」等指令带上他", "回新德尔斯塔与富家子弟对话"],
+      "trigger": "完成开局主角第1章后，与旅店旁住宅内的「任性的富家子弟」对话。",
+      "giver": { "label": "任性的富家子弟（旅店旁住宅）", "location": "new_delsta", "poi": 35 },
+      "prerequisites": ["完成开局主角第1章"],
+      "steps": [
+        {
+          "text": "前往卡纳尔布莱恩东北教堂，进门后在左侧找到富家子弟的父亲",
+          "location": "harborlands/canalbrine",
+          "poi": 23
+        },
+        {
+          "text": "用引导、诱惑、雇佣或结交等带人同行指令让父亲跟随",
+          "location": "harborlands/canalbrine",
+          "poi": 23
+        },
+        {
+          "text": "带父亲返回新德尔斯塔旅店旁的住宅，与富家子弟交谈",
+          "location": "new_delsta",
+          "poi": 35
+        }
+      ],
       "reward": "9000叶、鹰眼坚果（大）×1",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 教堂内的父亲", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_13.html" }
+      ]
     },
     {
       "name": "心累！",
       "en": "Utterly Exhausted!",
       "location": "new_delsta",
-      "trigger": "完成开局主角第1章后，与大剧场外戴橙色帽子的「精疲力尽的男性」对话",
-      "steps": ["方法一：让马路对面树后的「胡搅蛮缠的女性」昏厥（偷袭/挑战/挑衅/麻醉等），观看剧情", "方法二：去荒野之地克拉克雷吉，从「可疑的商人」处获得「奇迹石」交给男性"],
+      "trigger": "完成开局主角第1章后，与大剧场对面戴橙色帽子的「精疲力尽的男性」对话。",
+      "giver": { "label": "精疲力尽的男性（大剧场对面）", "location": "new_delsta", "poi": 33 },
+      "prerequisites": ["完成开局主角第1章"],
+      "steps": [
+        {
+          "text": "解法 A：找到街道另一侧半藏在树后的胡搅蛮缠女性，用偷袭、挑战、挑衅或麻醉等让她昏厥",
+          "location": "new_delsta",
+          "poi": 34,
+          "caution": "这名女性较强，还会令我方睡眠；不宜在前期强行单挑。",
+          "alternatives": ["解法 B：前往克拉克雷吉，从道具店西南的可疑商人处取得「奇迹石」，再交给精疲力尽的男性。"]
+        },
+        {
+          "text": "解法 B 的取材点：对克拉克雷吉道具店西南的可疑商人使用偷窃、购买、恳求或强夺",
+          "location": "wildlands/crackridge",
+          "poi": 16
+        },
+        {
+          "text": "观看女性昏厥后的剧情，或把奇迹石交给男性，完成委托",
+          "location": "new_delsta",
+          "poi": 33
+        }
+      ],
       "reward": "6000叶、龙之领巾×1（行动后恢复SP）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 两种解法", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_13.html" }
+      ]
     },
     {
       "name": "招牌菜",
       "en": "A Devilishly Delicious Dish",
       "location": "new_delsta",
-      "trigger": "完成开局主角第1章后，与新德尔斯塔酒馆里的「酒馆厨师」对话",
-      "steps": ["前往西轮敦街道，在中部码头乘船向南进入噬船之口（危险度34）", "在存档点旁爬梯子，渡过水池进入小屋，从老钓鱼迷身上偷窃/购买/强夺「特制的鱼饵」", "回到存档点乘船向右（东），在巨大鱼影处使用鱼饵，击败德鲁斯塔鱼（弱枪/短剑/弓/雷）", "带着「德鲁斯塔鱼」回酒馆交给厨师"],
+      "trigger": "完成开局主角第1章后，与新德尔斯塔主城区酒馆里的「酒馆厨师」对话。",
+      "giver": { "label": "酒馆厨师（主城区酒馆）", "location": "new_delsta", "poi": 4 },
+      "prerequisites": ["完成开局主角第1章"],
+      "steps": [
+        {
+          "text": "到西轮敦街道第一座桥前的中央码头乘船，向南穿过桥下，从南端水面驶出地图进入噬船之口（危险度 34）",
+          "location": "western_cb_highroad",
+          "path": 10
+        },
+        {
+          "text": "在噬船之口存档点旁爬梯子；右侧红箱是 13500 叶，取鱼饵则走另一侧码头",
+          "location": "ships_maw",
+          "path": 3
+        },
+        {
+          "text": "从梯子上方的码头向西渡水，进入小屋，从老钓鱼迷处取得「特制的鱼饵」",
+          "location": "ships_maw",
+          "path": 5,
+          "alternatives": ["可用偷窃、购买、恳求或强夺取得鱼饵。"]
+        },
+        {
+          "text": "返回存档点下方码头，乘船向东；可先靠南岸拿静寂之盾，再继续到石英杖附近水域",
+          "location": "ships_maw",
+          "path": 7
+        },
+        {
+          "text": "调查巨大鱼影并使用鱼饵，击败德鲁斯塔鱼，取得食材「德鲁斯塔鱼」",
+          "location": "ships_maw",
+          "poi": 9,
+          "caution": "4 盾、约 5700 HP，弱枪／短剑／弓／雷；建议接近 40 级再挑战。"
+        },
+        {
+          "text": "回新德尔斯塔主城区酒馆，把德鲁斯塔鱼交给厨师",
+          "location": "new_delsta",
+          "poi": 4
+        }
+      ],
       "reward": "5000叶、大物捕获钓竿（剑）×1、厨师的汤勺（杖）×1",
-      "difficulty": "中"
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 噬船之口路线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_64.html" },
+        { "label": "IGN · 鱼饵与德鲁斯塔鱼", "url": "https://www.ign.com/wikis/octopath-traveler-2/A_Devilishly_Delicious_Dish" }
+      ]
     },
     {
       "name": "流连于游戏厅的男子",
       "en": "A Gambling Man",
       "location": "new_delsta",
-      "trigger": "完成开局主角第1章后，与后街入口附近穿蓝裙的「担心丈夫的妻子」对话",
-      "steps": ["进入后街北侧的游戏厅", "对荷官使用探听/收买/打听等，获取情报「游戏厅的真相」", "回后街向妻子报告"],
+      "trigger": "完成开局主角第1章后，与后街道路中段穿蓝裙的「担心丈夫的妻子」对话。",
+      "giver": { "label": "担心丈夫的妻子（后街道路中段）", "location": "new_delsta", "poi": 36 },
+      "prerequisites": ["完成开局主角第1章"],
+      "time": "夜晚找游戏厅后方荷官，白天回报妻子",
+      "steps": [
+        {
+          "text": "从后街存档点沿西北小路进入北侧游戏厅",
+          "location": "new_delsta",
+          "path": 9
+        },
+        {
+          "text": "夜晚到大厅后方赌桌，从丈夫身旁的荷官处探听或收买情报「游戏厅的真相」",
+          "location": "new_delsta",
+          "poi": 30,
+          "caution": "击晕丈夫只能暂时阻止赌博，不能完成支线。"
+        },
+        {
+          "text": "切回白天，到后街把真相告诉担心丈夫的妻子",
+          "location": "new_delsta",
+          "poi": 36,
+          "caution": "完成后部分夜间游戏厅客人会消失；若要拿他们的装备，请先偷取或购买。"
+        }
+      ],
       "reward": "召唤胜利的戒指×1（物攻+20，战斗开始时获得物攻提升）、活力石榴×1",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 荷官情报与昼夜切换", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_13.html" }
+      ]
     },
     {
       "name": "保镖贝萝妮卡的后续",
       "en": "Veronica's Next Chapter",
       "location": "new_delsta",
-      "trigger": "阿格妮娅第5章（终章）通关后，与新德尔斯塔旅店左侧的贝萝妮卡对话",
-      "steps": ["前往日之野塞伊-东区，进入道具店左侧（门口有男子守着的屋子左边）的房屋", "对普拉特的妻子使用「打听」或「探听」，获得情报「多尔西妮娅与礼物」（最好的礼物来自真心）", "回新德尔斯塔把情报交给贝萝妮卡，观看她送礼的剧情"],
+      "trigger": "阿格妮娅第5章（终章）通关后，与新德尔斯塔旅店西侧锻炼的贝萝妮卡对话。",
+      "giver": { "label": "贝萝妮卡（旅店西侧）", "location": "new_delsta", "poi": 18 },
+      "prerequisites": ["完成阿格妮娅第5章"],
+      "steps": [
+        {
+          "text": "前往日之野塞伊东区，从西口沿大街走一小段，进入西北侧的孤儿院",
+          "location": "hinoeuma/sai_east",
+          "path": 2
+        },
+        {
+          "text": "对孤儿院内的普拉特的妻子使用打听或探听，获得情报「多尔西妮娅与礼物」",
+          "location": "hinoeuma/sai_east",
+          "poi": 3
+        },
+        {
+          "text": "回新德尔斯塔把情报告诉贝萝妮卡，观看她给多尔西妮娅送礼的剧情",
+          "location": "new_delsta",
+          "poi": 18
+        }
+      ],
       "reward": "12000叶、保镖的绷带（盾，提升物攻/命中/会心）×1；完成后可在大剧场偷取多尔西妮娅的明星的长裙",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 孤儿院情报与前置", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_13.html" }
+      ]
     },
     {
       "name": "天才发明家",
       "en": "A Genius Inventor",
       "location": "eastern_nd_highroad",
-      "trigger": "进入东新德尔斯塔街道东北部的阿卡尔之家与他对话（同时获得发明家职业证）",
+      "trigger": "进入东新德尔斯塔街道东北部的阿卡尔之家与他对话，同时获得发明家职业证。",
+      "giver": { "label": "阿卡尔（东北部阿卡尔之家）", "location": "eastern_nd_highroad", "poi": 5 },
       "steps": [
-        "调查屋内展示柜可查看每项发明所需素材，集齐后交给阿卡尔即可解锁对应技能",
-        "必中瞄准镜：狙击耳环（新德尔斯塔武具店）+ 会心耳环（卡纳尔布来因武具店）",
-        "属性炸弹瓶：火/冰/雷之精灵石 + 彩虹玻璃瓶（康宁湾-街外沙滩宝箱）",
-        "锡号角：底力荔枝 + 锡玩具（威尔格罗布百货商店二楼商人，夜）+ 神话之角（无名之乡兽人守卫身后宝箱）",
-        "加速之锤（完成3项发明后出现）：士兵之弓（轮敦工厂街武具店）+ 大刀（塞伊武具店，需夜间士兵情报）+ 守护者之斧（斯托姆黑伊鲁武具店）",
-        "阿卡尔线圈：废铁（轮敦工厂街武具店内红帽工人）+ 古代齿轮（洛克岛工人宿舍，夜）+ 天然磁石（南克拉克雷吉荒道「未完工的隧道」宝箱）",
-        "全部完成后获得奥义技能「万能工具」"
+        {
+          "text": "从路标沿东路向东，在中段向北转入阿卡尔之家；调查屋内展示柜可核对每项发明的素材",
+          "location": "eastern_nd_highroad",
+          "path": 4
+        },
+        {
+          "text": "必中瞄准镜①：在新德尔斯塔武具店购买「狙击耳环」",
+          "location": "new_delsta",
+          "poi": 7
+        },
+        {
+          "text": "必中瞄准镜②：在卡纳尔布莱恩武具店购买「会心耳环」",
+          "location": "harborlands/canalbrine",
+          "poi": 9
+        },
+        {
+          "text": "属性炸弹瓶：准备火、冰、雷之精灵石，并在康宁湾东北海滩西北端宝箱取得「彩虹玻璃瓶」",
+          "location": "harborlands/conning_creek",
+          "poi": 16
+        },
+        {
+          "text": "锡号角①：准备底力荔枝，并在韦尔格罗夫百货商店二楼夜晚从商人处取得「锡玩具」",
+          "location": "leaflands/wellgrove",
+          "poi": 8,
+          "caution": "完成帕尔提提欧第3章后才会开放百货商店。"
+        },
+        {
+          "text": "锡号角②：在无名之乡入口东侧，让挡路兽人昏厥后开启宝箱取得「神话之角」",
+          "location": "totohaha/nameless_village",
+          "poi": 4
+        },
+        {
+          "text": "加速之锤①（完成三项发明后出现）：在轮敦工厂街武具店购买「士兵之弓」",
+          "location": "clockbank_industrial",
+          "poi": 12
+        },
+        {
+          "text": "加速之锤②：在塞伊武具店购买「大刀」；先夜晚探听道路东侧士兵，解锁新商品",
+          "location": "hinoeuma/sai",
+          "poi": 8
+        },
+        {
+          "text": "加速之锤③：在斯托姆黑尔东侧武具店购买「守护者之斧」",
+          "location": "winterlands/stormhail"
+        },
+        {
+          "text": "阿卡尔线圈①：从轮敦工厂街武具店内红帽工厂员工处取得「废铁」",
+          "location": "clockbank_industrial",
+          "poi": 12
+        },
+        {
+          "text": "阿卡尔线圈②：夜晚进入洛克岛酒馆旁民居，从工厂女工处取得「古代齿轮」",
+          "location": "harborlands/roque_island",
+          "poi": 11
+        },
+        {
+          "text": "阿卡尔线圈③：在未完工隧道沿铁轨南侧木板下行，爬左侧梯子开启「天然磁石」宝箱，无需击败 Boss",
+          "location": "wildlands/unfinished_tunnel",
+          "poi": 2
+        },
+        {
+          "text": "把各项素材带回展示柜完成七项发明，再与阿卡尔交谈，解锁奥义「万能工具」",
+          "location": "eastern_nd_highroad",
+          "poi": 5
+        }
       ],
       "reward": "10000叶、机械礼帽×1（唯一带命中加成的头盔）、发明家奥义「万能工具」",
-      "difficulty": "难"
+      "difficulty": "难",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 全部发明素材", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_28.html" },
+        { "label": "ArrPeeGeeZ · 明之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_13.html" }
+      ]
     },
     {
       "name": "可爱的凯瑟琳",
       "en": "My Beloved Catharine",
       "location": "clockbank",
-      "trigger": "完成开局主角第1章后，与轮敦入口处穿蓝西装的「憔悴的男性」对话",
-      "steps": ["用「引导」「诱惑」「雇佣」等把憔悴的男性带入队伍", "前往轮敦-工厂街左侧屋外，找到「孤单的猫」并对话（原来凯瑟琳是只猫）"],
+      "trigger": "完成开局主角第1章后，与轮敦入口西侧穿蓝西装的「憔悴的男性」对话。",
+      "giver": { "label": "憔悴的男性（轮敦入口西侧）", "location": "clockbank", "poi": 4 },
+      "prerequisites": ["完成开局主角第1章"],
+      "steps": [
+        {
+          "text": "用引导、诱惑、雇佣或结交等带人同行指令让憔悴的男性跟随",
+          "location": "clockbank",
+          "poi": 4
+        },
+        {
+          "text": "带他到轮敦工厂街，从旅店一直向西走，与屋外的「孤单的猫」交谈",
+          "location": "clockbank_industrial",
+          "poi": 4
+        }
+      ],
       "reward": "12000叶、凯特林的木天蓼×1",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 猫的位置", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_13.html" }
+      ]
     },
     {
       "name": "钟楼之钟",
       "en": "For Whom the Clock Tower Tolls",
       "location": "clockbank",
-      "trigger": "完成开局主角第1章后，与轮敦断桥旁的「钟楼技师」对话（入口右侧楼梯上去）",
-      "steps": ["用指令把钟楼技师带入队伍（奥修特需高级肉干，帕尔提提欧可雇佣）", "从酒馆前路灯旁的隐藏楼梯下到码头，乘船向南、向东穿过大桥，再向北穿过小桥抵达旧钟楼（危险度44）", "顺路拿火焰护符与炽天使之枪，在顶层击败亚耶罗巴特（弱剑/枪/斧/弓/雷）", "走到地上的大齿轮处触发剧情完成"],
+      "trigger": "完成开局主角第1章后，与轮敦断桥旁的「钟楼技师」对话。",
+      "giver": { "label": "钟楼技师（断桥旁）", "location": "clockbank", "poi": 13 },
+      "prerequisites": ["完成开局主角第1章"],
+      "steps": [
+        {
+          "text": "用引导、诱惑、雇佣或结交等指令让钟楼技师跟随，全程保持他在同行队伍中",
+          "location": "clockbank",
+          "poi": 13
+        },
+        {
+          "text": "到断桥对面的酒馆前，从路灯旁不显眼的楼梯下到码头",
+          "location": "clockbank",
+          "path": 9
+        },
+        {
+          "text": "乘船先向南，再向东穿过大桥下，随后向北穿过小桥，抵达西北侧旧钟楼（危险度 44）",
+          "location": "clockbank",
+          "path": 10,
+          "caution": "陆路断桥无法通过，必须绕水路；建议约 45 级并准备弓与雷属性攻击。"
+        },
+        {
+          "text": "入口爬梯到大钟，先拿左侧火焰护符；从右侧两段楼梯到存档点，可再走左侧楼梯和齿轮轴拿炽天使之枪",
+          "location": "old_clocktower",
+          "path": 3
+        },
+        {
+          "text": "回存档点爬梯到顶层，击败亚耶罗巴特",
+          "location": "old_clocktower",
+          "poi": 5,
+          "caution": "7 盾，完整弱点为剑／枪／斧／弓／雷；开场封锁前三项，先用弓或雷破防，之后还会再次封锁。"
+        },
+        {
+          "text": "带技师调查战后区域地面中央的大齿轮，触发修钟剧情并完成委托",
+          "location": "old_clocktower",
+          "poi": 7
+        }
+      ],
       "reward": "10000叶、精神坚果（特大）×1",
-      "difficulty": "难"
+      "difficulty": "难",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 旧钟楼道路与 Boss", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_15.html" },
+        { "label": "IGN · 钟楼之钟战斗准备", "url": "https://www.ign.com/wikis/octopath-traveler-2/For_Whom_the_Clock_Tower_Tolls" }
+      ]
     },
     {
       "name": "王族的后裔",
       "en": "Descended from Royalty",
       "location": "clockbank_industrial",
-      "trigger": "完成开局主角第1章后，与轮敦-工厂街工厂右侧的「某个王族的后裔」对话",
+      "trigger": "完成开局主角第1章后，与轮敦工厂街洛克公司工厂入口东侧的「某个王族的后裔」对话。",
+      "giver": { "label": "某个王族的后裔（工厂入口东侧）", "location": "clockbank_industrial", "poi": 9 },
+      "prerequisites": ["完成开局主角第1章"],
       "steps": [
-        "方法A（物品）：前往无人村，从东侧放着梯凳的屋内村民处获得「尼克斯王室的家谱」（偷窃约Lv31 100%、恳求Lv30、购买3000叶、强夺），交给后裔",
-        "方法B（情报）：从后裔恋人处得知蒙特维斯学者的线索，到纹之地蒙特维斯-大图书馆对历史学者获取「尼克斯王室的历史」（收买5000叶、探听约Lv30 48%、揭穿护盾3、打听Lv30），交给后裔"
+        {
+          "text": "解法 A：到无人村东侧放梯凳的屋子，从村民处取得「尼克斯王室的家谱」；白天在屋内，夜晚在村中央",
+          "location": "abandoned_village",
+          "poi": 10,
+          "alternatives": ["可用偷窃、购买、恳求或强夺取得家谱。"]
+        },
+        {
+          "text": "解法 B：到蒙特维斯大图书馆，经一楼东侧楼梯下到地下一层，再下最底层，向历史学家探听「尼克斯王室的历史」",
+          "location": "crestlands/montwise_library",
+          "poi": 15,
+          "alternatives": ["也可用收买、打听或揭穿取得情报；家谱与历史情报任选一种即可。"]
+        },
+        {
+          "text": "把家谱或历史情报交给工厂街的后裔，完成委托",
+          "location": "clockbank_industrial",
+          "poi": 9
+        }
       ],
       "reward": "6000叶、抗魔坚果（大）×1",
-      "difficulty": "中"
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 家谱与历史两种解法", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_13.html" }
+      ]
     }
   ],
 

@@ -656,122 +656,171 @@ OT2.addRegion({
       "en": "The Traveler's Bag",
       "location": "northern_ryu_sands",
       "trigger": "仅光为初始角色时：第1章结束、首次离开琉驿进入北琉砂道时遇到冒险者艾尔",
+      "giver": { "label": "冒险者艾尔", "location": "northern_ryu_sands", "poi": 3 },
+      "prerequisites": ["选择光为初始角色并完成第1章"],
+      "time": "盗贼只在夜晚出现",
       "steps": [
-        "切换到夜晚",
-        "从艾尔处往北经过存档点和桥，过桥后往东，在篝火旁找到盗贼",
-        "选择「夺回行囊」，击败盗贼（很弱）",
-        "把艾尔的行囊交还给他"
+        { "text": "从艾尔处往北经过存档点和大桥", "location": "northern_ryu_sands", "path": 1 },
+        { "text": "过桥后往东到篝火旁，夜晚与盗贼交谈并选择「夺回行囊」，击败盗贼", "location": "northern_ryu_sands", "poi": 9, "time": "夜" },
+        { "text": "把艾尔的行囊交还给艾尔", "location": "northern_ryu_sands", "poi": 3 }
       ],
       "reward": "1500叶、滑溜果实、治愈葡萄×3",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 旅人的行囊", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_83.html" },
+        { "label": "Neoseeker · 旅人的行囊（光路线）", "url": "https://www.neoseeker.com/octopath-traveler-ii/sidequest/The_Traveler%27s_Bag" }
+      ]
     },
     {
       "name": "朽寺的猎剑人",
       "en": "Sword Hunter in the Decaying Temple",
       "location": "sai",
       "trigger": "赛之街西北医疗帐篷旁的年轻战士",
+      "giver": { "label": "年轻战士（医疗帐篷旁）", "location": "sai", "poi": 14 },
       "steps": [
-        "在酒馆把队伍减到只剩1人（初始角色未通关时只能派初始角色）",
-        "从赛之街南下到南赛砂道，往东进入东赛砂道，从中央大岩石区往右上楼梯进入朽寺",
-        "沿路北上，在第二大厅存档后击败试刀杀人的卡鲁马",
-        "把祖传之剑交还给年轻战士"
+        { "text": "在酒馆把出战队伍减到只剩1人，并解散所有随行NPC；朽寺不允许多人或随行NPC进入", "location": "sai", "poi": 6, "caution": "初始角色故事未通关时不能将其移出队伍。" },
+        { "text": "从赛之街南下进入南赛砂道，再向东前往东赛砂道", "location": "southern_sai_sands", "path": 0 },
+        { "text": "从中央大岩石区右侧楼梯北上，进入仅限1人的朽寺", "location": "eastern_sai_sands", "path": 2 },
+        { "text": "沿中轴北上，在第二大厅存档后进入Boss房，击败试刀杀人的卡鲁马并取得祖传之剑", "location": "decaying_temple", "poi": 10 },
+        { "text": "把祖传之剑交还给赛之街的年轻战士", "location": "sai", "poi": 14 }
       ],
       "reward": "12000叶、恢复果酱",
-      "difficulty": "难"
+      "difficulty": "难",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 日之野支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_29.html" }
+      ]
     },
     {
       "name": "亡国的设计图",
       "en": "Plans from a Ruined Nation",
       "location": "sai_east",
       "trigger": "赛之街东区北部，破损建筑前的木匠师傅",
+      "giver": { "label": "木匠师傅（破损建筑前）", "location": "sai_east", "poi": 13 },
       "steps": [
-        "前往港湾之地运河港的酒馆，找到中央的前乌国木匠",
-        "用偷窃/购买（白天）或抢夺/请求（夜晚）取得「大蛇要塞设计图」",
-        "带回赛之街东区交给木匠师傅"
+        { "text": "前往港湾之地运河港东侧酒馆，在馆内找到前乌国木匠", "location": "harborlands/canalbrine", "poi": 19 },
+        { "text": "从前乌国木匠处取得「大蛇要塞设计图」", "location": "harborlands/canalbrine", "poi": 19, "alternatives": ["偷窃", "购买", "强夺", "恳求"] },
+        { "text": "回赛之街东区北部，把设计图交给木匠师傅", "location": "sai_east", "poi": 13 }
       ],
-      "reward": "6500叶、坚韧果实（大）；建筑修复后可开启战斧与精炼之剑两个宝箱",
-      "difficulty": "易"
+      "reward": "6500叶、坚韧果实（中）；建筑修复后可开启战斧与精炼之剑两个宝箱",
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 日之野支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_29.html" }
+      ]
     },
     {
       "name": "商机的气息（赛之街）",
       "en": "The Scent of Commerce (Sai)",
       "location": "sai",
       "trigger": "帕尔提提欧完成第1章后，带他进入赛之街，走上酒馆旁的坡道触发（帕尔提提欧专属任务）",
+      "giver": { "label": "传奇商人马苏德（坡道上的房屋）", "location": "sai", "poi": 19 },
+      "prerequisites": ["帕尔提提欧完成第1章", "帕尔提提欧在出战队伍中"],
+      "time": "雇佣马苏德之女与马苏德均需切换到夜晚",
       "steps": [
-        "敲坡上房屋的门见传奇商人马苏德，他要你带来「他最珍贵的宝物」",
-        "切换到夜晚，用帕尔提提欧的「雇佣」把井边的马苏德之女（1000叶）带去见他（不是正确答案，但会得到提示）",
-        "夜晚再用「雇佣」雇佣马苏德本人（5000叶）"
+        { "text": "带帕尔提提欧沿酒馆旁坡道上行，敲坡上房屋的门见马苏德，接受寻找「最珍贵的宝物」的测试", "location": "sai", "path": 7 },
+        { "text": "夜晚花1000叶雇佣井边的马苏德之女，把她带去见马苏德；这不是正确答案，但会推进剧情并给出提示", "location": "sai", "poi": 20, "time": "夜", "alternatives": ["帕尔提提欧：雇佣"] },
+        { "text": "夜晚回到坡上，花5000叶雇佣马苏德本人，解开谜底", "location": "sai", "poi": 19, "time": "夜", "alternatives": ["帕尔提提欧：雇佣"] }
       ],
       "reward": "商业手稿书库钥匙（可进入马苏德家旁的书库阅读各种设定资料，其中还提到咒术师的线索）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 商机的气息", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-scent.html" },
+        { "label": "GameSpot · 赛之街商机", "url": "https://www.gamespot.com/articles/octopath-traveler-2-scent-of-commerce-guide/1100-6512053/" }
+      ]
     },
     {
       "name": "最强之人",
       "en": "The Strongest",
       "location": "ku_castle_town",
       "trigger": "光的故事通关后，库国城下町酒馆外的青梅竹马女孩",
+      "giver": { "label": "青梅竹马的女孩（酒馆外）", "location": "ku_castle_town", "poi": 6 },
+      "prerequisites": ["完成光的故事"],
       "steps": [
-        "在附近巷子里找到争吵的自夸盾兵与骄傲枪兵",
-        "用光的「挑战」或奥修特的「挑衅」（或其他能使其昏倒的行动）把两人都打倒",
-        "回报委托人"
+        { "text": "从酒馆外进入附近小巷，找到争吵的自夸盾兵与骄傲枪兵", "location": "ku_castle_town", "path": 7 },
+        { "text": "用能使NPC昏倒的地图指令把盾兵与枪兵两人都打倒", "location": "ku_castle_town", "poi": 20, "alternatives": ["突袭", "挑战", "挑衅", "安抚"] },
+        { "text": "回酒馆外回报青梅竹马的女孩", "location": "ku_castle_town", "poi": 6 }
       ],
       "reward": "10000叶、力量之枪（物攻+338，攻击必定暴击）、力量之盾（物防/属防+108）",
-      "difficulty": "中"
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 日之野支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_29.html" }
+      ]
     },
     {
       "name": "库国的宝物",
       "en": "The Treasures of Ku",
       "location": "castle_ku",
       "trigger": "光的故事通关后，库城入口西侧建筑内的财务官",
+      "giver": { "label": "财务官（库城入口西侧建筑）", "location": "castle_ku", "poi": 7 },
+      "prerequisites": ["完成光的故事"],
       "steps": [
-        "前往港湾之地运河港，从船边的可疑行商处偷窃或购买「龙之壶」",
-        "前往荒野之地克拉克里奇港口（Crackridge Harbor），从可疑男子处偷窃或购买「凤凰之扇」",
-        "把两件宝物交给财务官"
+        { "text": "前往港湾之地运河港，从东南码头船边的可疑行商处取得「龙之壶」", "location": "harborlands/canalbrine", "poi": 5, "alternatives": ["偷窃", "购买", "强夺", "恳求"] },
+        { "text": "前往荒野之地克拉克里奇港停泊所，白天从码头可疑男子处取得「凤凰之扇」", "location": "wildlands/crackridge_anchorage", "poi": 6, "time": "白天较易辨认；夜晚码头人群较多", "alternatives": ["偷窃", "购买", "强夺", "恳求"] },
+        { "text": "把龙之壶与凤凰之扇带回库城入口西侧建筑，交给财务官", "location": "castle_ku", "poi": 7 }
       ],
       "reward": "15000叶、杀戮之杖（物攻+174、属攻+330、回避+102）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 日之野支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_29.html" }
+      ]
     },
     {
       "name": "逃走的马儿",
       "en": "The Runaways",
       "location": "ku_castle_town",
       "trigger": "光的故事通关后，库国城下町入口附近（武器店前马厩）的马匹出租人",
+      "giver": { "label": "马匹出租人（武器店前马厩）", "location": "ku_castle_town", "poi": 2 },
+      "prerequisites": ["完成光的故事"],
       "steps": [
-        "方法一：前往叶之地威尔格罗夫出城往南（东威尔格罗夫小径一角），让带着马匹的可疑男子昏倒（偷袭、挑衅、挑战等均可）",
-        "方法二：前往荒野之地奥雷拉什，用引导/诱惑/雇佣等方式把驯马的牧场主带回库国",
-        "回报马匹出租人"
+        { "text": "方法一：前往叶之地东韦尔格罗夫森道，在韦尔格罗夫入口南侧、大桥西南找到带着马匹的男子并使其昏倒，马匹会自行返回库国", "location": "leaflands/east_wellgrove_trail", "poi": 3, "alternatives": ["突袭", "挑战", "挑衅", "安抚"] },
+        { "text": "方法二：改去荒野之地奥雷拉什东南牧场，把牧场主带到库国介绍给马匹出租人；与方法一任选其一", "location": "wildlands/oresrush", "poi": 18, "alternatives": ["引导", "诱惑", "雇佣", "收服"] },
+        { "text": "回库国城下町与马匹出租人交谈，领取奖励", "location": "ku_castle_town", "poi": 2 }
       ],
-      "reward": "20000叶、光之果实（大）",
-      "difficulty": "易"
+      "reward": "20000叶、光之果实（中）",
+      "difficulty": "易",
+      "sources": [
+        { "label": "IGN · 逃走的马儿", "url": "https://www.ign.com/wikis/octopath-traveler-2/The_Runaways" },
+        { "label": "RPG Site · 全支线攻略", "url": "https://www.rpgsite.net/feature/13868-octopath-traveler-ii-side-quests-guide-walkthrough-for-all-side-stories" }
+      ]
     },
     {
       "name": "试炼之塔",
       "en": "A Tower of Trials",
       "location": "five_tiered_tower",
-      "trigger": "光的故事通关后进入库城入口东侧的五重塔，击败一层的戈更后自动接取",
+      "trigger": "光的故事通关后进入库城入口东侧的五重塔，与一层的引路人交谈并击败戈更后展开五连试炼",
+      "giver": { "label": "一层引路人／老剑士戈更", "location": "five_tiered_tower", "poi": 1 },
+      "prerequisites": ["完成光的故事"],
       "steps": [
-        "一层：老剑士戈更",
-        "二层：耍蛇人伊查达力",
-        "三层：求道者泰兰",
-        "四层：阿武山座狼",
-        "顶层：祭司丙午神乐"
+        { "text": "一层：击败老剑士戈更，解锁存档点并继续上楼", "location": "five_tiered_tower", "poi": 1 },
+        { "text": "二层：击败耍蛇人伊查达力", "location": "five_tiered_tower", "poi": 4 },
+        { "text": "三层：击败求道者泰兰", "location": "five_tiered_tower", "poi": 6 },
+        { "text": "四层：击败阿武山座狼", "location": "five_tiered_tower", "poi": 8 },
+        { "text": "顶层：击败祭司丙午神乐，取得咒术师之证与祭服", "location": "five_tiered_tower", "poi": 10 }
       ],
       "reward": "20000叶、咒术师的祭服、咒术师之证（解锁隐藏职业咒术师）",
-      "difficulty": "难"
+      "difficulty": "难",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 日之野支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_29.html" }
+      ]
     },
     {
       "name": "美香的后日谈",
       "en": "Mikka's Next Chapter",
       "location": "ku_castle_town",
-      "trigger": "光的故事通关且完成阿格妮娅&光交汇篇2后，在库国城下町第一片区域的存档点附近与美香对话",
+      "trigger": "光的故事通关且完成阿格妮娅&光交汇篇2后，在库国城下町北部存档点附近与美香对话",
+      "giver": { "label": "美香（库城门前）", "location": "ku_castle_town", "poi": 12 },
+      "prerequisites": ["完成光的故事", "完成阿格妮娅与光的交汇篇第2章"],
       "steps": [
-        "与附近的弁庆对话，他想给美香做一件新和服",
-        "前往叶之地克洛普戴尔，进入阿格妮娅家（西南角）观看剧情",
-        "用泰米诺斯的「引导」或阿格妮娅的「诱惑」带帕拉（Pala）回库国见美香",
-        "剧情后美香的耳环被盗贼偷走，往右（东）追上盗贼，用偷窃等方式取回耳环交给美香"
+        { "text": "与附近的弁庆交谈，得知他想请裁缝替美香制作新和服", "location": "ku_castle_town", "poi": 13 },
+        { "text": "前往叶之地库罗普提尔西南的阿格妮娅家，观看加鲁德制作和服的剧情", "location": "leaflands/cropdale", "poi": 17 },
+        { "text": "在阿格妮娅家用带人同行的地图指令让帕拉加入队伍，带她回库国见美香", "location": "leaflands/cropdale", "poi": 23, "alternatives": ["引导", "诱惑", "雇佣", "收服"] },
+        { "text": "次日剧情后美香的耳环被盗贼偷走，向东追上盗贼并取回耳环", "location": "ku_castle_town", "poi": 21, "alternatives": ["偷窃", "购买", "强夺", "恳求"] },
+        { "text": "把耳环交还给美香，观看结局", "location": "ku_castle_town", "poi": 12 }
       ],
       "reward": "10000叶、美香的护身符（物防+100、命中+100、速度+100）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 日之野支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_29.html" }
+      ]
     }
   ],
 

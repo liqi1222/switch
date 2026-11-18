@@ -20,7 +20,31 @@ OT2.addDetail("wildlands", {
     "paths": [
       { "kind": "main", "pts": [[50, 68], [50, 62], [50, 56], [50, 44], [50, 38]], "label": "南口大街" },
       { "kind": "main", "pts": [[50, 38], [62, 34], [76, 26], [88, 16], [98, 8]], "label": "东侧大路（往银矿遗址）" },
-      { "kind": "main", "pts": [[50, 38], [42, 32], [32, 24], [24, 16], [14, 10], [2, 6]], "label": "通往铸造厂的路" },
+      {
+        "kind": "main",
+        "pts": [[50, 38], [42, 32], [32, 24], [24, 16], [14, 10], [2, 6]],
+        "label": "通往铸造厂的路",
+        "route": {
+          "from": "中央广场（可由东口小贩处向西返回）",
+          "to": "西北欧兹拉修铸造厂出口",
+          "steps": [
+            "从中央广场转入西北道路",
+            "经过哈里所在的路边，继续沿坡道向西北",
+            "从西北出口进入欧兹拉修铸造厂"
+          ],
+          "caution": "铸造厂在西北；东侧大路通往银矿遗址，不要混淆两个出口。",
+          "sources": [
+            {
+              "label": "ArrPeeGeeZ · 被盗的货物路线",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_16.html"
+            },
+            {
+              "label": "Neoseeker · 欧兹拉修道路与NPC",
+              "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/Town_Orerush"
+            }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[50, 56], [38, 54], [28, 52], [22, 50]], "label": "往帕尔提提欧家" },
       { "kind": "minor", "pts": [[22, 50], [14, 56], [8, 60]] },
       { "kind": "minor", "pts": [[50, 56], [58, 55], [64, 54], [72, 57]], "label": "旅店前" },
@@ -75,7 +99,27 @@ OT2.addDetail("wildlands", {
       { "kind": "main", "pts": [[96, 64], [82, 56], [66, 48], [52, 40]], "label": "从欧兹拉修进入" },
       { "kind": "main", "pts": [[52, 40], [52, 30], [52, 22]] },
       { "kind": "stairs", "pts": [[52, 22], [52, 14], [60, 12]], "label": "铸造厂内部" },
-      { "kind": "minor", "pts": [[52, 40], [38, 38], [26, 36], [16, 36]], "label": "左侧房屋" },
+      {
+        "kind": "minor",
+        "pts": [[52, 40], [38, 38], [26, 36], [16, 36]],
+        "label": "左侧房屋",
+        "route": {
+          "from": "铸造厂前空地",
+          "to": "藏赃物的房屋",
+          "steps": [
+            "从东南入口沿主路走到铸造厂前空地",
+            "在空地转左侧支路，找到挡住房的粗鲁商人",
+            "打昏商人后进入房屋，开启屋内宝箱"
+          ],
+          "caution": "货物在左侧房屋，不在北侧铸造厂主楼；索洛奈剧情期间注意铸造厂入口开放状态。",
+          "sources": [
+            {
+              "label": "ArrPeeGeeZ · 粗鲁商人与货物宝箱",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_16.html"
+            }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[66, 48], [74, 40], [76, 38]] },
       { "kind": "minor", "pts": [[26, 36], [20, 44], [14, 50]], "label": "西侧后巷" },
       { "kind": "minor", "pts": [[82, 56], [88, 60], [92, 54]], "label": "东南小巷" }
@@ -233,7 +277,27 @@ OT2.addDetail("wildlands", {
     ],
     "paths": [
       { "kind": "main", "pts": [[96, 66], [80, 58], [71, 55], [62, 52], [48, 44], [50, 30], [62, 20], [78, 12], [96, 4]], "label": "主路" },
-      { "kind": "main", "pts": [[48, 44], [34, 36], [20, 26], [10, 24], [2, 22]], "label": "往未完成隧道（西北）" },
+      {
+        "kind": "main",
+        "pts": [[48, 44], [34, 36], [20, 26], [10, 24], [2, 22]],
+        "label": "往未完成隧道（西北）",
+        "route": {
+          "from": "南克拉克里奇荒道主路中段",
+          "to": "西北未完成隧道入口",
+          "steps": [
+            "离开通往港口与西克拉克里奇荒道的主路，转入西北岔路",
+            "沿带铁轨的桥面向西，经过存档点与工人",
+            "在道路左上方找到监工把守的隧道入口"
+          ],
+          "caution": "必须先打昏监工才能进入；不要与东北的西克拉克里奇荒道主路混淆。",
+          "sources": [
+            {
+              "label": "Neoseeker · 未完成隧道入口",
+              "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/Unfinished_Tunnel"
+            }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[78, 12], [80, 22], [82, 30]], "label": "西荒道入口以南的矿道" },
       { "kind": "hidden", "pts": [[82, 30], [90, 34], [98, 36]], "label": "矿道内隐藏通道（往祭坛）" },
       { "kind": "minor", "pts": [[62, 52], [60, 62], [54, 66]] },
@@ -273,7 +337,27 @@ OT2.addDetail("wildlands", {
       { "kind": "ladder", "pts": [[62, 58], [60, 50]], "label": "梯子爬上" },
       { "kind": "minor", "pts": [[84, 56], [90, 64]] },
       { "kind": "minor", "pts": [[74, 30], [66, 36], [58, 40]] },
-      { "kind": "main", "pts": [[74, 18], [58, 18], [42, 16], [26, 14], [14, 18], [10, 30], [12, 42]], "label": "主坑道" },
+      {
+        "kind": "main",
+        "pts": [[74, 18], [58, 18], [42, 16], [26, 14], [14, 18], [10, 30], [12, 42]],
+        "label": "主坑道",
+        "route": {
+          "from": "未完成隧道入口",
+          "to": "西南存档点与万口怪前道路",
+          "steps": [
+            "从工头旁主坑道向西，在岔路继续跟随铁轨",
+            "经过西侧宝箱支路后向下行进",
+            "到下方存档点存档，再向南接近中央区域触发万口怪战"
+          ],
+          "caution": "右侧连续向下的木板与梯子通往天然磁石等宝箱；打 Boss 应回到铁轨主路。",
+          "sources": [
+            {
+              "label": "Neoseeker · 铁轨主路与Boss前存档",
+              "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/Unfinished_Tunnel"
+            }
+          ]
+        }
+      },
       { "kind": "main", "pts": [[12, 42], [20, 50], [28, 56]], "label": "往万口怪" },
       { "kind": "minor", "pts": [[28, 56], [38, 62]], "label": "Boss身后" },
       { "kind": "minor", "pts": [[42, 16], [44, 6]] },
@@ -1245,13 +1329,72 @@ OT2.addDetail("wildlands", {
     ],
     "paths": [
       { "kind": "main", "pts": [[98, 24], [90, 24], [86, 24], [84, 24]], "label": "往格拉维尔" },
-      { "kind": "bridge", "pts": [[84, 24], [70, 24]], "label": "第一座吊桥" },
+      {
+        "kind": "bridge",
+        "pts": [[84, 24], [70, 24]],
+        "label": "第一座吊桥",
+        "route": {
+          "from": "格拉维尔西口",
+          "to": "第一座吊桥西岸岔口",
+          "steps": [
+            "从格拉维尔西口进入荒道，沿短主路向西",
+            "通过第一座吊桥到西岸",
+            "去白色幽谷时在此向南，不要继续沿西南主路离开"
+          ],
+          "sources": [
+            {
+              "label": "ArrPeeGeeZ · 白色幽谷入口",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_16.html"
+            }
+          ]
+        }
+      },
       { "kind": "main", "pts": [[70, 24], [60, 22], [50, 22], [42, 26], [34, 30], [26, 36], [20, 44], [10, 54], [2, 62]], "label": "主路" },
       { "kind": "minor", "pts": [[90, 24], [92, 16], [84, 10]], "label": "村口外" },
       { "kind": "minor", "pts": [[70, 24], [66, 32], [66, 38]], "label": "过桥后向南" },
-      { "kind": "bridge", "pts": [[66, 38], [80, 44]], "label": "南边的桥（折回）" },
+      {
+        "kind": "bridge",
+        "pts": [[66, 38], [80, 44]],
+        "label": "南边的桥（折回）",
+        "route": {
+          "from": "第一座吊桥西岸岔口",
+          "to": "长梯顶部",
+          "steps": [
+            "从第一座吊桥西端沿岔路向南",
+            "通过第二座较小的桥，向东折回深谷上方",
+            "下桥后继续前行到长梯顶部"
+          ],
+          "caution": "第二座桥是进入白色幽谷的关键岔路；西南主路通往西克拉克里奇荒道。",
+          "sources": [
+            {
+              "label": "ArrPeeGeeZ · 第二座桥与长梯",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_16.html"
+            }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[80, 44], [84, 50]] },
-      { "kind": "ladder", "pts": [[84, 50], [78, 58], [74, 68]], "label": "桥下的梯子（一路下行）" },
+      {
+        "kind": "ladder",
+        "pts": [[84, 50], [78, 58], [74, 68]],
+        "label": "桥下的梯子（一路下行）",
+        "route": {
+          "from": "南侧小桥头长梯顶部",
+          "to": "白色幽谷入口",
+          "steps": [
+            "沿长梯下到下一层",
+            "继续走紧接着的第二段梯子",
+            "到底后进入白色幽谷"
+          ],
+          "caution": "需要连续下两段梯子；第一段结束还没有进入迷宫。",
+          "sources": [
+            {
+              "label": "ArrPeeGeeZ · 连续下梯进入白色幽谷",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_16.html"
+            }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[84, 50], [94, 56]] },
       { "kind": "minor", "pts": [[66, 38], [58, 40]] },
       { "kind": "minor", "pts": [[50, 22], [48, 8]] },
@@ -1289,17 +1432,101 @@ OT2.addDetail("wildlands", {
       { "kind": "main", "pts": [[40, 2], [40, 14]], "label": "入口" },
       { "kind": "stairs", "pts": [[40, 14], [28, 18]], "label": "左侧楼梯（不过桥）" },
       { "kind": "ladder", "pts": [[28, 18], [22, 30]], "label": "梯子下行" },
-      { "kind": "bridge", "pts": [[40, 14], [58, 16]], "label": "第一座吊桥" },
+      {
+        "kind": "bridge",
+        "pts": [[40, 14], [58, 16]],
+        "label": "第一座吊桥",
+        "route": {
+          "from": "白色幽谷入口",
+          "to": "第二座吊桥前岔口",
+          "steps": [
+            "从入口梯子向南到第一处分岔",
+            "走右侧第一座吊桥向东；左侧下行支路通往失落部族之斧",
+            "过桥后到第二座吊桥与下行梯子所在的岔口"
+          ],
+          "sources": [
+            {
+              "label": "ArrPeeGeeZ · 白色幽谷主路",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_16.html"
+            }
+          ]
+        }
+      },
       { "kind": "main", "pts": [[58, 16], [64, 22]] },
       { "kind": "ladder", "pts": [[64, 22], [60, 34]], "label": "第二座桥前的梯子" },
-      { "kind": "bridge", "pts": [[64, 22], [82, 22]], "label": "第二座吊桥" },
+      {
+        "kind": "bridge",
+        "pts": [[64, 22], [82, 22]],
+        "label": "第二座吊桥",
+        "route": {
+          "from": "第一座吊桥东端岔口",
+          "to": "第二座吊桥东岸",
+          "steps": [
+            "先下岔口旁梯子可取混乱粉瓶，再原路返回",
+            "通过第二座吊桥继续主线道路",
+            "过桥后北侧可取暮霭，向南下梯前往谷底"
+          ],
+          "caution": "第二座桥前的梯子通往宝箱，不是前往谷底的路线。",
+          "sources": [
+            {
+              "label": "ArrPeeGeeZ · 第二座桥与宝箱岔路",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_16.html"
+            }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[82, 22], [84, 10]], "label": "过桥后北侧" },
       { "kind": "ladder", "pts": [[82, 22], [88, 32], [86, 42]], "label": "梯子下行" },
       { "kind": "main", "pts": [[86, 42], [74, 50]] },
-      { "kind": "stairs", "pts": [[74, 50], [86, 54], [88, 62]], "label": "存档点右侧楼梯" },
+      {
+        "kind": "stairs",
+        "pts": [[74, 50], [86, 54], [88, 62]],
+        "label": "存档点右侧楼梯",
+        "route": {
+          "from": "第二座吊桥东岸",
+          "to": "谷底水域南岸",
+          "steps": [
+            "从第二座吊桥东岸向南下梯",
+            "继续到暮霭宝箱南侧的存档点，建议在此存档",
+            "走存档点右侧楼梯下到谷底",
+            "落地后向西到水边；途中西侧宝箱为巨人之棍"
+          ],
+          "caution": "少女在北侧小岛，必须到码头乘舟；接近小岛会触发深渊之物战。",
+          "sources": [
+            {
+              "label": "ArrPeeGeeZ · 谷底与存档点路线",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_16.html"
+            }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[88, 62], [80, 64]] },
       { "kind": "minor", "pts": [[80, 64], [68, 62]], "label": "码头" },
-      { "kind": "boat", "pts": [[68, 62], [50, 60], [44, 57], [36, 54], [28, 51]], "label": "乘小舟驶向小岛" }
+      {
+        "kind": "boat",
+        "pts": [[68, 62], [50, 60], [44, 57], [36, 54], [28, 51]],
+        "label": "乘小舟驶向小岛",
+        "route": {
+          "from": "谷底水域南岸码头",
+          "to": "北侧少女所在小岛",
+          "steps": [
+            "在南岸码头乘小舟，向北驶向小岛",
+            "途中触发深渊之物战，击败后取得浑浊水晶手镯",
+            "继续到小岛，把手镯交给迷路的少女并让她同行"
+          ],
+          "caution": "Boss 会依次施放灾厄；第六灾厄后需迅速击破或击倒，避免大灾厄造成团灭。",
+          "sources": [
+            {
+              "label": "ArrPeeGeeZ · 小舟、Boss与少女",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_16.html"
+            },
+            {
+              "label": "IGN · 深渊之物等级与弱点",
+              "url": "https://www.ign.com/wikis/octopath-traveler-2/Deep_One_and_The_Missing_Girl"
+            }
+          ]
+        }
+      }
     ],
     "pois": [
       { "kind": "exit", "at": [40, 2], "to": "west_gravell_wilds", "label": "往西格拉维尔荒道", "lp": "r" },
@@ -1337,7 +1564,26 @@ OT2.addDetail("wildlands", {
       { "kind": "minor", "pts": [[54, 38], [54, 30]] },
       { "kind": "minor", "pts": [[46, 38], [46, 44], [52, 44]] },
       { "kind": "minor", "pts": [[68, 36], [70, 31]] },
-      { "kind": "ladder", "pts": [[82, 34], [80, 24], [80, 16]], "label": "旅店旁梯子（上坡）" },
+      {
+        "kind": "ladder",
+        "pts": [[82, 34], [80, 24], [80, 16]],
+        "label": "旅店旁梯子（上坡）",
+        "route": {
+          "from": "格拉维尔旅店旁村道",
+          "to": "上层平台志向远大的青年",
+          "steps": [
+            "沿村道到旅店东侧的梯口",
+            "沿梯子与坡道上到上层平台",
+            "在平台上找到志向远大的青年；其身后宝箱为石英盾"
+          ],
+          "sources": [
+            {
+              "label": "ArrPeeGeeZ · 伸手摘星委托人",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_16.html"
+            }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[80, 16], [86, 12]] },
       { "kind": "minor", "pts": [[68, 36], [68, 44], [66, 48], [70, 54]], "label": "往南侧酒馆" },
       { "kind": "minor", "pts": [[82, 34], [88, 42]] }
@@ -1360,7 +1606,8 @@ OT2.addDetail("wildlands", {
       { "kind": "chest", "at": [86, 12], "tr": [0], "label": "石英盾（青年身后）", "lp": "r" },
       { "kind": "tavern", "at": [66, 48], "label": "酒馆", "lp": "l" },
       { "kind": "hidden", "at": [70, 54], "tr": [2], "label": "魔力果实M（酒馆内）", "lp": "r", "note": "探听右侧最右边的小孩后出现。" },
-      { "kind": "npc", "at": [88, 42], "label": "抱玩偶的少年", "npc": [7], "lp": "l" }
+      { "kind": "npc", "at": [88, 42], "label": "抱玩偶的少年", "npc": [7], "lp": "l" },
+      { "kind": "npc", "at": [68, 44], "label": "两名村民（夜晚，伸手摘星）", "lp": "r", "note": "支线要求夜晚打昏旅店南侧这两名村民。" }
     ]
   },
   "path_to_duskruin": {

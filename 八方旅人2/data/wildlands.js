@@ -624,95 +624,338 @@ OT2.addRegion({
       "en": "Stolen Goods",
       "location": "oresrush",
       "trigger": "帕尔提提欧第1章完成后（或以其他主角抵达欧兹拉修后），与东侧通往银矿遗址出口旁的小贩交谈",
+      "giver": { "label": "小贩（银矿出口旁）", "location": "oresrush", "poi": 17 },
       "steps": [
-        "前往镇北的欧兹拉修铸造厂",
-        "打昏挡在左侧房屋前的粗鲁商人",
-        "打开屋内宝箱取得「被偷的货物」交给小贩"
+        {
+          "text": "从小贩处向西返回中央广场，再沿西北道路前往欧兹拉修铸造厂",
+          "location": "oresrush",
+          "path": 2,
+          "caution": "不要继续走东口；东口通往银矿遗址，铸造厂在西北方向。"
+        },
+        {
+          "text": "从铸造厂前空地走左侧支路，找到被粗鲁商人挡住的房屋",
+          "location": "oresrush_foundry",
+          "path": 3
+        },
+        {
+          "text": "用挑战、挑衅、伏击或安抚让粗鲁商人让路",
+          "location": "oresrush_foundry",
+          "poi": 6,
+          "alternatives": ["挑战／挑衅：战斗胜利后击晕", "伏击：夜晚由索洛奈击晕", "安抚：由卡丝蒂消耗安眠鼠尾草"]
+        },
+        {
+          "text": "进入房屋打开宝箱，取得任务道具「被偷的货物」",
+          "location": "oresrush_foundry",
+          "poi": 7
+        },
+        {
+          "text": "返回欧兹拉修东口，把「被偷的货物」交给小贩",
+          "location": "oresrush",
+          "poi": 17
+        }
       ],
       "reward": "3000叶、速度增强果实（Light Nut）、治愈葡萄M",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 被盗的货物完整流程",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_16.html"
+        },
+        {
+          "label": "Neoseeker · 欧兹拉修委托人位置",
+          "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/Town_Orerush"
+        }
+      ]
     },
     {
       "name": "征求好笑话",
       "en": "Wanted: A Good Joke",
       "location": "oresrush",
       "trigger": "帕尔提提欧第1章完成后（或以其他主角抵达欧兹拉修后），与道具店前戴红帽的乔（Joe）交谈（乔不能处于被带着同行状态）",
+      "giver": { "label": "乔（道具店前红帽男子）", "location": "oresrush", "poi": 14 },
       "steps": [
-        "向酒馆内的内德探听/收买「内德的恋爱建议」",
-        "向旅店上方阳台的妮基收买「妮基的独门笑话」",
-        "向通往铸造厂路边的哈里收买「哈里的自嘲笑话」",
-        "把三条情报告诉乔"
+        {
+          "text": "进入酒馆，向内德探听或收买情报「内德的恋爱建议」",
+          "location": "oresrush",
+          "poi": 11
+        },
+        {
+          "text": "从旅店后方楼梯到上方阳台，向妮基探听或收买「妮基的独门笑话」",
+          "location": "oresrush",
+          "poi": 9
+        },
+        {
+          "text": "到旅店后方、通往铸造厂的道路旁，向哈里探听或收买「哈里的自嘲笑话」",
+          "location": "oresrush",
+          "poi": 19
+        },
+        {
+          "text": "集齐三条情报后回到道具店前，与乔交谈交付任务",
+          "location": "oresrush",
+          "poi": 14,
+          "caution": "若乔正被地图指令带着同行，先解除同行状态再交谈。"
+        }
       ],
       "reward": "3500叶、刺激果实M（Invigorating Nut (M)）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 三人的笑话情报",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_16.html"
+        },
+        {
+          "label": "Neoseeker · 内德、妮基与哈里位置",
+          "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/Town_Orerush"
+        }
+      ]
     },
     {
       "name": "洞窟里的怪物",
       "en": "The Cave Monster",
       "location": "unfinished_tunnel",
       "trigger": "在南克拉克里奇荒道西北打昏未完成隧道入口的监工，进入后工头自动委托",
+      "giver": { "label": "工头（进入隧道后自动委托）", "location": "unfinished_tunnel", "poi": 1 },
       "steps": [
-        "深入未完成隧道",
-        "击败盘踞深处的万口怪"
+        {
+          "text": "从南克拉克里奇荒道主路中段转西北岔路，前往未完成隧道入口",
+          "location": "south_crackridge_wilds",
+          "path": 1
+        },
+        {
+          "text": "用挑战、挑衅、伏击或安抚打昏入口的监工",
+          "location": "south_crackridge_wilds",
+          "poi": 4
+        },
+        {
+          "text": "进入未完成隧道，与入口附近的工头交谈并接下委托",
+          "location": "unfinished_tunnel",
+          "poi": 1
+        },
+        {
+          "text": "沿铁轨主坑道向西绕行，到下方存档点整备",
+          "location": "unfinished_tunnel",
+          "path": 7,
+          "caution": "天然磁石在下层木板与梯子支路，不必先打 Boss；万口怪在主坑道西南深处。"
+        },
+        {
+          "text": "从存档点向南接近中央区域，击败万口怪并观看随后剧情完成任务",
+          "location": "unfinished_tunnel",
+          "poi": 10,
+          "caution": "万口怪会施加多种异常状态；突变后弱点由剑／斧／杖／火变为枪／斧／弓／杖／冰。"
+        }
       ],
       "reward": "5000叶、抵抗果实L（Resistant Nut (L)）",
-      "difficulty": "难"
+      "difficulty": "难",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 洞窟里的怪物流程",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_16.html"
+        },
+        {
+          "label": "Neoseeker · 未完成隧道主路与完成方式",
+          "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/Unfinished_Tunnel"
+        }
+      ]
     },
     {
       "name": "失踪的少女",
       "en": "The Missing Girl",
       "location": "gravell",
-      "trigger": "格拉维尔村口附近（波尔塔家南侧）的担忧的母亲",
+      "trigger": "与格拉维尔波尔塔家南侧的担忧的母亲交谈",
+      "giver": { "label": "担忧的母亲（波尔塔家南侧）", "location": "gravell", "poi": 6 },
+      "prerequisites": [
+        "建议全队约55～60级再挑战白色幽谷的深渊之物",
+        "交付手镯后，队伍需能用引导、诱惑、雇佣或收服让少女同行"
+      ],
       "steps": [
-        "队伍需有可引导/带人同行的角色（泰米诺斯、阿格妮娅、帕尔提提欧、奥修特等）",
-        "前往西格拉维尔荒道，沿桥下的梯子进入白色幽谷",
-        "下到谷底乘舟驶向小岛，击败深渊之物取得「浑浊水晶手镯」",
-        "把手镯交给迷路的少女，引导她回到母亲身边"
+        {
+          "text": "从格拉维尔西口进入西格拉维尔荒道，向西通过第一座吊桥",
+          "location": "west_gravell_wilds",
+          "path": 1
+        },
+        {
+          "text": "过桥后向南，经第二座较小的桥向东折返",
+          "location": "west_gravell_wilds",
+          "path": 5,
+          "caution": "白色幽谷不在主路尽头；必须走南侧小桥到长梯顶部。"
+        },
+        {
+          "text": "从桥另一端连续下两段梯子，进入白色幽谷",
+          "location": "west_gravell_wilds",
+          "path": 7
+        },
+        {
+          "text": "在白色幽谷过两座吊桥，下行到谷底存档点，再走其右侧楼梯到水边",
+          "location": "ivory_ravine",
+          "path": 10,
+          "caution": "谷底水域南侧上岸；少女在北边小岛，不能直接步行过去。"
+        },
+        {
+          "text": "乘小舟向北驶向小岛，击败途中出现的深渊之物，取得「浑浊水晶手镯」",
+          "location": "ivory_ravine",
+          "poi": 8,
+          "caution": "第一阶段弱点为剑／斧／火／光，第二阶段变为枪／短剑／弓／冰；第六灾厄后必须尽快击破或击倒。"
+        },
+        {
+          "text": "到北侧小岛，把手镯交给迷路的少女，再使用带人同行的地图指令",
+          "location": "ivory_ravine",
+          "poi": 9
+        },
+        {
+          "text": "护送少女回到格拉维尔，与担忧的母亲交谈完成任务",
+          "location": "gravell",
+          "poi": 6
+        }
       ],
       "reward": "15000叶、姐妹护符（Sisters' Amulet，速度+100、会心+100）",
-      "difficulty": "难"
+      "difficulty": "难",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 失踪的少女完整流程",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_16.html"
+        },
+        {
+          "label": "ArrPeeGeeZ · 白色幽谷道路与Boss",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_16.html"
+        },
+        {
+          "label": "IGN · 深渊之物等级与弱点",
+          "url": "https://www.ign.com/wikis/octopath-traveler-2/Deep_One_and_The_Missing_Girl"
+        }
+      ]
     },
     {
       "name": "伸手摘星",
       "en": "Reaching for the Stars",
       "location": "gravell",
-      "trigger": "格拉维尔旅店旁梯子上方平台的志向远大的青年（想当歌手却被村民拦着不让走）",
+      "trigger": "与格拉维尔旅店旁梯子上方平台的志向远大的青年交谈",
+      "giver": { "label": "志向远大的青年（上层平台）", "location": "gravell", "poi": 13 },
+      "time": "夜晚击晕拦路者",
       "steps": [
-        "切换为夜晚",
-        "打昏旅店南侧的两名村民与村口存档点附近的士兵（索洛奈伏击最省事，也可卡丝蒂安抚）",
-        "三人都倒下后自动播放剧情"
+        {
+          "text": "从村道走旅店旁梯子上坡，到平台与志向远大的青年交谈",
+          "location": "gravell",
+          "path": 7
+        },
+        {
+          "text": "切换到夜晚，打昏旅店南侧的两名村民",
+          "location": "gravell",
+          "poi": 18,
+          "alternatives": ["索洛奈「伏击」可直接击晕", "也可使用挑战／挑衅或卡丝蒂「安抚」"]
+        },
+        {
+          "text": "再打昏村口存档点附近、夜晚出现的士兵",
+          "location": "gravell",
+          "poi": 2,
+          "caution": "目标是室外的两名村民与一名士兵；不要漏掉夜晚才出现的士兵。"
+        },
+        {
+          "text": "三人都倒下后自动播放后续剧情并完成任务"
+        }
       ],
       "reward": "15000叶、华丽帽子（Gaudy Hat）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 伸手摘星击晕目标",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_16.html"
+        }
+      ]
     },
     {
       "name": "寻找神之武器",
       "en": "In Search of the Divine Weapons",
       "location": "gravell",
-      "trigger": "打昏格拉维尔存档点右侧房屋前的讨债人，与屋内退休铁匠波尔塔交谈",
+      "trigger": "移开格拉维尔存档点右侧房屋前的讨债人，与屋内退休铁匠波尔塔交谈",
+      "giver": { "label": "退休铁匠波尔塔", "location": "gravell", "poi": 4 },
+      "prerequisites": ["任意一把生锈武器即可解锁武器大师；完成本支线需集齐并重铸六把"],
       "steps": [
-        "交给波尔塔任意一把生锈武器即解锁武器大师并重铸为神器",
-        "生锈的剑：冬之地温特布鲁姆支线「石中剑」（需欧兹拉修退休矿工的坚固十字镐）",
-        "生锈的长枪：叶之地汀巴雷因城广场，老兵把守的仓库内",
-        "生锈的短剑：分隔之海「女皇号残骸」；生锈的斧：日之野「流沙牢狱」Boss后",
-        "生锈的弓：「沉没遗迹」Boss后；生锈的杖：「水精灵之座」",
-        "集齐6把全部重铸后完成"
+        {
+          "text": "用挑战、挑衅、伏击或安抚移开波尔塔家门前的讨债人",
+          "location": "gravell",
+          "poi": 5
+        },
+        {
+          "text": "进入房屋与波尔塔交谈，交出任意一把生锈武器，解锁武器大师并重铸该武器",
+          "location": "gravell",
+          "poi": 4
+        },
+        {
+          "text": "生锈的剑：完成冬之地温特布鲁姆支线「剑与石」；坚固十字镐可在欧兹拉修武器店向退休矿工取得",
+          "location": "winterlands/winterbloom"
+        },
+        {
+          "text": "生锈的长枪：在叶之地汀巴雷因城广场打昏西侧老兵，进入仓库右侧隐蔽通道，在尽头开箱",
+          "location": "leaflands/timberain_castle_square"
+        },
+        {
+          "text": "生锈的短剑：前往分隔之海女帝的船骸，在最西侧上层船长室、船长遗骸身后开箱",
+          "location": "sundering_sea/shipwreck_empress"
+        },
+        {
+          "text": "生锈的斧头：前往日之野流沙牢狱，击败中央沙坑的流沙之主后开启金色宝箱",
+          "location": "hinoeuma/quicksand_gaol"
+        },
+        {
+          "text": "生锈的弓：前往托托哈哈岛沉没遗迹，击败最深处贝希摩斯后开启宝箱",
+          "location": "totohaha/sinking_ruins"
+        },
+        {
+          "text": "生锈的杖：前往纹之地水灵之座，下梯后到路尽头中央圆形平台开箱；此处无需 Boss 战",
+          "location": "crestlands/seat_of_the_water_sprite"
+        },
+        {
+          "text": "把其余五把生锈武器也交给波尔塔；六把全部重铸后完成任务",
+          "location": "gravell",
+          "poi": 4
+        }
       ],
       "reward": "20000叶、贤王之盾（Wise King's Shield，物防/属防+110，战斗开始时提升物防）",
-      "difficulty": "难"
+      "difficulty": "难",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 六把生锈武器与波尔塔",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_16.html"
+        }
+      ]
     },
     {
       "name": "阿尔皮欧涅的后续",
       "en": "Alpione's Next Chapter",
       "location": "gravell",
       "trigger": "奥修特全篇（第3章）完成后，与格拉维尔旅店附近的阿尔皮欧涅交谈",
+      "giver": { "label": "阿尔皮欧涅（旅店附近）", "location": "gravell", "poi": 12 },
+      "prerequisites": ["完成奥修特全篇"],
       "steps": [
-        "阿尔皮欧涅想找需要猎人的人",
-        "前往西格拉维尔荒道，向靠近格拉维尔的桥边商人探听「狩猎委托」（卡丝蒂/奥斯瓦尔德）",
-        "回格拉维尔告诉阿尔皮欧涅"
+        {
+          "text": "与阿尔皮欧涅交谈，得知她想寻找需要猎人的工作",
+          "location": "gravell",
+          "poi": 12
+        },
+        {
+          "text": "前往西格拉维尔荒道，在最靠近格拉维尔的桥边找到商人",
+          "location": "west_gravell_wilds",
+          "poi": 3
+        },
+        {
+          "text": "用探听或收买取得情报「狩猎委托」",
+          "location": "west_gravell_wilds",
+          "poi": 3
+        },
+        {
+          "text": "返回格拉维尔，把「狩猎委托」告诉阿尔皮欧涅完成任务",
+          "location": "gravell",
+          "poi": 12
+        }
       ],
       "reward": "10000叶、阿尔皮欧涅护符（Alpione's Amulet）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 阿尔皮欧涅的后续流程",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_16.html"
+        }
+      ]
     }
   ],
   "items": [

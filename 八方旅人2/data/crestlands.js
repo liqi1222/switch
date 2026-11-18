@@ -730,126 +730,313 @@ OT2.addRegion({
       "name": "朝圣者的安全",
       "en": "Pilgrim Protection",
       "location": "flamechurch",
-      "trigger": "弗拉姆教堂礼拜堂西侧（礼拜堂旁房屋前）的长老",
+      "trigger": "弗拉姆教堂礼拜堂旁房屋前的长老",
+      "giver": { "label": "长老（礼拜堂西侧）", "location": "flamechurch", "poi": 11 },
+      "time": "三名持蜡烛的神官均在白天寻找",
       "steps": [
-        "取得3支圣火蜡烛（偷窃/购买/抢夺等均可）",
-        "①礼拜堂门前的神官（白天；夜晚在礼拜堂内）",
-        "②礼拜堂右侧的神官（白天；夜晚在存档点左侧附近）",
-        "③大圣堂前圣火旁的神官（白天；夜晚在墓地附近/大圣堂内祭坛旁）",
-        "交给长老"
+        {
+          "text": "从礼拜堂门前的神官处取得第 1 支「圣火蜡烛」",
+          "location": "flamechurch",
+          "poi": 8,
+          "alternatives": ["偷窃", "购买", "强夺", "恳求"]
+        },
+        {
+          "text": "从礼拜堂右侧的神官处取得第 2 支「圣火蜡烛」",
+          "location": "flamechurch",
+          "poi": 9,
+          "alternatives": ["偷窃", "购买", "强夺", "恳求"]
+        },
+        {
+          "text": "经巡礼路到大圣堂前，从圣火旁的神官处取得第 3 支「圣火蜡烛」",
+          "location": "flamechurch_cathedral_entrance",
+          "poi": 15,
+          "alternatives": ["偷窃", "购买", "强夺", "恳求"]
+        },
+        {
+          "text": "三支收齐后回礼拜堂西侧交给长老",
+          "location": "flamechurch",
+          "poi": 11
+        }
       ],
-      "reward": "5000叶、强化坚果（Fortifying Nut）、物防强化坚果；完成后巡礼路点满蜡烛且不再遇敌",
-      "difficulty": "易"
+      "reward": "5000叶、强防果实、坚韧果实；完成后巡礼路点满蜡烛且不再遇敌",
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 纹之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_26.html" }
+      ]
     },
     {
       "name": "圣窗的修复",
       "en": "Cathedral Window Repair",
       "location": "flamechurch_cathedral",
-      "trigger": "完成泰米诺斯第1章后，大圣堂北侧祭坛旁的神官",
+      "trigger": "完成泰米诺斯第1章后，与大圣堂北侧祭坛旁的神官交谈",
+      "giver": { "label": "神官（大圣堂北侧祭坛）", "location": "flamechurch_cathedral", "poi": 13 },
+      "prerequisites": ["完成泰米诺斯第1章"],
       "steps": [
-        "收集火、冰、雷、风四种「特大」精灵石各1个（英文名带(L)）",
-        "火（特大）：蒙特维斯图书馆西侧桌边的学者与市民（白天）；也可在地下研究室、无缘墓地宝箱获得",
-        "雷（特大）：同上图书馆的学者与市民；也可向托托哈哈岛特洛甫霍普东侧海滩的渔夫师傅购买",
-        "风（特大）：蒙特维斯园丁探听得隐藏物（图书馆外）",
-        "冰（特大）：更早可向港湾之地卡纳尔布莱恩码头船旁的商人购买（阿格妮娅约14级可恳求）；也可向特洛甫霍普西北猫咪爱好者小屋旁的少年购买（约5985叶）",
-        "交给神官"
+        {
+          "text": "准备火、冰、雷、风四种「特大」精灵石各 1 个；可先从蒙特维斯图书馆西侧桌边的学者与市民处取得火、雷精灵石",
+          "location": "montwise_library",
+          "poi": 2,
+          "alternatives": ["偷窃", "购买", "强夺", "恳求"]
+        },
+        {
+          "text": "探查或探听蒙特维斯的园丁，在图书馆外拾取显现的风之精灵石（特大）",
+          "location": "montwise",
+          "poi": 13
+        },
+        {
+          "text": "冰之精灵石（特大）可在冬之地南斯托姆黑尔雪道城墙附近的宝箱取得",
+          "location": "winterlands/southern_stormhail_snows",
+          "poi": 7
+        },
+        {
+          "text": "四种各带 1 个回大圣堂，交给北侧祭坛旁的神官",
+          "location": "flamechurch_cathedral",
+          "poi": 13,
+          "caution": "需要四种不同属性，不能只交三颗，也不能用普通或（大）精灵石替代（特大）。"
+        }
       ],
-      "reward": "8000叶、灵能之杖（Psychic Staff，属防很高）；完成后大圣堂出现新的巡礼者NPC",
-      "difficulty": "中"
+      "reward": "8000叶、灵能之杖（Psychic Staff）；完成后大圣堂出现新的巡礼者NPC",
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 纹之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_26.html" }
+      ]
     },
     {
       "name": "穷困潦倒的研究者",
       "en": "Will Research for Money",
       "location": "montwise",
       "trigger": "蒙特维斯旅馆门前的章鱼学者",
+      "giver": { "label": "章鱼学者（旅馆前）", "location": "montwise", "poi": 11 },
       "steps": [
-        "前往港湾之地康宁湾的酒馆，找到右侧的「章鱼爱好者」",
-        "用引导/诱惑等带人行动把他带回蒙特维斯交给章鱼学者"
+        {
+          "text": "前往港湾之地康宁湾，进入中央广场南侧的酒馆，在馆内右侧找到章鱼爱好者",
+          "location": "harborlands/conning_creek",
+          "poi": 13
+        },
+        {
+          "text": "用「引导／诱惑／雇佣／结交」让章鱼爱好者同行",
+          "location": "harborlands/conning_creek",
+          "poi": 13
+        },
+        {
+          "text": "带他回蒙特维斯旅馆前见章鱼学者",
+          "location": "montwise",
+          "poi": 11
+        }
       ],
       "reward": "章鱼壶（Octopuff Pot）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 纹之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_26.html" }
+      ]
     },
     {
       "name": "斗技大会之王",
       "en": "Tourney Champion",
       "location": "montwise_arena",
-      "trigger": "通关光第2章后，竞技场入口上方步道（旅馆下一层）的担心的女性",
+      "trigger": "通关光第2章后，与地下竞技场入口上方步道的担心女性交谈",
+      "giver": { "label": "担心的女性（竞技场入口上方步道）", "location": "montwise", "poi": 14 },
+      "prerequisites": ["完成光第2章"],
+      "time": "懦弱的青年在夜晚出现",
       "steps": [
-        "夜晚进入地下竞技场，找到东侧观战区望着斗场的「懦弱的青年」",
-        "用挑战/偷袭等击倒他，代替他上场",
-        "单挑「不屈之刃」尤莉娜斯——胜负都会完成支线"
+        {
+          "text": "夜晚从蒙特维斯城东螺旋楼梯进入地下竞技场，沿东侧观战区通道找到望着斗场的懦弱青年",
+          "location": "montwise_arena",
+          "path": 7
+        },
+        {
+          "text": "用「突袭／挑战／挑衅／安抚」等方式让懦弱青年昏倒，代替他上场",
+          "location": "montwise_arena",
+          "poi": 11
+        },
+        {
+          "text": "单挑尤莉娜斯；她弱剑、短剑、斧、冰、风，建议 40 级以上再挑战",
+          "location": "montwise_arena",
+          "poi": 7,
+          "caution": "无论胜负都会完成支线，但只有获胜才额外得到冠军腰带。"
+        }
       ],
-      "reward": "2000叶、强化果酱（BP/底力回复）；若击败尤莉娜斯额外获得冠军腰带（物攻+100、暴击+100、防止被偷袭）",
-      "difficulty": "难"
+      "reward": "2000叶、强化果酱；击败尤莉娜斯额外获得冠军腰带",
+      "difficulty": "难",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 纹之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_26.html" }
+      ]
     },
     {
       "name": "收集稀有书籍",
       "en": "Procuring Peculiar Tomes",
       "location": "montwise_library",
-      "trigger": "蒙特维斯图书馆西北楼梯旁的「珍本专家」",
+      "trigger": "蒙特维斯图书馆西北书架旁的珍本专家",
+      "giver": { "label": "珍本专家（西北书架）", "location": "montwise_library", "poi": 19 },
       "steps": [
-        "《来自遥远地狱》：荒野之地克拉克雷吉东南被学者守着的房屋内宝箱（需击倒学者）",
-        "《兽人岛见闻录》：托托哈哈岛兽人村存档点附近的异国旅人身上",
-        "《巨壁的奇妙传说》：冬之地南斯托姆黑尔雪道存档点东侧的考古学家身上",
-        "三本书交给珍本专家"
+        {
+          "text": "到荒野之地克拉克里奇东南，打昏守着房屋的学者，进屋开启宝箱取得《来自遥远地狱》",
+          "location": "wildlands/crackridge",
+          "poi": 29,
+          "caution": "先处理门口学者才能进屋。"
+        },
+        {
+          "text": "到托托哈哈岛兽人村，从存档点附近的外来旅人处取得《兽人岛见闻录》",
+          "location": "totohaha/beasting_village",
+          "poi": 14,
+          "alternatives": ["偷窃", "购买", "强夺", "恳求"]
+        },
+        {
+          "text": "到冬之地南斯托姆黑尔雪道，从存档点东侧的考古学家处取得《巨壁的奇妙传说》",
+          "location": "winterlands/southern_stormhail_snows",
+          "poi": 2,
+          "alternatives": ["偷窃", "购买", "强夺", "恳求"]
+        },
+        {
+          "text": "三本书收齐后回图书馆西北书架，全部交给珍本专家",
+          "location": "montwise_library",
+          "poi": 19
+        }
       ],
       "reward": "6500叶、司书护符（Librarian's Amulet）、回春果酱",
-      "difficulty": "中"
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 纹之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_26.html" }
+      ]
     },
     {
       "name": "来自遥远地狱",
       "en": "From the Far Reaches of Hell",
       "location": "montwise_library",
       "trigger": "完成「旅行者的包」与「收集稀有书籍」后，夜晚在图书馆东南角找到阿尔",
+      "giver": { "label": "阿尔（夜晚图书馆东南角）", "location": "montwise_library", "poi": 7 },
+      "prerequisites": ["完成「旅行者的包」", "完成「收集稀有书籍」", "取得自己的船"],
+      "time": "夜晚接取",
       "steps": [
-        "乘船从兽人之滨停泊处向北航行至分隔之海「无名岛」（Lv38）",
-        "在岛上高处击败巨人（Gigantes）",
-        "对出现的乔治·拉祖利使用探查/收买/探听/胁迫，获得情报「解读未知语言的方法」",
-        "回图书馆告诉阿尔"
+        {
+          "text": "从兽人海滩停泊所出航，向北抵达分隔之海的无名孤岛",
+          "location": "sundering_sea/nameless_isle",
+          "poi": 0
+        },
+        {
+          "text": "从东南沙滩登岛，经内湖独木舟、西侧台阶与吊桥，沿北路到巨树下击败基加提亚斯",
+          "location": "sundering_sea/nameless_isle",
+          "poi": 7,
+          "caution": "危险度 38；基加提亚斯弱剑、弓、火、冰、雷，护盾会随行动增加。"
+        },
+        {
+          "text": "击败巨人后，对树后出现的乔治斯·拉兹里使用探查、探听、收买或胁迫，取得「解读未知语言的方法」",
+          "location": "sundering_sea/nameless_isle",
+          "poi": 9
+        },
+        {
+          "text": "回蒙特维斯图书馆，把情报告诉阿尔",
+          "location": "montwise_library",
+          "poi": 7
+        }
       ],
-      "reward": "4500叶、纹章（Coat of Arms，物防/属防+100）；之后开启分隔之海「终焉之门」，阿尔离开图书馆",
-      "difficulty": "中"
+      "reward": "4500叶、纹章（Coat of Arms）；之后开启分隔之海「终焉之门」连锁内容",
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 纹之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_26.html" }
+      ]
     },
     {
       "name": "神秘的箱子",
       "en": "A Mysterious Box",
       "location": "merry_hills_shrine_entrance",
-      "trigger": "梅里希尔斯·祭殿入口东北角的年轻收藏家，取得其身上的「神秘箱子」即触发",
+      "trigger": "取得祭殿入口东北角年轻收藏家身上的「神秘箱子」即触发",
+      "giver": { "label": "年轻收藏家（祭殿入口东北角）", "location": "merry_hills_shrine_entrance", "poi": 13 },
+      "time": "交付对象为夜晚出现",
       "steps": [
-        "用偷窃/购买等方式拿到神秘箱子",
-        "带着箱子前往叶之地汀巴雷因南方的威洛斯家宅邸（Lv50）",
-        "夜晚到二楼中央房间，把箱子交给「废墟中的女性」"
+        {
+          "text": "从年轻收藏家处取得「神秘箱子」，收藏家倒下后触发支线",
+          "location": "merry_hills_shrine_entrance",
+          "poi": 13,
+          "alternatives": ["偷窃", "购买", "强夺", "恳求"]
+        },
+        {
+          "text": "带箱子前往叶之地南汀巴雷因森道西侧的韦罗兹家宅邸",
+          "location": "leaflands/house_wellows_manor",
+          "poi": 0,
+          "caution": "危险度 50，建议先存档再深入。"
+        },
+        {
+          "text": "切换到夜晚，在宅邸 2 楼中央被划破肖像画的房间找到幽灵女子，把箱子交给她",
+          "location": "leaflands/house_wellows_manor",
+          "poi": 6
+        }
       ],
       "reward": "6666叶、死神镰刀（Reaper's Sickle）",
-      "difficulty": "中"
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 纹之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_26.html" }
+      ]
     },
     {
       "name": "奥尔特的新篇章",
       "en": "Ort's Next Chapter",
       "location": "flamechurch_cathedral_entrance",
-      "trigger": "完成泰米诺斯全部故事后，大圣堂前阶梯上的奥尔特",
+      "trigger": "完成泰米诺斯全部故事后，在大圣堂前阶梯上找到奥尔特",
+      "giver": { "label": "奥尔特（大圣堂前阶梯）", "location": "flamechurch_cathedral_entrance", "poi": 4 },
+      "prerequisites": ["完成泰米诺斯全篇剧情"],
       "steps": [
-        "随奥尔特前往东北，看到可疑男子进入通往地下的小屋",
-        "用索洛奈的偷袭或卡丝蒂的麻醉等击倒门口的可疑男子",
-        "下到大圣堂地下，前往西侧雕像旁与奥尔特会合",
-        "击败可疑男子们（弱枪/弓/火/光）"
+        {
+          "text": "与奥尔特交谈后，前往东北角通往大圣堂地下的小屋，触发可疑男子进入屋内的剧情",
+          "location": "flamechurch_cathedral_entrance",
+          "path": 8
+        },
+        {
+          "text": "用「突袭／挑战／挑衅／安抚」等方式让地下入口前的可疑男子昏倒",
+          "location": "flamechurch_cathedral_entrance",
+          "poi": 16
+        },
+        {
+          "text": "进入大圣堂地下，从入口向左上楼梯，沿西侧通道到雕像旁与奥尔特会合",
+          "location": "cathedral_cellars",
+          "poi": 2
+        },
+        {
+          "text": "击败可疑男子们；敌人弱枪、弓、火、光",
+          "location": "cathedral_cellars",
+          "poi": 2
+        }
       ],
-      "reward": "10000叶、誓约之剑（Sword of Oaths，物攻+349/回避+104，小概率降低目标物攻）",
-      "difficulty": "易"
+      "reward": "10000叶、誓约之剑（Sword of Oaths）",
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 纹之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_26.html" }
+      ]
     },
     {
       "name": "莱拉的新篇章",
       "en": "Laila's Next Chapter",
       "location": "merry_hills",
-      "trigger": "完成阿格妮娅全部故事后（Game8称还需完成泰米诺斯故事），梅里希尔斯主街通往祭殿入口前左侧的莱拉",
+      "trigger": "完成阿格妮娅全部故事后，在梅里希尔斯北侧主街左侧找到莱拉",
+      "giver": { "label": "莱拉（北侧主街左侧）", "location": "merry_hills", "poi": 15 },
+      "prerequisites": ["完成阿格妮娅全篇剧情"],
       "steps": [
-        "与莱拉对话观看舞蹈，她跑去参加舞蹈比赛后失意离开",
-        "到主街上方的桥上找到莱拉触发剧情",
-        "回到祭殿入口，在东侧找到逃跑的评审（戴高帽）",
-        "用挑战/偷袭等战斗类行动击倒评审"
+        {
+          "text": "与莱拉交谈并观看舞蹈；她参加舞蹈比赛失利后会离开原位",
+          "location": "merry_hills",
+          "poi": 15
+        },
+        {
+          "text": "到主街上方的桥上再次找到莱拉，触发后续剧情",
+          "location": "merry_hills",
+          "poi": 21
+        },
+        {
+          "text": "回到祭殿入口，在广场东侧找到逃跑的评审",
+          "location": "merry_hills_shrine_entrance",
+          "poi": 16
+        },
+        {
+          "text": "用「突袭／挑战／挑衅／安抚」等方式击倒评审，观看后续剧情完成支线",
+          "location": "merry_hills_shrine_entrance",
+          "poi": 16
+        }
       ],
       "reward": "10000叶、莱拉的护身符（Laila's Amulet）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 纹之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_26.html" }
+      ]
     }
   ],
 

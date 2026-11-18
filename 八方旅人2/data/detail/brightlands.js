@@ -32,7 +32,24 @@ OT2.addDetail("brightlands", {
       { "kind": "minor", "pts": [[86, 32], [84, 46], [60, 46], [46, 46]], "label": "南侧街道（旅店）" },
       { "kind": "ladder", "pts": [[46, 68], [54, 64]], "label": "梯子上屋顶" },
       { "kind": "minor", "pts": [[46, 58], [38, 58], [30, 58]], "label": "往后街" },
-      { "kind": "minor", "pts": [[30, 58], [30, 48], [20, 44], [20, 41]], "label": "往游戏厅" },
+      {
+        "kind": "minor",
+        "pts": [[30, 58], [30, 48], [20, 44], [20, 41]],
+        "label": "往游戏厅",
+        "route": {
+          "from": "后街存档点",
+          "to": "游戏厅入口",
+          "steps": [
+            "从后街存档点向北进入窄巷",
+            "沿巷道向西北走到水渠环绕的建筑",
+            "进入游戏厅后，夜晚到后方赌桌找荷官"
+          ],
+          "caution": "游戏厅背后的宝箱走大门左侧码头的水路，不要与大厅入口混淆。",
+          "sources": [
+            { "label": "ArrPeeGeeZ · 流连于游戏厅的男子", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_13.html" }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[20, 44], [7, 44]], "label": "游戏厅大门左侧码头" },
       { "kind": "boat", "pts": [[7, 44], [5, 32], [10, 25.5], [30, 25.5], [37, 28], [37, 36]], "label": "乘船绕到游戏厅背后" },
       { "kind": "minor", "pts": [[37, 36], [33, 36]] },
@@ -79,7 +96,12 @@ OT2.addDetail("brightlands", {
       { "kind": "chest", "at": [33, 36], "tr": [4], "lp": "b", "note": "从游戏厅大门左侧码头乘船，绕到游戏厅背后（东侧）上岸。" },
       { "kind": "hidden", "at": [14, 34], "tr": [12], "npc": [12, 18], "label": "客人 / 荷官", "lp": "t", "note": "游戏厅内隐藏道具（还魂橄榄、火之精灵石、SP李子）情报来自客人（夜）与总管。" },
       { "kind": "danger", "at": [24, 37], "label": "金库看守", "lp": "b" },
-      { "kind": "chest_red", "at": [28, 31], "tr": [5, 6, 7], "label": "金库（3箱）", "lp": "t", "note": "禁忌短剑、物理腰带、40000叶，需先让金库看守昏厥。" }
+      { "kind": "chest_red", "at": [28, 31], "tr": [5, 6, 7], "label": "金库（3箱）", "lp": "t", "note": "禁忌短剑、物理腰带、40000叶，需先让金库看守昏厥。" },
+      { "kind": "npc", "at": [18, 20], "label": "精疲力尽的男性", "lp": "b", "note": "大剧场对面，支线「心累！」委托人；相对位置示意。" },
+      { "kind": "npc", "at": [22, 23], "label": "树后的胡搅蛮缠女性", "lp": "r", "note": "让男性疲惫的源头；可击晕她，也可用奇迹石替代。" },
+      { "kind": "npc", "at": [102, 54], "label": "任性的富家子弟", "lp": "l", "note": "旅店旁住宅内；需从卡纳尔布莱恩教堂带回父亲。" },
+      { "kind": "npc", "at": [32, 55], "label": "担心丈夫的妻子", "lp": "b", "note": "后街道路中段，支线「流连于游戏厅的男子」委托人。" },
+      { "kind": "npc", "at": [24, 47], "label": "阴郁的老妇人", "lp": "r", "note": "后街通往游戏厅的道路；探查／探听取得「正义的证明」所需「杀手的动机」。相对位置示意。" }
     ]
   },
   "underground_waterway": {
@@ -205,10 +227,43 @@ OT2.addDetail("brightlands", {
     ],
     "paths": [
       { "kind": "main", "pts": [[2, 66], [16, 58], [30, 48], [44, 40]] },
-      { "kind": "main", "pts": [[44, 40], [42, 24], [40, 2]], "label": "往新德尔斯塔平原" },
+      {
+        "kind": "main",
+        "pts": [[44, 40], [42, 24], [40, 2]],
+        "label": "往新德尔斯塔平原",
+        "route": {
+          "from": "中央路标",
+          "to": "新德尔斯塔平原北口",
+          "steps": [
+            "从路标转入北上道路",
+            "经过有篝火、货车和箱子的小空地；夜晚可在此找到偷阿尔背包的盗贼",
+            "继续向北即进入新德尔斯塔平原"
+          ],
+          "sources": [
+            { "label": "Siliconera · 旅人的包", "url": "https://www.siliconera.com/how-to-retrieve-the-traveler-als-bag-in-octopath-traveler-2/" },
+            { "label": "ArrPeeGeeZ · 东新德尔斯塔街道", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area.html" }
+          ]
+        }
+      },
       { "kind": "main", "pts": [[44, 40], [58, 42], [70, 40], [86, 42], [98, 42]], "label": "往西轮敦街道" },
       { "kind": "minor", "pts": [[42, 24], [24, 14], [8, 8]], "label": "通往左上角" },
-      { "kind": "minor", "pts": [[70, 40], [72, 26], [76, 17]], "label": "往阿卡尔之家" },
+      {
+        "kind": "minor",
+        "pts": [[70, 40], [72, 26], [76, 17]],
+        "label": "往阿卡尔之家",
+        "route": {
+          "from": "东路中段岔口",
+          "to": "阿卡尔之家",
+          "steps": [
+            "从路标沿东路向东，不要提前北上平原",
+            "在东路中段向北转入岔路",
+            "沿路走到有风车的房屋，进屋找阿卡尔"
+          ],
+          "sources": [
+            { "label": "ArrPeeGeeZ · 发明家位置", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_28.html" }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[72, 26], [80, 24], [83, 22]], "label": "屋外河边" },
       { "kind": "minor", "pts": [[86, 42], [90, 54], [94, 62]], "label": "通往右下角" }
     ],
@@ -221,7 +276,8 @@ OT2.addDetail("brightlands", {
       { "kind": "house", "at": [76, 17], "label": "阿卡尔之家（发明家）", "npc": [0], "lp": "l", "note": "进屋与阿卡尔对话即获得发明家职业证，并接下支线「天才发明家」。" },
       { "kind": "chest", "at": [83, 22], "tr": [2], "lp": "b" },
       { "kind": "chest", "at": [94, 62], "tr": [0], "lp": "l" },
-      { "kind": "npc", "at": [20, 56], "label": "旅行者阿尔", "npc": [1], "lp": "t", "note": "仅以索洛奈开局时出现，支线「旅人的包」。" }
+      { "kind": "npc", "at": [20, 56], "label": "旅行者阿尔", "npc": [1], "lp": "t", "note": "仅以索洛奈开局时出现，支线「旅人的包」。" },
+      { "kind": "danger", "at": [42, 20], "label": "篝火旁的盗贼（夜）", "lp": "r", "note": "货车与箱子旁的小空地；交谈后战斗，弱短剑。位置为相对示意。" }
     ]
   },
   "nd_flats": {
@@ -467,7 +523,24 @@ OT2.addDetail("brightlands", {
       { "kind": "minor", "pts": [[44, 40], [45, 33]], "label": "往中央码头" },
       { "kind": "boat", "pts": [[45, 33], [50, 22], [55, 14]], "label": "乘船往右上对岸码头" },
       { "kind": "minor", "pts": [[55, 14], [62, 10], [66, 8]], "label": "穿过山洞" },
-      { "kind": "boat", "pts": [[45, 33], [50, 40], [50, 56], [50, 68]], "label": "南下穿过桥下" }
+      {
+        "kind": "boat",
+        "pts": [[45, 33], [50, 40], [50, 56], [50, 68]],
+        "label": "南下穿过桥下",
+        "route": {
+          "from": "中央码头",
+          "to": "噬船之口入口",
+          "steps": [
+            "从第一座桥前的中央码头乘船",
+            "向南航行并从桥下穿过",
+            "继续向南，从地图南端水面驶出即进入噬船之口"
+          ],
+          "caution": "洞口没有单独的陆上入口；不要在北行对岸码头下船。",
+          "sources": [
+            { "label": "ArrPeeGeeZ · 噬船之口入口", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_64.html" }
+          ]
+        }
+      }
     ],
     "pois": [
       { "kind": "exit", "at": [2, 42], "to": "eastern_nd_highroad", "label": "往东新德尔斯塔街道", "lp": "t" },
@@ -499,11 +572,59 @@ OT2.addDetail("brightlands", {
       { "kind": "boat", "pts": [[50, 2], [50, 9]], "label": "乘船进入" },
       { "kind": "main", "pts": [[50, 9], [58, 18], [54, 30], [40, 40], [30, 44]] },
       { "kind": "minor", "pts": [[50, 9], [34, 12], [18, 12]], "label": "一层向左" },
-      { "kind": "ladder", "pts": [[30, 44], [28, 34]], "label": "存档点旁梯子" },
+      {
+        "kind": "ladder",
+        "pts": [[30, 44], [28, 34]],
+        "label": "存档点旁梯子",
+        "route": {
+          "from": "存档点",
+          "to": "梯子上的岔路",
+          "steps": [
+            "在存档点保存后爬旁边的梯子",
+            "上去后向右可取红箱 13500 叶",
+            "找鱼饵则不要停在红箱处，转向另一侧码头"
+          ],
+          "sources": [
+            { "label": "ArrPeeGeeZ · 存档点岔路", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_64.html" }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[28, 34], [40, 32], [44, 30]], "label": "上去后右侧" },
-      { "kind": "boat", "pts": [[28, 34], [18, 34], [12, 34]], "label": "渡过水池" },
+      {
+        "kind": "boat",
+        "pts": [[28, 34], [18, 34], [12, 34]],
+        "label": "渡过水池",
+        "route": {
+          "from": "梯子上方码头",
+          "to": "老钓鱼迷的小屋",
+          "steps": [
+            "从梯子上方的另一侧码头乘船",
+            "横渡水池到对岸",
+            "进入小屋，从老钓鱼迷处取得特制鱼饵"
+          ],
+          "sources": [
+            { "label": "IGN · 特制鱼饵", "url": "https://www.ign.com/wikis/octopath-traveler-2/A_Devilishly_Delicious_Dish" }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[30, 44], [34, 50]] },
-      { "kind": "boat", "pts": [[34, 50], [56, 54], [76, 52], [86, 46]], "label": "存档点乘船向东" },
+      {
+        "kind": "boat",
+        "pts": [[34, 50], [56, 54], [76, 52], [86, 46]],
+        "label": "存档点乘船向东",
+        "route": {
+          "from": "存档点下方码头",
+          "to": "东北部鱼影水域",
+          "steps": [
+            "取得鱼饵后回存档点，从下方码头乘船向东",
+            "沿画面下缘航行，可靠南侧小岛拿静寂之盾",
+            "继续向东到石英杖所在空地附近，寻找巨大鱼影"
+          ],
+          "sources": [
+            { "label": "ArrPeeGeeZ · 东部水域与鱼影", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_64.html" }
+          ]
+        }
+      },
       { "kind": "boat", "pts": [[56, 54], [68, 60]], "label": "巨大鱼影" }
     ],
     "pois": [
@@ -623,8 +744,43 @@ OT2.addDetail("brightlands", {
       { "kind": "minor", "pts": [[86, 56], [88, 40]] },
       { "kind": "bridge", "pts": [[88, 40], [104, 40]], "label": "小桥" },
       { "kind": "minor", "pts": [[104, 40], [104, 34]] },
-      { "kind": "hidden", "pts": [[54, 34], [42, 36], [31, 36]], "label": "路灯旁的隐藏楼梯" },
-      { "kind": "boat", "pts": [[31, 36], [31, 63], [54, 63], [76, 62], [95, 63], [96, 40], [96, 7], [60, 7], [24, 7], [18, 12]], "label": "乘船往旧钟楼" },
+      {
+        "kind": "hidden",
+        "pts": [[54, 34], [42, 36], [31, 36]],
+        "label": "路灯旁的隐藏楼梯",
+        "route": {
+          "from": "轮敦酒馆前",
+          "to": "旧钟楼航线码头",
+          "steps": [
+            "从断桥转向对面的酒馆",
+            "在酒馆前路灯附近寻找向下楼梯",
+            "沿楼梯下到水边码头"
+          ],
+          "caution": "楼梯不显眼；不要尝试从已经断掉的桥直接前往旧钟楼。",
+          "sources": [
+            { "label": "IGN · 酒馆前码头", "url": "https://www.ign.com/wikis/octopath-traveler-2/For_Whom_the_Clock_Tower_Tolls" }
+          ]
+        }
+      },
+      {
+        "kind": "boat",
+        "pts": [[31, 36], [31, 63], [54, 63], [76, 62], [95, 63], [96, 40], [96, 7], [60, 7], [24, 7], [18, 12]],
+        "label": "乘船往旧钟楼",
+        "route": {
+          "from": "酒馆下方码头",
+          "to": "旧钟楼入口",
+          "steps": [
+            "带钟楼技师上船，先向南航行",
+            "转向东，从入口大桥下穿过",
+            "到东侧后转向北，再穿过小桥下方",
+            "沿北侧水路向西，在断桥另一侧靠岸进入旧钟楼"
+          ],
+          "caution": "桥面与桥下水路是两层；必须按南→东→北绕行，不能在大桥处上岸穿城。",
+          "sources": [
+            { "label": "ArrPeeGeeZ · 旧钟楼水路", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_15.html" }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[95, 63], [98, 72]], "label": "水路最右侧岸边" },
       { "kind": "stairs", "pts": [[54, 20], [70, 14], [86, 12]], "label": "北侧台阶（往工厂街）" },
       { "kind": "bridge", "pts": [[86, 12], [88, 2]] },
@@ -747,7 +903,24 @@ OT2.addDetail("brightlands", {
       { "kind": "main", "pts": [[96, 66], [80, 62]] },
       { "kind": "ladder", "pts": [[80, 62], [80, 50]], "label": "入口梯子" },
       { "kind": "minor", "pts": [[80, 50], [70, 48], [60, 48]], "label": "钟的左侧" },
-      { "kind": "stairs", "pts": [[80, 50], [90, 42], [86, 32], [80, 28]], "label": "钟右侧的两段楼梯" },
+      {
+        "kind": "stairs",
+        "pts": [[80, 50], [90, 42], [86, 32], [80, 28]],
+        "label": "钟右侧的两段楼梯",
+        "route": {
+          "from": "大钟",
+          "to": "上层存档点",
+          "steps": [
+            "先走大钟左侧，取得火焰护符",
+            "回到大钟右侧，连续上两段楼梯",
+            "到存档点后，左侧楼梯通往炽天使之枪，直爬梯子则前往 Boss"
+          ],
+          "caution": "拿炽天使之枪时先走存档点左侧，不要直接爬通往顶层的梯子。",
+          "sources": [
+            { "label": "ArrPeeGeeZ · 旧钟楼上下层", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_15.html" }
+          ]
+        }
+      },
       { "kind": "ladder", "pts": [[80, 28], [80, 8]], "label": "存档点的梯子（往顶层）" },
       { "kind": "stairs", "pts": [[80, 28], [66, 32], [54, 36]], "label": "存档点左侧楼梯" },
       { "kind": "ladder", "pts": [[54, 36], [50, 24], [44, 14]], "label": "梯子到机关顶部" },
@@ -790,7 +963,24 @@ OT2.addDetail("brightlands", {
       { "kind": "minor", "pts": [[62, 42], [48, 42]], "label": "下楼梯后左侧" },
       { "kind": "main", "pts": [[70, 34], [78, 44], [82, 50]], "label": "往缆车站" },
       { "kind": "minor", "pts": [[82, 50], [88, 56], [90, 60]], "label": "缆车站右下角" },
-      { "kind": "boat", "pts": [[82, 50], [54, 54], [24, 54]], "label": "缆车" },
+      {
+        "kind": "boat",
+        "pts": [[82, 50], [54, 54], [24, 54]],
+        "label": "缆车",
+        "route": {
+          "from": "废弃街道缆车站",
+          "to": "洛斯特席德",
+          "steps": [
+            "带着韦尔格罗夫的老卫兵到废弃街道缆车站",
+            "先与负责缆车的向导交谈",
+            "按向导的指引乘缆车跨过深谷，下缆车后向西进入洛斯特席德"
+          ],
+          "caution": "「米拉与老卫兵的后续」不要直接传送到洛斯特席德，需经过缆车向导。",
+          "sources": [
+            { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[24, 54], [22, 60], [22, 66]], "label": "下缆车后向下" },
       { "kind": "main", "pts": [[24, 54], [12, 50], [2, 50]], "label": "往洛斯特席德" }
     ],

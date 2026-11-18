@@ -66,9 +66,23 @@ OT2.addRegion({ ...见下方结构... });
       "en": "Side Story English Name",
       "location": "location id",
       "trigger": "触发方式（在哪找谁、时间段、前置）",
-      "steps": ["完成步骤1", "步骤2"],
+      "giver": { "label": "委托人", "location": "location id", "poi": 0 },
+      "prerequisites": ["完成条件或队伍能力要求"],
+      "time": "昼夜要求（没有则省略）",
+      "steps": [
+        "无需地图定位的普通步骤",
+        {
+          "text": "经核实且可定位的完成步骤",
+          "location": "location id 或 regionId/locationId",
+          "path": 0,
+          "caution": "容易走错的岔口、换层或战斗警告（可选）",
+          "alternatives": ["可替代的地图指令或解法（可选）"]
+        },
+        { "text": "与NPC交谈", "location": "location id", "poi": 0 }
+      ],
       "reward": "奖励",
-      "difficulty": "易/中/难"
+      "difficulty": "易/中/难",
+      "sources": [ { "label": "攻略站与核对范围", "url": "https://…" } ]
     }
   ],
 

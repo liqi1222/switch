@@ -32,7 +32,24 @@ OT2.addDetail("harborlands", {
       { "kind": "main", "pts": [[36, 40], [38, 52], [40, 68]], "label": "南口大道" },
       { "kind": "minor", "pts": [[30, 40], [26, 30], [25, 21]], "label": "往道具店" },
       { "kind": "minor", "pts": [[26, 30], [19, 28]], "label": "道具店旁码头" },
-      { "kind": "boat", "pts": [[19, 28], [16, 20], [17, 6], [34, 4], [52, 5], [62, 6]], "label": "独木舟北线（灯塔）" },
+      {
+        "kind": "boat",
+        "pts": [[19, 28], [16, 20], [17, 6], [34, 4], [52, 5], [62, 6]],
+        "label": "独木舟北线（灯塔）",
+        "route": {
+          "from": "道具店旁码头",
+          "to": "卡纳尔布莱恩北侧灯塔",
+          "steps": [
+            "从道具店旁码头乘独木舟进入西侧水道",
+            "沿水道一直向北，再向东绕过北侧水面",
+            "在灯塔南侧靠岸，与灯塔守交谈"
+          ],
+          "mode": "乘独木舟",
+          "sources": [
+            { "label": "ArrPeeGeeZ · 卡纳尔布莱恩", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_86.html" }
+          ]
+        }
+      },
       { "kind": "boat", "pts": [[52, 5], [57, 11]], "label": "划到武器店门口" },
       { "kind": "stairs", "pts": [[62, 6], [70, 3]], "label": "登上灯塔" },
       { "kind": "boat", "pts": [[19, 28], [16, 44], [16, 56], [13, 60]], "label": "独木舟南线" },
@@ -72,7 +89,8 @@ OT2.addDetail("harborlands", {
       { "kind": "hidden", "at": [66, 22], "label": "隐藏薄暮之花（马车）", "lp": "l" },
       { "kind": "church", "at": [76, 23], "label": "教堂", "lp": "b" },
       { "kind": "npc", "at": [75, 16], "label": "主祭神官/少年之父", "npc": [10, 9], "lp": "l" },
-      { "kind": "chest", "at": [84, 14], "tr": [1], "lp": "r", "note": "泰米诺斯第2章开始后才能进入教堂。" }
+      { "kind": "chest", "at": [84, 14], "tr": [1], "lp": "r", "note": "泰米诺斯第2章开始后才能进入教堂。" },
+      { "kind": "npc", "at": [64, 31], "label": "小提琴手（酒馆入口附近）", "lp": "l", "note": "支线「商机的气息：温特布鲁姆篇」所需乐手；相对位置示意。" }
     ],
     "sources": [
       { "label": "等待青年 · Game8 地图与昼夜NPC表", "url": "https://game8.jp/octopathtraveler2/515151" },
@@ -747,6 +765,13 @@ OT2.addDetail("harborlands", {
         "label": "阴沉的男人（支线·夜）",
         "note": "卡丝蒂开局完成第1章后的支线「旅人的行囊」。",
         "lp": "r"
+      },
+      {
+        "kind": "npc",
+        "at": [62, 43],
+        "label": "旅行者阿尔（卡丝蒂开局支线）",
+        "note": "完成卡丝蒂第1章后出现在海道主路；相对位置示意。夜晚找到阴沉的男人并夺回包后交还。",
+        "lp": "t"
       }
     ],
     "sources": [
@@ -2125,7 +2150,24 @@ OT2.addDetail("harborlands", {
     ],
     "paths": [
       { "kind": "main", "pts": [[98, 56], [84, 52], [66, 50], [44, 46], [24, 52], [14, 58], [2, 62]] },
-      { "kind": "stairs", "pts": [[78, 51], [78, 58]], "label": "葡萄园阶梯" },
+      {
+        "kind": "stairs",
+        "pts": [[78, 51], [78, 58]],
+        "label": "葡萄园阶梯",
+        "route": {
+          "from": "康宁湾西口／海道入口",
+          "to": "阶梯下的葡萄园",
+          "steps": [
+            "从康宁湾西口进入西康宁湾海道",
+            "在入口附近的民房西侧找到下行阶梯",
+            "下阶梯即达葡萄园，葡萄农就在园中"
+          ],
+          "sources": [
+            { "label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html" },
+            { "label": "ArrPeeGeeZ · 康宁湾", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_28.html" }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[78, 58], [90, 66]], "label": "最下一排" },
       { "kind": "minor", "pts": [[14, 58], [8, 54]] },
       { "kind": "main", "pts": [[44, 46], [48, 32], [56, 20], [70, 10], [94, 3]] },
@@ -2221,7 +2263,24 @@ OT2.addDetail("harborlands", {
       { "kind": "minor", "pts": [[30, 41], [30, 52]] },
       { "kind": "minor", "pts": [[38, 40], [42, 49]] },
       { "kind": "minor", "pts": [[48, 42], [50, 58], [44, 64]], "label": "酒馆南侧市场" },
-      { "kind": "main", "pts": [[56, 40], [60, 32], [66, 28]], "label": "城镇北路（往港口）" },
+      {
+        "kind": "main",
+        "pts": [[56, 40], [60, 32], [66, 28]],
+        "label": "城镇北路（往港口）",
+        "route": {
+          "from": "中央广场存档点",
+          "to": "港口海滩与渔获点",
+          "steps": [
+            "从中央广场沿主路向东，转入城镇北路",
+            "沿路向东北走到港口海滩",
+            "白天先找入口附近的渔夫头领；夜晚回到海滩渔获旁等待偷鱼贼"
+          ],
+          "sources": [
+            { "label": "ArrPeeGeeZ · 康宁湾", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_28.html" },
+            { "label": "IGN · 偷鱼贼", "url": "https://www.ign.com/wikis/octopath-traveler-2/The_Fish_Filcher" }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[66, 28], [60, 16], [56, 5]], "label": "北侧海滩向西北到尽头" },
       { "kind": "main", "pts": [[66, 28], [80, 28], [92, 30]], "label": "沿海滩向东" },
       { "kind": "boat", "pts": [[92, 30], [96, 20], [96, 12]], "label": "划船到小岛" },
@@ -2245,7 +2304,7 @@ OT2.addDetail("harborlands", {
       { "kind": "guild", "at": [12, 60], "label": "药师公会", "npc": [7], "lp": "r" },
       { "kind": "house", "at": [30, 52], "label": "克拉丽莎宅（通关后）", "npc": [10], "lp": "b" },
       { "kind": "tavern", "at": [42, 49], "label": "酒馆", "npc": [4, 5, 6, 11], "lp": "r" },
-      { "kind": "npc", "at": [58, 34], "label": "渔夫", "npc": [0], "lp": "l" },
+      { "kind": "npc", "at": [58, 34], "label": "渔夫头领（白天支线）", "npc": [0], "lp": "l", "note": "支线「偷鱼贼」委托人；夜晚他在酒馆，但不能接取任务。" },
       { "kind": "npc", "at": [74, 31], "label": "港口镇民", "npc": [9], "lp": "b" },
       { "kind": "chest", "at": [56, 5], "tr": [4], "lp": "r" },
       { "kind": "boss", "at": [82, 28], "label": "阿尔皮翁（挑衅）", "lp": "t" },
@@ -2254,7 +2313,8 @@ OT2.addDetail("harborlands", {
       { "kind": "npc", "at": [82, 44], "label": "冷漠少女（墓地）", "lp": "t" },
       { "kind": "chest", "at": [89, 46], "tr": [2], "lp": "b" },
       { "kind": "chest", "at": [92, 53], "tr": [3], "lp": "t" },
-      { "kind": "boss", "at": [96, 63], "label": "克拉丽莎夫人", "lp": "l" }
+      { "kind": "boss", "at": [96, 63], "label": "克拉丽莎夫人", "lp": "l" },
+      { "kind": "landmark", "at": [72, 27], "label": "渔获（偷鱼贼出现处）", "lp": "t", "note": "接取支线后切夜，在渔获旁等待至少约 2 分钟；偷鱼贼出现后将其击晕。相对位置示意。" }
     ]
   },
   "guard_outpost": {
@@ -2428,7 +2488,7 @@ OT2.addDetail("harborlands", {
       { "kind": "chest", "at": [6, 43], "tr": [0], "lp": "r" },
       { "kind": "tavern", "at": [20, 56], "label": "酒馆（暗门）", "npc": [4, 8], "lp": "t" },
       { "kind": "house", "at": [26, 61], "label": "女工民居", "npc": [3], "lp": "b" },
-      { "kind": "item", "at": [39, 58], "label": "道具店", "npc": [6], "lp": "b" },
+      { "kind": "item", "at": [39, 58], "label": "道具店（白天：弗洛伊德）", "npc": [6], "lp": "b", "note": "帕尔提提欧全篇后，支线「弗洛伊德与瑟斯顿的下一章」需在这里让弗洛伊德昏倒或入睡。" },
       { "kind": "npc", "at": [47, 61], "label": "夜间工人", "npc": [5], "lp": "r" },
       { "kind": "npc", "at": [56, 62], "label": "瑟斯顿（通关后）", "npc": [7], "lp": "r" },
       { "kind": "weapon", "at": [68, 36], "label": "武器防具店", "npc": [1], "lp": "t" },

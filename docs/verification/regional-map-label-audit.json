@@ -143,7 +143,7 @@
       "region": "brightlands",
       "name": "明之地",
       "maps": 22,
-      "pois": 252,
+      "pois": 258,
       "roads": 231,
       "exitsExpanded": 15,
       "roadsClarified": 61,
@@ -152,7 +152,7 @@
       "representative": {
         "lid": "new_delsta",
         "name": "新德尔斯塔",
-        "pois": 33
+        "pois": 38
       }
     },
     {
@@ -160,16 +160,16 @@
       "region": "crestlands",
       "name": "纹之地",
       "maps": 23,
-      "pois": 284,
+      "pois": 291,
       "roads": 265,
       "exitsExpanded": 18,
       "roadsClarified": 57,
       "compact": 0,
       "unlabelled": 0,
       "representative": {
-        "lid": "flamechurch",
-        "name": "弗拉姆教堂",
-        "pois": 20
+        "lid": "merry_hills",
+        "name": "梅里希尔斯",
+        "pois": 22
       }
     },
     {
@@ -177,7 +177,7 @@
       "region": "harborlands",
       "name": "港湾之地",
       "maps": 17,
-      "pois": 225,
+      "pois": 228,
       "roads": 199,
       "exitsExpanded": 12,
       "roadsClarified": 60,
@@ -186,7 +186,7 @@
       "representative": {
         "lid": "canalbrine",
         "name": "卡纳尔布莱恩",
-        "pois": 25
+        "pois": 26
       }
     },
     {
@@ -194,16 +194,16 @@
       "region": "hinoeuma",
       "name": "日之野",
       "maps": 20,
-      "pois": 249,
+      "pois": 253,
       "roads": 207,
       "exitsExpanded": 6,
       "roadsClarified": 71,
       "compact": 0,
       "unlabelled": 0,
       "representative": {
-        "lid": "castle_ku",
-        "name": "库城（含库城入口）",
-        "pois": 21
+        "lid": "ku_castle_town",
+        "name": "库国 城下町",
+        "pois": 22
       }
     },
     {
@@ -211,7 +211,7 @@
       "region": "leaflands",
       "name": "叶之地",
       "maps": 22,
-      "pois": 258,
+      "pois": 266,
       "roads": 198,
       "exitsExpanded": 9,
       "roadsClarified": 73,
@@ -220,7 +220,7 @@
       "representative": {
         "lid": "wellgrove",
         "name": "韦尔格罗夫",
-        "pois": 28
+        "pois": 32
       }
     },
     {
@@ -245,7 +245,7 @@
       "region": "totohaha",
       "name": "托托哈哈岛",
       "maps": 18,
-      "pois": 231,
+      "pois": 234,
       "roads": 191,
       "exitsExpanded": 4,
       "roadsClarified": 41,
@@ -262,7 +262,7 @@
       "region": "wildlands",
       "name": "荒野之地",
       "maps": 19,
-      "pois": 225,
+      "pois": 226,
       "roads": 175,
       "exitsExpanded": 13,
       "roadsClarified": 70,
@@ -279,16 +279,16 @@
       "region": "winterlands",
       "name": "冬之地",
       "maps": 21,
-      "pois": 255,
+      "pois": 258,
       "roads": 231,
       "exitsExpanded": 17,
-      "roadsClarified": 28,
+      "roadsClarified": 27,
       "compact": 0,
       "unlabelled": 0,
       "representative": {
         "lid": "winterbloom",
         "name": "温特布鲁姆",
-        "pois": 20
+        "pois": 21
       }
     }
   ],

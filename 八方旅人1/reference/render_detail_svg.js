@@ -21,6 +21,7 @@ function load(game){
   for(const file of fs.readdirSync(path.join(root,game,'data')))if(file.endsWith('.js')&&!['core.js','global.js'].includes(file))run('data/'+file);
   for(const file of fs.readdirSync(path.join(root,game,'data/detail')))run('data/detail/'+file);
   run('assets/atlas.js');
+  run('assets/progress.js');
   for(const r of Object.values(box.OT2.regions))r.locById=Object.fromEntries(r.locations.map(l=>[l.id,l]));
   const source=fs.readFileSync(path.join(root,game,'assets/detail.js'),'utf8');
   const marker='  window.OTDetail = {';

@@ -1,3 +1,12 @@
+/* 支线步骤与地图定位。 */
+.quest-steps { margin:7px 0; padding-left:24px; line-height:1.75; }
+.quest-steps li { padding-left:2px; margin-bottom:6px; }
+.quest-target { border:0; border-bottom:1px dashed #9a7534; padding:0; color:#6c4615; background:transparent; font:inherit; line-height:inherit; text-align:left; cursor:pointer; }
+.quest-target:hover,.quest-target:focus-visible { color:#9c4f16; outline:2px solid #c9a24a; outline-offset:2px; }
+.quest-caution { color:#8d3945; font-size:12px; }
+.quest-alt { color:#526576; font-size:12px; }
+.quest-sources { margin-top:8px; font-size:11px; line-height:1.7; }
+
 /* 地点地图的道路、街区、设施和遇敌目录。 */
 .dp-body { display:flex; overflow:hidden; }
 .detail-pane.expanded { position:fixed; left:12px; right:12px; top:12px; bottom:12px; z-index:30; }
@@ -92,4 +101,49 @@
   .dp-tools { width:100%; justify-content:flex-end; }
   .dp-info .dpi-title { flex-wrap:wrap; gap:3px; }
   .dp-info .dpi-title span { flex-basis:100%; }
+}
+
+/* 细节地图：按需展开目录，窄屏使用独立全屏工作区。 */
+.dp-tools [data-dp="catalog"], .dp-tools [data-dp="more"] { display:none; }
+.dpi-close {
+  display:flex; align-items:center; justify-content:center;
+  width:44px; min-width:44px; min-height:44px; margin:-2px -4px 4px auto;
+  padding:6px; color:#4d3517; background:#fff2cd; border-color:#8a6a24;
+}
+.dpi-close:hover { background:#f3d892; }
+@media (max-width:1100px) and (min-width:901px) {
+  .dp-head, .dp-tools { flex-wrap:wrap; }
+  .dp-browser {
+    display:none; position:absolute; right:0; top:0; bottom:0;
+    width:280px; z-index:4; box-shadow:-8px 0 24px rgba(0,0,0,.35);
+  }
+  .detail-pane.show-catalog .dp-browser { display:flex; }
+  .dp-tools [data-dp="catalog"] { display:inline-block; }
+}
+@media (max-width:600px) {
+  .detail-pane, .detail-pane.expanded {
+    position:fixed; inset:0; width:100%; height:100vh; height:100dvh;
+    max-height:none; border-radius:0; z-index:60;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .dp-head { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px; padding:6px 8px; }
+  .dp-titles { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dp-title { letter-spacing:0; }
+  .dp-head > .dp-close { min-width:44px; min-height:44px; padding:7px; }
+  .dp-tools { grid-column:1 / -1; width:100%; display:flex; flex-wrap:wrap; justify-content:flex-start; gap:4px; }
+  .dp-tools .btn { min-width:44px; min-height:44px; padding:7px; }
+  .dp-tools [data-dp="catalog"], .dp-tools [data-dp="more"] { display:inline-block; }
+  .dp-tools [data-dp="roads"], .dp-tools [data-dp="legend"], .dp-tools [data-dp="expand"] { display:none; }
+  .detail-pane.show-more .dp-tools [data-dp="roads"],
+  .detail-pane.show-more .dp-tools [data-dp="legend"],
+  .detail-pane.show-more .dp-tools [data-dp="expand"] { display:inline-block; }
+  .dp-body { flex-direction:column; }
+  .dp-canvas { flex:1; min-height:0; }
+  .dp-browser { display:none; flex:1; min-height:0; border-left:0; border-top:1px solid #536074; }
+  .detail-pane.show-catalog .dp-canvas { display:none; }
+  .detail-pane.show-catalog .dp-browser { display:flex; }
+  .atlas-browser-head { display:flex; }
+  .atlas-results { grid-template-columns:1fr; }
+  .atlas-entry small { max-height:none; overflow:visible; }
+  .dp-info { left:8px; right:8px; bottom:28px; max-width:none; max-height:58%; overflow:auto; }
 }

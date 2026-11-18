@@ -131,7 +131,9 @@ OT2.addDetail("crestlands", {
       { "kind": "npc", "at": [20, 33], "label": "学者", "npc": [1], "lp": "b" },
       { "kind": "hidden", "at": [13, 23], "tr": [3], "lp": "l" },
       { "kind": "npc", "at": [76, 44], "label": "历史学家（资料馆）", "npc": [2], "lp": "b" },
-      { "kind": "hidden", "at": [90, 56], "tr": [2], "lp": "l", "note": "东侧墓碑上。" }
+      { "kind": "hidden", "at": [90, 56], "tr": [2], "lp": "l", "note": "东侧墓碑上。" },
+      { "kind": "npc", "at": [50, 37], "label": "圣火旁的神官（白天）", "lp": "r", "note": "持有「朝圣者的安全」所需第 3 支圣火蜡烛。" },
+      { "kind": "npc", "at": [90, 9], "label": "可疑男子（地下入口）", "lp": "b", "note": "「奥尔特的新篇章」中需让他昏倒后进入大圣堂地下。" }
     ]
   },
   "flamechurch_cathedral": {
@@ -762,7 +764,7 @@ OT2.addDetail("crestlands", {
       { "kind": "exit", "at": [98, 50], "to": "western_montwise_pass", "label": "往西蒙特维斯山道", "lp": "t", "dir": "东" },
       { "kind": "save", "at": [44, 48], "label": "存档点", "lp": "b" },
       { "kind": "guild", "at": [46, 12], "label": "神官公会（神官证）", "lp": "r" },
-      { "kind": "npc", "at": [40, 8], "label": "神官", "npc": [0], "lp": "l" },
+      { "kind": "npc", "at": [40, 8], "label": "神官小说家（公会内左侧）", "npc": [0], "lp": "l", "note": "支线「少女的心愿」：探查或探听获得「见习神官冒险记续集」情报。" },
       { "kind": "npc", "at": [52, 7], "label": "神官", "npc": [1], "lp": "r" },
       { "kind": "chest", "at": [22, 45], "tr": [0], "lp": "l" },
       { "kind": "chest", "at": [39, 28], "tr": [1], "lp": "l" },
@@ -1036,7 +1038,9 @@ OT2.addDetail("crestlands", {
       { "kind": "npc", "at": [110, 52], "label": "学者（地下一层东侧）", "npc": [1], "lp": "l" },
       { "kind": "npc", "at": [110, 20], "label": "历史学家", "npc": [5], "lp": "l" },
       { "kind": "landmark", "at": [68, 20], "label": "左侧梯子（暗门）", "lp": "r" },
-      { "kind": "exit", "at": [74, 2], "to": "underground_laboratory", "label": "地下研究室", "lp": "r", "dir": "东北" }
+      { "kind": "exit", "at": [74, 2], "to": "underground_laboratory", "label": "地下研究室", "lp": "r", "dir": "东北" },
+      { "kind": "npc", "at": [48, 10], "label": "马尔杰罗（图书馆北端）", "lp": "l", "note": "支线「被迫的婚约」目标；带他见蒂芙尼，或带蒂芙尼来见他。相对位置示意。" },
+      { "kind": "npc", "at": [16, 20], "label": "珍本专家（西北书架）", "lp": "r", "note": "支线「收集稀有书籍」委托人；三本书收齐后交给她。相对位置示意。" }
     ]
   },
   "montwise_arena": {
@@ -1315,7 +1319,9 @@ OT2.addDetail("crestlands", {
       { "kind": "hidden", "at": [58, 14], "tr": [4], "lp": "r" },
       { "kind": "chest", "at": [15, 13], "tr": [1], "lp": "b" },
       { "kind": "weapon", "at": [78, 53], "label": "武器防具店", "lp": "b" },
-      { "kind": "item", "at": [92, 53], "label": "道具店", "lp": "b" }
+      { "kind": "item", "at": [92, 53], "label": "道具店", "lp": "b" },
+      { "kind": "npc", "at": [60, 48], "label": "尤吉斯（旅店前）", "lp": "t", "note": "支线「未了的爱」：从斯托姆黑尔的开朗男子处得知去向，用带人同行的地图指令带他回去；相对位置示意。" },
+      { "kind": "npc", "at": [50, 32], "label": "桥上的莱拉（剧情后）", "lp": "r", "note": "首次交谈并比赛失利后，到主街上方的桥再次与她交谈。相对位置示意。" }
     ]
   },
   "merry_hills_shrine_entrance": {
@@ -1356,7 +1362,8 @@ OT2.addDetail("crestlands", {
       { "kind": "npc", "at": [60, 12], "label": "乐师", "npc": [5], "lp": "l" },
       { "kind": "npc", "at": [81, 16], "label": "年轻收藏家", "npc": [6], "lp": "l" },
       { "kind": "chest", "at": [84, 18], "tr": [1], "lp": "b" },
-      { "kind": "hidden", "at": [90, 12], "tr": [3], "lp": "b" }
+      { "kind": "hidden", "at": [90, 12], "tr": [3], "lp": "b" },
+      { "kind": "npc", "at": [74, 42], "label": "逃跑的评审", "lp": "l", "note": "「莱拉的新篇章」最终目标；用突袭／挑战／挑衅／安抚等方式击倒。相对位置示意。" }
     ]
   },
   "shrine_of_ulsterra": {

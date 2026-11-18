@@ -17,10 +17,12 @@
       </div>
     </div>
     <div class="search-wrap">
-      <input id="globalSearch" type="search" placeholder="搜索地点 / NPC / 怪物 / 道具 / 支线…" autocomplete="off">
-      <div id="searchResults" class="search-results" hidden></div>
+      <label class="sr-only" for="globalSearch">搜索地点、NPC、怪物、道具或支线</label>
+      <input id="globalSearch" type="search" placeholder="搜索地点 / NPC / 怪物 / 道具 / 支线…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchResults">
+      <div id="searchResults" class="search-results" hidden role="listbox"></div>
     </div>
     <nav class="top-actions">
+      <button class="btn ghost" data-global-tab="progress">进度</button>
       <button class="btn ghost" data-global-tab="characters">角色</button>
       <button class="btn ghost" data-global-tab="jobs">职业</button>
       <button class="btn ghost" data-global-tab="crossed">交汇篇</button>
@@ -78,6 +80,7 @@
       <div id="panel"></div>
     </aside>
   </main>
+  <div id="progressStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <script src="data/core.js"></script>
   <script src="data/global.js" onerror="void 0"></script>
@@ -103,7 +106,9 @@
   <script src="assets/geo.js"></script>
   <script src="data/encounters.js"></script>
   <script src="assets/atlas.js"></script>
+  <script src="assets/progress.js"></script>
   <script src="assets/detail.js"></script>
+  <script src="assets/quest.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

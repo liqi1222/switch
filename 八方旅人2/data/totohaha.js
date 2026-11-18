@@ -549,105 +549,142 @@ OT2.addRegion({
       "en": "Building Bridges",
       "location": "beasting_village",
       "trigger": "白天东侧人类区井边，想和兽人交朋友的人类男孩",
+      "giver": { "label": "人类男孩（人类区井边）", "location": "beasting_village", "poi": 21 },
+      "time": "委托人在白天出现",
       "steps": [
-        "前往西侧兽人区，找旅店平台下方的兽人女孩",
-        "用偷窃/购买等方式取得「爱之护身符」",
-        "交给人类男孩"
+        { "text": "前往西侧兽人区，在旅店平台下方找到兽人女孩", "location": "beasting_village", "path": 12 },
+        { "text": "从兽人女孩处取得「爱之护身符」", "location": "beasting_village", "poi": 4, "alternatives": ["偷窃", "购买", "强夺", "恳求"] },
+        { "text": "回东侧人类区井边，把护身符交给人类男孩", "location": "beasting_village", "poi": 21 }
       ],
       "reward": "暴击坚果、抗性坚果",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 托托哈哈岛支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side.html" }
+      ]
     },
     {
       "name": "料理的计谋",
       "en": "Culinary Cunning",
       "location": "beasting_village",
       "trigger": "兽人区东北小屋外想尝试辛辣人类料理的料理爱好者",
+      "giver": { "label": "料理爱好者（兽人区东北）", "location": "beasting_village", "poi": 7 },
       "steps": [
-        "前往特洛甫霍普北部的浮游剧场，白天找入口北侧的街头小贩",
-        "用探查/探听等获得「辣味烤鸡食谱」情报",
-        "回兽人村告诉料理爱好者"
+        { "text": "前往特洛甫霍普北部浮游剧场，白天在入口北侧找到街头小贩", "location": "tropuhopu", "poi": 16, "time": "白天" },
+        { "text": "从街头小贩处获得「辣味烤鸡食谱」情报", "location": "tropuhopu", "poi": 16, "time": "白天", "alternatives": ["探查", "探听", "收买", "打探"] },
+        { "text": "回兽人村东北，把食谱情报告诉料理爱好者", "location": "beasting_village", "poi": 7 }
       ],
       "reward": "3000叶、贪食长柄（Gluttonous Glaive）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 托托哈哈岛支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side.html" }
+      ]
     },
     {
       "name": "睡过头的人",
       "en": "The Late Riser",
       "location": "tropuhopu",
       "trigger": "特洛甫霍普南侧海滩的渔夫师傅，抱怨助手总睡过头",
+      "giver": { "label": "渔夫师傅（南侧海滩）", "location": "tropuhopu", "poi": 30 },
+      "time": "必须在白天击昏爱睡的渔夫",
       "steps": [
-        "白天用挑战/挑衅/突袭等方式击倒旁边的爱睡的渔夫（必须在白天）",
-        "第二天他就能准时出现，任务完成"
+        { "text": "白天在渔夫师傅旁找到爱睡的渔夫，用能使NPC昏倒的地图指令将其击倒", "location": "tropuhopu", "poi": 30, "time": "白天", "alternatives": ["突袭", "挑战", "挑衅", "安抚"], "caution": "夜晚击昏无法让他第二天准时起床。" },
+        { "text": "剧情后任务完成，爱睡的渔夫第二天会准时出现", "location": "tropuhopu", "poi": 30 }
       ],
       "reward": "4800叶、滑溜坚果(M)",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 托托哈哈岛支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side.html" }
+      ]
     },
     {
       "name": "寻找珍珠",
       "en": "Pearl Hunt",
       "location": "tropuhopu",
       "trigger": "浮游剧场西南的寻找珍珠的男人",
+      "giver": { "label": "寻找珍珠的男人（浮游剧场西侧）", "location": "tropuhopu", "poi": 14 },
       "steps": [
-        "白天造船厂出口附近的老人：探听得知西侧海滩的隐藏美丽珍珠并拾取",
-        "白天西侧码头的渔妇：偷窃/购买她身上的美丽珍珠",
-        "夜晚存档点南侧与兽人站在一起的岛民：偷窃/购买他身上的美丽珍珠",
-        "集齐三颗交给委托人"
+        { "text": "白天在造船厂出口附近向老人探听情报，再到其西侧海滩拾取显现的第1颗「美丽珍珠」", "location": "tropuhopu", "poi": 7, "time": "白天获取情报" },
+        { "text": "白天从西侧码头旁的渔妇处取得第2颗「美丽珍珠」", "location": "tropuhopu", "poi": 8, "time": "白天", "alternatives": ["偷窃", "购买", "强夺", "恳求"] },
+        { "text": "夜晚从存档点南侧、与兽人站在一起的岛民处取得第3颗「美丽珍珠」", "location": "tropuhopu", "poi": 12, "time": "夜", "alternatives": ["偷窃", "购买", "强夺", "恳求"] },
+        { "text": "集齐三颗后回浮游剧场西侧交给寻找珍珠的男人", "location": "tropuhopu", "poi": 14 }
       ],
-      "reward": "15000叶、丘比特之弓（Cupid's Bow）、底力荔枝（大）",
-      "difficulty": "易"
+      "reward": "15000叶、丘比特之弓（Cupid's Bow）、底力荔枝（中）",
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 托托哈哈岛支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side.html" }
+      ]
     },
     {
       "name": "舞台演员",
       "en": "Stage Actors",
       "location": "tropuhopu",
       "trigger": "浮游剧场东侧平台上想找能真打的演员的舞台导演",
+      "giver": { "label": "舞台导演（浮游剧场东侧平台）", "location": "tropuhopu", "poi": 19 },
       "steps": [
-        "用任意可战斗的路径行动（挑战/挑衅等）与导演单挑",
-        "导演弱剑/短剑/雷/风/光，近战为主且怕致盲",
-        "胜利后成为下一出戏的主角（不同角色结局演出不同）"
+        { "text": "用任意可战斗的地图指令与舞台导演交手并获胜", "location": "tropuhopu", "poi": 19, "alternatives": ["挑战", "挑衅", "突袭", "安抚"], "caution": "导演弱剑／短剑／雷／风／光，近战为主且怕致盲。" },
+        { "text": "胜利后成为下一出戏的主角；使用不同角色会触发不同结局演出，完成前只能看到其中一种", "location": "tropuhopu", "poi": 19 }
       ],
       "reward": "4500叶、物理腰带（Physical Belt）",
-      "difficulty": "中"
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 托托哈哈岛支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side.html" }
+      ]
     },
     {
       "name": "Ghormf!",
       "en": "Ghormf!",
       "location": "nameless_village",
       "trigger": "无名村东侧不停说着「ghormf」的兽人",
+      "giver": { "label": "说Ghormf的兽人（无名村东侧）", "location": "nameless_village", "poi": 14 },
       "steps": [
-        "前往兽人村，在道具店西侧附近找到同样说着奇怪语言的兽人",
-        "用引导/雇佣/交友等方式让他同行",
-        "带到无名村的委托人处"
+        { "text": "前往兽人村，在道具店西侧找到同样说奇怪语言的兽人", "location": "beasting_village", "poi": 29 },
+        { "text": "用带人同行的地图指令让这名兽人加入队伍", "location": "beasting_village", "poi": 29, "alternatives": ["引导", "诱惑", "雇佣", "收服"] },
+        { "text": "把他带到无名村东侧的委托人面前", "location": "nameless_village", "poi": 14 }
       ],
       "reward": "10000叶、昏迷石斧（Stupefying Stone Axe）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 托托哈哈岛支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side.html" }
+      ]
     },
     {
       "name": "希尔卢托的下一章",
       "en": "Shirlutto's Next Chapter",
       "location": "nameless_village",
       "trigger": "通关泰米诺斯剧情后，无名村北侧通往迷失之森楼梯旁的希尔卢托",
+      "giver": { "label": "希尔卢托（迷失之森楼梯旁）", "location": "nameless_village", "poi": 12 },
+      "prerequisites": ["完成泰米诺斯的故事"],
       "steps": [
-        "日之野赛伊：酒馆前的商人身上的「鲁特琴」（全天）",
-        "纹之地弗拉姆教堂村：泰米诺斯开局教堂前的神官（白天）身上的「纸偶剧」",
-        "纹之地蒙特维斯：入口楼梯附近、存档点西北的商人（白天）身上的「历史书」",
-        "用偷窃/购买取得后带回，与希尔卢托反复对话推进"
+        { "text": "到日之野赛之街，从酒馆前的商人处取得「鲁特琴」；他全天都在", "location": "hinoeuma/sai", "poi": 7, "alternatives": ["偷窃", "购买", "强夺", "恳求"] },
+        { "text": "到纹之地弗拉姆教堂村，白天从礼拜堂门前的神官处取得「纸偶剧」", "location": "crestlands/flamechurch", "poi": 8, "time": "白天", "alternatives": ["偷窃", "购买", "强夺", "恳求"] },
+        { "text": "到纹之地蒙特维斯，白天从入口楼梯附近、存档点西北的商人处取得「历史书」", "location": "crestlands/montwise", "poi": 15, "time": "白天", "alternatives": ["偷窃", "购买", "强夺", "恳求"] },
+        { "text": "三件物品可一次收齐；带回无名村后与希尔卢托反复交谈，逐件推进剧情", "location": "nameless_village", "poi": 12 }
       ],
       "reward": "10000叶、惑乱巨弓（Befuddling Greatbow）",
-      "difficulty": "中"
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 托托哈哈岛支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side.html" }
+      ]
     },
     {
       "name": "旅人的行囊（奥修特开局）",
       "en": "The Traveler's Bag",
       "location": "north_beasting_traverse",
       "trigger": "以奥修特为初始主角并完成第1章后，在北兽人古道遇到被偷行李的青年阿尔",
+      "giver": { "label": "冒险者艾尔（北兽人古道）", "location": "north_beasting_traverse", "poi": 8 },
+      "prerequisites": ["选择奥修特为初始角色并完成第1章"],
+      "time": "盗贼只在夜晚出现",
       "steps": [
-        "夜晚在本道路上找到「阴沉的男人」并与之对话",
-        "击败现出原形的盗贼（弱枪/短剑/斧/杖/光）",
-        "把行李还给阿尔"
+        { "text": "从艾尔处沿路下坡，再向北寻找石拱门与篝火", "location": "north_beasting_traverse", "path": 0 },
+        { "text": "夜晚与篝火旁的阴沉男子交谈并选择夺回行囊，击败现出原形的盗贼", "location": "north_beasting_traverse", "poi": 9, "time": "夜", "caution": "盗贼弱枪／短剑／斧／杖／光，战斗难度很低。" },
+        { "text": "把艾尔的行囊还给阿尔", "location": "north_beasting_traverse", "poi": 8 }
       ],
-      "reward": "少量叶、滑溜坚果、治愈葡萄×3（后续连锁支线通往隐藏Boss）",
-      "difficulty": "易"
+      "reward": "1500叶、滑溜坚果、治愈葡萄×3（后续连锁支线通往隐藏Boss）",
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 旅人的行囊", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_83.html" },
+        { "label": "Neoseeker · 旅人的行囊（奥修特路线）", "url": "https://www.neoseeker.com/octopath-traveler-ii/sidequest/The_Traveler%27s_Bag" }
+      ]
     }
   ],
   "items": [

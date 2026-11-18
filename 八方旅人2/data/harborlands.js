@@ -568,116 +568,304 @@ OT2.addRegion({
       "en": "Waiting All Day and Night",
       "location": "canalbrine",
       "trigger": "卡纳尔布莱恩酒馆外桌旁的「等待的青年」（昼夜各是不同的人）",
+      "giver": { "label": "等待的青年（酒馆外桌旁）", "location": "canalbrine", "poi": 20 },
+      "time": "两位青年分别只在白天／夜晚出现；带走一人后需切换时段",
       "steps": [
-        "用引导或雇佣让其中一位青年同行",
-        "切换时间段（白天↔夜晚）",
-        "与座位上换成的另一位青年对话"
+        {
+          "text": "对当前时段坐在酒馆外桌旁的等待青年使用「引导／诱惑／雇佣／结交」，让他同行",
+          "location": "canalbrine",
+          "poi": 20
+        },
+        {
+          "text": "保持青年同行，切换白天与夜晚，让桌旁换成另一位等待青年",
+          "location": "canalbrine",
+          "poi": 20
+        },
+        {
+          "text": "与新时段座位上的另一位青年交谈，让两人相认并完成支线",
+          "location": "canalbrine",
+          "poi": 20
+        }
       ],
       "reward": "3000叶、魔导坚果、底力荔枝",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html" },
+        { "label": "ArrPeeGeeZ · 卡纳尔布莱恩", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_86.html" }
+      ]
     },
     {
       "name": "旅人的失物",
       "en": "Traveler's Lost and Found",
       "location": "canalbrine",
       "trigger": "白天旅店南侧桥边的年轻旅人",
+      "giver": { "label": "年轻旅人（旅店南侧桥边）", "location": "canalbrine", "poi": 17 },
+      "time": "白天接取",
       "steps": [
-        "乘渡船前往托托哈哈岛兽人海滩停泊所",
-        "白天找码头上的渡船工作人员（Ferry Staff），用偷窃/购买等方式取得「装有白沙的小瓶」",
-        "交给年轻旅人"
+        {
+          "text": "从卡纳尔布莱恩东南码头乘渡船，前往托托哈哈岛的兽人海滩停泊所",
+          "location": "canalbrine",
+          "poi": 3
+        },
+        {
+          "text": "在渡船旁找到渡船工作人员，取得「装有白沙的小瓶」",
+          "location": "totohaha/beasting_bay_anchorage",
+          "poi": 5,
+          "alternatives": ["偷窃", "购买", "强夺", "恳求"]
+        },
+        {
+          "text": "乘渡船返回卡纳尔布莱恩，把小瓶交还旅店南侧桥边的年轻旅人",
+          "location": "canalbrine",
+          "poi": 17
+        }
       ],
       "reward": "4000叶、会心坚果（大）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html" },
+        { "label": "Neoseeker · 旅人的失物", "url": "https://www.neoseeker.com/octopath-traveler-ii/sidequest/Traveler%27s_Lost_and_Found" }
+      ]
     },
     {
       "name": "灯塔修复",
       "en": "Lighthouse Restoration",
       "location": "canalbrine",
       "trigger": "划船到卡纳尔布莱恩北侧灯塔，与城镇灯塔守对话",
+      "giver": { "label": "镇里的灯塔守（北侧灯塔）", "location": "canalbrine", "poi": 10 },
+      "prerequisites": ["完成帕尔提提欧「商机的气息：特洛甫霍普篇」，取得自己的船"],
       "steps": [
-        "需要自有船只（完成帕尔提提欧「商机的气息：特洛甫霍普篇」）",
-        "出海前往新德尔斯塔港停泊所以北的灯塔岛",
-        "从岛上灯塔守处取得「艾尔莫莱特反射镜」（无法偷窃/抢夺，只能购买或恳求等方式）",
-        "交给卡纳尔布莱恩的灯塔守"
+        {
+          "text": "在卡纳尔布莱恩道具店旁码头乘独木舟，沿水道北上到北侧灯塔接取支线",
+          "location": "canalbrine",
+          "path": 8
+        },
+        {
+          "text": "到自己的船停泊的新德尔斯塔港停泊所，从北泊位出航后向北，抵达正北方的灯塔守卫之岛",
+          "location": "sundering_sea/anchorage_new_delsta",
+          "path": 5
+        },
+        {
+          "text": "从南侧栈桥登岛，经过存档点后沿台阶向上，再进入西北侧的灯塔",
+          "location": "sundering_sea/lighthouse_island",
+          "path": 2
+        },
+        {
+          "text": "从岛上的灯塔守卫处取得「艾尔莫莱特反射镜」",
+          "location": "sundering_sea/lighthouse_island",
+          "poi": 5,
+          "alternatives": ["购买", "恳求"],
+          "caution": "反射镜不能偷窃或强夺；不要在这两种取得方式上浪费时间。"
+        },
+        {
+          "text": "返回卡纳尔布莱恩北侧灯塔，把反射镜交给镇里的灯塔守",
+          "location": "canalbrine",
+          "poi": 10
+        }
       ],
       "reward": "12000叶、灯塔守的头巾、坚韧坚果(L)",
-      "difficulty": "中"
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html" },
+        { "label": "ArrPeeGeeZ · 卡纳尔布莱恩", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_86.html" }
+      ]
     },
     {
       "name": "葡萄培育法",
       "en": "Goading the Grapes",
       "location": "western_conning_creek_coast",
       "trigger": "康宁湾西侧阶梯下葡萄园的葡萄农",
+      "giver": { "label": "葡萄农（入口西侧阶梯下）", "location": "western_conning_creek_coast", "poi": 5 },
       "steps": [
-        "前往叶之地库罗普提尔的酒馆，吧台旁的老葡萄专家",
-        "用探查/探听等获得情报「种葡萄的诀窍」",
-        "回葡萄园告诉葡萄农"
+        {
+          "text": "从康宁湾西口进入西康宁湾海道，在入口西侧下阶梯到葡萄园，与葡萄农交谈",
+          "location": "western_conning_creek_coast",
+          "path": 1
+        },
+        {
+          "text": "前往叶之地库罗普提尔，从北口小路经北侧桥到西岸，进入酒馆",
+          "location": "leaflands/cropdale",
+          "path": 5
+        },
+        {
+          "text": "对酒馆吧台旁的老葡萄专家使用探查或探听，获得情报「种葡萄的诀窍」",
+          "location": "leaflands/cropdale",
+          "poi": 15
+        },
+        {
+          "text": "回到西康宁湾海道的葡萄园，把诀窍告诉葡萄农",
+          "location": "western_conning_creek_coast",
+          "poi": 5
+        }
       ],
       "reward": "10000叶、体魄坚果（大）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html" },
+        { "label": "ArrPeeGeeZ · 康宁湾", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_28.html" }
+      ]
     },
     {
       "name": "偷鱼贼",
       "en": "The Fish Filcher",
       "location": "conning_creek",
       "trigger": "白天在康宁湾港口海滩的渔夫头领（夜晚他在酒馆，但不能接任务）",
+      "giver": { "label": "渔夫头领（港口海滩）", "location": "conning_creek", "poi": 14 },
+      "time": "白天接取；夜晚在渔获旁等待",
       "steps": [
-        "切换到夜晚，在海滩等待约2分钟",
-        "偷鱼贼出现在渔获旁后，用突袭/挑战/挑衅等方式击倒他"
+        {
+          "text": "白天从中央广场沿城镇北路到港口海滩，与渔夫头领交谈接取支线",
+          "location": "conning_creek",
+          "path": 10
+        },
+        {
+          "text": "切换到夜晚，回到渔夫头领白天所在的海滩，在渔获旁持续等待至少约 2 分钟",
+          "location": "conning_creek",
+          "poi": 24,
+          "caution": "不要离开海滩或切回白天；偷鱼贼通常到临近清晨才出现。"
+        },
+        {
+          "text": "偷鱼贼在渔获旁现身后，用「突袭／挑战／挑衅／安抚」等方式让他昏倒，随后自动完成支线",
+          "location": "conning_creek",
+          "poi": 24
+        }
       ],
       "reward": "6000叶、锋芒坚果（大）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html" },
+        { "label": "IGN · 偷鱼贼", "url": "https://www.ign.com/wikis/octopath-traveler-2/The_Fish_Filcher" }
+      ]
     },
     {
       "name": "少女的心愿",
       "en": "A Young Girl's Wish",
       "location": "conning_creek",
       "trigger": "康宁湾郊外墓地中的冷漠少女，探查得知她的愿望清单",
+      "giver": { "label": "冷漠少女（郊外墓地）", "location": "conning_creek", "poi": 20 },
       "steps": [
-        "纹之地国境大瀑布的神官公会：探查左侧的神官小说家，得到「见习神官冒险记续集」情报",
-        "明之地新德尔斯塔剧场前的可丽饼店老板：取得「豪华可丽饼」",
-        "叶之地亭伯雷恩城镇广场喷泉右侧的花艺师罗兰：引导/雇佣带回康宁湾",
-        "回到少女处，逐一交付（每样都要单独对话交付）"
+        {
+          "text": "先对墓地中的冷漠少女使用探查或探听，得知她想实现的三项愿望",
+          "location": "conning_creek",
+          "poi": 20
+        },
+        {
+          "text": "到纹之地国境大瀑布，从存档点向北过长吊桥进入神官公会；探查公会内左侧的神官小说家，获得「见习神官冒险记续集」情报",
+          "location": "crestlands/borderfall",
+          "poi": 6
+        },
+        {
+          "text": "到明之地新德尔斯塔大剧场前，从可丽饼店老板处取得「豪华可丽饼」",
+          "location": "brightlands/new_delsta",
+          "poi": 13,
+          "alternatives": ["偷窃", "购买", "强夺", "恳求"]
+        },
+        {
+          "text": "到叶之地亭伯雷恩城广场，在喷泉右侧找到花艺师罗兰，用「引导／诱惑／雇佣／结交」让她同行",
+          "location": "leaflands/timberain_castle_square",
+          "poi": 11
+        },
+        {
+          "text": "三项可一次收齐；回康宁湾墓地后分别与少女交谈，逐项交付续集情报、豪华可丽饼和罗兰",
+          "location": "conning_creek",
+          "poi": 20,
+          "caution": "每样愿望都要单独交付，不要只对话一次就离开。"
+        }
       ],
       "reward": "15000叶、喜悦背心、复苏果酱",
-      "difficulty": "中"
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html" },
+        { "label": "Siliconera · 少女的心愿", "url": "https://www.siliconera.com/how-to-finish-the-a-young-girls-wish-octopath-traveler-2-side-story/" }
+      ]
     },
     {
       "name": "克拉丽莎夫人的下一章",
       "en": "Lady Clarissa's Next Chapter",
       "location": "conning_creek",
       "trigger": "通关奥斯瓦尔德剧情后，郊外墓地中望着丈夫墓碑的克拉丽莎",
+      "giver": { "label": "克拉丽莎夫人（郊外墓地）", "location": "conning_creek", "poi": 23 },
+      "prerequisites": ["完成奥斯瓦尔德全篇剧情"],
       "steps": [
-        "用引导/雇佣让克拉丽莎同行",
-        "带她前往托托哈哈岛的兽人村"
+        {
+          "text": "在康宁湾郊外墓地找到望着丈夫墓碑的克拉丽莎，用「引导／诱惑／雇佣／结交」让她同行",
+          "location": "conning_creek",
+          "poi": 23
+        },
+        {
+          "text": "带她前往托托哈哈岛的兽人村，进村后触发后续剧情并完成支线",
+          "location": "totohaha/beasting_village"
+        }
       ],
       "reward": "9000叶、用旧的长杆（Well-Worn Pole）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html" },
+        { "label": "ArrPeeGeeZ · 康宁湾", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_28.html" }
+      ]
     },
     {
       "name": "弗洛伊德与瑟斯顿的下一章",
       "en": "Floyd and Thurston's Next Chapter",
       "location": "roque_island",
       "trigger": "通关帕尔提提欧剧情后，洛克岛城镇南部的瑟斯顿",
+      "giver": { "label": "瑟斯顿（城镇南部）", "location": "roque_island", "poi": 14 },
+      "prerequisites": ["完成帕尔提提欧全篇剧情"],
+      "time": "弗洛伊德白天在道具店",
       "steps": [
-        "找到埋头工作不睡觉的弗洛伊德（白天在道具店）",
-        "用突袭/挑战/安抚（安眠草）等方式让他昏倒"
+        {
+          "text": "从南口沿主街北上，在城镇南部与瑟斯顿交谈后，白天前往道具店找埋头工作、不肯睡觉的弗洛伊德",
+          "location": "roque_island",
+          "poi": 12
+        },
+        {
+          "text": "用「突袭／挑战／挑衅／安抚（安眠草）」等方式让弗洛伊德昏倒或入睡，使他停下来休息",
+          "location": "roque_island",
+          "poi": 12
+        }
       ],
       "reward": "12000叶、弗洛伊德的新式弓（Floyd's Neo Bow）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html" }
+      ]
     },
     {
       "name": "旅人的行囊（卡丝蒂开局）",
       "en": "The Traveler's Bag",
       "location": "western_canalbrine_coast",
       "trigger": "以卡丝蒂为初始主角并完成第1章后，在西卡纳尔布莱恩海道遇到被偷行李的青年阿尔",
+      "giver": { "label": "旅行者阿尔（海道主路）", "location": "western_canalbrine_coast", "poi": 11 },
+      "prerequisites": ["以卡丝蒂为初始主角", "完成卡丝蒂第1章"],
+      "time": "偷包的盗贼只在夜晚出现",
       "steps": [
-        "夜晚在本道路上找到「阴沉的男人」并与之对话",
-        "击败现出原形的盗贼（弱枪/短剑/斧/杖/光）",
-        "把行李还给阿尔"
+        {
+          "text": "在西卡纳尔布莱恩海道主路上与旅行者阿尔交谈，得知他的行李被抢走",
+          "location": "western_canalbrine_coast",
+          "poi": 11
+        },
+        {
+          "text": "切换到夜晚，沿主路向西，在中段偏西的路旁找到「阴沉的男人」并与其交谈",
+          "location": "western_canalbrine_coast",
+          "poi": 10
+        },
+        {
+          "text": "击败现出原形的盗贼，取得「阿尔的包」",
+          "location": "western_canalbrine_coast",
+          "poi": 10,
+          "caution": "盗贼弱枪、短剑、斧、杖、光。"
+        },
+        {
+          "text": "沿主路返回阿尔处，把行李交还给他；此后可在蒙特维斯大图书馆继续阿尔的连锁支线",
+          "location": "western_canalbrine_coast",
+          "poi": 11
+        }
       ],
       "reward": "少量叶、轻身坚果、治愈葡萄×3（后续连锁支线通往隐藏Boss）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 旅人的行囊连锁支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_83.html" },
+        { "label": "ArrPeeGeeZ · 西卡纳尔布莱恩海道", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_99.html" }
+      ]
     }
   ],
   "items": [

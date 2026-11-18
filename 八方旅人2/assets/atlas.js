@@ -227,7 +227,7 @@
     return `<div class="dpi-title"><b>岔路 ${esc(j.label)}</b><span>攻略导航参照 · 非实体路牌</span></div><p>${esc(j.note || "")}</p><div class="atlas-route-links">${arr(j.roads).map(i=>roadLink(d,i,rid,loc)).join("")}</div>`;
   }
   function listHtml(list) {
-    if (!list.length) return `<p class="atlas-empty">没有匹配的道路或要点。可清空搜索或切换分类／时段。</p>`;
+    if (!list.length) return `<div class="atlas-empty"><p>没有匹配的道路或要点。可清空搜索或切换分类／时段。</p><button type="button" class="atlas-reset" data-atlas-reset>清除筛选</button></div>`;
     return list.map(e=>`<button type="button" class="atlas-entry" data-atlas-entry="${esc(e.id)}"><span class="atlas-entry-kind">${e.type==='poi'?'图点 '+(e.index+1)+' · ':''}${esc(e.type === "path" ? "道路 "+e.number+" · "+(pathLabels[e.kind] || "道路") : e.type === "enemy" ? "区域遇敌" : e.type === "junction" ? "路口参照" : isSignpost(e.data) ? "路标" : labels[e.kind] || "要点")}</span><b>${esc(e.label)}</b><small>${esc(e.unplaced ? "未定位 · "+e.note : e.note)}</small></button>`).join("");
   }
   function mount(options) {
@@ -254,7 +254,11 @@
         `<p>未标坐标的 NPC 可查攻略；其具体位置尚未核实。存档点、已确认路牌与出口始终保留。道路与设施为攻略相对位置示意。</p>${sourcesHtml(d.sources)}`;
       if (options.onFilter) options.onFilter();
     }
-    host.querySelector('.atlas-find').addEventListener('input',e=>{state.query=e.target.value;update();});
+    const find=host.querySelector('.atlas-find');
+    let atlasComposing=false;
+    find.addEventListener('compositionstart',()=>{atlasComposing=true;});
+    find.addEventListener('compositionend',e=>{atlasComposing=false;state.query=e.target.value;update();});
+    find.addEventListener('input',e=>{if(atlasComposing)return;state.query=e.target.value;update();});
     host.querySelector('.atlas-time')?.addEventListener('change',e=>{state.time=e.target.value;update();});
     host.querySelector('.atlas-zone').addEventListener('change',e=>{const z=d.zones[+e.target.value];if(e.target.value!=='' && z)onZone(z);else onReset();});
     host.onclick=e=>{
@@ -264,8 +268,19 @@
       if(target){const item=all.find(x=>x.id===target.dataset.atlasEntry);if(item){onSelect(item);results.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===target));}return;}
       if(e.target.closest('.atlas-reset')){state.query='';state.category='all';state.time='all';host.querySelector('.atlas-find').value='';host.querySelector('.atlas-zone').value='';const t=host.querySelector('.atlas-time');if(t)t.value='all';onReset();update();}
     };
+    function focus(entryId) {
+      const item=all.find(e=>e.id===entryId);
+      if(!item)return false;
+      state.query='';state.category='all';state.time='all';
+      host.querySelector('.atlas-find').value='';
+      host.querySelector('.atlas-zone').value='';
+      const time=host.querySelector('.atlas-time');if(time)time.value='all';
+      update();onSelect(item);
+      results.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.atlasEntry===entryId));
+      return true;
+    }
     update();
-    return {refresh:update};
+    return { refresh:update, focus };
   }
   window.OTAtlas = {entries,filter,bounds,pointsOf,area,categories,labels,pathLabels,esc,enemyHtml,encounterHtml,listHtml,sourcesHtml,timeOf,mount,roadHtml,roadConnections,roadBadgePoint,junctionHtml,isSignpost,isNavigationAnchor,poiName,roadName,layoutLabels};
 })();

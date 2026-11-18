@@ -348,70 +348,101 @@ OT2.addRegion({
       "en": "The Scent of Commerce: Tropu'hopu",
       "location": "on_the_water",
       "trigger": "帕尔提提欧在队时进入托托哈哈岛「特洛甫霍普-造船所-」（特洛甫霍普城镇东侧）自动触发。",
+      "giver": { "label": "船匠泰莉（造船厂码头）", "location": "totohaha/tropuhopu", "poi": 32 },
+      "prerequisites": ["帕尔提提欧完成第1章", "帕尔提提欧在出战队伍中", "准备100000叶"],
+      "time": "白天对泰莉使用购买",
       "steps": [
-        "观看富人嫌船贵离开的剧情，往码头深处靠近船匠特莉触发对话",
-        "（可选）先在特洛甫霍普旅馆雇佣商人（4,800叶币，100%打八折），或雇佣左上角房屋的NPC（1,600叶币，5%概率半价）/栈桥附近NPC（1%概率免费）并读档刷概率",
-        "白天对特莉使用帕尔提提欧的「购买」，花10万叶币买下「未完成的船」",
-        "从3种船体颜色与3种帆标志中选择外观，船被命名为「大特莉号」"
+        { "text": "带帕尔提提欧到特洛甫霍普东侧造船所，观看富人嫌船贵离开的剧情", "location": "totohaha/tropuhopu", "path": 18 },
+        { "text": "往码头深处靠近船匠泰莉，触发买船对话", "location": "totohaha/tropuhopu", "poi": 32 },
+        { "text": "白天对泰莉使用帕尔提提欧的「购买」，花100000叶买下「未完成的船」", "location": "totohaha/tropuhopu", "poi": 32, "time": "白天", "alternatives": ["帕尔提提欧：购买"] },
+        { "text": "选择船体颜色与帆标志；船被命名为「大特莉号」，之后可从各停泊所自由出航", "location": "totohaha/tropuhopu", "poi": 32 }
       ],
       "reward": "自己的船（解锁海上自由航行）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 商机的气息", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-scent.html" },
+        { "label": "GameSpot · 特洛甫霍普商机", "url": "https://www.gamespot.com/articles/octopath-traveler-2-scent-of-commerce-guide/1100-6512053/" }
+      ]
     },
     {
       "name": "修复灯塔",
       "en": "Lighthouse Restoration",
       "location": "lighthouse_island",
       "trigger": "完成任意角色第1章后，在港湾之地卡纳尔布来因北侧灯塔与「镇里的灯塔守卫」对话。",
+      "giver": { "label": "镇里的灯塔守（卡纳尔布莱恩北侧灯塔）", "location": "harborlands/canalbrine", "poi": 10 },
+      "prerequisites": ["完成「商机的气息：特洛甫霍普篇」，取得自己的船"],
       "steps": [
-        "带上帕尔提提欧，从新德尔斯塔港-停泊处出航一路向北",
-        "登上灯塔守卫之岛，进入灯塔",
-        "白天对「岛上的灯塔守卫」使用「购买」，1,500叶币买下光埃尔莫反射板（无法偷窃；夜间阿格妮娅约26级可恳求）",
-        "返回卡纳尔布来因交给镇里的灯塔守卫"
+        { "text": "在卡纳尔布莱恩道具店旁码头乘独木舟，沿水道北上到北侧灯塔接取支线", "location": "harborlands/canalbrine", "path": 8 },
+        { "text": "从新德尔斯塔港停泊所北泊位出航，向北抵达灯塔守卫之岛", "location": "anchorage_new_delsta", "path": 5 },
+        { "text": "从南侧栈桥登岛，经过存档点后沿台阶向上，再进入西北侧灯塔", "location": "lighthouse_island", "path": 2 },
+        { "text": "从岛上的灯塔守卫处取得「艾尔莫莱特反射镜」", "location": "lighthouse_island", "poi": 5, "alternatives": ["购买", "恳求"], "caution": "反射镜不能偷窃或强夺；白天购买需1500叶。" },
+        { "text": "返回卡纳尔布莱恩北侧灯塔，把反射镜交给镇里的灯塔守", "location": "harborlands/canalbrine", "poi": 10 }
       ],
-      "reward": "12,000叶币、灯塔守卫的头巾、铁壁坚果（大）",
-      "difficulty": "易"
+      "reward": "12000叶、灯塔守的头巾、坚韧坚果（大）",
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html" }
+      ]
     },
     {
       "name": "随波漂来的信",
       "en": "The Washed-Up Letter",
       "location": "lighthouse_island",
       "trigger": "在灯塔守卫之岛与灯塔外的「灯塔守卫的妻子」对话。",
+      "giver": { "label": "灯塔守卫的妻子（灯塔外）", "location": "lighthouse_island", "poi": 6 },
+      "prerequisites": ["完成「商机的气息：特洛甫霍普篇」，取得自己的船"],
       "steps": [
-        "接过写着「给汀巴雷因的露比」的漂流瓶信件",
-        "前往叶之地汀巴雷因，在城中大桥东侧、法院附近找到老妇人露比",
-        "把信交给她，得知写信人正是协助奥斯瓦尔德逃出监狱岛的艾梅拉德"
+        { "text": "接过写着「给汀巴雷因的露比」的漂流瓶信件", "location": "lighthouse_island", "poi": 6 },
+        { "text": "前往叶之地汀巴雷因南区，过运河大桥后向东，在法院入口左侧找到老妇人露比", "location": "leaflands/timberain", "poi": 20 },
+        { "text": "把信交给露比，得知写信人正是协助奥斯瓦尔德逃出监狱岛的艾梅拉德", "location": "leaflands/timberain", "poi": 20 }
       ],
-      "reward": "6,600叶币、碧玉小刀（Jade Dagger）",
-      "difficulty": "易"
+      "reward": "6600叶、碧玉小刀（Jade Dagger）",
+      "difficulty": "易",
+      "sources": [
+        { "label": "Siliconera · 随波漂来的信", "url": "https://www.siliconera.com/how-to-complete-the-washed-up-letter-in-octopath-traveler-2/" },
+        { "label": "RPG Site · 全支线攻略", "url": "https://www.rpgsite.net/feature/13868-octopath-traveler-ii-side-quests-guide-walkthrough-for-all-side-stories" }
+      ]
     },
     {
       "name": "边狱之书",
       "en": "From the Far Reaches of Hell",
       "location": "nameless_isle",
-      "trigger": "完成「旅行者的包」与「世界三大奇书」后（必要时更改时间），在纹之地蒙特维斯大图书馆右下方与「旅行者 阿尔」对话。",
+      "trigger": "完成「旅人的行囊」与「收集稀有书籍」后，在纹之地蒙特维斯大图书馆右下方与夜晚的「旅行者阿尔」对话。",
+      "giver": { "label": "旅行者阿尔（蒙特维斯图书馆·夜）", "location": "crestlands/montwise_library", "poi": 7 },
+      "prerequisites": ["完成「旅人的行囊」", "完成「收集稀有书籍」", "取得自己的船"],
+      "time": "必要时切换到夜晚寻找阿尔",
       "steps": [
-        "从兽人之滨-停泊处出航向北，登上无名孤岛",
-        "前往岛屿深处击败基加提亚斯（Lv38，弱点剑/弓/火/冰/雷）",
-        "对出现的历史学家乔治斯·拉兹里使用调查/打听，获得情报「未知语言的解读方法」",
-        "返回蒙特维斯大图书馆告诉阿尔"
+        { "text": "从海上总图正北的航线登上无名孤岛", "location": "on_the_water", "path": 13 },
+        { "text": "前往岛屿深处，击败基加提亚斯（弱剑／弓／火／冰／雷）", "location": "nameless_isle", "poi": 7 },
+        { "text": "对出现的历史学家乔治斯·拉兹里使用探查或探听，获得「未知语言的解读方法」", "location": "nameless_isle", "poi": 9, "alternatives": ["探查", "探听", "收买", "打探"] },
+        { "text": "返回蒙特维斯大图书馆，把解读方法告诉阿尔", "location": "crestlands/montwise_library", "poi": 7 }
       ],
-      "reward": "4,500叶币、某国的饰章（Coat of Arms）；「？？？」岛的异界之门开启",
-      "difficulty": "中"
+      "reward": "4500叶、某国的饰章（Coat of Arms）；「？？？」岛的异界之门开启",
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 旅人的行囊与隐藏Boss连锁", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_83.html" }
+      ]
     },
     {
       "name": "异界之门",
       "en": "A Gate Between Worlds",
       "location": "gate_of_finis",
-      "trigger": "8名主角全部入队，完成「旅行者的包」「世界三大奇书」「边狱之书」及「商机的气息：特洛甫霍普篇」，并击败大漩涡的海坊主后，登上东南海域「？？？」岛，进入已开启的异界之门与受伤的阿尔对话。",
+      "trigger": "完成「旅人的行囊」「收集稀有书籍」「边狱之书」，取得自己的船并击败大漩涡的海坊主后，登上东南海域「？？？」岛，进入已开启的异界之门与受伤的阿尔对话。",
+      "giver": { "label": "受伤的旅行者阿尔（异界之门内）", "location": "gate_of_finis", "poi": 9 },
+      "prerequisites": ["完成「旅人的行囊」", "完成「收集稀有书籍」", "完成「边狱之书」", "取得自己的船", "击败大漩涡的海坊主"],
       "steps": [
-        "从兽人之滨-停泊处出航，经大漩涡（需已击败海坊主）向南抵达「？？？」岛",
-        "进门与阿尔对话接受任务，在北方存档点存档",
-        "将8人分成两队，第一队对战全知之眼（含三只亡者）",
-        "第二队接着对战黑咒帝加尔德拉及其三个部位",
-        "胜利后阿尔揭晓真名阿尔弗雷德·霍恩堡并离去"
+        { "text": "从海上总图前往大漩涡，先击败海坊主打通东南海域", "location": "whirlpool", "poi": 2 },
+        { "text": "穿过漩涡后沿南航路抵达「？？？」岛", "location": "whirlpool", "path": 6 },
+        { "text": "登岛进入巨门，与受伤的阿尔对话接受任务，在门内北侧存档点存档并整备两支四人队伍", "location": "gate_of_finis", "poi": 10 },
+        { "text": "第一队对战全知之眼与三只亡者；第二队接着对战黑咒帝加尔德拉及其三个部位", "location": "gate_of_finis", "poi": 11, "caution": "两场连续终盘战斗，出发前为八人都整备装备、回复与破防手段。" },
+        { "text": "胜利后阿尔揭晓真名阿尔弗雷德·霍恩堡并离去", "location": "gate_of_finis", "poi": 11 }
       ],
       "reward": "隔离缎带（Spurning Ribbon，屏蔽随机遇敌）、成就「异界之门」",
-      "difficulty": "难"
+      "difficulty": "难",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 异界之门", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_83.html" },
+        { "label": "Game8 · 终焉之门解锁", "url": "https://game8.co/games/Octopath-Traveler-2/archives/407292" }
+      ]
     }
   ],
 

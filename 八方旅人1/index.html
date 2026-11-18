@@ -17,10 +17,12 @@
       </div>
     </div>
     <div class="search-wrap">
-      <input id="globalSearch" type="search" placeholder="搜索地点 / NPC / 怪物 / 道具 / 支线…" autocomplete="off">
-      <div id="searchResults" class="search-results" hidden></div>
+      <label class="sr-only" for="globalSearch">搜索攻略内容</label>
+      <input id="globalSearch" type="search" placeholder="搜索地点 / NPC / 怪物 / 道具 / 支线…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="searchResults" aria-expanded="false">
+      <div id="searchResults" class="search-results" role="listbox" aria-label="搜索结果" hidden></div>
     </div>
-    <nav class="top-actions">
+    <nav class="top-actions" aria-label="全局攻略">
+      <button class="btn ghost" data-global-tab="progress">进度</button>
       <button class="btn ghost" data-global-tab="characters">角色</button>
       <button class="btn ghost" data-global-tab="jobs">职业</button>
       <button class="btn ghost" data-global-tab="finale">终章 / EX</button>
@@ -77,6 +79,7 @@
       <div id="panel"></div>
     </aside>
   </main>
+  <div id="progressStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <script src="data/core.js"></script>
   <script src="data/global.js" onerror="void 0"></script>
@@ -97,10 +100,13 @@
   <script src="data/detail/riverlands.js" onerror="void 0"></script>
   <script src="data/detail/cliftlands.js" onerror="void 0"></script>
   <script src="data/access.js" onerror="void 0"></script>
+  <script src="data/review.js" onerror="void 0"></script>
   <script src="assets/geo.js"></script>
   <script src="data/encounters.js"></script>
   <script src="assets/atlas.js"></script>
+  <script src="assets/progress.js"></script>
   <script src="assets/detail.js"></script>
+  <script src="assets/quest.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

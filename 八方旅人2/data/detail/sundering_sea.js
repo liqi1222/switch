@@ -43,7 +43,24 @@ OT2.addDetail("sundering_sea", {
       { "kind": "minor", "pts": [[47, 39], [47, 31]], "label": "北泊位" },
       { "kind": "minor", "pts": [[47, 39], [47, 47]], "label": "南泊位" },
       { "kind": "boat", "pts": [[47, 31], [30, 24], [2, 24]], "label": "自己的船出航：海上" },
-      { "kind": "boat", "pts": [[30, 24], [30, 12], [30, 2]], "label": "北上：灯塔守卫之岛" },
+      {
+        "kind": "boat",
+        "pts": [[30, 24], [30, 12], [30, 2]],
+        "label": "北上：灯塔守卫之岛",
+        "route": {
+          "from": "新德尔斯塔港停泊所北泊位",
+          "to": "灯塔守卫之岛",
+          "steps": [
+            "完成「商机的气息：特洛甫霍普篇」后，在北泊位登上自己的船",
+            "出航后保持向北航行",
+            "抵达停泊所正北方的灯塔守卫之岛，从南侧栈桥登岛"
+          ],
+          "mode": "驾驶自己的船",
+          "sources": [
+            { "label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html" }
+          ]
+        }
+      },
       { "kind": "boat", "pts": [[30, 12], [50, 8], [62, 2]], "label": "往弗利吉特岛（监狱岛）" },
       { "kind": "boat", "pts": [[47, 47], [24, 44], [2, 44]], "label": "定期船：往克拉克雷吉港（2,500叶）" },
       { "kind": "boat", "pts": [[24, 44], [14, 56], [2, 66]], "label": "定期船：往兽人之滨（1,500叶）" },
@@ -223,7 +240,23 @@ OT2.addDetail("sundering_sea", {
     "paths": [
       { "kind": "main", "pts": [[50, 68], [50, 62], [50, 54]], "label": "登岛" },
       { "kind": "minor", "pts": [[50, 62], [58, 62]] },
-      { "kind": "stairs", "pts": [[50, 54], [48, 40], [46, 28]], "label": "存档点往上" },
+      {
+        "kind": "stairs",
+        "pts": [[50, 54], [48, 40], [46, 28]],
+        "label": "存档点往上",
+        "route": {
+          "from": "南侧栈桥与存档点",
+          "to": "岛上灯塔入口",
+          "steps": [
+            "从南侧栈桥登岛，向北经过存档点",
+            "沿存档点北侧台阶一路上行",
+            "到顶部后向西进入灯塔，守卫就在灯塔内"
+          ],
+          "sources": [
+            { "label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html" }
+          ]
+        }
+      },
       { "kind": "main", "pts": [[46, 28], [44, 20]], "label": "灯塔入口" },
       { "kind": "minor", "pts": [[46, 28], [30, 24], [26, 14]], "label": "灯塔正西侧" },
       { "kind": "minor", "pts": [[46, 28], [64, 28], [68, 40], [62, 52]], "label": "顶部向右再向南绕回" }

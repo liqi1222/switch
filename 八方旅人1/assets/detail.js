@@ -343,8 +343,9 @@
   }
   function refreshChestStates(ctx) {
     ctx.poiEls.forEach(({ p, g }) => {
-      const keys = arr(p.tr).map((i) => trKey(ctx.rid, ctx.loc, i)).filter(Boolean);
-      g.classList.toggle("done", keys.length > 0 && keys.every((k) => api.getProgress(k)));
+      const keys = arr(p.tr).map((i) => window.OTProgress.treasureKey(ctx.rid, ctx.loc.id, i, ctx.loc.treasures[i]))
+        .concat(arr(p.npc).map((i) => window.OTProgress.npcKey(ctx.rid, ctx.loc.id, i, ctx.loc.npcs[i])));
+      g.classList.toggle("done", keys.length > 0 && keys.every((key) => api.getProgress(key)));
     });
   }
 
@@ -362,20 +363,30 @@
         return `<li><label><input type="checkbox" class="check" data-dp-key="${esc(k)}" ${api.getProgress(k) ? "checked" : ""}> <b>${esc(t.item)}</b></label>${t.how ? `<div class="muted">${esc(t.how)}</div>` : ""}</li>`;
       }).join("") + `</ul>`;
     }
-    const npcs = arr(p.npc).map((i) => ctx.loc.npcs[i]).filter(Boolean);
-    if (npcs.length) h += `<ul class="dpi-tr">` + npcs.map((n) => `<li><b>${esc(n.name)}</b>：${esc(n.item || "")}${n.method ? ` <span class="muted">（${esc(n.method)}）</span>` : ""}${n.note ? `<div class="muted">${esc(n.note)}</div>` : ""}</li>`).join("") + `</ul>`;
+    const npcs = arr(p.npc).map((i) => ({ n: ctx.loc.npcs[i], i })).filter((x) => x.n);
+    if (npcs.length) h += `<ul class="dpi-tr">` + npcs.map(({ n, i }) => {
+      const key = window.OTProgress.npcKey(ctx.rid, ctx.loc.id, i, n);
+      return `<li><label><input type="checkbox" class="check" data-dp-key="${esc(key)}" ${api.getProgress(key) ? "checked" : ""}> <b>${esc(n.name)}</b>：${esc(n.item || "")}</label>${n.method ? `<span class="muted">（${esc(n.method)}）</span>` : ""}${n.note ? `<div class="muted">${esc(n.note)}</div>` : ""}</li>`;
+    }).join("") + `</ul>`;
     if (["shop", "weapon", "armor", "item", "peddler"].includes(p.kind) && ctx.loc.shops.length) h += `<b>本地点商店推荐</b><ul>${ctx.loc.shops.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`;
     if (p.kind === "boss" && ctx.loc.boss.length) h += ctx.loc.boss.map((b) => `<div>⚔ <b>${esc(typeof b === "string" ? b : b.name)}</b>${b.weakness ? ` · 弱点：${esc(arr(b.weakness).join("、"))}` : ""}</div>`).join("");
     if (ctx.pinned === p) h += `<div class="muted" style="margin-top:4px">点击空白处取消固定</div>`;
     return h;
   }
+  function renderInfo(html) {
+    info.innerHTML = `<button type="button" class="btn icon dpi-close" data-dp="info-close" aria-label="关闭图点信息">×</button>${html}`;
+    info.hidden = false;
+  }
   function showInfo(p, ctx, pin) {
     if (ctx.pinned && ctx.pinned !== p && !pin) return;
-    info.innerHTML = infoHtml(p, ctx);
-    info.hidden = false;
+    renderInfo(infoHtml(p, ctx));
     ctx.poiEls.forEach(({ p: q, g }) => g.classList.toggle("sel", q === ctx.pinned));
   }
   function hideInfo() { info.hidden = true; }
+  function setCatalog(shown) {
+    pane.classList.toggle("show-catalog", shown);
+    pane.querySelector('[data-dp="catalog"]').setAttribute("aria-expanded", String(shown));
+  }
 
   function selectRoad(index) {
     const entry=cur && cur.entries.find(e=>e.type==="path" && e.index===index);
@@ -459,11 +470,11 @@
     pane.className = "detail-pane";
     pane.hidden = true;
     pane.innerHTML = `<div class="dp-head"><div class="dp-titles"><b class="dp-title"></b><span class="dp-sub"></span></div>
-      <div class="dp-tools"><button class="btn icon" data-dp="in" title="放大">＋</button><button class="btn icon" data-dp="out" title="缩小">－</button>
-      <button class="btn icon" data-dp="reset" title="复位">⟲</button><button class="btn" data-dp="expand" aria-pressed="false">展开</button><button class="btn" data-dp="roads">道路：编号</button><button class="btn" data-dp="legend">图例</button><button class="btn" data-dp="close" title="收起细节图（Esc）">收起 ✕</button></div></div>
+      <div class="dp-tools"><button type="button" class="btn" data-dp="catalog" aria-expanded="false" aria-controls="dpBrowser">目录</button><button class="btn" data-dp="source-return" hidden>← 返回</button><button class="btn icon" data-dp="in" title="放大">＋</button><button class="btn icon" data-dp="out" title="缩小">－</button>
+      <button class="btn icon" data-dp="reset" title="复位">⟲</button><button class="btn" data-dp="expand" aria-pressed="false">展开</button><button class="btn" data-dp="roads">道路：编号</button><button class="btn" data-dp="legend">图例</button><button type="button" class="btn" data-dp="more" aria-expanded="false">更多</button></div><button class="btn dp-close" data-dp="close" title="收起细节图（Esc）">收起 ✕</button></div>
       <div class="dp-access" hidden></div>
       <div class="dp-body"><div class="dp-canvas"><svg class="dp-svg" xmlns="${NS}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="地点道路和要点地图"></svg><div class="dp-info" hidden></div><div class="dp-legend" hidden></div>
-      <div class="dp-foot">攻略示意图 · 道路及要点为相对位置 · 滚轮缩放／拖动平移</div></div><aside class="dp-browser" aria-label="小区域地图目录"></aside></div>`;
+      <div class="dp-foot">攻略示意图 · 道路及要点为相对位置 · 滚轮缩放／拖动平移</div></div><aside id="dpBrowser" class="dp-browser" aria-label="小区域地图目录"></aside></div>`;
     stage.appendChild(pane);
     svg = pane.querySelector(".dp-svg");
     info = pane.querySelector(".dp-info");
@@ -471,11 +482,28 @@
     titleEl = pane.querySelector(".dp-title");
     subEl = pane.querySelector(".dp-sub");
     ["mousedown", "wheel", "touchstart", "touchmove", "dblclick", "click"].forEach((ev) => pane.addEventListener(ev, (e) => e.stopPropagation(), { passive: ev !== "wheel" && ev !== "touchmove" }));
+    document.addEventListener("keydown", handleModalTab);
     pane.addEventListener("click", (e) => {
       const b = e.target.closest("[data-dp]");
       if (b) {
         const a = b.dataset.dp;
+        if (a === "info-close") {
+          resetAtlasSelection();
+          pane.querySelector('[data-dp="close"]').focus({ preventScroll: true });
+          return;
+        }
+        if (a === "catalog") { setCatalog(!pane.classList.contains("show-catalog")); return; }
+        if (a === "more") {
+          const shown = pane.classList.toggle("show-more");
+          b.setAttribute("aria-expanded", String(shown));
+          return;
+        }
         if (a === "close") { setPref(false); hide(); }
+        if (a === "source-return" && cur && cur.sourceReturn) {
+          const back = cur.sourceReturn;
+          if (back.type === "progress" && api.returnToProgress) { setPref(false); hide(); api.returnToProgress(); }
+          else if (back.rid && back.questName && api.openQuest) { setPref(false); hide(); api.openQuest(back.rid, back.questName); }
+        }
         if (a === "in") zoomDp(1 / 1.3);
         if (a === "out") zoomDp(1.3);
         if (a === "reset") resetAtlasView();
@@ -565,31 +593,35 @@
     resetAtlasSelection();
     const A=window.OTAtlas, ctx=cur.ctx;
     if(!entry)return;
+    const fromCatalog = pane.classList.contains("show-catalog");
+    setCatalog(false);
     pane.querySelectorAll('[data-atlas-entry]').forEach(b=>b.classList.toggle('active',b.dataset.atlasEntry===entry.id));
     if (entry.type === "poi") {
-      cur.vb=A.bounds(entry,ctx.size);applyVb();ctx.pinned=entry.data;showInfo(entry.data,ctx,true);return;
+      cur.vb=A.bounds(entry,ctx.size);applyVb();ctx.pinned=entry.data;showInfo(entry.data,ctx,true);
+      if (fromCatalog) pane.querySelector('[data-dp="info-close"]').focus({ preventScroll: true });
+      return;
     }
     ctx.pinned=entry;
     if (entry.type === "path") {
       cur.vb=A.bounds(entry,ctx.size);applyVb();
-      info.innerHTML=A.roadHtml(entry,ctx.d);
+      renderInfo(A.roadHtml(entry,ctx.d));
       svg.querySelector(`[data-road-index="${entry.index}"]`)?.classList.add("sel");
     } else if (entry.type === "junction") {
       cur.vb=A.bounds(entry,ctx.size);applyVb();
-      info.innerHTML=A.junctionHtml(entry.data,ctx.d,ctx.rid,ctx.loc);
+      renderInfo(A.junctionHtml(entry.data,ctx.d,ctx.rid,ctx.loc));
     } else if (entry.type === "enemy") {
       cur.vb=cur.home.slice();applyVb();
-      info.innerHTML=A.enemyHtml(entry.data,A.area(cur.rid,ctx.loc.id));
+      renderInfo(A.enemyHtml(entry.data,A.area(cur.rid,ctx.loc.id)));
     } else {
       const n=entry.data;
-      info.innerHTML=`<div class="dpi-title"><b>${esc(n.name)}</b><span>NPC · 具体坐标尚未核实</span></div><p>${esc(n.note || "")}</p><div>${esc(n.item || "")}</div><div>${esc(n.method || "")}</div>`;
+      renderInfo(`<div class="dpi-title"><b>${esc(n.name)}</b><span>NPC · 具体坐标尚未核实</span></div><p>${esc(n.note || "")}</p><div>${esc(n.item || "")}</div><div>${esc(n.method || "")}</div>`);
     }
     if (entry.type === "path" || entry.type === "enemy") {
       const g=el("g",{class:"dp-selection","pointer-events":"none"},svg);
       const routes=entry.type === "path" ? [entry.data] : arr(ctx.d.paths).filter(p=>entry.data.terrain === "water" ? ["water","boat"].includes(p.kind) : entry.data.terrain === "land" ? !["water","boat"].includes(p.kind) : true);
       routes.forEach(p=>el("path",{d:lineD(p.pts,false),fill:"none",stroke:"#ec4061","stroke-width":1.3,"stroke-dasharray":"2 1","stroke-linecap":"round"},g));
     }
-    info.hidden=false;
+    if (fromCatalog) pane.querySelector('[data-dp="info-close"]').focus({ preventScroll: true });
   }
 
   function buildLegend(ctx) {
@@ -600,15 +632,44 @@
       kinds.map((k) => `<div><i class="lg-poi">${k === "exit" ? "➜" : k.startsWith("chest") ? "▣" : k === "hidden" ? "✦" : k === "save" ? "◆" : k === "boss" ? "♛" : (BADGE[k] || BADGE.landmark)[0]}</i>${KIND_LABEL[k] || k}</div>`).join("");
   }
 
+  function syncDialogSemantics() {
+    if (!pane || !cur) return;
+    const loc = api.regions[cur.rid] && api.regions[cur.rid].locById[cur.lid];
+    const mobile = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 600px)").matches;
+    pane.setAttribute("role", "dialog");
+    pane.setAttribute("aria-modal", String(mobile));
+    pane.setAttribute("aria-label", `${loc ? loc.name : "地点"}细节地图`);
+  }
+  function handleModalTab(e) {
+    if (e.key !== "Tab" || !pane || pane.hidden || pane.getAttribute("aria-modal") !== "true") return;
+    const controls = Array.from(pane.querySelectorAll('button,input,select,textarea,a[href],[tabindex]')).filter((control) =>
+      !control.hidden && !control.disabled && control.tabIndex >= 0 && control.getClientRects().length
+    );
+    if (!controls.length) { e.preventDefault(); return; }
+    const index = controls.indexOf(document.activeElement);
+    if (index < 0) {
+      e.preventDefault();
+      controls[e.shiftKey ? controls.length - 1 : 0].focus({ preventScroll: true });
+    } else if (e.shiftKey && index === 0) {
+      e.preventDefault();
+      controls[controls.length - 1].focus({ preventScroll: true });
+    } else if (!e.shiftKey && index === controls.length - 1) {
+      e.preventDefault();
+      controls[0].focus({ preventScroll: true });
+    }
+  }
   function open(rid, lid) {
     const r = api.regions[rid];
     const loc = r && r.locById[lid];
     const d = get(rid, lid);
     if (!loc || !d) { hide(); return false; }
     ensurePane();
+    const returnFocus = pane.hidden
+      ? (document.activeElement && document.activeElement !== document.body ? document.activeElement : null)
+      : cur && cur.returnFocus;
     const [w, h] = sizeOf(d);
     const pad = 3;
-    cur = { rid, lid, d, home: [-pad, -pad, w + pad * 2 + 8, h + pad * 2] };
+    cur = { rid, lid, d, home: [-pad, -pad, w + pad * 2 + 8, h + pad * 2], returnFocus };
     cur.vb = cur.home.slice();
     cur.entries=window.OTAtlas ? window.OTAtlas.entries(rid,loc,d) : [];
     cur.roadMode="number";
@@ -627,19 +688,53 @@
         (acc.unlock ? `　<span class="dpa-unlock">条件：${esc(acc.unlock)}</span>` : "") + (from.length ? `　入口：${from.join("、")}` : "");
     }
     hideInfo();
+    setCatalog(false);
+    pane.classList.remove("show-more");
+    pane.querySelector('[data-dp="more"]').setAttribute("aria-expanded", "false");
     pane.hidden = false;
+    syncDialogSemantics();
     if (window.OTAtlas) {
       cur.atlas=window.OTAtlas.mount({host:pane.querySelector(".dp-browser"),svg,rid,loc,d,
         onSelect:atlasSelect,onReset:resetAtlasView,
         onZone(z){resetAtlasSelection();cur.vb=window.OTAtlas.bounds(z,[w,h]);applyVb();},
         onFilter:resetAtlasSelection});
     }
+    pane.querySelector('[data-dp="source-return"]').hidden = true;
     if (toggleBtn) toggleBtn.classList.add("active");
+    requestAnimationFrame(() => {
+      if (!pane.hidden) pane.querySelector('[data-dp="close"]').focus({ preventScroll: true });
+    });
     return true;
   }
+  function focusTarget(rid, lid, target = {}, sourceReturn = null) {
+    if (!open(rid, lid)) return false;
+    cur.sourceReturn = sourceReturn;
+    const back = pane.querySelector('[data-dp="source-return"]');
+    const progressBack = sourceReturn && sourceReturn.type === "progress" && api.returnToProgress;
+    const questBack = sourceReturn && sourceReturn.rid && sourceReturn.questName && api.openQuest;
+    back.hidden = !(progressBack || questBack);
+    back.textContent = progressBack ? "← 返回进度" : "← 返回支线";
+    const entryId = Number.isInteger(target.path) ? `path-${target.path}` : Number.isInteger(target.poi) ? `poi-${target.poi}` : "";
+    return entryId ? cur.atlas.focus(entryId) : true;
+  }
   function hide() {
-    if (pane) pane.hidden = true;
+    if (!pane) return;
+    const wasOpen = !pane.hidden;
+    const returnFocus = cur && cur.returnFocus;
+    pane.hidden = true;
     if (toggleBtn) toggleBtn.classList.toggle("active", false);
+    if (!wasOpen) return;
+    if (returnFocus && returnFocus.isConnected && typeof returnFocus.focus === "function") {
+      returnFocus.focus({ preventScroll: true });
+      return;
+    }
+    for (const selector of ["[data-detail-open]", "[data-progress-return]"]) {
+      const candidate = document.querySelector(selector);
+      if (candidate && candidate.isConnected && !candidate.hidden && candidate.getClientRects().length && typeof candidate.focus === "function") {
+        candidate.focus({ preventScroll: true });
+        return;
+      }
+    }
   }
   const getPref = () => { try { return localStorage.getItem(PREF_KEY) !== "0"; } catch (e) { return true; } };
   const setPref = (v) => { try { localStorage.setItem(PREF_KEY, v ? "1" : "0"); } catch (e) { /* 忽略 */ } };
@@ -684,6 +779,7 @@
   }
   function onView() {
     if (accessRoutes.length) updateAccessRoutes();
+    if (pane && !pane.hidden) syncDialogSemantics();
     if (!miniLayer) return;
     const st = api.state;
     const deep = st.view[2] < MINI_ZOOM;
@@ -805,9 +901,11 @@
 
   function onRefresh() {
     const st = api.state;
+    const suppressDetail = !!st.suppressDetail;
+    st.suppressDetail = false;
     updateAccessRoutes();
     if (toggleBtn) toggleBtn.disabled = !(st.region && st.location && get(st.region, st.location));
-    if (st.region && st.location && getPref() && !st.globalTab) {
+    if (st.region && st.location && getPref() && !st.globalTab && !suppressDetail) {
       if (!cur || cur.rid !== st.region || cur.lid !== st.location || (pane && pane.hidden)) open(st.region, st.location);
     } else hide();
     if (!st.location) cur = null;
@@ -834,7 +932,7 @@
   }
 
   window.OTDetail = {
-    init, onView, onRefresh, panelHtml, tipHtml, neighbors, has: (rid, lid) => !!get(rid, lid),
+    init, onView, onRefresh, panelHtml, tipHtml, neighbors, focusTarget, has: (rid, lid) => !!get(rid, lid),
     openCurrent() { const st = api.state; if (st.region && st.location) { setPref(true); open(st.region, st.location); } },
     onProgress() { if (cur && cur.ctx) refreshChestStates(cur.ctx); },
     handleEscape() { if (pane && !pane.hidden) { setPref(false); hide(); return true; } return false; },

@@ -25,6 +25,7 @@ function loadData() {
     try { loaded[id] = run(`data/${id}.js`); }
     catch (e) { loaded[id] = "ERROR: " + e.message; }
   });
+  run("data/review.js");
   return { OT2: sandbox.OT2, loaded };
 }
 
@@ -119,6 +120,7 @@ function validateDetails() {
     try { vm.runInContext(fs.readFileSync(path.join(ROOT, rel), "utf8").replace(/^\uFEFF/, ""), sandbox, { filename: rel }); }
     catch (e) { errors.push(`${rel}: ${e.message}`); }
   });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "data/review.js"), "utf8").replace(/^\uFEFF/, ""), sandbox, { filename: "data/review.js" });
   const locOf = (rid, lid) => OT2.regions[rid] && (OT2.regions[rid].locations || []).find((l) => l.id === lid);
   REGION_IDS.forEach((id) => {
     const r = OT2.regions[id];
@@ -127,6 +129,36 @@ function validateDetails() {
     const locs = r.locations || [];
     let trTotal = 0, trLinked = 0, nPaths = 0, nPois = 0, missingExit = 0;
     Object.keys(det).forEach((lid) => { if (!locOf(id, lid)) errors.push(`detail/${id}: 未知地点 ${lid}`); });
+    const checkQuestRef = (quest, ref, field) => {
+      if (!ref || typeof ref !== "object") return;
+      const where = `${id}/支线「${quest.name}」${field}`;
+      if (typeof ref.location !== "string" || !ref.location) { errors.push(`${where}: 缺少 location`); return; }
+      const parts = ref.location.split("/");
+      if (parts.length > 2 || parts.some((part) => !part)) { errors.push(`${where}: location 格式无效 ${ref.location}`); return; }
+      const rid = parts.length === 2 ? parts[0] : id;
+      const lid = parts[parts.length - 1];
+      if (!locOf(rid, lid)) { errors.push(`${where}: 未知地点 ${rid}/${lid}`); return; }
+      const target = ((OT2.details || {})[rid] || {})[lid];
+      if (!target) { errors.push(`${where}: 目标地点缺少细节图 ${rid}/${lid}`); return; }
+      ["path", "poi"].forEach((kind) => {
+        if (ref[kind] === undefined) return;
+        const list = kind === "path" ? target.paths : target.pois;
+        if (!Number.isInteger(ref[kind]) || !(list || [])[ref[kind]]) errors.push(`${where}: ${kind} 下标无效 ${ref[kind]}`);
+      });
+    };
+    (r.sidequests || []).forEach((quest) => {
+      const structured = (quest.steps || []).some((step) => step && typeof step === "object");
+      if (structured && !(quest.sources || []).length) errors.push(`${id}/支线「${quest.name}」: 结构化攻略缺少来源`);
+      (quest.sources || []).forEach((source, i) => {
+        if (!source.label || !/^https?:\/\//i.test(source.url || "")) errors.push(`${id}/支线「${quest.name}」: sources[${i}] 缺少 label 或有效 HTTP/HTTPS URL`);
+      });
+      checkQuestRef(quest, quest.giver, "giver");
+      (quest.steps || []).forEach((step, i) => {
+        if (!step || typeof step !== "object") return;
+        if (!step.text) errors.push(`${id}/支线「${quest.name}」: steps[${i}] 缺少 text`);
+        if (step.location) checkQuestRef(quest, step, `steps[${i}]`);
+      });
+    });
     const nb = {};
     const addNb = (a, b) => { (nb[a] = nb[a] || new Set()).add(b); };
     (r.roads || []).forEach(([a, b]) => { addNb(a, b); addNb(b, a); });

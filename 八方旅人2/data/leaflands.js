@@ -664,130 +664,306 @@ OT2.addRegion({
       "en": "Crop Revival",
       "location": "cropdale",
       "trigger": "阿格妮娅第1章完成后，与存档点旁的织工交谈",
+      "giver": { "label": "织工（存档点旁）", "location": "cropdale", "poi": 9 },
+      "prerequisites": ["完成阿格妮娅第1章"],
       "steps": [
-        "前往村北森林小道，向「老妇人之子」探听（卡丝蒂/奥斯瓦尔德）",
-        "乘独木舟前往森林小道北侧的水车小屋，取得库罗普织物图样（Crop Tapestry Pattern）",
-        "交给织工"
+        {
+          "text": "从库罗普提尔北口进入森林小道，在存档点附近对「老妇人之子」使用探查或探听",
+          "location": "forest_path",
+          "poi": 8,
+          "caution": "必须先取得他的情报，水车小屋内才会出现任务道具。"
+        },
+        {
+          "text": "从中段东侧渡口乘独木舟向北，前往河北岸的水车小屋",
+          "location": "forest_path",
+          "path": 7
+        },
+        {
+          "text": "进入水车小屋，拾取显现的隐藏物品「库罗普织物图样」",
+          "location": "forest_path",
+          "poi": 10
+        },
+        {
+          "text": "回库罗普提尔，把图样交给存档点旁的织工",
+          "location": "cropdale",
+          "poi": 9
+        }
       ],
       "reward": "3000叶、刺激果实（Invigorating Nut）、醒神李子M",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
+        { "label": "Game8 · 叶之地", "url": "https://game8.co/games/Octopath-Traveler-2/archives/405324" }
+      ]
     },
     {
       "name": "醉酒的贵族",
       "en": "The Soused Nobleman",
       "location": "cropdale",
-      "trigger": "阿格妮娅第1章完成后，夜晚在酒馆与里面的女招待交谈",
+      "trigger": "阿格妮娅第1章完成后，夜晚在酒馆与女招待交谈",
+      "giver": { "label": "女招待（夜晚酒馆）", "location": "cropdale", "poi": 15 },
+      "prerequisites": ["完成阿格妮娅第1章"],
+      "time": "夜晚",
       "steps": [
-        "用打昏类路径技能（伏击/挑战/挑衅/安抚等）让大声喧哗的醉酒贵族失去意识",
-        "回报女招待"
+        {
+          "text": "从北口小路经北侧桥到西岸，进入酒馆；与醉酒贵族附近的女招待交谈",
+          "location": "cropdale",
+          "path": 5
+        },
+        {
+          "text": "用「突袭／挑战／挑衅／安抚」等路径技能让酒馆内的醉酒贵族昏倒，随后完成支线",
+          "location": "cropdale",
+          "poi": 15
+        }
       ],
       "reward": "4000叶、繁荣护符（Prosperity Charm）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
+        { "label": "Game8 · 叶之地", "url": "https://game8.co/games/Octopath-Traveler-2/archives/405324" }
+      ]
     },
     {
       "name": "无用的果实",
       "en": "Useless Fruit",
       "location": "wellgrove",
-      "trigger": "韦尔格罗夫舞娘公会外左侧的两名男子（体贴的青年）",
+      "trigger": "韦尔格罗夫舞娘公会外的体贴青年",
+      "giver": { "label": "体贴青年（舞娘公会外）", "location": "wellgrove", "poi": 19 },
       "steps": [
-        "前往库罗普提尔，向道具店外的「博学的村民」探听情报「井鸢尾的用途」",
-        "回韦尔格罗夫告诉委托人"
+        {
+          "text": "前往库罗普提尔，在道具店南侧找到博学的村民，使用探查或探听取得「井鸢尾的用途」",
+          "location": "cropdale",
+          "poi": 5
+        },
+        {
+          "text": "回韦尔格罗夫舞娘公会外，把井鸢尾的用途告诉体贴青年",
+          "location": "wellgrove",
+          "poi": 19
+        }
       ],
-      "reward": "6000叶、野兽围巾（Beastly Scarf）",
-      "difficulty": "易"
+      "reward": "6000叶、染色衣物（Dyed Clothes）、野兽围巾（Beastly Scarf）",
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
+        { "label": "Game8 · 叶之地", "url": "https://game8.co/games/Octopath-Traveler-2/archives/405324" }
+      ]
     },
     {
       "name": "孩子的心愿",
       "en": "Through a Child's Eyes",
       "location": "wellgrove",
-      "trigger": "旅店左侧的忧郁女孩",
+      "trigger": "韦尔格罗夫西侧、酒馆附近的忧郁女孩",
+      "giver": { "label": "忧郁女孩（酒馆附近）", "location": "wellgrove", "poi": 28 },
       "steps": [
-        "用引导/诱惑类路径技能带上女孩的母亲（镇中心酒馆与旅店之间）",
-        "再带上女孩的继父（北侧舞娘公会外）；队伍中需有两个引导名额",
-        "带两人去见女孩"
+        {
+          "text": "在旅店与武器店之间找到女孩的母亲，用「引导／诱惑／雇佣／结交」让她同行",
+          "location": "wellgrove",
+          "poi": 29
+        },
+        {
+          "text": "沿中央上坡路到舞娘公会外，再用一种带人路径技能让女孩的继父同行",
+          "location": "wellgrove",
+          "poi": 19,
+          "caution": "母亲与继父必须同时随行；若队伍只能带一人，需搭配不同角色的带人技能。"
+        },
+        {
+          "text": "带母亲与继父一起回到忧郁女孩处，触发一家人的对话",
+          "location": "wellgrove",
+          "poi": 28
+        }
       ],
       "reward": "5000叶、慈悲护符（Charm of Compassion）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
+        { "label": "Game8 · 叶之地", "url": "https://game8.co/games/Octopath-Traveler-2/archives/405324" }
+      ]
     },
     {
       "name": "米沙的后续",
       "en": "Misha's Next Chapter",
       "location": "alrond_estate",
-      "trigger": "帕尔提提欧全篇（第4章）完成后，与阿尔隆德宅邸的管家米沙交谈",
+      "trigger": "帕尔提提欧全篇完成后，与宅邸下层右侧房间的管家米沙交谈",
+      "giver": { "label": "管家米沙（宅邸下层右侧房间）", "location": "alrond_estate", "poi": 5 },
+      "prerequisites": ["完成帕尔提提欧全篇剧情"],
+      "time": "两条目击情报分别在夜晚与白天取得",
       "steps": [
-        "米沙想知道阿尔隆德每晚偷偷外出做什么",
-        "夜晚向「散步的镇民」收买（光），得到「棕色外套男子」等目击情报",
-        "白天用卡丝蒂/奥斯瓦尔德向「热心的镇民」探听",
-        "汇总情报「阿尔隆德的目击证词」交给米沙"
+        {
+          "text": "夜晚离开宅邸，在通往宅邸的阶梯下方找到散步的镇民，用「收买」取得「棕色外套男子」情报",
+          "location": "wellgrove",
+          "poi": 30
+        },
+        {
+          "text": "切换到白天，到百货商店前对热心的镇民使用探查或探听，取得「垃圾收集者」情报",
+          "location": "wellgrove",
+          "poi": 31
+        },
+        {
+          "text": "两条情报都取得后，回阿尔隆德宅邸向米沙汇报",
+          "location": "alrond_estate",
+          "poi": 5
+        }
       ],
       "reward": "15000叶、管家燕尾服（Butler's Tailcoat）；之后可招募阿尔隆德",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
+        { "label": "Game8 · 叶之地", "url": "https://game8.co/games/Octopath-Traveler-2/archives/405324" }
+      ]
     },
     {
       "name": "米拉与老卫兵的后续",
       "en": "Mira and the Elderly Guard's Next Chapter",
       "location": "wellgrove",
-      "trigger": "索洛奈全篇（第4章）完成后，与道具店东侧的老卫兵交谈",
+      "trigger": "索洛奈全篇完成后，与道具店东侧的老卫兵交谈",
+      "giver": { "label": "老卫兵（道具店东侧）", "location": "wellgrove", "poi": 12 },
+      "prerequisites": ["完成索洛奈全篇剧情"],
       "steps": [
-        "用泰米诺斯等的引导类技能让老卫兵同行",
-        "前往明之地失落之种（Lostseed），途经废弃街道与缆车",
-        "进入失落之种后往西爬上台阶触发剧情"
+        {
+          "text": "用「引导／诱惑／雇佣／结交」让老卫兵同行",
+          "location": "wellgrove",
+          "poi": 12
+        },
+        {
+          "text": "带他到明之地废弃街道的缆车站，先与缆车向导交谈，再乘缆车前往洛斯特席德",
+          "location": "brightlands/deserted_highroad",
+          "poi": 5,
+          "caution": "不要直接传送到洛斯特席德；需先找缆车向导，再按指引乘缆车。"
+        },
+        {
+          "text": "抵达洛斯特席德后向西进入镇内，触发后续剧情并完成支线",
+          "location": "brightlands/lostseed",
+          "poi": 0
+        }
       ],
       "reward": "9000叶、复仇之刃（Vengeful Knife）",
-      "difficulty": "中"
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
+        { "label": "Game8 · 叶之地", "url": "https://game8.co/games/Octopath-Traveler-2/archives/405324" }
+      ]
     },
     {
       "name": "无罪的证明",
       "en": "Proof of Innocence",
       "location": "timberain",
       "trigger": "汀巴雷因法院外与卫兵梅兰交谈",
+      "giver": { "label": "梅兰（法院外）", "location": "timberain", "poi": 10 },
       "steps": [
-        "夜晚带泰米诺斯或阿格妮娅前往城镇北侧的桥",
-        "引导/诱惑「病弱的女子」",
-        "带她去见梅兰，她的证词证明被告的不在场"
+        {
+          "text": "到法院西侧的桥，在北侧桥上找到病弱女子，用「引导／诱惑／雇佣／结交」让她同行",
+          "location": "timberain",
+          "poi": 18
+        },
+        {
+          "text": "带病弱女子回法院外见梅兰，以她的证词证明被告不在场",
+          "location": "timberain",
+          "poi": 10
+        }
       ],
       "reward": "11000叶、滋养果实L（Nourishing Nut (L)）、还魂橄榄M",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
+        { "label": "ArrPeeGeeZ · 汀巴雷因", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_19.html" },
+        { "label": "Game8 · 叶之地", "url": "https://game8.co/games/Octopath-Traveler-2/archives/405324" }
+      ]
     },
     {
       "name": "有罪的证明",
       "en": "Proof of Guilt",
       "location": "timberain",
-      "trigger": "完成「无罪的证明」后再与梅兰交谈（没触发时切换为夜晚）",
+      "trigger": "完成「无罪的证明」后，夜晚再与法院外的梅兰交谈",
+      "giver": { "label": "梅兰（夜晚法院外）", "location": "timberain", "poi": 10 },
+      "prerequisites": ["完成支线「无罪的证明」"],
+      "time": "夜晚接取并交付",
       "steps": [
-        "进入法院获取信息",
-        "向法院南侧（酒馆前）的「悔恨的老人」探听",
-        "拾取旅店旁出现的隐藏物品「蔚蓝太阳之剑」",
-        "交给梅兰（部分攻略注明需在夜晚交付）"
+        {
+          "text": "夜晚在法院外再次与梅兰交谈，随后到酒馆西南侧的阳台找悔恨的老人",
+          "location": "timberain",
+          "poi": 12
+        },
+        {
+          "text": "对悔恨的老人使用探查或探听，使旅店旁小巷中的「蔚蓝太阳之剑」显现",
+          "location": "timberain",
+          "poi": 12
+        },
+        {
+          "text": "在旅店旁的小巷拾取「蔚蓝太阳之剑」",
+          "location": "timberain",
+          "poi": 17
+        },
+        {
+          "text": "保持夜晚，把蔚蓝太阳之剑交给法院外的梅兰",
+          "location": "timberain",
+          "poi": 10
+        }
       ],
       "reward": "12000叶、会心果实L（Critical Nut (L)）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
+        { "label": "Game8 · 叶之地", "url": "https://game8.co/games/Octopath-Traveler-2/archives/405324" }
+      ]
     },
     {
       "name": "正义的证明",
       "en": "Proof of Justice",
       "location": "timberain",
-      "trigger": "完成「无罪的证明」与「有罪的证明」后，在法庭内与旁听者交谈（梅兰被诬陷杀人）",
+      "trigger": "完成「有罪的证明」后切换昼夜，梅兰离开法院外的岗位；进入法院与旁听者交谈",
+      "giver": { "label": "旁听者（法院内）", "location": "timberain", "poi": 19 },
+      "prerequisites": ["完成支线「无罪的证明」", "完成支线「有罪的证明」后切换一次昼夜"],
       "steps": [
-        "（需先完成「有罪的证明」，并向法院书记员、速记员探听）前往南汀巴雷因森道，向北走到彩虹与瀑布处拾取隐藏物品「被盗之剑」（凶器）",
-        "前往明之地新德尔斯塔：后巷，在通往游戏厅的街上向「阴郁的老妇人」（梅兰的姑妈）探听「杀手的动机」",
-        "带着证物与情报回法院"
+        {
+          "text": "从汀巴雷因南口进入南汀巴雷因森道，向南、向东找到码头，乘独木舟向北；在东北另一处码头附近的水边拾取「被盗之剑」",
+          "location": "south_timberain_trail",
+          "poi": 3,
+          "caution": "需要接取本支线后证物才会出现；小地图水路为相对位置示意。"
+        },
+        {
+          "text": "到明之地新德尔斯塔后街，沿通往游戏厅的道路找到阴郁的老妇人，使用探查或探听取得「杀手的动机」",
+          "location": "brightlands/new_delsta",
+          "poi": 37
+        },
+        {
+          "text": "带着被盗之剑与杀手的动机回汀巴雷因法院，交给旁听者",
+          "location": "timberain",
+          "poi": 19
+        }
       ],
       "reward": "30000叶、强防果实L（Fortifying Nut (L)）、魔力果实L（Magic Nut (L)）",
-      "difficulty": "中"
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
+        { "label": "Game8 · 叶之地", "url": "https://game8.co/games/Octopath-Traveler-2/archives/405324" }
+      ]
     },
     {
       "name": "被迫的婚约",
       "en": "A Forced Hand",
       "location": "timberain_castle_square",
-      "trigger": "汀巴雷因城广场与蒂芙尼交谈：她不想嫁给素未谋面的蒙特怀斯人马尔杰罗",
+      "trigger": "在汀巴雷因城广场东侧与蒂芙尼交谈",
+      "giver": { "label": "蒂芙尼（城广场东侧）", "location": "timberain_castle_square", "poi": 10 },
       "steps": [
-        "解法1：前往纹之地蒙特怀斯图书馆北侧，引导马尔杰罗带回见蒂芙尼（两人和平分手）",
-        "解法2：用卡丝蒂/奥斯瓦尔德向马尔杰罗的助手探听「马尔杰罗的为人」，告诉蒂芙尼（两人开始交往）",
-        "两种结局奖励相同"
+        {
+          "text": "前往纹之地蒙特维斯大图书馆北端，找到马尔杰罗",
+          "location": "crestlands/montwise_library",
+          "poi": 18
+        },
+        {
+          "text": "用「引导／诱惑／雇佣／结交」带马尔杰罗回城广场见蒂芙尼；也可反向带蒂芙尼到图书馆见马尔杰罗",
+          "location": "timberain_castle_square",
+          "poi": 10,
+          "alternatives": ["带马尔杰罗见蒂芙尼", "带蒂芙尼见马尔杰罗"],
+          "caution": "两种带人方向都可完成，但对话不同；奖励相同。"
+        }
       ],
       "reward": "15000叶、精神腰带（Mental Belt）",
-      "difficulty": "中"
+      "difficulty": "中",
+      "sources": [
+        { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
+        { "label": "Game8 · 叶之地", "url": "https://game8.co/games/Octopath-Traveler-2/archives/405324" }
+      ]
     }
   ],
   "items": [

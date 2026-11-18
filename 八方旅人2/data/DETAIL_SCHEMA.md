@@ -99,6 +99,8 @@ OT2.addAccess("highlands", {
 
 `paths[].route`可补充经攻略核实的`from`、`to`、`steps`（字符串数组）、`caution`、`sources`（label/url数组）及明确的`mode`。没有逐步来源的路段不自动生成实际走法。boat兼含独木舟、渡船、出海路线，不能仅凭kind推断船种。
 
+地区支线的`giver`和对象形式`steps[]`可用`location`配合零基`path`／`poi`下标链接到本图的某条道路或图点；跨地区时`location`写成`regionId/locationId`。引用下标必须与当前数组一致，新增内容应插入末尾或在改动后同步修正全部引用，构建校验会拒绝不存在的目标。
+
 `junctions`为攻略导航参照：`{label:"A",at:[x,y],roads:[0,2],note:"...",labelAt:[x,y]}`，roads是当前paths的零基下标，labelAt可偏移标签并绘引线。字母路口不代表游戏实体路牌。
 
 `crossings`为上下层交叉：`{at:[x,y],labelAt:[x,y],over:1,under:7,note:"桥面／桥下不相通"}`。只在攻略确认分层时添加；两条路不会被列为直接相接。

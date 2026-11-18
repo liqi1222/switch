@@ -902,6 +902,16 @@ OT2.addDetail("winterlands", {
         "label": "朝圣者长袍",
         "lp": "t",
         "note": "同一水域向西，绕到桥下的第三个码头。"
+      },
+      {
+        "kind": "npc",
+        "at": [
+          28,
+          63
+        ],
+        "label": "篝火旁的面色阴沉男子（夜）",
+        "lp": "t",
+        "note": "支线「旅人的行囊」：从阿尔处向右，经过第二座石桥后，夜晚在篝火旁找到他；相对位置示意。"
       }
     ],
     "sources": [
@@ -1175,7 +1185,22 @@ OT2.addDetail("winterlands", {
             36
           ]
         ],
-        "label": "往无赖据点（门口有无赖挡路）"
+        "label": "往无赖据点（门口有无赖挡路）",
+        "route": {
+          "from": "桥东端",
+          "to": "无赖据点入口",
+          "steps": [
+            "过桥后继续沿东行主路前进",
+            "处理门口挡路的无赖，或改走桥东码头水路"
+          ],
+          "caution": "陆路入口有守卫；桥东码头的独木舟路线可绕开守卫。",
+          "sources": [
+            {
+              "label": "ArrPeeGeeZ · 无赖据点入口",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html"
+            }
+          ]
+        }
       },
       {
         "kind": "main",
@@ -1306,7 +1331,23 @@ OT2.addDetail("winterlands", {
             16
           ]
         ],
-        "label": "乘船直达无赖据点"
+        "label": "乘船直达无赖据点",
+        "route": {
+          "from": "桥东码头",
+          "to": "无赖据点西北水道",
+          "steps": [
+            "在桥东码头换乘独木舟",
+            "沿水道向东进入无赖据点，避开陆路入口守卫"
+          ],
+          "mode": "乘独木舟",
+          "caution": "水路与入口陆路是两条进入方式，不要把码头当成必须挑战守卫后的路段。",
+          "sources": [
+            {
+              "label": "ArrPeeGeeZ · 无赖据点水路",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html"
+            }
+          ]
+        }
       },
       {
         "kind": "minor",
@@ -1535,9 +1576,55 @@ OT2.addDetail("winterlands", {
       { "kind": "deck", "rect": [49, 20, 6, 3] }
     ],
     "paths": [
-      { "kind": "main", "pts": [[2, 40], [13, 41], [20, 42], [34, 50], [46, 58]], "label": "入口→南岸码头" },
-      { "kind": "boat", "pts": [[46, 58], [50, 40], [52, 23]], "label": "乘船到北侧" },
-      { "kind": "main", "pts": [[52, 22], [58, 14], [62, 10]], "label": "往无赖头目" },
+      {
+        "kind": "main",
+        "pts": [[2, 40], [13, 41], [20, 42], [34, 50], [46, 58]],
+        "label": "入口→南岸码头",
+        "route": {
+          "from": "雪道陆路入口",
+          "to": "中央水域南岸码头",
+          "steps": [
+            "处理门口挡路的无赖后沿道路向东",
+            "经过存档点，沿南侧道路走到水边码头"
+          ],
+          "sources": [
+            { "label": "ArrPeeGeeZ · 无赖据点内部路线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html" }
+          ]
+        }
+      },
+      {
+        "kind": "boat",
+        "pts": [[46, 58], [50, 40], [52, 23]],
+        "label": "乘船到北侧",
+        "route": {
+          "from": "中央水域南岸码头",
+          "to": "北岸码头",
+          "steps": [
+            "在南岸码头乘独木舟",
+            "向中央水域北侧航行，在北岸码头上岸"
+          ],
+          "mode": "乘独木舟",
+          "sources": [
+            { "label": "ArrPeeGeeZ · 中央水域与北岸", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html" }
+          ]
+        }
+      },
+      {
+        "kind": "main",
+        "pts": [[52, 22], [58, 14], [62, 10]],
+        "label": "往无赖头目",
+        "route": {
+          "from": "北岸码头",
+          "to": "无赖头目三人组",
+          "steps": [
+            "从北岸码头向北进入上方区域",
+            "找到无赖头目与两名手下，战斗后开启旁边宝箱"
+          ],
+          "sources": [
+            { "label": "ArrPeeGeeZ · 无赖头目位置", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html" }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[62, 10], [72, 8]], "label": "击败三人组后开启" },
       { "kind": "minor", "pts": [[52, 22], [38, 18], [22, 16]], "label": "码头往西的冰隧道" },
       { "kind": "main", "pts": [[46, 58], [70, 56], [84, 48], [90, 40]], "label": "往东侧冰洞" },
@@ -1649,12 +1736,73 @@ OT2.addDetail("winterlands", {
       { "kind": "main", "pts": [[2, 52], [12, 48], [20, 46], [40, 44], [60, 44], [80, 46], [86, 47], [92, 48]], "label": "主街" },
       { "kind": "stairs", "pts": [[40, 44], [40, 32]], "label": "岔路口北侧台阶" },
       { "kind": "main", "pts": [[40, 32], [40, 22], [58, 14], [70, 3]], "label": "北口（往盗贼区）" },
-      { "kind": "minor", "pts": [[40, 22], [26, 15], [14, 13]], "label": "往罗莎宅邸/药草园" },
+      {
+        "kind": "minor",
+        "pts": [[40, 22], [26, 15], [14, 13]],
+        "label": "往罗莎宅邸/药草园",
+        "route": {
+          "from": "旅店北侧岔路",
+          "to": "罗莎宅邸与药草园",
+          "steps": [
+            "从旅店附近沿支路向西北前进",
+            "进入罗莎宅邸后到上层找梅莉亚；宅邸旁为药草园"
+          ],
+          "sources": [
+            { "label": "ArrPeeGeeZ · 梅莉亚位置", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html" }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[14, 13], [8, 13]] },
       { "kind": "minor", "pts": [[12, 48], [12, 42]], "label": "镇口酒馆" },
-      { "kind": "minor", "pts": [[60, 44], [64, 34], [72, 29], [80, 29]], "label": "东北民房（给儿子的礼物）" },
-      { "kind": "minor", "pts": [[60, 44], [62, 49]] },
-      { "kind": "minor", "pts": [[86, 47], [88, 41]], "label": "奥德利家" },
+      {
+        "kind": "minor",
+        "pts": [[60, 44], [64, 34], [72, 29], [80, 29]],
+        "label": "东北民房（给儿子的礼物）",
+        "route": {
+          "from": "镇东侧主街",
+          "to": "给儿子的礼物委托人民房",
+          "steps": [
+            "从主街东段转东北支路",
+            "到民房门口与父亲交谈；夜间放倒他后可进屋取三个宝箱"
+          ],
+          "sources": [
+            { "label": "ArrPeeGeeZ · 给儿子的礼物", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html" }
+          ]
+        }
+      },
+      {
+        "kind": "minor",
+        "pts": [[60, 44], [62, 49]],
+        "label": "道具店与田地",
+        "route": {
+          "from": "镇东侧主街",
+          "to": "道具店旁插剑田地",
+          "steps": [
+            "从主街东段向南进入道具店一带",
+            "在店旁田地与困扰的女子交谈"
+          ],
+          "sources": [
+            { "label": "ArrPeeGeeZ · 剑与石位置", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html" }
+          ]
+        }
+      },
+      {
+        "kind": "minor",
+        "pts": [[86, 47], [88, 41]],
+        "label": "奥德利家",
+        "route": {
+          "from": "主街最东段",
+          "to": "奥德利家",
+          "steps": [
+            "沿主街走到镇东侧",
+            "帕尔提提欧在队时进入民房，调查留声机发出的求救录音"
+          ],
+          "sources": [
+            { "label": "ArrPeeGeeZ · 奥德利与留声机", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-scent.html" },
+            { "label": "Neoseeker · 温特布鲁姆乐手路线", "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/Scent_of_Commerce_Winterbloom_Route" }
+          ]
+        }
+      },
       { "kind": "hidden", "pts": [[92, 48], [97, 40], [96, 30], [91, 28]], "label": "绕到奥德利家后方" }
     ],
     "pois": [
@@ -1676,7 +1824,8 @@ OT2.addDetail("winterlands", {
       { "kind": "item", "at": [62, 49], "label": "道具店", "npc": [5], "lp": "b" },
       { "kind": "landmark", "at": [76, 48], "label": "剑与石（田里的剑）", "lp": "b", "note": "道具店旁困扰的女子，支线「剑与石」。" },
       { "kind": "house", "at": [88, 41], "label": "奥德利家（留声机）", "lp": "l", "note": "帕尔提提欧带队来镇东侧触发「商机的气息：温特布鲁姆篇」。" },
-      { "kind": "chest", "at": [91, 28], "tr": [4], "label": "冰之精灵石（大）", "lp": "b" }
+      { "kind": "chest", "at": [91, 28], "tr": [4], "label": "冰之精灵石（大）", "lp": "b" },
+      { "kind": "npc", "at": [14, 10], "label": "梅莉亚（罗莎宅邸上层）", "lp": "r", "note": "完成卡丝蒂全篇后出现，支线「梅莉亚的后续」委托人；位置为宅邸上层示意。" }
     ]
   },
   "winterbloom_thieves_quarter": {
@@ -1697,7 +1846,23 @@ OT2.addDetail("winterlands", {
     ],
     "paths": [
       { "kind": "main", "pts": [[4, 66], [18, 58], [38, 50], [58, 46], [72, 42], [84, 38]], "label": "主街" },
-      { "kind": "minor", "pts": [[38, 50], [28, 36], [18, 24]], "label": "往西北的破旧酒馆" },
+      {
+        "kind": "minor",
+        "pts": [[38, 50], [28, 36], [18, 24]],
+        "label": "往西北的破旧酒馆",
+        "route": {
+          "from": "盗贼区主街广场",
+          "to": "西北破旧酒馆",
+          "steps": [
+            "从广场转西北支路",
+            "进入破旧酒馆找普拉克；梅莉亚后续所需信件在她身上"
+          ],
+          "caution": "不要误走北侧建筑或东北雪兔帮总部。",
+          "sources": [
+            { "label": "ArrPeeGeeZ · 普拉克所在酒馆", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html" }
+          ]
+        }
+      },
       { "kind": "minor", "pts": [[18, 24], [12, 21]] },
       { "kind": "minor", "pts": [[38, 50], [44, 38], [45, 26]], "label": "北侧建筑" },
       { "kind": "minor", "pts": [[45, 26], [52, 28]] },
@@ -1907,7 +2072,23 @@ OT2.addDetail("winterlands", {
     ],
     "paths": [
       { "kind": "main", "pts": [[50, 68], [50, 60], [50, 52], [50, 40], [50, 28], [50, 16]], "label": "南北主街", "smooth": false },
-      { "kind": "main", "pts": [[4, 40], [9, 40], [26, 40], [50, 40], [66, 40], [80, 40], [92, 40]], "label": "东西大街", "smooth": false },
+      {
+        "kind": "main",
+        "pts": [[4, 40], [9, 40], [26, 40], [50, 40], [66, 40], [80, 40], [92, 40]],
+        "label": "东西大街",
+        "smooth": false,
+        "route": {
+          "from": "南北主街交叉口",
+          "to": "西侧道具店／东侧武具店",
+          "steps": [
+            "令人不安的商店：沿东西大街向西，进入道具店找店主女儿",
+            "未了的爱：沿东西大街向东，在武具店附近找忧郁女子与开朗男子"
+          ],
+          "sources": [
+            { "label": "ArrPeeGeeZ · 斯托姆黑尔支线位置", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html" }
+          ]
+        }
+      },
       { "kind": "bridge", "pts": [[50, 16], [60, 12], [98, 8]], "label": "右侧大桥（往梅城）" },
       { "kind": "stairs", "pts": [[50, 16], [36, 9], [4, 4]], "label": "大桥入口北侧楼梯（往灵峰）" },
       { "kind": "main", "pts": [[50, 52], [72, 56], [98, 62]], "label": "往圣堂机关总部" },
@@ -1939,7 +2120,8 @@ OT2.addDetail("winterlands", {
       { "kind": "npc", "at": [53, 30], "label": "精英圣堂骑士（挑战）", "npc": [6], "lp": "r" },
       { "kind": "chest", "at": [90, 37], "tr": [1], "label": "醒神李子篮", "lp": "t" },
       { "kind": "hidden", "at": [82, 46], "label": "骑士盔甲（隐藏）", "lp": "l", "note": "夜间梅家士兵透露，东侧墓地另有一件。" },
-      { "kind": "npc", "at": [92, 52], "label": "奥尔特（墓地）", "npc": [7], "lp": "l" }
+      { "kind": "npc", "at": [92, 52], "label": "奥尔特（墓地）", "npc": [7], "lp": "l" },
+      { "kind": "npc", "at": [72, 38], "label": "忧郁女子与开朗男子（未了的爱）", "lp": "b", "note": "武具店附近；可取走女子的珍贵项链，或问男子后前往梅里希尔斯寻找尤吉斯。相对位置示意。" }
     ]
   },
   "stormhail_sacred_guard_hq": {

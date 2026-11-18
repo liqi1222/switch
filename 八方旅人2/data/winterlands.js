@@ -681,113 +681,360 @@ OT2.addRegion({
       "en": "The Baby's Coming",
       "location": "cape_cold",
       "trigger": "科尔德凯普入口处焦急的村民：妻子提前临盆，而产婆去弗雷姆丘奇朝圣了。",
+      "giver": { "label": "初为人父者（科尔德凯普入口附近）", "location": "cape_cold", "poi": 16 },
       "steps": [
-        "前往纹之地弗雷姆丘奇，在旅店找到产婆",
-        "用引导/雇佣/诱惑等带人同行的路途指令让她跟随",
-        "带回科尔德凯普与委托人对话"
+        {
+          "text": "前往纹之地弗雷姆丘奇，在旅店找到产婆",
+          "location": "crestlands/flamechurch",
+          "poi": 3
+        },
+        {
+          "text": "用引导、雇佣或诱惑等带人同行的地图指令让产婆跟随",
+          "location": "crestlands/flamechurch",
+          "poi": 3
+        },
+        {
+          "text": "带产婆返回科尔德凯普，与入口附近的初为人父者交谈",
+          "location": "cape_cold",
+          "poi": 16
+        }
       ],
       "reward": "3000叶、滋养坚果（Nourishing Nut）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 产婆位置与交付流程",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html"
+        }
+      ]
     },
     {
       "name": "无赖的据点",
       "en": "Ruffians' Redoubt",
       "location": "eastern_cape_cold_snows",
       "trigger": "东科尔德凯普雪道存档点西北路标旁的行商，抱怨附近无赖横行。",
+      "giver": { "label": "行商（存档点西北路标旁）", "location": "eastern_cape_cold_snows", "poi": 8 },
       "steps": [
-        "从存档点向东，打倒或弄晕门口的无赖（或从北边码头乘船进入）",
-        "穿过无赖据点，在中央水域北侧找到无赖头目和两名手下并击败",
-        "回到行商处报告"
+        {
+          "text": "从存档点向东过桥，沿东行道路前往无赖据点入口",
+          "location": "eastern_cape_cold_snows",
+          "path": 2,
+          "alternatives": ["也可从桥东码头乘独木舟，经水道直接进入据点，避开门口守卫。"]
+        },
+        {
+          "text": "打倒或弄晕门口的无赖，沿入口道路走到中央水域南岸码头",
+          "location": "ruffians_hideout",
+          "path": 0,
+          "caution": "若选择水路进入，可跳过门口战斗，直接从西北水道前往北岸。"
+        },
+        {
+          "text": "从南岸码头乘船到北岸，再向北找到无赖头目与两名手下",
+          "location": "ruffians_hideout",
+          "path": 1
+        },
+        {
+          "text": "击败无赖三人组；战后记得开启旁边的风之装束宝箱",
+          "location": "ruffians_hideout",
+          "poi": 10
+        },
+        {
+          "text": "返回东科尔德凯普雪道路标旁，向行商报告",
+          "location": "eastern_cape_cold_snows",
+          "poi": 8
+        }
       ],
       "reward": "6000叶、行商的羽毛帽（Peddler's Feathered Cap）；据点内另可开启风之装束宝箱",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 无赖的据点完整流程",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html"
+        }
+      ]
     },
     {
       "name": "剑与石",
       "en": "The Sword in the Stone",
       "location": "winterbloom",
       "trigger": "温特布鲁姆东侧道具店旁的困扰女子，田里插着一把拔不出来的剑。",
+      "giver": { "label": "困扰的女子（道具店旁田地）", "location": "winterbloom", "poi": 17 },
       "steps": [
-        "方法1：前往荒野之地奥瑞斯拉什东北武具店，从退休矿工身上偷窃/购买/强夺/请求「坚固的十字镐」，交给女子",
-        "方法2：带足8人（4名队员＋带同行的NPC）一起拔剑"
+        {
+          "text": "任选一种方式拔剑：取得坚固十字镐，或凑齐八人直接拔剑",
+          "location": "winterbloom",
+          "poi": 17,
+          "alternatives": ["常规解法：按后续步骤取得十字镐并交给女子。", "八人解法：四名队员之外，再用带人同行的地图指令带四名NPC到田边，直接拔剑，无需十字镐。"]
+        },
+        {
+          "text": "前往荒野之地欧兹拉修东北武器店，找到退休矿工",
+          "location": "wildlands/oresrush",
+          "poi": 16
+        },
+        {
+          "text": "用偷窃、购买、强夺或请求取得「坚固的十字镐」",
+          "location": "wildlands/oresrush",
+          "poi": 16
+        },
+        {
+          "text": "返回温特布鲁姆东侧田地，把十字镐交给困扰的女子",
+          "location": "winterbloom",
+          "poi": 17
+        }
       ],
       "reward": "7000叶、生锈的剑（Rusty Sword）、复苏果酱（Revitalizing Jam）",
-      "difficulty": "中"
+      "difficulty": "中",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 十字镐与八人拔剑解法",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html"
+        }
+      ]
     },
     {
       "name": "给儿子的礼物",
       "en": "A Present for My Son",
       "location": "winterbloom",
       "trigger": "温特布鲁姆东北，站在家门口的父亲：儿子要去当学者，想送他饯别礼物却没钱。",
+      "giver": { "label": "门口的父亲（东北民房）", "location": "winterbloom", "poi": 12 },
       "steps": [
-        "前往科尔德凯普西侧民房，从退休学者（救了奥斯瓦尔德的人）身上偷窃/购买/强夺「银羽毛笔」",
-        "交给温特布鲁姆的父亲"
+        {
+          "text": "从温特布鲁姆主街转东北支路，确认委托人民房位置",
+          "location": "winterbloom",
+          "path": 6
+        },
+        {
+          "text": "前往科尔德凯普西侧民房，找到曾救起奥斯瓦尔德的退休学者",
+          "location": "cape_cold",
+          "poi": 13
+        },
+        {
+          "text": "用偷窃、购买或强夺从退休学者身上取得「银羽毛笔」",
+          "location": "cape_cold",
+          "poi": 13
+        },
+        {
+          "text": "返回温特布鲁姆东北民房，把银羽毛笔交给父亲",
+          "location": "winterbloom",
+          "poi": 12
+        }
       ],
       "reward": "300叶、魔导坚果（M）、回复果酱（Refreshing Jam）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 银羽毛笔位置",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html"
+        }
+      ]
     },
     {
       "name": "梅莉亚的后续",
       "en": "Melia's Next Chapter",
       "location": "winterbloom",
-      "trigger": "卡丝蒂第4章通关后，到温特布鲁姆西北宅邸2楼找梅莉亚（领主），她担心雪兔帮又在干坏事。",
+      "trigger": "卡丝蒂全篇通关后，到温特布鲁姆西北罗莎宅邸上层找梅莉亚，她担心雪兔帮又在干坏事。",
+      "giver": { "label": "梅莉亚（罗莎宅邸上层）", "location": "winterbloom", "poi": 20 },
+      "prerequisites": ["完成卡丝蒂全篇"],
       "steps": [
-        "前往盗贼区北东侧的建筑找到雪兔帮现任首领普拉克（日文攻略所述位置）",
-        "用偷窃/购买/强夺/请求从普拉克身上拿到「雪兔帮的信」",
-        "交给梅莉亚"
+        {
+          "text": "从镇内岔路向西北前往罗莎宅邸，在宅邸上层与梅莉亚交谈",
+          "location": "winterbloom",
+          "path": 3
+        },
+        {
+          "text": "进入温特布鲁姆北侧盗贼区，前往西北的破旧酒馆找普拉克",
+          "location": "winterbloom_thieves_quarter",
+          "poi": 3,
+          "caution": "普拉克在西北破旧酒馆，不是东北侧建筑。"
+        },
+        {
+          "text": "用偷窃、购买、强夺或请求从普拉克身上取得「雪兔帮的信」",
+          "location": "winterbloom_thieves_quarter",
+          "poi": 3
+        },
+        {
+          "text": "返回罗莎宅邸上层，把雪兔帮的信交给梅莉亚",
+          "location": "winterbloom",
+          "poi": 20
+        }
       ],
       "reward": "9000叶、梅莉亚的护身符（Melia's Amulet）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 梅莉亚与普拉克位置",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html"
+        }
+      ]
     },
     {
       "name": "令人不安的商店",
       "en": "A Disquieting Shop",
       "location": "stormhail",
       "trigger": "斯托姆黑尔西侧道具店里的店主女儿，说话支支吾吾，旁边的「母亲」态度很奇怪。",
+      "giver": { "label": "店主女儿（西侧道具店）", "location": "stormhail", "poi": 12 },
       "steps": [
-        "让柜台后的黏人女子气绝或睡着：光挑战/奥斯瓦尔德强夺打倒、索洛奈夜间偷袭，或卡丝蒂用安眠类药物安抚",
-        "她其实是劫店的盗贼，与女儿对话完成"
+        {
+          "text": "沿东西大街向西进入道具店，与店主女儿交谈",
+          "location": "stormhail",
+          "path": 1
+        },
+        {
+          "text": "让柜台后的黏人女子气绝或睡着",
+          "location": "stormhail",
+          "poi": 12,
+          "alternatives": ["挑战／强夺：战斗胜利后击晕。", "偷袭：夜晚由索洛奈击晕。", "安抚：由卡丝蒂使用安眠类药物。"],
+          "caution": "黏人女子战斗力不低，挑战前建议先存档。"
+        },
+        {
+          "text": "再与店主女儿交谈，得知女子其实是劫店的盗贼并完成任务",
+          "location": "stormhail",
+          "poi": 12
+        }
       ],
       "reward": "12000叶、命中坚果（L）（Sharp Nut (L)）、回避坚果（L）（Slippery Nut (L)）",
-      "difficulty": "中（女子战斗力不低）"
+      "difficulty": "中（女子战斗力不低）",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 令人不安的商店解法",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html"
+        }
+      ]
     },
     {
       "name": "未了的爱",
       "en": "Lingering Love",
       "location": "stormhail",
       "trigger": "斯托姆黑尔东侧武具店附近的忧郁女子，思念离她而去的恋人尤吉斯，只留下一条项链。",
+      "giver": { "label": "忧郁女子（武具店附近）", "location": "stormhail", "poi": 20 },
       "steps": [
-        "方法1：用偷窃/购买等从她身上拿走「珍贵的项链」",
-        "方法2：与旁边开朗的男子对话得知尤吉斯去了纹之地梅里希尔斯，在旅店前找到正在搭讪的尤吉斯，用带人同行的指令带回来（剧情更有趣）"
+        {
+          "text": "任选一种解法：直接拿走项链，或找到尤吉斯并带他回来",
+          "location": "stormhail",
+          "poi": 20,
+          "alternatives": ["解法一：用偷窃、购买等方式从忧郁女子身上取得「珍贵的项链」即可完成。", "解法二：继续按后续步骤寻找尤吉斯，可看到更完整的剧情。"]
+        },
+        {
+          "text": "与忧郁女子旁边开朗的男子交谈，得知尤吉斯去了纹之地梅里希尔斯",
+          "location": "stormhail",
+          "poi": 20
+        },
+        {
+          "text": "前往梅里希尔斯旅店前，找到正在搭讪的尤吉斯",
+          "location": "crestlands/merry_hills",
+          "poi": 20
+        },
+        {
+          "text": "用引导、雇佣或诱惑等带人同行的地图指令带上尤吉斯",
+          "location": "crestlands/merry_hills",
+          "poi": 20
+        },
+        {
+          "text": "带尤吉斯回到斯托姆黑尔，与忧郁女子交谈",
+          "location": "stormhail",
+          "poi": 20
+        }
       ],
       "reward": "14000叶、魅惑缎带（Alluring Ribbon）",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 项链与尤吉斯双解法",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html"
+        }
+      ]
     },
     {
       "name": "旅人的行囊",
       "en": "The Traveler's Bag",
       "location": "southern_cape_cold_snows",
       "trigger": "仅在以奥斯瓦尔德为开局主角时，完成第2章后在南科尔德凯普雪道遇到行李被偷的青年阿尔。",
+      "giver": { "label": "阿尔（南科尔德凯普雪道）", "location": "southern_cape_cold_snows", "poi": 4 },
+      "prerequisites": ["以奥斯瓦尔德为开局主角", "完成奥斯瓦尔德第2章"],
+      "time": "夜晚寻找盗贼",
       "steps": [
-        "夜晚在雪道上找到面色阴沉的男人，反复对话后进入战斗（盗贼弱枪、短剑、斧、杖、光）",
-        "把阿尔的行囊还给他"
+        {
+          "text": "从阿尔所在位置向右前进，沿主路经过第一座桥和两桥之间的连接路",
+          "location": "southern_cape_cold_snows",
+          "path": 5
+        },
+        {
+          "text": "继续经过第二座石桥，切换到夜晚，在桥后篝火旁找到面色阴沉的男人",
+          "location": "southern_cape_cold_snows",
+          "path": 6
+        },
+        {
+          "text": "反复与男人交谈进入战斗并击败盗贼，取回阿尔的行囊",
+          "location": "southern_cape_cold_snows",
+          "poi": 11,
+          "caution": "盗贼弱枪、短剑、斧、杖、光。"
+        },
+        {
+          "text": "返回阿尔所在位置，把行囊还给他",
+          "location": "southern_cape_cold_snows",
+          "poi": 4
+        }
       ],
       "reward": "1500叶、回避坚果、治愈葡萄×3；为隐藏Boss支线链「来自地狱尽头」「通往异界之门」的起点",
-      "difficulty": "易"
+      "difficulty": "易",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 阿尔、第二座石桥与篝火",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_83.html"
+        }
+      ]
     },
     {
       "name": "商机的气息：温特布鲁姆篇",
       "en": "The Scent of Commerce: Winterbloom",
       "location": "winterbloom",
       "trigger": "帕尔提提欧在队时到温特布鲁姆东侧，有人在民房里呼救——其实是发明家奥德利的留声机在循环播放求救录音。",
+      "giver": { "label": "奥德利（镇东侧民房）", "location": "winterbloom", "poi": 18 },
+      "prerequisites": ["帕尔提提欧在队，才能触发与交付任务"],
+      "time": "白天可用引导、雇佣或诱惑等指令招募乐手",
       "steps": [
-        "把三位乐手带回温特布鲁姆见奥德利（白天，用任意带人同行的指令）：",
-        "弗雷姆丘奇东侧礼拜堂里弹钢琴的神官",
-        "运河布莱恩酒馆入口附近的小提琴手",
-        "荒野之地克拉克里奇入口处的吉他手"
+        {
+          "text": "从主街进入镇东侧的奥德利家，调查求救声来源并接下委托",
+          "location": "winterbloom",
+          "path": 8
+        },
+        {
+          "text": "到纹之地弗雷姆丘奇小教堂，招募弹钢琴的神官",
+          "location": "crestlands/flamechurch",
+          "poi": 10
+        },
+        {
+          "text": "到港湾之地卡纳尔布莱恩酒馆入口附近，招募小提琴手",
+          "location": "harborlands/canalbrine",
+          "poi": 25
+        },
+        {
+          "text": "到荒野之地克拉克里奇入口，招募吉他手",
+          "location": "wildlands/crackridge",
+          "poi": 3
+        },
+        {
+          "text": "三名乐手都到位后，返回温特布鲁姆与奥德利交谈",
+          "location": "winterbloom",
+          "poi": 18,
+          "caution": "可让多名角色分别带不同乐手同行，不必分三次往返；帕尔提提欧仍需在队完成交付。"
+        }
       ],
       "reward": "猫之曲（钢琴/吉他/小提琴三版本）；解锁各地酒馆的留声机点歌功能，之后可在商店和NPC处收集更多乐曲",
-      "difficulty": "中（需跑三个地区）"
+      "difficulty": "中（需跑三个地区）",
+      "sources": [
+        {
+          "label": "ArrPeeGeeZ · 三名乐手与交付",
+          "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-scent.html"
+        },
+        {
+          "label": "Neoseeker · 温特布鲁姆乐手路线",
+          "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/Scent_of_Commerce_Winterbloom_Route"
+        },
+        {
+          "label": "GameSpot · 留声机与乐手招募",
+          "url": "https://www.gamespot.com/articles/octopath-traveler-2-scent-of-commerce-guide/1100-6512053/"
+        }
+      ]
     }
   ],
 
