@@ -44,7 +44,7 @@ OT2.addRegion({
       "treasures": [],
       "npcs": [],
       "shops": ["买船前：定期船往返克拉克雷吉港-停泊处（2,500叶币）、兽人之滨-停泊处（1,500叶币）。"],
-      "tips": "做「修复灯塔」「随波漂来的信」时从这里出航最近。停泊处正南方海上有一个装有20,000叶币的宝箱。"
+      "tips": "做「修复灯塔」「随波漂来的信」时从这里出航最近。停泊处正南方海上有一个装有20,000叶币的宝箱；必须驾驶自己的船前往，乘定期船时不能中途取箱。"
     },
     {
       "id": "anchorage_canalbrine",
@@ -374,7 +374,7 @@ OT2.addRegion({
       "prerequisites": ["完成「商机的气息：特洛甫霍普篇」，取得自己的船"],
       "steps": [
         { "text": "在卡纳尔布莱恩道具店旁码头乘独木舟，沿水道北上到北侧灯塔接取支线", "location": "harborlands/canalbrine", "path": 8 },
-        { "text": "从新德尔斯塔港停泊所北泊位出航，向北抵达灯塔守卫之岛", "location": "anchorage_new_delsta", "path": 5 },
+        { "text": "在新德尔斯塔港停泊所坐自己的船出航，向北抵达灯塔守卫之岛", "location": "anchorage_new_delsta", "path": 5 },
         { "text": "从南侧栈桥登岛，经过存档点后沿台阶向上，再进入西北侧灯塔", "location": "lighthouse_island", "path": 2 },
         { "text": "从岛上的灯塔守卫处取得「艾尔莫莱特反射镜」", "location": "lighthouse_island", "poi": 5, "alternatives": ["购买", "恳求"], "caution": "反射镜不能偷窃或强夺；白天购买需1500叶。" },
         { "text": "返回卡纳尔布莱恩北侧灯塔，把反射镜交给镇里的灯塔守", "location": "harborlands/canalbrine", "poi": 10 }
@@ -413,7 +413,7 @@ OT2.addRegion({
       "prerequisites": ["完成「旅人的行囊」", "完成「收集稀有书籍」", "取得自己的船"],
       "time": "必要时切换到夜晚寻找阿尔",
       "steps": [
-        { "text": "从海上总图正北的航线登上无名孤岛", "location": "on_the_water", "path": 13 },
+        { "text": "从兽人之滨停泊处驾驶自己的船向正北航行，在无名孤岛南侧上岸", "location": "on_the_water", "path": 13 },
         { "text": "前往岛屿深处，击败基加提亚斯（弱剑／弓／火／冰／雷）", "location": "nameless_isle", "poi": 7 },
         { "text": "对出现的历史学家乔治斯·拉兹里使用探查或探听，获得「未知语言的解读方法」", "location": "nameless_isle", "poi": 9, "alternatives": ["探查", "探听", "收买", "打探"] },
         { "text": "返回蒙特维斯大图书馆，把解读方法告诉阿尔", "location": "crestlands/montwise_library", "poi": 7 }

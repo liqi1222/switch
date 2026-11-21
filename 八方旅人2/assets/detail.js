@@ -75,7 +75,7 @@
     chest_purple: "紫宝箱（需开锁）", hidden: "隐藏物/闪光点", stairs: "楼梯/升降", gate: "门/机关", ship: "船只/渡口",
     peddler: "行商", danger: "危险/强敌", landmark: "地标", camp: "营地", shrine: "祠堂", house: "民宅"
   };
-  const PATH_LABEL = { main: "主路", minor: "小路/岔路", hidden: "隐藏通道", stairs: "台阶/楼梯", bridge: "桥", ladder: "梯子/藤蔓", water: "水路/河流", boat: "航线/渡船" };
+  const PATH_LABEL = { main: "主路", minor: "小路/岔路", hidden: "隐藏通道", stairs: "台阶/楼梯", bridge: "桥", ladder: "梯子/藤蔓", water: "水路/河流", boat: "航线/渡船", cable: "缆车（不能步行）" };
   const DIR8 = ["东", "东南", "南", "西南", "西", "西北", "北", "东北"];
 
   let api = null;
@@ -196,10 +196,10 @@
     const p = z.poly;
     return [p.reduce((a, q) => a + q[0], 0) / p.length, p.reduce((a, q) => a + q[1], 0) / p.length + 0.7];
   }
-  const PATH_W = { main: [5.4, 3.7], minor: [3.3, 2.1], stairs: [4.4, 3.2], bridge: [5, 3.4], ladder: [2.8, 1.8], water: [0, 3], boat: [0, 0.8], hidden: [0, 1.1] };
+  const PATH_W = { main: [5.4, 3.7], minor: [3.3, 2.1], stairs: [4.4, 3.2], bridge: [5, 3.4], ladder: [2.8, 1.8], water: [0, 3], boat: [0, 0.8], cable: [1.4, 0.65], hidden: [0, 1.1] };
   function drawPaths(g, d, th, mini) {
     const paths = arr(d.paths).filter((p) => Array.isArray(p.pts) && p.pts.length >= 2);
-    const order = ["water", "main", "bridge", "stairs", "minor", "ladder", "hidden", "boat"];
+    const order = ["water", "main", "bridge", "stairs", "minor", "ladder", "cable", "hidden", "boat"];
     const k = mini ? 1.25 : 1;
     const casing = el("g", { class: "dp-casing" }, g), fillG = el("g", { class: "dp-fill" }, g), top = el("g", {}, g);
     order.forEach((kind) => paths.filter((p) => (PATH_W[p.kind] ? p.kind : "minor") === kind).forEach((p) => {
@@ -208,6 +208,11 @@
       const base = { d: dd, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" };
       if (kind === "water") { el("path", Object.assign({}, base, { stroke: "#6fb0d8", "stroke-width": fw * k }), casing); return; }
       if (kind === "boat") { el("path", Object.assign({}, base, { stroke: th.dark ? "#eaf6ff" : "#2f6f9a", "stroke-width": fw * k, "stroke-dasharray": "2 1.6" }), top); return; }
+      if (kind === "cable") {
+        el("path", Object.assign({}, base, { stroke: "#483050", "stroke-width": cw * k }), top);
+        el("path", Object.assign({}, base, { stroke: "#d6a6e5", "stroke-width": fw * k }), top);
+        return;
+      }
       if (kind === "hidden") { el("path", Object.assign({}, base, { stroke: "#c0392b", "stroke-width": fw * k, "stroke-dasharray": "0.2 1.6", "stroke-linecap": "round" }), top); return; }
       if (kind === "bridge") {
         el("path", Object.assign({}, base, { stroke: "#5d3f1c", "stroke-width": cw * k, "stroke-linecap": "butt" }), casing);
@@ -618,8 +623,13 @@
     }
     if (entry.type === "path" || entry.type === "enemy") {
       const g=el("g",{class:"dp-selection","pointer-events":"none"},svg);
-      const routes=entry.type === "path" ? [entry.data] : arr(ctx.d.paths).filter(p=>entry.data.terrain === "water" ? ["water","boat"].includes(p.kind) : entry.data.terrain === "land" ? !["water","boat"].includes(p.kind) : true);
-      routes.forEach(p=>el("path",{d:lineD(p.pts,false),fill:"none",stroke:"#ec4061","stroke-width":1.3,"stroke-dasharray":"2 1","stroke-linecap":"round"},g));
+      const routes=entry.type === "path" ? [entry.data] : arr(ctx.d.paths).filter(p=>entry.data.terrain === "water" ? ["water","boat"].includes(p.kind) : entry.data.terrain === "land" ? !["water","boat","cable"].includes(p.kind) : true);
+      routes.forEach(p=>{
+        const attrs={d:lineD(p.pts,false),fill:"none",stroke:"#ec4061","stroke-width":1.3,"stroke-linecap":"round"};
+        if (["boat","water"].includes(p.kind)) attrs["stroke-dasharray"]="2 1";
+        if (p.kind === "hidden") attrs["stroke-dasharray"]="0.2 1.6";
+        el("path",attrs,g);
+      });
     }
     if (fromCatalog) pane.querySelector('[data-dp="info-close"]').focus({ preventScroll: true });
   }

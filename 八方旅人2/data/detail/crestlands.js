@@ -65,7 +65,7 @@ OT2.addDetail("crestlands", {
     "zones": [
       { "kind": "cliff", "poly": [[0, 20], [8, 24], [10, 44], [0, 48]] },
       { "kind": "room", "rect": [34, 12, 42, 26], "label": "洞窟" },
-      { "kind": "water", "poly": [[58, 16], [74, 14], [74, 34], [60, 34]] },
+      { "kind": "water", "poly": [[58, 16], [70, 19], [74, 24], [74, 34], [60, 34], [58, 30]] },
       { "kind": "grass", "rect": [4, 58, 18, 10] },
       { "kind": "cliff", "poly": [[70, 70], [78, 50], [100, 44], [100, 70]] }
     ],
@@ -75,8 +75,9 @@ OT2.addDetail("crestlands", {
       { "kind": "stairs", "pts": [[44, 48], [54, 54], [60, 58]], "label": "克里克入队后右下楼梯" },
       { "kind": "main", "pts": [[48, 38], [50, 28], [56, 16], [60, 12], [72, 8], [84, 6], [96, 3]] },
       { "kind": "minor", "pts": [[50, 28], [40, 24], [34, 20], [24, 16], [16, 12]], "label": "洞窟左侧岔路（出洞小平台）" },
-      { "kind": "minor", "pts": [[50, 28], [58, 30]], "label": "水池码头" },
-      { "kind": "boat", "pts": [[58, 30], [64, 24], [70, 19]], "label": "乘小舟到东北码头" }
+      { "kind": "stairs", "pts": [[50, 28], [58, 30]], "label": "洞窟岔路右转，下楼梯到水池码头" },
+      { "kind": "boat", "pts": [[58, 30], [64, 24], [70, 19]], "label": "乘小舟到东北码头" },
+      { "kind": "minor", "pts": [[70, 19], [72, 16]], "label": "东北码头上岸取精神戒指" }
     ],
     "pois": [
       { "kind": "exit", "at": [30, 68], "to": "flamechurch", "label": "往弗拉姆教堂", "lp": "r", "dir": "南" },
@@ -88,7 +89,8 @@ OT2.addDetail("crestlands", {
       { "kind": "landmark", "at": [48, 38], "label": "洞窟入口", "lp": "l" },
       { "kind": "chest", "at": [16, 12], "tr": [2], "lp": "b" },
       { "kind": "ship", "at": [58, 30], "label": "小舟", "lp": "b" },
-      { "kind": "chest", "at": [71, 18], "tr": [3], "lp": "t" }
+      { "kind": "chest", "at": [72, 16], "tr": [3], "lp": "t" },
+      { "kind": "ship", "at": [70, 19], "label": "东北上岸点", "lp": "r" }
     ]
   },
   "flamechurch_cathedral_entrance": {
@@ -190,11 +192,11 @@ OT2.addDetail("crestlands", {
   "cathedral_cellars": {
     "theme": "dungeon",
     "size": [100, 70],
-    "note": "从大圣堂前东北小屋下梯子进入：入口向左（北）上楼梯有宝箱并通往西侧雕像；沿水道到码头乘小舟，经中央小岛到对岸，上楼梯后大雕像背后有隐藏小路；东北角梯子上去即大圣堂，旁边有行商。",
+    "note": "从大圣堂前东北小屋下梯子进入。入口附近向左上楼梯可拿光之精灵石，取完回入口一侧的码头，乘小舟往对岸：靠下的码头上岸拿醒神李子；另一座码头上岸走楼梯到火把照亮的雕像，从雕像背后西行的隐藏路取朝圣者之杖。主路经行商旁梯子上到大圣堂。支线「奥尔特的新篇章」沿正路往大圣堂出口途中触发，图中不标精确战斗点。",
     "zones": [
       { "kind": "room", "rect": [2, 56, 22, 13], "label": "入口" },
-      { "kind": "water", "poly": [[30, 30], [72, 24], [76, 46], [36, 52]] },
-      { "kind": "rock", "rect": [46, 35, 8, 7] },
+      { "kind": "water", "poly": [[30, 30], [66, 24], [72, 30], [76, 46], [36, 56]] },
+      { "kind": "deck", "rect": [46, 37, 6, 4] },
       { "kind": "room", "rect": [44, 2, 40, 20], "label": "雕像平台" },
       { "kind": "room", "rect": [2, 14, 20, 14] },
       { "kind": "wall", "rect": [24, 0, 18, 10] }
@@ -204,23 +206,26 @@ OT2.addDetail("crestlands", {
       { "kind": "stairs", "pts": [[14, 62], [10, 52], [10, 44]], "label": "入口向左（北）上楼梯" },
       { "kind": "minor", "pts": [[10, 44], [6, 40]] },
       { "kind": "minor", "pts": [[10, 44], [12, 30], [12, 22]], "label": "往西侧雕像" },
-      { "kind": "boat", "pts": [[36, 56], [44, 46], [50, 40]], "label": "小舟→中央小岛" },
-      { "kind": "boat", "pts": [[50, 40], [58, 32], [66, 24]], "label": "小舟→对岸" },
+      { "kind": "boat", "pts": [[36, 56], [43, 49], [47, 41]], "label": "小舟→两座对岸码头中靠下的一座" },
+      { "kind": "boat", "pts": [[36, 56], [51, 46], [58, 32], [66, 24]], "label": "小舟→另一座码头（通往大圣堂）" },
       { "kind": "stairs", "pts": [[66, 24], [70, 16]], "label": "对岸上楼梯" },
       { "kind": "main", "pts": [[70, 16], [82, 14], [94, 6]] },
-      { "kind": "hidden", "pts": [[70, 16], [60, 8], [50, 6]], "label": "大雕像背后隐藏小路" }
+      { "kind": "hidden", "pts": [[70, 16], [60, 8], [50, 6]], "label": "大雕像背后隐藏小路" },
+      { "kind": "minor", "pts": [[47, 41], [50, 38]], "label": "靠下的码头上岸取醒神李子" }
     ],
     "pois": [
       { "kind": "exit", "at": [4, 66], "to": "flamechurch_cathedral_entrance", "label": "入口梯子", "lp": "r", "dir": "西南" },
       { "kind": "chest", "at": [6, 40], "tr": [0], "lp": "b" },
-      { "kind": "landmark", "at": [12, 22], "label": "西侧雕像", "lp": "r", "note": "支线「奥尔特的新篇章」在此战斗。" },
+      { "kind": "landmark", "at": [12, 22], "label": "西侧雕像（示意）", "lp": "r" },
       { "kind": "ship", "at": [36, 56], "label": "小舟码头", "lp": "b" },
-      { "kind": "chest", "at": [50, 39], "tr": [1], "lp": "r" },
+      { "kind": "chest", "at": [50, 38], "tr": [1], "lp": "r" },
       { "kind": "landmark", "at": [65, 12], "label": "大雕像", "lp": "b" },
       { "kind": "stairs", "at": [70, 16], "label": "对岸楼梯", "lp": "r" },
       { "kind": "chest", "at": [50, 6], "tr": [2], "lp": "l" },
-      { "kind": "stairs", "at": [94, 6], "to": "flamechurch_cathedral", "label": "出口梯子→大圣堂", "lp": "l" },
-      { "kind": "peddler", "at": [84, 14], "label": "行商", "lp": "b" }
+      { "kind": "exit", "at": [94, 6], "to": "flamechurch_cathedral", "label": "出口梯子→大圣堂", "lp": "l" },
+      { "kind": "peddler", "at": [84, 14], "label": "行商", "lp": "b" },
+      { "kind": "ship", "at": [47, 41], "label": "下侧上岸点", "lp": "l" },
+      { "kind": "ship", "at": [66, 24], "label": "对岸主路上岸点", "lp": "r" }
     ]
   }
 });
@@ -733,7 +738,7 @@ OT2.addDetail("crestlands", {
       { "kind": "cliff", "poly": [[0, 0], [30, 0], [28, 16], [14, 24], [0, 30]] },
       { "kind": "building", "rect": [36, 0, 20, 10], "label": "神官公会（教会）" },
       { "kind": "water", "poly": [[70, 0], [84, 0], [84, 18], [70, 18]] },
-      { "kind": "water", "poly": [[52, 18], [98, 18], [98, 36], [52, 36]] },
+      { "kind": "water", "poly": [[52, 18], [84, 18], [95, 8], [98, 15], [98, 36], [74, 38], [58, 36], [52, 30]] },
       { "kind": "water", "poly": [[58, 36], [70, 36], [70, 70], [58, 70]] },
       { "kind": "rock", "rect": [30, 26, 8, 6] },
       { "kind": "cliff", "poly": [[78, 70], [82, 60], [100, 58], [100, 70]] }
@@ -754,8 +759,9 @@ OT2.addDetail("crestlands", {
       { "kind": "main", "pts": [[72, 48], [86, 50], [98, 50]] },
       { "kind": "minor", "pts": [[74, 49], [76, 58]], "label": "过吊桥后右侧" },
       { "kind": "ladder", "pts": [[74, 48], [74, 37]], "label": "过吊桥后下梯子" },
-      { "kind": "boat", "pts": [[74, 37], [64, 32], [55, 28]], "label": "乘小舟向西" },
-      { "kind": "boat", "pts": [[74, 37], [86, 28], [95, 8]], "label": "小舟→瀑布后的洞窟" }
+      { "kind": "boat", "pts": [[74, 37], [64, 32], [55, 28]], "label": "乘小舟向西到取箱的上岸点" },
+      { "kind": "boat", "pts": [[74, 37], [86, 28], [95, 8]], "label": "小舟→瀑布后的洞窟" },
+      { "kind": "minor", "pts": [[55, 28], [51, 27]], "label": "上岸取潜力恢复的荔枝" }
     ],
     "pois": [
       { "kind": "exit", "at": [2, 58], "to": "eastern_flamechurch_pass", "label": "往东弗拉姆教堂山道", "lp": "t", "dir": "西" },
@@ -769,8 +775,9 @@ OT2.addDetail("crestlands", {
       { "kind": "chest", "at": [22, 45], "tr": [0], "lp": "l" },
       { "kind": "chest", "at": [39, 28], "tr": [1], "lp": "l" },
       { "kind": "chest", "at": [76, 59], "tr": [2], "lp": "r" },
-      { "kind": "chest", "at": [55, 27], "tr": [3], "lp": "t" },
-      { "kind": "ship", "at": [74, 37], "label": "小舟", "lp": "r" }
+      { "kind": "chest", "at": [51, 27], "tr": [3], "lp": "t" },
+      { "kind": "ship", "at": [74, 37], "label": "瀑布下的上下船点", "lp": "r" },
+      { "kind": "ship", "at": [55, 28], "label": "西侧上岸点", "lp": "b" }
     ]
   },
   "altar_of_the_flamebringer": {
@@ -826,11 +833,12 @@ OT2.addDetail("crestlands", {
       { "kind": "ladder", "pts": [[60, 30], [62, 39]], "label": "下梯子→水底" },
       { "kind": "minor", "pts": [[84, 14], [96, 16]], "label": "梯子旁再向东" },
       { "kind": "ladder", "pts": [[84, 14], [84, 34]], "label": "两道瀑布间的梯子" },
-      { "kind": "minor", "pts": [[84, 34], [80, 44], [80, 54]], "label": "下梯子后路尽头" }
+      { "kind": "minor", "pts": [[84, 34], [80, 44], [80, 54]], "label": "下梯子后路尽头" },
+      { "kind": "minor", "pts": [[7, 57], [7, 51]], "label": "西侧上岸取察知手环" }
     ],
     "pois": [
       { "kind": "exit", "at": [20, 68], "to": "borderfall", "label": "入口（乘小舟）", "lp": "r", "dir": "西南" },
-      { "kind": "chest", "at": [7, 56], "tr": [0], "lp": "r" },
+      { "kind": "chest", "at": [7, 51], "tr": [0], "lp": "r" },
       { "kind": "ship", "at": [34, 58], "label": "主码头", "lp": "r" },
       { "kind": "save", "at": [36, 50], "label": "存档点", "lp": "r" },
       { "kind": "chest", "at": [48, 36], "tr": [1], "lp": "r" },
@@ -839,7 +847,8 @@ OT2.addDetail("crestlands", {
       { "kind": "chest", "at": [27, 4], "tr": [3], "lp": "r" },
       { "kind": "chest", "at": [62, 40], "tr": [4], "lp": "r" },
       { "kind": "chest", "at": [96, 16], "tr": [5], "lp": "b" },
-      { "kind": "chest", "at": [80, 55], "tr": [6], "lp": "r", "note": "中央圆形平台。" }
+      { "kind": "chest", "at": [80, 55], "tr": [6], "lp": "r", "note": "中央圆形平台。" },
+      { "kind": "ship", "at": [7, 57], "label": "西侧上岸点", "lp": "l" }
     ]
   },
   "western_montwise_pass": {
@@ -1124,36 +1133,37 @@ OT2.addDetail("crestlands", {
   "underground_laboratory": {
     "theme": "dungeon",
     "size": [100, 70],
-    "note": "图书馆暗门下来的研究室：入口一直向右是小房间；正路北上后向左依次两个房间各一宝箱；继续北上经存档点进入长房间（嵌合体战），尽头转向东北的最深处是悲叹魔像。",
+    "note": "图书馆暗门下来的研究室：入口一直向右是小房间；回主路后经过一个侧室（同室两箱噩梦瓶装），再经过有两个门口相通的房间（火之精灵石）。继续经存档点进入嵌合体战斗房间，尽头转向东北的最深处是悲叹魔像。",
     "zones": [
       { "kind": "room", "rect": [2, 56, 22, 13], "label": "入口" },
       { "kind": "room", "rect": [64, 56, 14, 10] },
-      { "kind": "room", "rect": [4, 36, 14, 10] },
-      { "kind": "room", "rect": [4, 20, 14, 10] },
-      { "kind": "room", "rect": [24, 18, 44, 10], "label": "长房间" },
+      { "kind": "room", "rect": [4, 36, 17, 12], "label": "同室两个宝箱" },
+      { "kind": "room", "rect": [40, 36, 27, 10], "label": "两个门口相通的房间" },
+      { "kind": "room", "rect": [24, 18, 44, 10], "label": "嵌合体战斗房间" },
       { "kind": "room", "rect": [72, 2, 26, 16], "label": "最深处" },
-      { "kind": "wall", "rect": [40, 34, 50, 6] }
+      { "kind": "wall", "rect": [68, 34, 22, 6] }
     ],
     "paths": [
       { "kind": "main", "pts": [[4, 66], [18, 62], [30, 60]], "label": "入口" },
       { "kind": "minor", "pts": [[30, 60], [52, 62], [70, 62]], "label": "进入后一直向右" },
       { "kind": "main", "pts": [[30, 60], [30, 44]] },
-      { "kind": "minor", "pts": [[30, 44], [12, 42]], "label": "向左第1个房间" },
-      { "kind": "minor", "pts": [[12, 42], [12, 26]], "label": "向左第2个房间" },
-      { "kind": "main", "pts": [[30, 44], [30, 34], [30, 24]] },
-      { "kind": "main", "pts": [[30, 24], [64, 24], [78, 14], [86, 10]], "label": "长房间→最深处" },
-      { "kind": "minor", "pts": [[58, 24], [60, 20]] }
+      { "kind": "minor", "pts": [[30, 44], [12, 42]], "label": "往噩梦瓶装所在的侧室" },
+      { "kind": "minor", "pts": [[12, 42], [17, 44]], "label": "同一个侧室内的第二箱" },
+      { "kind": "main", "pts": [[30, 44], [30, 42], [30, 36], [30, 34], [30, 24]] },
+      { "kind": "main", "pts": [[30, 24], [64, 24], [78, 14], [86, 10]], "label": "嵌合体战斗房间→最深处" },
+      { "kind": "minor", "pts": [[30, 42], [42, 42], [58, 42]], "label": "进第一个门取火之精灵石" },
+      { "kind": "minor", "pts": [[58, 42], [50, 37], [30, 36]], "label": "同室第二个门回主路" }
     ],
     "pois": [
       { "kind": "exit", "at": [4, 66], "to": "montwise_library", "label": "入口（往图书馆）", "lp": "r", "dir": "西南" },
       { "kind": "chest", "at": [71, 61], "tr": [0], "lp": "r" },
       { "kind": "chest", "at": [11, 41], "tr": [1], "label": "噩梦瓶装", "lp": "b" },
-      { "kind": "chest", "at": [11, 25], "tr": [1], "label": "噩梦瓶装", "lp": "r" },
-      { "kind": "landmark", "at": [30, 44], "label": "岔路口（向左两个房间）", "lp": "r" },
+      { "kind": "chest", "at": [17, 44], "tr": [1], "label": "噩梦瓶装", "lp": "r" },
+      { "kind": "landmark", "at": [30, 44], "label": "岔路口（侧室两箱）", "lp": "r" },
       { "kind": "save", "at": [30, 34], "label": "存档点", "lp": "r" },
       { "kind": "danger", "at": [36, 24], "label": "嵌合体战", "lp": "b" },
-      { "kind": "landmark", "at": [64, 24], "label": "长房间尽头（转向东北）", "lp": "b" },
-      { "kind": "chest", "at": [60, 20], "tr": [2], "lp": "t" },
+      { "kind": "landmark", "at": [64, 24], "label": "战斗房间尽头（往研究室深处）", "lp": "b" },
+      { "kind": "chest", "at": [58, 42], "tr": [2], "lp": "t" },
       { "kind": "boss", "at": [86, 10], "label": "悲叹魔像", "lp": "b" }
     ]
   }
@@ -1194,7 +1204,7 @@ OT2.addDetail("crestlands", {
   "abandoned_church": {
     "theme": "ruins",
     "size": [100, 70],
-    "note": "西南入口右行越过第一道楼梯进入讲台区（南侧与讲台后方各一宝箱）；回到楼梯上行走上层回廊绕过讲台，下来后向左有宝箱；回廊东端是存档点，再向右有宝箱，北侧台阶上去是父亲所在的最深处。",
+    "note": "入口先经过但不上通往二楼的楼梯，沿底层走到讲台的小楼梯：楼梯旁有一箱，上这段小楼梯可到讲台后方取红箱。回去上二楼，经回廊向东再下楼，楼梯边取果串李子后留在底层向东到存档点，再向右有宝箱，北侧台阶上去是父亲所在的最深处。",
     "zones": [
       { "kind": "room", "rect": [2, 56, 22, 13], "label": "入口" },
       { "kind": "room", "rect": [36, 36, 30, 26] },
@@ -1204,22 +1214,22 @@ OT2.addDetail("crestlands", {
     ],
     "paths": [
       { "kind": "main", "pts": [[4, 66], [24, 62]], "label": "入口右行" },
-      { "kind": "stairs", "pts": [[24, 62], [32, 56]], "label": "第一道楼梯" },
+      { "kind": "main", "pts": [[24, 62], [32, 56]], "label": "略过二楼楼梯，沿地面继续" },
       { "kind": "main", "pts": [[32, 56], [46, 54]] },
       { "kind": "minor", "pts": [[46, 54], [48, 60]], "label": "讲台区南侧" },
-      { "kind": "minor", "pts": [[46, 54], [42, 46], [50, 38]], "label": "讲台后方" },
-      { "kind": "stairs", "pts": [[32, 56], [30, 40], [32, 26]], "label": "回到楼梯上行" },
+      { "kind": "stairs", "pts": [[46, 54], [42, 46], [50, 38]], "label": "上讲台的小楼梯到后方" },
+      { "kind": "stairs", "pts": [[32, 56], [30, 40], [32, 26]], "label": "回到通往二楼的楼梯并上楼" },
       { "kind": "main", "pts": [[32, 26], [50, 26], [70, 26]], "label": "绕过讲台" },
       { "kind": "stairs", "pts": [[70, 26], [72, 40]], "label": "下楼" },
       { "kind": "minor", "pts": [[72, 40], [64, 48]], "label": "下来后向左" },
-      { "kind": "main", "pts": [[70, 26], [82, 22]] },
+      { "kind": "main", "pts": [[72, 40], [80, 34], [82, 22]], "label": "下楼后沿底层去存档点" },
       { "kind": "minor", "pts": [[82, 22], [94, 26]], "label": "存档点再向右" },
       { "kind": "stairs", "pts": [[82, 22], [84, 8]], "label": "往最深处" }
     ],
     "pois": [
       { "kind": "exit", "at": [4, 66], "to": "abandoned_traverse", "label": "入口", "lp": "r", "dir": "西南" },
       { "kind": "landmark", "at": [46, 44], "label": "讲台", "lp": "r" },
-      { "kind": "stairs", "at": [32, 56], "label": "第一道楼梯", "lp": "t" },
+      { "kind": "stairs", "at": [32, 56], "label": "通往二楼的楼梯", "lp": "t" },
       { "kind": "chest", "at": [48, 61], "tr": [0], "lp": "r" },
       { "kind": "chest_red", "at": [50, 38], "tr": [1], "lp": "r" },
       { "kind": "chest", "at": [63, 49], "tr": [2], "lp": "b" },

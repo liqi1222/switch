@@ -13,16 +13,17 @@ OT2.addAccess("wildlands", {
 });
 
 OT2.addAccess("leaflands", {
-  "starfall_spring": { "via": "boat", "from": ["east_cropdale_trail", "south_cropdale_trail"], "how": "只能走水路：在东库罗普提尔森道下河乘独木舟，经南库罗普提尔森道一路向南即到洞窟。" },
+  "starfall_spring": { "via": "boat", "from": ["east_cropdale_trail", "south_cropdale_trail"], "how": "在东库罗普提尔森道下河乘独木舟，沿水道进入南库罗普提尔森道，向南到风之护符宝箱旁的码头上岸，再步行进洞。" },
   "animal_trail": { "via": "boat", "from": ["forest_path"], "unlock": "卡丝蒂与奥修特交汇篇上篇开放后可进入", "how": "从库罗普提尔北口进入森林小道，沿北侧道路向东走到码头，乘独木舟渡过河流，继续向东即可进入兽径。" },
   "altar_lady_of_grace": { "via": "hidden", "from": ["north_wellgrove_trail"], "unlock": "阿格妮娅在队时调查神像可得 EX 技能", "how": "北韦尔格罗夫森道北侧，通往南库罗普提尔森道的道路附近，入口在悬崖下被原木半遮挡。" },
   "mothers_garden_orphanage": { "via": "story", "from": ["mothers_garden"], "unlock": "需先偷到修女服伪装", "how": "穿上修女服伪装后才能进入孤儿院。" }
 });
 
 OT2.addAccess("harborlands", {
+  "water_source": { "via": "boat", "from": ["path_to_water_source"], "how": "沿水源之路城墙走到南端，去存档点旁的码头乘独木舟，向东划进水源；过场换图后沿水路到洞口内的码头上岸。" },
   "lair_of_the_usurper": { "via": "boat", "from": ["canalbrine_bridge"], "how": "入口在大桥北侧小岛的半截塔内：从桥西端下桥，乘独木舟穿过桥墩缺口驶向小岛。" },
   "cavern_of_the_moon_and_sun": { "via": "hidden", "from": ["western_conning_creek_coast"], "unlock": "泰米诺斯与索洛奈交汇篇第2部；Lv45", "how": "西康宁湾海道北部出口南侧海滩，左边有隐藏通路通往洞窟。" },
-  "cavern_of_the_sea_god": { "via": "boat", "from": ["conning_creek"], "unlock": "奥修特章节", "how": "位于康宁湾港口外的小岛，需从港口码头划船前往。" },
+  "cavern_of_the_sea_god": { "via": "boat", "from": ["conning_creek"], "unlock": "奥修特第2章卡塔拉克塔篇", "how": "从康宁湾港口码头乘独木舟去对岸小岛；到对岸码头下船后，沿短路走到海神洞窟入口。" },
   "altar_of_the_charitable": { "via": "hidden", "from": ["northern_conning_creek_coast"], "unlock": "卡丝蒂在队时调查神像可得 EX 技能", "how": "从康宁湾向西进入北康宁湾海道，沿路向北到岔路后转向东侧海滩，走上伸入海中的长沙洲；祭坛入口就在沙洲最东端的石造建筑内，不需要乘船。" },
   "roque_island_anchorage": { "via": "sea", "from": ["sundering_sea/anchorage_canalbrine"], "unlock": "拥有自有船只（完成帕尔提提欧「商机的气息：特洛甫霍普篇」）", "how": "卡纳尔布莱恩以南海上的洛克岛，只能乘自有船只抵达。" },
   "roque_island": { "via": "story", "from": ["roque_island_anchorage"], "unlock": "帕尔提提欧最终章", "how": "从洛克岛停泊所登岛；第4章开始后需从酒馆（西南）的暗门绕到总部侧街。" }
@@ -55,9 +56,9 @@ OT2.addAccess("crestlands", {
 });
 
 OT2.addAccess("totohaha", {
-  "cavern_of_waves": { "via": "boat", "from": ["beasting_bay_anchorage"], "unlock": "敌人等级48，初期别来", "how": "停泊所北方海上的小岛，从停泊所海滩码头划独木舟前往。" },
+  "cavern_of_waves": { "via": "boat", "from": ["beasting_bay_anchorage"], "unlock": "敌人等级48，初期别来", "how": "从停泊所海滩东段的码头乘独木舟，向西北划至海鸣洞穴所在的小岛。" },
   "altar_of_the_huntress": { "via": "hidden", "from": ["western_tropuhopu_traverse"], "unlock": "奥修特在队时调查神像可得 EX 技能", "how": "从特洛甫霍普西口进入西特洛甫霍普古道，向西南走到前景高台上的宝箱处；贴着宝箱北侧岩壁调查被植被遮住的缝隙，即可进入祭坛。" },
-  "southern_nameless_traverse": { "via": "boat", "from": ["western_tropuhopu_traverse"], "how": "从特洛甫霍普向西进入西特洛甫霍普古道，到存档点后的四岔路先向西再转北；在道路尽头乘独木舟，沿水道一直向北进入南无名古道。继续经中央与北端码头可到无名村，西侧码头上岸则通往沉没遗迹。" },
+  "southern_nameless_traverse": { "via": "boat", "from": ["western_tropuhopu_traverse"], "how": "从特洛甫霍普向西进入西特洛甫霍普古道，到存档点后的四岔路先向西再转北；在道路尽头乘独木舟，沿水道向北进入南无名古道，南口进图时仍在船上。中央存档岛和东南宝箱平台须分别靠岸；继续沿水路走北端码头可到无名村，西侧码头上岸通往沉没遗迹。" },
   "summit_of_strife": { "via": "story", "from": ["path_to_the_tombs"], "unlock": "奥修特最终章", "how": "入口在通往主兽墓所之路西侧。" },
   "verdant_wood": { "via": "story", "from": ["summit_of_strife"], "unlock": "奥修特最终章", "how": "决战之丘三场强制战后向西进入。" },
   "moonview_cliff": { "via": "story", "from": ["stormy_cape"], "unlock": "奥修特最终章", "how": "怒涛之岬西南阶梯之上。" },

@@ -347,6 +347,7 @@ mark { background: #ffe58a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .dp-legend .lg-bridge { border-top-color: #b88a50; }
 .dp-legend .lg-water { border-top-color: #6fb0d8; }
 .dp-legend .lg-boat { border-top: 2px dashed #cfe6f7; }
+.dp-legend .lg-cable { border-top: 3px double #d6a6e5; }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn.detail-open { background: var(--gold-dark); color: #fff8e6; border-color: var(--gold-dark); margin: 4px 0 6px; }
 .btn.detail-open:hover { background: #a07c2c; }

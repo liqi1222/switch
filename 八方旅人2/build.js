@@ -98,7 +98,7 @@ function inline() {
 
 // ---------------- 细节地图校验 ----------------
 const ZONE_KINDS = new Set(["building", "house", "plaza", "water", "cliff", "grass", "forest", "sand", "snow", "ice", "lava", "room", "wall", "farm", "field", "pit", "deck", "rock", "garden", "swamp"]);
-const PATH_KINDS = new Set(["main", "minor", "hidden", "stairs", "bridge", "ladder", "water", "boat"]);
+const PATH_KINDS = new Set(["main", "minor", "hidden", "stairs", "bridge", "ladder", "water", "boat", "cable"]);
 const POI_KINDS = new Set(["exit", "save", "inn", "tavern", "shop", "weapon", "armor", "item", "church", "guild", "npc", "boss", "chest", "chest_red", "chest_purple", "hidden", "stairs", "gate", "ship", "peddler", "danger", "landmark", "camp", "shrine", "house"]);
 const THEME_KINDS = new Set(["town", "village", "city", "port", "castle", "manor", "field", "forest", "mountain", "snow", "desert", "swamp", "cave", "dungeon", "ruins", "tower", "volcano", "shrine", "sea"]);
 function validateDetails() {

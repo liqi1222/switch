@@ -301,7 +301,7 @@ OT2.addRegion({
       "treasures": [
         { "item": "治愈葡萄（大）", "how": "入口疲惫女子南侧" },
         { "item": "暗之精灵石（大）", "how": "疲惫女子东侧下梯子乘船，向南第一个右侧拱门" },
-        { "item": "体力手环（Empowering Bracelet，HP+500）", "how": "东侧码头北边的隐藏水道，划进去爬梯子" },
+        { "item": "体力手环（Empowering Bracelet，HP+500）", "how": "到东侧码头前不要上岸，往北划进隐藏水道，再由水路尽头的梯子爬上取箱" },
         { "item": "醒神李子（大）", "how": "东侧码头上梯子后稍北" },
         { "item": "石英匕首（Quartz Dagger）", "how": "乘船到最东南角" }
       ],
@@ -716,19 +716,19 @@ OT2.addRegion({
       "giver": { "label": "行商（存档点西北路标旁）", "location": "eastern_cape_cold_snows", "poi": 8 },
       "steps": [
         {
-          "text": "从存档点向东过桥，沿东行道路前往无赖据点入口",
+          "text": "陆路：从存档点向东过桥，再沿东行道路到无赖据点入口",
           "location": "eastern_cape_cold_snows",
           "path": 2,
-          "alternatives": ["也可从桥东码头乘独木舟，经水道直接进入据点，避开门口守卫。"]
+          "alternatives": ["水路：从桥东码头乘独木舟，经水道直接进入据点，绕开守卫；到北岸后直接前往头目处，不必回南岸。"]
         },
         {
-          "text": "打倒或弄晕门口的无赖，沿入口道路走到中央水域南岸码头",
+          "text": "仅陆路：打倒或弄晕门口的无赖，沿入口道路走到中央水域南岸码头",
           "location": "ruffians_hideout",
           "path": 0,
           "caution": "若选择水路进入，可跳过门口战斗，直接从西北水道前往北岸。"
         },
         {
-          "text": "从南岸码头乘船到北岸，再向北找到无赖头目与两名手下",
+          "text": "仅从陆路进来的队伍需从南岸乘独木舟到北岸；两种走法都从北岸上岸，往北找无赖头目与两名手下",
           "location": "ruffians_hideout",
           "path": 1
         },

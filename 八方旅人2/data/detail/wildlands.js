@@ -170,63 +170,74 @@ OT2.addDetail("wildlands", {
   "giffs_manse": {
     "theme": "manor",
     "size": [100, 70],
-    "note": "帕尔提提欧第1章迷宫：西南的前庭进入宅邸1F，经楼梯上2F走廊，Boss房前有存档点与商人。4个宝箱按攻略站方位分布：玄关右手房间、喷水广场左侧靠前、广场深处房间与2楼中央房间，具体坐标为示意。",
+    "note": "帕尔提提欧第1章：从入口大厅右侧房间拿葡萄；左门通喷水庭院，青铜盾在庭院左侧、小块银矿在东北双扇门后。庭院东侧上楼，往西第二间拿皮盔，走到最西有存档和商人，最后从此处北上打吉夫。",
     "zones": [
-      { "kind": "garden", "rect": [2, 34, 30, 34], "label": "前庭" },
-      { "kind": "room", "rect": [34, 40, 34, 28], "label": "宅邸1F" },
-      { "kind": "room", "rect": [68, 2, 30, 38], "label": "宅邸2F" },
-      { "kind": "room", "rect": [34, 2, 32, 20], "label": "Boss 房" },
-      { "kind": "wall", "rect": [32, 40, 2, 28] }
+      { "kind": "garden", "rect": [16, 30, 47, 29], "label": "喷水庭院" },
+      { "kind": "room", "rect": [26, 61, 49, 8], "label": "入口大厅" },
+      { "kind": "room", "rect": [11, 10, 77, 14], "label": "二楼走廊" },
+      { "kind": "room", "rect": [6, 0, 17, 10], "label": "Boss房" }
     ],
     "paths": [
-      { "kind": "main", "pts": [[4, 66], [14, 58], [24, 52], [36, 50]], "label": "前庭小路" },
-      { "kind": "main", "pts": [[36, 50], [50, 50], [60, 46], [66, 40]], "label": "1F大厅" },
-      { "kind": "stairs", "pts": [[66, 40], [74, 34]], "label": "上二楼" },
-      { "kind": "main", "pts": [[74, 34], [84, 28], [84, 18], [76, 12], [66, 12], [44, 12]], "label": "2F走廊" },
-      { "kind": "minor", "pts": [[24, 52], [18, 44], [12, 40]], "label": "前庭左侧" },
-      { "kind": "minor", "pts": [[50, 50], [50, 60], [56, 64]], "label": "1F侧室" },
-      { "kind": "minor", "pts": [[84, 28], [94, 32]], "label": "2F右侧房间" },
-      { "kind": "minor", "pts": [[84, 18], [94, 10]], "label": "2F里间" }
+      { "kind": "main", "pts": [[5, 67], [30, 66], [43, 65]], "label": "进入玄关大厅" },
+      { "kind": "main", "pts": [[43, 65], [36, 59], [28, 54], [35, 48], [47, 48], [61, 43]], "label": "从玄关左门进喷水庭院" },
+      { "kind": "stairs", "pts": [[61, 43], [65, 34], [69, 22]], "label": "庭院东侧阶梯上二楼" },
+      { "kind": "main", "pts": [[69, 22], [56, 22], [42, 21], [28, 20], [14, 18]], "label": "二楼走廊向西" },
+      { "kind": "minor", "pts": [[35, 48], [26, 44], [23, 38]], "label": "庭院左侧（青铜盾）" },
+      { "kind": "minor", "pts": [[43, 65], [53, 62], [64, 64]], "label": "玄关右门（治愈葡萄）" },
+      { "kind": "minor", "pts": [[42, 21], [41, 12]], "label": "二楼向西第二间（皮盔）" },
+      { "kind": "minor", "pts": [[61, 43], [61, 35], [54, 31]], "label": "庭院东北双扇门（小块银矿）" },
+      { "kind": "stairs", "pts": [[14, 18], [14, 5]], "label": "存档处向北上阶去Boss房" }
     ],
     "pois": [
-      { "kind": "exit", "at": [4, 66], "to": "silver_mine", "label": "往银矿遗址", "lp": "t" },
-      { "kind": "chest", "at": [12, 40], "tr": [2], "label": "青铜盾（喷水广场左手靠前）", "lp": "t" },
-      { "kind": "chest", "at": [56, 64], "tr": [0], "label": "治愈葡萄（玄关右手房间）", "lp": "r" },
-      { "kind": "chest", "at": [94, 32], "tr": [3], "label": "皮盔（2楼中央房间）", "lp": "l" },
-      { "kind": "chest", "at": [94, 10], "tr": [1], "label": "小块银矿（广场深处房间）", "lp": "l" },
-      { "kind": "landmark", "at": [24, 52], "label": "喷水广场", "lp": "b" },
-      { "kind": "danger", "at": [43, 50], "label": "冰之哨兵出没", "lp": "b", "note": "掉落冰之精灵石（约4%），可补足吉夫的冰弱点。" },
-      { "kind": "peddler", "at": [72, 12], "label": "商人", "lp": "b" },
-      { "kind": "save", "at": [62, 12], "label": "存档点", "lp": "b" },
-      { "kind": "boss", "at": [44, 10], "label": "吉夫＋手下I/II", "lp": "b" }
+      { "kind": "exit", "at": [5, 67], "to": "silver_mine", "label": "往银矿遗址", "lp": "t" },
+      { "kind": "chest", "at": [23, 38], "tr": [2], "label": "青铜盾（喷水广场左手靠前）", "lp": "t" },
+      { "kind": "chest", "at": [64, 64], "tr": [0], "label": "治愈葡萄（玄关右手房间）", "lp": "r" },
+      { "kind": "chest", "at": [41, 12], "tr": [3], "label": "皮盔（二楼向西第二间）", "lp": "l" },
+      { "kind": "chest", "at": [54, 31], "tr": [1], "label": "小块银矿（庭院东北双扇门）", "lp": "l" },
+      { "kind": "landmark", "at": [35, 48], "label": "喷水广场", "lp": "b" },
+      { "kind": "danger", "at": [30, 66], "label": "冰之哨兵出没", "lp": "b", "note": "掉落冰之精灵石（约4%），可补足吉夫的冰弱点。" },
+      { "kind": "peddler", "at": [21, 19], "label": "商人", "lp": "b" },
+      { "kind": "save", "at": [14, 18], "label": "存档点", "lp": "b" },
+      { "kind": "boss", "at": [14, 5], "label": "吉夫＋手下I/II", "lp": "b" }
+    ],
+    "sources": [
+      { "label": "ArrPeeGeeZ · 吉夫宅邸章节走法", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_21.html" },
+      { "label": "Game8 · 吉夫宅邸宝箱方位", "url": "https://game8.jp/octopathtraveler2/515214" }
     ]
   },
   "south_oresrush_wilds": {
     "theme": "mountain",
     "size": [100, 70],
-    "note": "欧兹拉修南侧荒道：北口下来后主路一分为二，向西北往叶之地南库罗普提尔森道，向西南往日之野北琉砂原；东侧有数条通往宝箱的岔路。宝箱位置资料只写「宝箱」，为示意。",
+    "note": "北口通往欧兹拉修，西岔通往南库罗普提尔森道，南端接北琉砂原。入口存档点西北有勇气药草；沿进城坡道西侧支路取无名之剑。东侧石阶旁的岩洞与南口以北的岩隙各通往一箱，不是贯通捷径。",
     "zones": [
-      { "kind": "cliff", "poly": [[60, 0], [100, 0], [100, 30], [88, 24], [78, 8]] },
-      { "kind": "cliff", "poly": [[76, 62], [100, 48], [100, 70], [70, 70]] },
-      { "kind": "rock", "poly": [[0, 22], [14, 26], [20, 34], [8, 42], [0, 40]] }
+      { "kind": "cliff", "poly": [[60, 0], [100, 0], [100, 70], [66, 70], [70, 55], [63, 35], [74, 24], [69, 10]] },
+      { "kind": "rock", "rect": [65, 29, 15, 10] },
+      { "kind": "rock", "rect": [43, 53, 18, 14] }
     ],
     "paths": [
-      { "kind": "main", "pts": [[50, 2], [50, 14], [44, 26], [36, 36], [24, 46], [12, 56], [4, 66]], "label": "往北琉砂原" },
-      { "kind": "main", "pts": [[44, 26], [30, 20], [16, 12], [2, 8]], "label": "往南库罗普提尔森道" },
-      { "kind": "minor", "pts": [[50, 14], [64, 18], [76, 16]], "label": "入口右岔" },
-      { "kind": "minor", "pts": [[36, 36], [50, 44], [62, 50], [72, 52]], "label": "中段东岔路" },
-      { "kind": "minor", "pts": [[62, 50], [64, 60], [60, 64]] },
-      { "kind": "minor", "pts": [[24, 46], [30, 58], [34, 62]] }
+      { "kind": "main", "pts": [[50, 2], [50, 15], [47, 25], [45, 33], [39, 44], [37, 55], [31, 69]], "label": "北口至北琉砂原" },
+      { "kind": "main", "pts": [[45, 33], [29, 33], [17, 30], [2, 27]], "label": "向西往南库罗普提尔森道" },
+      { "kind": "minor", "pts": [[47, 25], [57, 27], [65, 31]], "label": "入口南边通往石阶的岔路" },
+      { "kind": "minor", "pts": [[45, 33], [34, 25], [31, 17]], "label": "进城坡道西侧小路" },
+      { "kind": "hidden", "pts": [[37, 55], [45, 58], [54, 58]], "label": "北琉砂原出口以北的岩隙" },
+      { "kind": "hidden", "pts": [[65, 31], [71, 35], [79, 36]], "label": "石阶旁的岩洞" },
+      { "kind": "minor", "pts": [[50, 15], [43, 12], [36, 9]], "label": "存档点西北侧短岔" },
+      { "kind": "stairs", "pts": [[65, 31], [66, 24]], "label": "粗石阶（取叶币不走此段）" }
     ],
     "pois": [
       { "kind": "exit", "at": [50, 2], "to": "oresrush", "label": "往欧兹拉修", "lp": "r" },
-      { "kind": "exit", "at": [2, 8], "to": "leaflands/south_cropdale_trail", "label": "往南库罗普提尔森道", "lp": "b" },
-      { "kind": "exit", "at": [4, 66], "to": "hinoeuma/northern_ryu_sands", "label": "往北琉砂原", "lp": "r" },
-      { "kind": "chest", "at": [76, 16], "tr": [0], "lp": "b" },
-      { "kind": "chest", "at": [72, 52], "tr": [1], "lp": "r" },
-      { "kind": "chest", "at": [60, 64], "tr": [2], "lp": "l" },
-      { "kind": "chest", "at": [34, 62], "tr": [3], "lp": "r" },
-      { "kind": "npc", "at": [40, 31], "label": "阿尔（仅帕尔提提欧为主角时）", "npc": [0], "lp": "r" }
+      { "kind": "exit", "at": [2, 27], "to": "leaflands/south_cropdale_trail", "label": "往南库罗普提尔森道", "lp": "b" },
+      { "kind": "exit", "at": [31, 69], "to": "hinoeuma/northern_ryu_sands", "label": "往北琉砂原", "lp": "r" },
+      { "kind": "chest", "at": [54, 58], "tr": [0], "lp": "b", "label": "雷之精灵石", "note": "北琉砂原出口以北，穿过主路东侧被岩壁遮住的小径。" },
+      { "kind": "chest", "at": [31, 17], "tr": [1], "lp": "r", "label": "无名之剑", "note": "走进城坡道以西、与坡道并行的小路。" },
+      { "kind": "chest", "at": [36, 9], "tr": [2], "lp": "l", "label": "勇气药草", "note": "欧兹拉修门外存档点的西北边。" },
+      { "kind": "chest", "at": [79, 36], "tr": [3], "lp": "r", "label": "2000叶", "note": "在欧兹拉修以南的粗石阶旁，穿过岩洞，不必走上石阶。" },
+      { "kind": "npc", "at": [39, 44], "label": "阿尔（仅帕尔提提欧为主角时）", "npc": [0], "lp": "r" },
+      { "kind": "save", "at": [50, 15], "label": "欧兹拉修外存档点" }
+    ],
+    "sources": [
+      { "label": "ArrPeeGeeZ · 四个宝箱及区域出口", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_38.html" },
+      { "label": "Game8 · 南荒道宝箱清单", "url": "https://game8.jp/octopathtraveler2/515214" }
     ]
   }
 });
@@ -321,63 +332,97 @@ OT2.addDetail("wildlands", {
   "unfinished_tunnel": {
     "theme": "cave",
     "size": [100, 70],
-    "note": "入口在东侧。天然磁石路线：沿铁轨向南→走右侧木板下去→再向南下木板→往左走到梯子爬上（无需击败Boss）。主坑道向西绕到西南深处的万口怪，削弱护符宝箱在其身后。其余宝箱位置为示意。",
+    "note": "进门遇工头；往西再沿铁轨南下。矿车附近从右边岔出可分别取橄榄与天然磁石（走木板坡道、梯子和隐蔽侧道，不必打万口怪）。返回铁轨，经过下坡分岔和轨道桥，找到深处存档点，再向南接近万口怪。每笔叶币单独标位，进度仍沿用原有合并条目。",
     "zones": [
-      { "kind": "room", "rect": [64, 4, 34, 18], "label": "入口坑道" },
-      { "kind": "room", "rect": [2, 2, 58, 24], "label": "西侧坑道" },
-      { "kind": "room", "rect": [56, 28, 42, 40], "label": "下层（木板下）" },
-      { "kind": "room", "rect": [4, 44, 44, 24], "label": "深处" },
-      { "kind": "pit", "poly": [[20, 28], [40, 26], [50, 40], [30, 42]] }
+      { "kind": "room", "rect": [61, 1, 37, 22], "label": "入口坑道" },
+      { "kind": "room", "rect": [15, 3, 44, 20], "label": "西侧铁轨" },
+      { "kind": "room", "rect": [64, 31, 34, 37], "label": "矿车旁的下层岔路" },
+      { "kind": "room", "rect": [2, 46, 30, 22], "label": "万口怪所在深处" },
+      { "kind": "pit", "poly": [[37, 44], [48, 43], [51, 54], [41, 59], [32, 57]] }
     ],
     "paths": [
-      { "kind": "main", "pts": [[98, 12], [90, 12], [80, 12], [74, 18], [74, 30]], "label": "铁轨（向南）" },
-      { "kind": "stairs", "pts": [[74, 30], [84, 36], [86, 42]], "label": "右侧木板下去" },
-      { "kind": "stairs", "pts": [[86, 42], [86, 50], [84, 56]], "label": "再向南下木板" },
-      { "kind": "minor", "pts": [[84, 56], [70, 58], [62, 58]], "label": "往左走" },
-      { "kind": "ladder", "pts": [[62, 58], [60, 50]], "label": "梯子爬上" },
-      { "kind": "minor", "pts": [[84, 56], [90, 64]] },
-      { "kind": "minor", "pts": [[74, 30], [66, 36], [58, 40]] },
-      {
-        "kind": "main",
-        "pts": [[74, 18], [58, 18], [42, 16], [26, 14], [14, 18], [10, 30], [12, 42]],
-        "label": "主坑道",
-        "route": {
-          "from": "未完成隧道入口",
-          "to": "西南存档点与万口怪前道路",
+      { "kind": "main", "pts": [[98, 12], [90, 12], [78, 14], [60, 16], [53, 20], [55, 29], [55, 35]], "label": "工头以西的铁轨（随后南下）", "route": {
+          "from": "工头",
+          "to": "旧矿车",
           "steps": [
-            "从工头旁主坑道向西，在岔路继续跟随铁轨",
-            "经过西侧宝箱支路后向下行进",
-            "到下方存档点存档，再向南接近中央区域触发万口怪战"
+            "向西沿主坑道，见铁轨转向南时沿轨道走",
+            "见到两辆旧矿车时，右边是橄榄和磁石支路；主铁轨继续通向深处"
           ],
-          "caution": "右侧连续向下的木板与梯子通往天然磁石等宝箱；打 Boss 应回到铁轨主路。",
           "sources": [
             {
-              "label": "Neoseeker · 铁轨主路与Boss前存档",
+              "label": "ArrPeeGeeZ · 逐箱及主轨道走法",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_46.html"
+            },
+            {
+              "label": "Neoseeker · 磁石下层支路",
               "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/Unfinished_Tunnel"
+            },
+            {
+              "label": "Game8 · 隧道宝箱清单",
+              "url": "https://game8.jp/octopathtraveler2/515216"
             }
           ]
         }
       },
-      { "kind": "main", "pts": [[12, 42], [20, 50], [28, 56]], "label": "往万口怪" },
-      { "kind": "minor", "pts": [[28, 56], [38, 62]], "label": "Boss身后" },
-      { "kind": "minor", "pts": [[42, 16], [44, 6]] },
-      { "kind": "minor", "pts": [[26, 14], [28, 28], [34, 34]] },
-      { "kind": "minor", "pts": [[10, 30], [4, 28]] },
-      { "kind": "minor", "pts": [[14, 18], [6, 10]] }
+      { "kind": "stairs", "pts": [[55, 35], [66, 36], [73, 43]], "label": "矿车右侧木板坡道" },
+      { "kind": "stairs", "pts": [[73, 43], [76, 52], [75, 60]], "label": "往下层的木板坡道" },
+      { "kind": "minor", "pts": [[75, 60], [70, 63], [66, 63]], "label": "坡底向左找梯口" },
+      { "kind": "ladder", "pts": [[66, 63], [65, 56]], "label": "磁石支路梯子" },
+      { "kind": "stairs", "pts": [[90, 12], [89, 5], [82, 4]], "label": "工头北侧上坡（2100叶）" },
+      { "kind": "ladder", "pts": [[30, 56], [30, 66]], "label": "过轨道桥后的梯子（药草精华）" },
+      { "kind": "main", "pts": [[55, 35], [54, 40], [50, 42], [40, 42], [35, 46], [32, 52], [30, 56], [24, 53], [19, 49]], "label": "南下、过轨道桥到存档点", "route": {
+          "from": "旧矿车",
+          "to": "深处存档点",
+          "steps": [
+            "从矿车处沿铁轨向南，下一处坡道分岔往西",
+            "在轨道桥前可往北取13500叶；过桥后有通往药草精华的梯子",
+            "在铁轨北侧找到存档点，在此存档后走道路09"
+          ],
+          "sources": [
+            {
+              "label": "ArrPeeGeeZ · 逐箱及主轨道走法",
+              "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_46.html"
+            },
+            {
+              "label": "Neoseeker · 磁石下层支路",
+              "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/Unfinished_Tunnel"
+            },
+            {
+              "label": "Game8 · 隧道宝箱清单",
+              "url": "https://game8.jp/octopathtraveler2/515216"
+            }
+          ]
+        }
+      },
+      { "kind": "main", "pts": [[19, 49], [15, 56], [13, 61]], "label": "存档点向南到万口怪" },
+      { "kind": "minor", "pts": [[13, 61], [8, 66]], "label": "Boss身后（削弱护符）" },
+      { "kind": "ladder", "pts": [[22, 17], [18, 10]], "label": "西尽头的梯子（复苏果酱）" },
+      { "kind": "minor", "pts": [[73, 43], [83, 41], [91, 40]], "label": "矿车右侧上坡旁（还魂橄榄M）" },
+      { "kind": "stairs", "pts": [[50, 42], [53, 48], [54, 55]], "label": "下坡分岔向南（清醒之石）" },
+      { "kind": "minor", "pts": [[40, 42], [38, 36], [32, 34]], "label": "桥前往北（13500叶）" },
+      { "kind": "hidden", "pts": [[65, 56], [61, 54], [61, 49]], "label": "下层岩壁侧道（天然磁石）" },
+      { "kind": "minor", "pts": [[53, 20], [39, 17], [22, 17]], "label": "起始铁轨不转南的西尽头" }
     ],
     "pois": [
       { "kind": "exit", "at": [98, 12], "to": "south_crackridge_wilds", "label": "隧道入口", "lp": "t" },
       { "kind": "npc", "at": [90, 12], "label": "工头（自动接取支线）", "npc": [0], "lp": "b" },
-      { "kind": "chest", "at": [60, 50], "tr": [0], "label": "天然磁石（梯子上）", "lp": "l" },
-      { "kind": "chest", "at": [90, 64], "tr": [6], "label": "2100叶/13500叶之一", "lp": "l" },
-      { "kind": "chest", "at": [58, 40], "tr": [5], "lp": "l" },
-      { "kind": "chest", "at": [44, 6], "tr": [2], "lp": "r" },
-      { "kind": "chest", "at": [34, 34], "tr": [3], "lp": "r" },
-      { "kind": "chest", "at": [4, 28], "tr": [4], "lp": "r" },
-      { "kind": "chest", "at": [6, 10], "tr": [6], "label": "2100叶/13500叶之一", "lp": "r" },
-      { "kind": "save", "at": [12, 42], "label": "存档点（示意）", "lp": "r" },
-      { "kind": "boss", "at": [28, 56], "label": "万口怪", "lp": "r" },
-      { "kind": "chest", "at": [38, 62], "tr": [1], "label": "削弱护符", "lp": "r" }
+      { "kind": "chest", "at": [61, 49], "tr": [0], "label": "天然磁石（下层岩壁侧道）", "lp": "l", "note": "从矿车附近离开主铁轨，沿木板下到下层，查看坡底左手边岩壁。绕过主线 Boss 即可取得。" },
+      { "kind": "chest", "at": [82, 4], "tr": [6], "label": "2100叶（工头北侧）", "lp": "l", "note": "和过桥前的13500叶同属进度里原有的叶币条目。" },
+      { "kind": "chest", "at": [30, 66], "tr": [5], "lp": "l" },
+      { "kind": "chest", "at": [18, 10], "tr": [2], "lp": "r" },
+      { "kind": "chest", "at": [91, 40], "tr": [3], "lp": "r" },
+      { "kind": "chest", "at": [54, 55], "tr": [4], "lp": "r" },
+      { "kind": "chest", "at": [32, 34], "tr": [6], "label": "13500叶（轨道桥前北岔）", "lp": "r", "note": "过桥前向北；和工头北侧的2100叶同属进度里原有的叶币条目。" },
+      { "kind": "save", "at": [19, 49], "label": "深处存档点", "lp": "r" },
+      { "kind": "boss", "at": [13, 61], "label": "万口怪", "lp": "r" },
+      { "kind": "chest", "at": [8, 66], "tr": [1], "label": "削弱护符", "lp": "r" },
+      { "kind": "landmark", "at": [55, 35], "label": "两辆旧矿车" },
+      { "kind": "landmark", "at": [34, 48], "label": "轨道桥" }
+    ],
+    "sources": [
+      { "label": "ArrPeeGeeZ · 逐箱及主轨道走法", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_46.html" },
+      { "label": "Neoseeker · 磁石下层支路", "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/Unfinished_Tunnel" },
+      { "label": "Game8 · 隧道宝箱清单", "url": "https://game8.jp/octopathtraveler2/515216" }
     ]
   },
   "altar_of_trader": {
@@ -1224,7 +1269,7 @@ OT2.addDetail("wildlands", {
   "path_to_bed_of_titan": {
     "theme": "mountain",
     "size": [70, 100],
-    "note": "从克拉克里奇沿梯子下到峡谷，沿峭壁上的木架小路左右折返下行，尽头是沉睡着泰拉的地神寝床（无遇敌、无宝箱）。存档点在梯子下来后不远处，火之护符就在存档点旁；4个宝箱的具体坐标为示意。",
+    "note": "从克拉克里奇下入口梯：向东支路取活力石榴M。沿峭壁下梯后向西到两部梯子，左梯下去取守护手镯；骑士巨弓在右梯附近，之后从右梯下到存档点，在其右边取火之护符。存档点以南继续下梯到地神寝床。",
     "zones": [
       { "kind": "cliff", "poly": [[0, 0], [24, 0], [8, 14], [4, 40], [0, 50]] },
       { "kind": "cliff", "poly": [[48, 0], [70, 0], [70, 40], [64, 30], [58, 22]] },
@@ -1235,83 +1280,99 @@ OT2.addDetail("wildlands", {
       { "kind": "ladder", "pts": [[35, 2], [35, 10]], "label": "从克拉克里奇下来的梯子" },
       { "kind": "bridge", "pts": [[35, 10], [20, 18], [14, 28]], "label": "峭壁木架" },
       { "kind": "ladder", "pts": [[14, 28], [14, 38]] },
-      { "kind": "bridge", "pts": [[14, 38], [30, 44], [48, 48]], "label": "峭壁木架" },
-      { "kind": "ladder", "pts": [[48, 48], [50, 58]] },
-      { "kind": "main", "pts": [[50, 58], [40, 66], [28, 72], [24, 80]] },
-      { "kind": "main", "pts": [[24, 80], [34, 88], [35, 94]], "label": "地神寝床" },
+      { "kind": "bridge", "pts": [[14, 38], [20, 44], [31, 44], [48, 48]], "label": "峭壁木架" },
+      { "kind": "ladder", "pts": [[48, 48], [50, 58]], "label": "右梯下到存档点" },
+      { "kind": "ladder", "pts": [[50, 58], [48, 69], [48, 79]], "label": "存档点以南下梯" },
+      { "kind": "main", "pts": [[48, 79], [43, 86], [35, 94]], "label": "地神寝床" },
       { "kind": "minor", "pts": [[35, 10], [54, 14], [62, 18]] },
-      { "kind": "minor", "pts": [[14, 28], [6, 22]] },
-      { "kind": "minor", "pts": [[30, 44], [28, 54], [20, 58]] },
-      { "kind": "minor", "pts": [[14, 38], [8, 41]], "label": "存档点旁" }
+      { "kind": "ladder", "pts": [[20, 44], [20, 59]], "label": "左梯下往守护手镯" },
+      { "kind": "minor", "pts": [[48, 48], [58, 46]], "label": "右梯上方的骑士巨弓" },
+      { "kind": "minor", "pts": [[50, 58], [59, 60]], "label": "存档点右侧（火之护符）" }
     ],
     "pois": [
       { "kind": "exit", "at": [35, 2], "to": "crackridge", "label": "往克拉克里奇", "lp": "r" },
       { "kind": "chest", "at": [62, 18], "tr": [0], "label": "活力石榴M（下来后一直向东）", "lp": "l" },
-      { "kind": "chest", "at": [6, 22], "tr": [1], "label": "骑士巨弓（存档点西侧梯子上）", "lp": "r" },
-      { "kind": "chest", "at": [20, 58], "tr": [2], "label": "守护手镯（存档点下方）", "lp": "l" },
-      { "kind": "save", "at": [14, 38], "label": "存档点", "lp": "b" },
-      { "kind": "chest", "at": [8, 41], "tr": [3], "label": "火之护符（存档点旁）", "lp": "b", "note": "泰拉后期多火属性攻击，务必装备。" },
-      { "kind": "danger", "at": [30, 44], "label": "毛蜘蛛出没（弱短剑/斧/杖/冰）", "lp": "r" },
-      { "kind": "danger", "at": [50, 58], "label": "吸血蝙蝠、王秃鹫出没", "lp": "r" },
-      { "kind": "landmark", "at": [24, 80], "label": "地神寝床入口", "lp": "l" },
+      { "kind": "chest", "at": [20, 59], "tr": [1], "label": "守护手镯（左梯底）", "lp": "r", "note": "走到两部梯子时，从左梯下去，拿完需原路上梯。" },
+      { "kind": "chest", "at": [58, 46], "tr": [2], "label": "骑士巨弓（右梯附近）", "lp": "l", "note": "在下右梯前领取，宝箱不在存档点下方。" },
+      { "kind": "save", "at": [50, 58], "label": "存档点（右梯下）", "lp": "b" },
+      { "kind": "chest", "at": [59, 60], "tr": [3], "label": "火之护符（存档点右侧）", "lp": "b", "note": "泰拉后期多火属性攻击，务必装备。" },
+      { "kind": "danger", "at": [31, 44], "label": "毛蜘蛛出没（弱短剑/斧/杖/冰）", "lp": "r" },
+      { "kind": "danger", "at": [48, 69], "label": "吸血蝙蝠、王秃鹫出没", "lp": "r" },
+      { "kind": "landmark", "at": [48, 79], "label": "地神寝床入口", "lp": "l" },
       { "kind": "boss", "at": [35, 94], "label": "地神泰拉", "lp": "r" }
+    ],
+    "sources": [
+      { "label": "ArrPeeGeeZ · 泰拉篇（梯子与四个宝箱）", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_2.html" },
+      { "label": "Game8 · 地神寝床之路宝箱清单", "url": "https://game8.jp/octopathtraveler2/515216" }
     ]
   },
   "abandoned_road": {
     "theme": "mountain",
     "size": [100, 70],
-    "note": "克拉克里奇东口通往落日遗迹的荒废道路，一条主路东西贯通，沿途三条岔路尽头各有宝箱（位置为示意）。泰米诺斯第3章在此揭穿蕾萨的身份。",
+    "note": "从克拉克里奇向东通往落日遗迹：入口稍东有北侧宝箱；石阶旁的拱门支路通往9200叶；剧情后可回到两间小屋的左屋取瓶装噩梦。",
     "zones": [
       { "kind": "cliff", "poly": [[0, 0], [100, 0], [100, 12], [70, 16], [50, 8], [28, 6], [0, 14]] },
       { "kind": "rock", "poly": [[0, 54], [20, 50], [36, 62], [40, 70], [0, 70]] },
-      { "kind": "rock", "poly": [[66, 62], [100, 62], [100, 70], [70, 70]] }
+      { "kind": "rock", "poly": [[66, 62], [100, 62], [100, 70], [70, 70]] },
+      { "kind": "house", "rect": [66, 51, 8, 10], "label": "左屋" },
+      { "kind": "house", "rect": [77, 51, 8, 10], "label": "右屋" }
     ],
     "paths": [
       { "kind": "main", "pts": [[2, 34], [16, 36], [30, 30], [46, 32], [60, 40], [76, 38], [88, 32], [98, 30]], "label": "废弃道路" },
-      { "kind": "minor", "pts": [[30, 30], [34, 18], [40, 10]] },
-      { "kind": "minor", "pts": [[60, 40], [56, 52], [50, 60]] },
-      { "kind": "minor", "pts": [[76, 38], [82, 50], [88, 56]] },
-      { "kind": "minor", "pts": [[46, 32], [52, 22]] }
+      { "kind": "minor", "pts": [[30, 30], [34, 18], [40, 10]], "label": "入口往东后转北" },
+      { "kind": "minor", "pts": [[55, 48], [53, 54], [50, 60]], "label": "穿左侧拱门至宝箱" },
+      { "kind": "minor", "pts": [[76, 38], [73, 47], [70, 56]], "label": "两间小屋的左屋" },
+      { "kind": "stairs", "pts": [[60, 40], [55, 48]], "label": "往拱门下阶" }
     ],
     "pois": [
       { "kind": "exit", "at": [2, 34], "to": "crackridge", "label": "往克拉克里奇", "lp": "t" },
       { "kind": "exit", "at": [98, 30], "to": "fellsun_ruins", "label": "往落日遗迹", "lp": "t" },
       { "kind": "chest", "at": [40, 10], "tr": [0], "lp": "r" },
       { "kind": "chest", "at": [50, 60], "tr": [1], "lp": "l" },
-      { "kind": "chest", "at": [88, 56], "tr": [2], "lp": "l" },
+      { "kind": "chest", "at": [70, 56], "tr": [2], "lp": "l", "label": "瓶装噩梦", "note": "剧情结束后往西折返回两间小屋，进入左屋。" },
       { "kind": "landmark", "at": [16, 36], "label": "小女孩消失处（剧情）", "lp": "b" },
-      { "kind": "npc", "at": [60, 40], "label": "蕾萨（泰米诺斯第3章）", "lp": "b" }
+      { "kind": "npc", "at": [80, 36], "label": "蕾萨（泰米诺斯第3章）", "lp": "b" }
+    ],
+    "sources": [
+      { "label": "ArrPeeGeeZ · 泰米诺斯克拉克里奇篇（废弃道路与落日遗迹）", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_17.html" },
+      { "label": "Game8 · 废弃道路及遗迹宝箱清单", "url": "https://game8.jp/octopathtraveler2/515216" }
     ]
   },
   "fellsun_ruins": {
     "theme": "ruins",
     "size": [100, 70],
-    "note": "卡尔族的古老圣地，遍地白骨：西侧入口沿主通道东进，经神殿内部到最深处的壁画；最终章开始后壁画被破坏，露出背后的圣火。本地点无Boss；活力石榴L在存档点东侧，翡翠之杖在东北窄路，元素长袍在下层西南，具体坐标为示意。",
+    "note": "沿入口东侧台阶下到大空地的笔记桌；途中右手边可取活力石榴L。笔记桌西北下阶进入暗道可取元素长袍；桌北走到尽头向右可取翡翠之杖。东侧主路前往壁画，最终章可调查壁画后的圣火。",
     "zones": [
-      { "kind": "room", "rect": [2, 26, 34, 24], "label": "外围" },
-      { "kind": "room", "rect": [36, 26, 34, 36], "label": "神殿内部" },
-      { "kind": "room", "rect": [72, 2, 26, 30], "label": "壁画之间" },
-      { "kind": "room", "rect": [12, 4, 20, 18] },
-      { "kind": "wall", "rect": [70, 32, 28, 4] }
+      { "kind": "room", "rect": [2, 20, 26, 29], "label": "入口" },
+      { "kind": "room", "rect": [34, 35, 38, 24], "label": "大空地" },
+      { "kind": "room", "rect": [76, 23, 22, 15], "label": "壁画之间" },
+      { "kind": "room", "rect": [17, 54, 26, 13], "label": "下层暗道" }
     ],
     "paths": [
-      { "kind": "main", "pts": [[2, 40], [16, 40], [28, 34], [40, 34], [52, 40], [64, 36], [76, 30], [86, 22]], "label": "主通道" },
-      { "kind": "main", "pts": [[86, 22], [92, 12]], "label": "壁画背后" },
-      { "kind": "minor", "pts": [[28, 34], [24, 22], [20, 14]] },
-      { "kind": "minor", "pts": [[52, 40], [54, 52], [46, 58]] },
-      { "kind": "stairs", "pts": [[64, 36], [70, 48], [80, 54]], "label": "下层" },
-      { "kind": "minor", "pts": [[76, 30], [78, 18], [84, 8]], "label": "东北窄路" }
+      { "kind": "main", "pts": [[2, 32], [12, 32], [24, 31], [32, 28]], "label": "遗迹入口" },
+      { "kind": "main", "pts": [[86, 31], [93, 31]], "label": "壁画背后" },
+      { "kind": "minor", "pts": [[40, 38], [44, 31]], "label": "东侧台阶旁的宝箱" },
+      { "kind": "hidden", "pts": [[39, 51], [33, 59], [22, 60]], "label": "下层暗道（元素长袍）" },
+      { "kind": "stairs", "pts": [[47, 43], [43, 45], [39, 51]], "label": "笔记桌西北的下行台阶" },
+      { "kind": "minor", "pts": [[55, 50], [56, 32], [56, 16], [67, 16]], "label": "笔记桌北侧尽头向右" },
+      { "kind": "stairs", "pts": [[32, 28], [40, 38], [47, 43], [55, 50]], "label": "入口东侧下行台阶" },
+      { "kind": "main", "pts": [[55, 50], [65, 49], [77, 41], [86, 31]], "label": "从空地东进通往壁画" }
     ],
     "pois": [
-      { "kind": "exit", "at": [2, 40], "to": "abandoned_road", "label": "往废弃道路", "lp": "t" },
-      { "kind": "save", "at": [16, 40], "label": "存档点", "lp": "t" },
-      { "kind": "chest", "at": [22, 37], "tr": [0], "label": "活力石榴L（存档点东侧）", "lp": "t" },
-      { "kind": "chest", "at": [46, 58], "tr": [1], "label": "元素长袍（下层西南）", "lp": "l" },
-      { "kind": "chest", "at": [84, 8], "tr": [2], "label": "翡翠之杖（东北窄路）", "lp": "r" },
-      { "kind": "danger", "at": [64, 36], "label": "古代遗物（光兽）、吸血蝙蝠出没", "lp": "b" },
-      { "kind": "danger", "at": [40, 34], "label": "傀儡骷髅等", "lp": "b" },
-      { "kind": "landmark", "at": [86, 22], "label": "壁画", "lp": "l" },
-      { "kind": "shrine", "at": [92, 12], "label": "圣火（最终章后）", "lp": "l" }
+      { "kind": "exit", "at": [2, 32], "to": "abandoned_road", "label": "往废弃道路", "lp": "t" },
+      { "kind": "save", "at": [12, 32], "label": "存档点", "lp": "t" },
+      { "kind": "chest", "at": [44, 31], "tr": [0], "label": "活力石榴L（东下台阶旁）", "lp": "t" },
+      { "kind": "chest", "at": [22, 60], "tr": [1], "label": "元素长袍（下层西南）", "lp": "l" },
+      { "kind": "chest", "at": [67, 16], "tr": [2], "label": "翡翠之杖（东北窄路）", "lp": "r" },
+      { "kind": "danger", "at": [65, 49], "label": "古代遗物（光兽）、吸血蝙蝠出没", "lp": "b" },
+      { "kind": "danger", "at": [24, 31], "label": "傀儡骷髅等", "lp": "b" },
+      { "kind": "landmark", "at": [86, 31], "label": "壁画", "lp": "l" },
+      { "kind": "shrine", "at": [93, 31], "label": "圣火（最终章后）", "lp": "l" },
+      { "kind": "landmark", "at": [55, 50], "label": "笔记桌（剧情）" }
+    ],
+    "sources": [
+      { "label": "ArrPeeGeeZ · 泰米诺斯克拉克里奇篇（废弃道路与落日遗迹）", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_17.html" },
+      { "label": "Game8 · 废弃道路及遗迹宝箱清单", "url": "https://game8.jp/octopathtraveler2/515216" }
     ]
   }
 });
@@ -1613,66 +1674,88 @@ OT2.addDetail("wildlands", {
   "path_to_duskruin": {
     "theme": "mountain",
     "size": [100, 70],
-    "note": "格拉维尔东口通往达斯克鲁因灵殿的道路，主路东西贯通，三条岔路尽头各有宝箱（位置为示意）。奥斯瓦尔德第5章被黑雾笼罩，需夜晚强夺失神村民手中的黑水晶。",
+    "note": "从格拉维尔东行：存档点以东的北侧楼梯通往治愈葡萄串；圆形岔口北边穿岩缝后再右转取古代外套。原路回到圆岔口，从右侧上阶，沿途在第5章夜间向村民强夺黑水晶。继续东行，进灵殿前可从侧路取活力石榴M。",
     "zones": [
       { "kind": "cliff", "poly": [[0, 0], [100, 0], [100, 14], [74, 20], [50, 6], [24, 10], [0, 18]] },
       { "kind": "rock", "poly": [[0, 54], [24, 52], [30, 70], [0, 70]] },
-      { "kind": "rock", "poly": [[60, 60], [100, 52], [100, 70], [56, 70]] }
+      { "kind": "rock", "poly": [[60, 60], [100, 52], [100, 70], [56, 70]] },
+      { "kind": "plaza", "circle": [39, 42, 5], "label": "圆形岔口" }
     ],
     "paths": [
-      { "kind": "main", "pts": [[2, 40], [16, 38], [30, 42], [46, 36], [60, 30], [74, 34], [88, 30], [98, 28]], "label": "灵殿之路" },
-      { "kind": "minor", "pts": [[30, 42], [34, 54], [42, 60]] },
-      { "kind": "minor", "pts": [[60, 30], [56, 18], [62, 10]] },
-      { "kind": "minor", "pts": [[74, 34], [80, 46]] },
-      { "kind": "minor", "pts": [[16, 38], [12, 26]] }
+      { "kind": "main", "pts": [[2, 40], [12, 39], [24, 41], [39, 42]], "label": "格拉维尔到圆岔口" },
+      { "kind": "hidden", "pts": [[39, 42], [40, 25], [40, 16], [53, 14]], "label": "圆岔口北侧的岩缝（终点向右）" },
+      { "kind": "minor", "pts": [[85, 31], [82, 20], [88, 18]], "label": "灵殿入口前侧路" },
+      { "kind": "stairs", "pts": [[39, 42], [51, 38], [60, 30], [74, 34]], "label": "圆岔口向右上阶" },
+      { "kind": "stairs", "pts": [[24, 41], [25, 31], [24, 23]], "label": "存档点东侧的北向台阶" },
+      { "kind": "main", "pts": [[74, 34], [85, 31], [88, 30], [98, 28]], "label": "上阶后继续东往灵殿" }
     ],
     "pois": [
       { "kind": "exit", "at": [2, 40], "to": "gravell", "label": "往格拉维尔", "lp": "t" },
       { "kind": "exit", "at": [98, 28], "to": "duskruin_shrine", "label": "往达斯克鲁因灵殿", "lp": "t" },
-      { "kind": "chest", "at": [42, 60], "tr": [0], "lp": "r" },
-      { "kind": "chest", "at": [62, 10], "tr": [1], "lp": "r" },
-      { "kind": "chest", "at": [12, 26], "tr": [2], "lp": "r" },
-      { "kind": "npc", "at": [46, 36], "label": "失神的村民（夜晚强夺）", "lp": "b" },
-      { "kind": "npc", "at": [80, 46], "label": "失神的村民", "lp": "l" },
-      { "kind": "danger", "at": [88, 30], "label": "黑雾（第5章）", "lp": "b" }
+      { "kind": "chest", "at": [53, 14], "tr": [0], "lp": "r" },
+      { "kind": "chest", "at": [88, 18], "tr": [1], "lp": "r" },
+      { "kind": "chest", "at": [24, 23], "tr": [2], "lp": "r" },
+      { "kind": "npc", "at": [39, 42], "label": "失神的工人（夜晚强夺）", "lp": "b" },
+      { "kind": "npc", "at": [60, 30], "label": "失神村民（楼梯上）", "lp": "l" },
+      { "kind": "danger", "at": [88, 30], "label": "黑雾（第5章）", "lp": "b" },
+      { "kind": "save", "at": [12, 39], "label": "存档点" },
+      { "kind": "npc", "at": [74, 34], "label": "信徒（夜晚强夺）" }
+    ],
+    "sources": [
+      { "label": "ArrPeeGeeZ · 奥斯瓦尔德第5章（宝箱岔路与楼层）", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_10.html" },
+      { "label": "Game8 · 达斯克鲁因灵殿物品清单", "url": "https://game8.jp/octopathtraveler2/517148" }
     ]
   },
   "duskruin_shrine": {
     "theme": "ruins",
     "size": [120, 70],
-    "note": "左半为灵殿：西侧入口沿主通道上行，四条支路尽头各有宝箱；尽头楼梯下到右半的最深处，绕行一圈后抵达祭坛与哈维教授。各宝箱位置为示意，Boss前存档点按惯例标注。",
+    "note": "左侧为灵殿，右侧为最深处。入口存档点西南可取橄榄；光束左边的梯子下去可绕岩取项链。走弧形阶梯时进左门取冰之精灵石，梯底分岔往右取25000叶，往左进入最深处。最深处有两座向北的桥，最后一座桥前有存档点；暗之精灵石在过完第二座桥之前的右岔。",
     "zones": [
-      { "kind": "room", "rect": [2, 4, 56, 62], "label": "灵殿" },
-      { "kind": "room", "rect": [62, 4, 56, 62], "label": "最深处" },
-      { "kind": "plaza", "circle": [106, 14, 5] }
+      { "kind": "room", "rect": [2, 4, 53, 64], "label": "灵殿" },
+      { "kind": "room", "rect": [60, 4, 58, 64], "label": "最深处" },
+      { "kind": "room", "circle": [28, 22, 5], "label": "圆形房间" },
+      { "kind": "pit", "rect": [64, 42, 50, 7] },
+      { "kind": "pit", "rect": [70, 14, 44, 6] }
     ],
     "paths": [
-      { "kind": "main", "pts": [[2, 50], [14, 50], [26, 44], [30, 32], [40, 22], [50, 16]], "label": "灵殿主通道" },
-      { "kind": "minor", "pts": [[14, 50], [16, 62], [24, 64]] },
-      { "kind": "minor", "pts": [[26, 44], [40, 50], [48, 56]] },
-      { "kind": "minor", "pts": [[30, 32], [14, 26], [10, 16]] },
-      { "kind": "minor", "pts": [[40, 22], [36, 10], [44, 8]] },
-      { "kind": "stairs", "pts": [[50, 16], [58, 16], [66, 16]], "label": "下往最深处" },
-      { "kind": "main", "pts": [[66, 16], [76, 22], [80, 34], [88, 44], [98, 46], [108, 40], [110, 30], [106, 16]], "label": "最深处通道" },
-      { "kind": "minor", "pts": [[76, 22], [90, 14], [96, 10]] },
-      { "kind": "minor", "pts": [[80, 34], [68, 40], [66, 50]] },
-      { "kind": "minor", "pts": [[88, 44], [84, 56], [90, 62]] },
-      { "kind": "minor", "pts": [[98, 46], [104, 58], [112, 62]] }
+      { "kind": "main", "pts": [[2, 35], [14, 35], [21, 39], [28, 51], [38, 53]], "label": "灵殿入口到弧形阶梯" },
+      { "kind": "minor", "pts": [[14, 35], [11, 44], [7, 50]], "label": "入口存档点西南岔" },
+      { "kind": "ladder", "pts": [[21, 39], [21, 31], [18, 27]], "label": "光束左边的梯子" },
+      { "kind": "minor", "pts": [[36, 32], [28, 23]], "label": "弧形阶梯中段的左门" },
+      { "kind": "minor", "pts": [[44, 29], [46, 36], [50, 39]], "label": "阶梯底部右岔（叶币）" },
+      { "kind": "minor", "pts": [[44, 29], [41, 23], [50, 12], [57.5, 18], [57.5, 62], [62, 64], [80, 62], [83, 52]], "label": "左岔通往最深处（两区换图）" },
+      { "kind": "main", "pts": [[83, 52], [83, 50]], "label": "最深处至第一座长桥" },
+      { "kind": "minor", "pts": [[83, 40], [96, 41], [101, 38]], "label": "第一座桥过后右边" },
+      { "kind": "minor", "pts": [[83, 52], [95, 53], [101, 56]], "label": "第一座桥前右边" },
+      { "kind": "minor", "pts": [[89, 28], [101, 29], [106, 30]], "label": "第二座桥前小路" },
+      { "kind": "minor", "pts": [[90, 18], [98, 20], [106, 19]], "label": "尚未过完第二座桥的右岔" },
+      { "kind": "hidden", "pts": [[18, 27], [16, 18], [24, 16]], "label": "梯下往北，再在右手边绕石" },
+      { "kind": "stairs", "pts": [[38, 53], [39, 42], [36, 32], [44, 29]], "label": "走下弧形阶梯" },
+      { "kind": "bridge", "pts": [[83, 50], [83, 40]], "label": "最深处第一座北行长桥" },
+      { "kind": "main", "pts": [[83, 40], [83, 33], [89, 28], [90, 23]], "label": "两座桥之间（含存档点）" },
+      { "kind": "bridge", "pts": [[90, 23], [90, 18], [90, 11]], "label": "最深处第二座北行桥" },
+      { "kind": "main", "pts": [[90, 11], [90, 6]], "label": "哈维教授前" }
     ],
     "pois": [
-      { "kind": "exit", "at": [2, 50], "to": "path_to_duskruin", "label": "灵殿入口", "lp": "t" },
-      { "kind": "chest", "at": [24, 64], "tr": [0], "lp": "r" },
-      { "kind": "chest", "at": [48, 56], "tr": [1], "lp": "r" },
-      { "kind": "chest", "at": [10, 16], "tr": [2], "lp": "r" },
-      { "kind": "chest", "at": [44, 8], "tr": [3], "lp": "r" },
-      { "kind": "danger", "at": [40, 22], "label": "火/冰残骸等", "lp": "r" },
-      { "kind": "stairs", "at": [58, 16], "label": "楼梯", "lp": "b" },
-      { "kind": "chest", "at": [96, 10], "tr": [4], "lp": "r" },
-      { "kind": "chest", "at": [66, 50], "tr": [5], "lp": "r" },
-      { "kind": "chest", "at": [90, 62], "tr": [6], "lp": "r" },
-      { "kind": "chest", "at": [112, 62], "tr": [7], "lp": "l" },
-      { "kind": "save", "at": [110, 30], "label": "存档点（示意）", "lp": "l" },
-      { "kind": "boss", "at": [106, 16], "label": "哈维教授（祭坛）", "lp": "l" }
+      { "kind": "exit", "at": [2, 35], "to": "path_to_duskruin", "label": "灵殿入口", "lp": "t" },
+      { "kind": "chest", "at": [7, 50], "tr": [0], "lp": "r" },
+      { "kind": "chest", "at": [24, 16], "tr": [1], "lp": "r" },
+      { "kind": "chest", "at": [28, 23], "tr": [2], "lp": "r" },
+      { "kind": "chest", "at": [50, 39], "tr": [3], "lp": "r" },
+      { "kind": "danger", "at": [28, 51], "label": "火/冰残骸等", "lp": "r" },
+      { "kind": "stairs", "at": [36, 32], "label": "楼梯", "lp": "b" },
+      { "kind": "chest", "at": [101, 38], "tr": [4], "lp": "r" },
+      { "kind": "chest", "at": [101, 56], "tr": [5], "lp": "r" },
+      { "kind": "chest", "at": [106, 30], "tr": [6], "lp": "r" },
+      { "kind": "chest", "at": [106, 19], "tr": [7], "lp": "l" },
+      { "kind": "save", "at": [90, 23], "label": "第二座桥前的存档点", "lp": "l" },
+      { "kind": "boss", "at": [90, 6], "label": "哈维教授（祭坛）", "lp": "l" },
+      { "kind": "save", "at": [14, 35], "label": "入口内存档点" },
+      { "kind": "landmark", "at": [25, 45], "label": "光束" }
+    ],
+    "sources": [
+      { "label": "ArrPeeGeeZ · 奥斯瓦尔德第5章（宝箱岔路与楼层）", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_10.html" },
+      { "label": "Game8 · 达斯克鲁因灵殿物品清单", "url": "https://game8.jp/octopathtraveler2/517148" }
     ]
   }
 });

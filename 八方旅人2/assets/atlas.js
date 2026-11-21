@@ -5,7 +5,7 @@
   const esc = v => String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const facility = new Set(["inn","tavern","shop","weapon","armor","item","church","guild","peddler","ship","shrine","house","camp"]);
   const labels = {exit:"出入口",save:"存档点",inn:"旅店",tavern:"酒馆",shop:"商店",weapon:"武器店",armor:"防具店",item:"道具店",church:"教会",guild:"公会",npc:"NPC",boss:"Boss",chest:"宝箱",chest_red:"红宝箱",chest_purple:"紫宝箱",hidden:"隐藏物",stairs:"楼梯",gate:"门／机关",ship:"船只／渡口",peddler:"行商",danger:"危险区域",landmark:"地标",camp:"营地",shrine:"祠堂",house:"民宅"};
-  const pathLabels = {main:"主路",minor:"岔路",hidden:"隐藏通道",stairs:"台阶／楼梯",bridge:"桥",ladder:"梯子／藤蔓",water:"水路",boat:"航线／渡船"};
+  const pathLabels = {main:"主路",minor:"岔路",hidden:"隐藏通道",stairs:"台阶／楼梯",bridge:"桥",ladder:"梯子／藤蔓",water:"水路",boat:"航线／渡船",cable:"缆车"};
   const categories = [["all","全部"],["facility","设施"],["npc","NPC"],["treasure","宝箱"],["exit","出口"],["anchor","参照"],["path","道路"],["enemy","怪物"]];
   function area(rid, lid) { return window.OT2?.encounters?.regions?.[rid]?.[lid] || null; }
   function timeOf(note, name = "") {
@@ -210,17 +210,20 @@
   const roadLink=(d,i,rid,loc)=>`<button type="button" class="atlas-road-link" data-road-select="${i}">道路 ${String(i+1).padStart(2,"0")} · ${esc(roadName(d,i,rid,loc))}</button>`;
   function roadHtml(e,d) {
     const p=e.data || {},r=p.route || {};
-    let h=`<div class="dpi-title"><b>道路 ${esc(e.number)} · ${esc(e.label)}</b><span>${esc(pathLabels[e.kind] || "道路")} · ${e.kind==='boat' ? (r.mode || "水路／航线") : e.kind==='ladder' ? "梯子上下换层" : "按图中路段通行"}</span></div>`;
+    let h=`<div class="dpi-title"><b>道路 ${esc(e.number)} · ${esc(e.label)}</b><span>${esc(pathLabels[e.kind] || "道路")} · ${e.kind==='boat' ? (r.mode || "水路／航线") : e.kind==='ladder' ? "梯子上下换层" : e.kind==='cable' ? "必须乘缆车，不能步行" : "按图中路段通行"}</span></div>`;
     if(r.from && r.to)h+=`<p class="atlas-route-ends"><b>起点</b> ${esc(r.from)}<br><b>终点</b> ${esc(r.to)}</p>`;
     if(arr(r.steps).length)h+=`<ol class="atlas-route-steps">${r.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`;
     else h+=`<p>${esc(p.note || "本段尚未补录逐步走法；请对照图上参照点与连接路段。")}</p>`;
     if(r.caution)h+=`<p class="atlas-route-caution">注意：${esc(r.caution)}</p>`;
     if(d){
-      const refs=[...arr(d.pois).filter(q=>q.kind==='save'||isSignpost(q)),...arr(d.junctions).map(j=>({...j,label:'岔路 '+j.label}))].filter(q=>q.at&&onRoad(q.at,p,3));
+      const refs=[
+        ...arr(d.pois).filter(q=>(q.kind==='save'||isSignpost(q))&&q.at&&onRoad(q.at,p,3)),
+        ...arr(d.junctions).filter(j=>arr(j.roads).includes(e.index)).map(j=>({label:'岔路 '+j.label}))
+      ];
       if(refs.length)h+=`<div class="atlas-route-refs"><b>沿线参照：</b>${refs.map(q=>esc(q.label||labels[q.kind])).join("、")}</div>`;
       const links=roadConnections(d,e.index);
       if(links.length)h+=`<div class="atlas-route-links"><b>图上相接路段</b>${links.map(i=>roadLink(d,i,e.rid,e.location)).join("")}</div>`;
-      h+=`<p class="muted">相接关系按当前示意图列出；上下层交叉不视为路口。方向按上述起点至终点描述，可原路折返。</p>`;
+      h+=`<p class="muted">相接关系只表示本图的示意连接，不代表游戏内双向通行；上下层交叉不是路口。</p>`;
     }
     return h+`<div class="atlas-sources">${sourcesHtml(r.sources)}</div>`;
   }

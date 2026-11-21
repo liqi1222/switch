@@ -103,10 +103,10 @@ OT2.addRegion({
         { "name": "恶棍头目吉夫", "en": "Giff", "level": "5~6", "weakness": ["枪", "短剑", "斧", "冰"], "tips": "HP约1050、4盾，带两名手下：手下I（弱点：短剑、弓、火、冰，1盾）、手下II（弱点：枪、短剑、斧、冰，2盾）。先用弓/枪/火击倒手下，再集中攻击吉夫。帕尔提提欧本身有枪、弓、火，可在镇上雇佣持斧或短剑的NPC补足；冰弱点需靠宅邸内冰之哨兵掉落的冰之精灵石（掉率约4%）。Boss前有存档点与商人，可买长枪与铜胸甲。掉落银锭。" }
       ],
       "treasures": [
-        { "item": "治愈葡萄（Healing Grape）", "how": "宅邸玄关右手边的房间" },
-        { "item": "小块银矿（Small Silver Ore）", "how": "喷水广场深处的房间" },
-        { "item": "青铜盾（Bronze Shield）", "how": "喷水广场左手边靠前处" },
-        { "item": "皮盔（Leather Helm）", "how": "喷水广场2楼中央的房间" }
+        { "item": "治愈葡萄（Healing Grape）", "how": "玄关右侧的房间" },
+        { "item": "小块银矿（Small Silver Ore）", "how": "喷水庭院东北侧双扇门后的房间" },
+        { "item": "青铜盾（Bronze Shield）", "how": "喷水庭院左侧靠前处" },
+        { "item": "皮盔（Leather Helm）", "how": "从庭院东侧上楼，沿走廊往西的第二个房间" }
       ],
       "npcs": [],
       "shops": ["Boss房前有商人，可补给装备与回复品"],
@@ -123,10 +123,10 @@ OT2.addRegion({
       "story": [],
       "boss": [],
       "treasures": [
-        { "item": "雷之精灵石（Thunder Soulstone）", "how": "宝箱" },
-        { "item": "无名之剑（Nameless Sword）", "how": "宝箱" },
-        { "item": "勇气药草（Herb of Valor）", "how": "宝箱" },
-        { "item": "2000叶", "how": "宝箱" }
+        { "item": "雷之精灵石（Thunder Soulstone）", "how": "北琉砂原出口以北，穿过主路东侧被岩壁遮住的小径" },
+        { "item": "无名之剑（Nameless Sword）", "how": "进城坡道西侧与坡道平行的支路尽头" },
+        { "item": "勇气药草（Herb of Valor）", "how": "欧兹拉修外存档点西北侧" },
+        { "item": "2000叶", "how": "欧兹拉修南边粗石阶旁的岩洞内，不必走上石阶" }
       ],
       "npcs": [
         { "name": "阿尔（Al）", "item": "支线「旅人的包袱」", "method": "挑战", "note": "仅当帕尔提提欧为初始主角时出现在此，击败后得滑溜果实与治愈葡萄x3" }
@@ -191,13 +191,13 @@ OT2.addRegion({
         { "name": "万口怪", "en": "Manymaws", "level": "34~40", "weakness": ["剑", "斧", "杖", "火"], "tips": "HP约47500，盾6→8。第一阶段弱点剑/斧/杖/火；使用「突变」后变为枪、斧、弓、杖、冰。专精状态异常：开场与被击破后用「恶臭」施加毒/盲/睡眠/混乱，还有「毒息」「异变」（沉默），后期蓄力「腐臭」。带足异常回复（卡丝蒂调合、免疫之叶）与防异常饰品，用多段攻击快速击破。掉落复苏果酱；击败后约3%几率作为随机遇敌出现可捕获。" }
       ],
       "treasures": [
-        { "item": "天然磁石（Natural Magnetite）", "how": "沿铁轨向南，走右侧木板下去，再向南下木板，往左走到梯子爬上的宝箱；无需击败Boss。发明家技能「阿卡的线圈」素材" },
-        { "item": "削弱护符（Enfeebling Amulet）", "how": "万口怪守护的宝箱" },
-        { "item": "复苏果酱（Revitalizing Jam）", "how": "宝箱" },
-        { "item": "还魂橄榄M（Olive of Life (M)）", "how": "宝箱" },
-        { "item": "清醒之石（Clarity Stone）", "how": "宝箱" },
-        { "item": "药草精华（Herb Elixir）", "how": "宝箱" },
-        { "item": "2100叶 / 13500叶", "how": "宝箱" }
+        { "item": "天然磁石（Natural Magnetite）", "how": "从旧矿车旁的木板坡道去下层，检查坡底左侧岩壁的隐藏通路；无需击败Boss。发明家技能「阿卡的线圈」素材" },
+        { "item": "削弱护符（Enfeebling Amulet）", "how": "万口怪身后" },
+        { "item": "复苏果酱（Revitalizing Jam）", "how": "入口铁轨向西到底，上尽头梯子" },
+        { "item": "还魂橄榄M（Olive of Life (M)）", "how": "铁轨南下到旧矿车后取右边岔路" },
+        { "item": "清醒之石（Clarity Stone）", "how": "继续沿铁轨南下，下台阶后取南侧坡道" },
+        { "item": "药草精华（Herb Elixir）", "how": "深处过轨道桥后沿梯子上去" },
+        { "item": "2100叶 / 13500叶", "how": "工头北侧上坡取2100叶；深处轨道桥之前往北岔取13500叶" }
       ],
       "npcs": [
         { "name": "工头（Foreman）", "item": "支线「洞窟里的怪物」", "method": "—", "note": "进入隧道后自动接取" }
@@ -340,10 +340,10 @@ OT2.addRegion({
         { "name": "地神泰拉", "en": "Tera", "level": "29", "weakness": ["短剑", "斧", "杖", "冰", "暗"], "tips": "HP约43500、盾数始终为6。随战斗推进会「硬化身体」逐步失去弱点（大致：黄血时剩斧/冰/暗，红血时剩冰/暗）。「践踏」单体约1200、「震动」全体约900、「火星」随机3段，务必让全员HP保持在1200以上并做好复活准备。「喷嚏/大喷嚏」会把1~2名队员吹出战斗数回合，每人都留些BP以便少人也能击破。「盘绕熔岩」期间物理攻击会反伤，改用魔法与增益；「灼热大地」后每回合持续烧伤。推荐神官回复、奥斯瓦尔德冰魔法、盗贼降攻，奥修特可召唤波姆提升防御。掉落守护者巨斧。" }
       ],
       "treasures": [
-        { "item": "活力石榴M（Energizing Pomegranate (M)）", "how": "通往地神寝床之路宝箱" },
-        { "item": "守护手镯（Protective Bracelet）", "how": "宝箱" },
-        { "item": "骑士巨弓（Knight's Greatbow）", "how": "宝箱" },
-        { "item": "火之护符（Fire Amulet）", "how": "宝箱；泰拉后期多火属性攻击，非常实用" }
+        { "item": "活力石榴M（Energizing Pomegranate (M)）", "how": "入口梯下去后向东" },
+        { "item": "守护手镯（Protective Bracelet）", "how": "到两部梯子后从左梯下去，拿完再上来" },
+        { "item": "骑士巨弓（Knight's Greatbow）", "how": "下右梯前在梯口附近取箱" },
+        { "item": "火之护符（Fire Amulet）", "how": "从右梯下到存档点，向右取箱；泰拉火属性攻击可用它防护" }
       ],
       "npcs": [],
       "shops": [],
@@ -360,9 +360,9 @@ OT2.addRegion({
       "story": ["泰米诺斯 第3章（克拉克里奇篇）"],
       "boss": [],
       "treasures": [
-        { "item": "治愈葡萄M（Healing Grape (M)）", "how": "宝箱" },
-        { "item": "9200叶", "how": "宝箱" },
-        { "item": "瓶装噩梦（Bottled Nightmares）", "how": "宝箱" }
+        { "item": "治愈葡萄M（Healing Grape (M)）", "how": "离开克拉克里奇稍向东，在主路北侧" },
+        { "item": "9200叶", "how": "沿拱门旁下阶，从左侧拱门进，宝箱位于另一拱门下" },
+        { "item": "瓶装噩梦（Bottled Nightmares）", "how": "剧情后向西折返，宝箱在两间小屋中的左屋" }
       ],
       "npcs": [],
       "shops": [],
@@ -379,9 +379,9 @@ OT2.addRegion({
       "story": ["泰米诺斯 第3章（克拉克里奇篇）", "最终章相关（为了黎明的旅途）"],
       "boss": [],
       "treasures": [
-        { "item": "活力石榴L（Energizing Pomegranate (L)）", "how": "宝箱" },
-        { "item": "元素长袍（Elemental Robe）", "how": "宝箱" },
-        { "item": "翡翠之杖（Jade Staff）", "how": "宝箱" }
+        { "item": "活力石榴L（Energizing Pomegranate (L)）", "how": "入口向东下台阶，留意右手边" },
+        { "item": "元素长袍（Elemental Robe）", "how": "笔记桌西北侧下台阶，走到隐藏通道尽头" },
+        { "item": "翡翠之杖（Jade Staff）", "how": "笔记桌往北走到底，再向右看" }
       ],
       "npcs": [],
       "shops": [],
@@ -480,9 +480,9 @@ OT2.addRegion({
       "story": ["奥斯瓦尔德 第5章"],
       "boss": [],
       "treasures": [
-        { "item": "古代外套（Antique Coat）", "how": "宝箱" },
-        { "item": "活力石榴M（Energizing Pomegranate (M)）", "how": "宝箱" },
-        { "item": "治愈葡萄串（Healing Grape Bunch）", "how": "宝箱（全体治愈葡萄）" }
+        { "item": "古代外套（Antique Coat）", "how": "圆形岔口北侧穿过岩缝，到尽头向右找隐藏通路" },
+        { "item": "活力石榴M（Energizing Pomegranate (M)）", "how": "上阶后继续向东，灵殿入口前侧路" },
+        { "item": "治愈葡萄串（Healing Grape Bunch）", "how": "存档点以东往北上台阶" }
       ],
       "npcs": [],
       "shops": [],
@@ -501,14 +501,14 @@ OT2.addRegion({
         { "name": "哈维教授", "en": "Professor Harvey", "level": "45", "weakness": ["枪", "斧", "火", "冰", "雷"], "tips": "10盾；HP降到约3万以下（奥斯瓦尔德对话后）弱点变为短剑/弓/光/暗，盾仍为10。会召唤两只纯粹元素（护盾3，弱杖/火/冰/雷/风/光），用火/冰/雷魔法打它们还能顺便削哈维的盾；「讲课」会让单体睡眠。物理手不足时可用魂石造成稳定伤害。奥斯瓦尔德本章获得的「究极魔法」无视弱点削盾，建议留到哈维只剩1盾、且奥斯瓦尔德有3BP时配合潜在力「集中魔力」一击。掉落还魂橄榄（特大）。" }
       ],
       "treasures": [
-        { "item": "还魂橄榄（特大）（Olive of Life (L)）", "how": "灵殿宝箱" },
-        { "item": "会心项链（Critical Necklace）", "how": "灵殿宝箱" },
-        { "item": "冰之精灵石L（Ice Soulstone (L)）", "how": "灵殿宝箱" },
-        { "item": "25000叶", "how": "灵殿宝箱" },
-        { "item": "深渊之杖（Abyssal Rod）", "how": "最深处宝箱" },
-        { "item": "活力荔枝L（Empowering Lychee (L)）", "how": "最深处宝箱" },
-        { "item": "治愈葡萄串（Healing Grape Bunch）", "how": "最深处宝箱" },
-        { "item": "暗之精灵石L（Shadow Soulstone (L)）", "how": "最深处宝箱" }
+        { "item": "还魂橄榄（特大）（Olive of Life (L)）", "how": "灵殿入口内存档点西南小路" },
+        { "item": "会心项链（Critical Necklace）", "how": "光束左侧下梯，北行后绕右侧岩壁" },
+        { "item": "冰之精灵石L（Ice Soulstone (L)）", "how": "弧形阶梯中段进左侧圆房间" },
+        { "item": "25000叶", "how": "弧形阶梯底部岔路往右" },
+        { "item": "深渊之杖（Abyssal Rod）", "how": "过最深处第一座长桥后走右侧小路" },
+        { "item": "活力荔枝L（Empowering Lychee (L)）", "how": "最深处第一座长桥前往右" },
+        { "item": "治愈葡萄串（Healing Grape Bunch）", "how": "最深处两座桥之间、第二座桥前" },
+        { "item": "暗之精灵石L（Shadow Soulstone (L)）", "how": "走上第二座桥、还没到对面时走右岔" }
       ],
       "npcs": [],
       "shops": [],
@@ -732,10 +732,10 @@ OT2.addRegion({
           "poi": 1
         },
         {
-          "text": "沿铁轨主坑道向西绕行，到下方存档点整备",
+          "text": "从工头向西跟铁轨转南（道路01），经过旧矿车后沿道路08下行、过轨道桥，到深处存档点整备",
           "location": "unfinished_tunnel",
           "path": 7,
-          "caution": "天然磁石在下层木板与梯子支路，不必先打 Boss；万口怪在主坑道西南深处。"
+          "caution": "天然磁石需在矿车处离开铁轨，经木板下到下层后走岩壁侧道，不必打 Boss；万口怪在存档点以南。"
         },
         {
           "text": "从存档点向南接近中央区域，击败万口怪并观看随后剧情完成任务",

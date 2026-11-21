@@ -71,6 +71,8 @@ kind：exit 出入口 / save 存档点 / inn 旅店 / tavern 酒馆 / shop 杂�
 - `to`：出口目标。同地区写地点 id，跨地区写 `"regionId/locId"`。**本地点在 roads / links 中的每个相邻地点都必须有一个对应的 exit**，且出口方位要与世界地图上的方向一致（见 `reference/work/detail_neighbors.json` 里的 `dir`）。
 - `dir`：出口箭头朝向（东/南/西/北/东北/东南/西北/西南），省略时按出口相对画布中心的方位自动计算。
 
+`cable` 用于必须乘缆车的越谷路线：不是陆路、不是水路，也不作为陆生或水上遇敌的范围。
+
 ## 如何前往（data/access.js）
 
 隐藏 / 特殊地点、入口隐蔽或有进入条件的地点，在 `data/access.js` 里补一条「如何前往」：

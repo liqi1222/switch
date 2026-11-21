@@ -26,7 +26,7 @@ OT2.addRegion({
       "story": [],
       "boss": [],
       "treasures": [
-        { "item": "沉睡草（Slumber Sage）", "how": "东侧海面上的小岛" },
+        { "item": "沉睡草（Slumber Sage）", "how": "沿海滩向东到独木舟码头前，宝箱在码头西南的海滩边，走陆路即可" },
         { "item": "治愈葡萄(M)", "how": "东侧悬崖上" }
       ],
       "npcs": [
@@ -34,7 +34,7 @@ OT2.addRegion({
         { "name": "岛民（Islander）", "item": "战斗长柄（War Glaive）、活力石榴", "method": "偷窃/购买", "note": "船只南侧" }
       ],
       "shops": [],
-      "tips": "东侧出口通往西特洛甫霍普古道，南侧接北兽人古道。沿海滩找到码头划独木舟，可去北方小岛上的海鸣洞穴（Lv48，初期别去）。海上以北是魔途之岛（Nameless Isle，分隔之海）。"
+      "tips": "东侧出口通往西特洛甫霍普古道，南侧接北兽人古道。沿海滩向东找到独木舟码头，向西北划至海鸣洞穴所在的小岛（Lv48，初期别去）。海上以北是魔途之岛（Nameless Isle，分隔之海）。"
     },
     {
       "id": "north_beasting_traverse",
@@ -50,7 +50,7 @@ OT2.addRegion({
         { "item": "醒神李子（大）", "how": "停泊所南边的海滩向西，小遗迹内" },
         { "item": "底力荔枝", "how": "海滩左侧" },
         { "item": "风之精灵石", "how": "底力荔枝宝箱东侧的楼梯上" },
-        { "item": "战斧（War Axe）", "how": "南部存档点前岔路走下方路，从存档点下方穿过到小海滩" }
+        { "item": "战斧（War Axe）", "how": "在南部到存档点前走下方岔路，穿过存档点所在主路下方，再走到西侧小海滩；两层不相通" }
       ],
       "npcs": [],
       "shops": [],
@@ -268,7 +268,7 @@ OT2.addRegion({
         { "name": "年轻男子（Young Man）", "item": "战士之剑（Warrior's Sword）、月贝项链", "method": "偷窃/购买", "note": "白天诗人北侧，强度极高，别轻易挑战" },
         { "name": "诗人（Poet）", "item": "还魂橄榄(M)、风之精灵石(M)、魅力长袍", "method": "偷窃", "note": "白天西侧道具店旁" },
         { "name": "渔妇（Fisherwoman）", "item": "美丽珍珠（支线「寻找珍珠」）、活力石榴(M)；情报：造船厂出口的隐藏稀有石", "method": "偷窃/探听", "note": "白天西侧码头" },
-        { "name": "老人（Elderly Man）与工匠", "item": "启迪手镯、雷之精灵石、稀有石×2、鲜艳宝石；老人情报：西侧海滩的隐藏美丽珍珠", "method": "偷窃/探听", "note": "白天造船厂出口附近" },
+        { "name": "老人（Elderly Man）与工匠", "item": "启迪手镯、雷之精灵石、稀有石×2、鲜艳宝石；老人情报：他所在位置西侧海滩的隐藏美丽珍珠", "method": "偷窃/探听", "note": "白天造船厂出口附近" },
         { "name": "岛民与兽人（夜晚）", "item": "神射手之弓（Marksman's Bow）、光之坚果(L)、美丽珍珠、还魂橄榄(M)等", "method": "偷窃", "note": "夜晚入口东侧" },
         { "name": "长椅上的岛民", "item": "活力石榴、底力荔枝（特大）；闲聊/探查后武器店「新装备上架」", "method": "偷窃/探查", "note": "白天酒馆西侧，很强" },
         { "name": "村长（Mayor）与商人", "item": "满银钱袋、治愈葡萄串、银框单片眼镜等；村长情报：旅店折扣", "method": "偷窃/探查", "note": "白天存档点北侧栈道" },
@@ -318,10 +318,10 @@ OT2.addRegion({
       "story": ["泰米诺斯 第4章"],
       "boss": [],
       "treasures": [
-        { "item": "风之精灵石(L)", "how": "进入后先往右，再往南穿过拱门的东南遗迹平台边缘" },
-        { "item": "极上肉干（Superior Jerky）", "how": "存档点北侧中央平台的楼梯上" },
+        { "item": "风之精灵石(L)", "how": "从南端水道划到东南平台的码头，上岸后沿平台走到宝箱" },
+        { "item": "极上肉干（Superior Jerky）", "how": "乘独木舟在中央小岛上岸，存档点北侧的楼梯上" },
         { "item": "安宁草", "how": "向西划到另一码头上岸，岔路走上方" },
-        { "item": "精神腰带（Mental Belt，属攻+65/属防+50）", "how": "存档点向北经倒塌石柱，先去右侧码头上岸往南爬竹梯" }
+        { "item": "精神腰带（Mental Belt，属攻+65/属防+50）", "how": "从中央码头向北划，经倒塌石柱至东岸码头，上岸爬竹梯，沿东岸陆路绕到宝箱" }
       ],
       "npcs": [],
       "shops": [],
@@ -603,7 +603,7 @@ OT2.addRegion({
       "trigger": "浮游剧场西南的寻找珍珠的男人",
       "giver": { "label": "寻找珍珠的男人（浮游剧场西侧）", "location": "tropuhopu", "poi": 14 },
       "steps": [
-        { "text": "白天在造船厂出口附近向老人探听情报，再到其西侧海滩拾取显现的第1颗「美丽珍珠」", "location": "tropuhopu", "poi": 7, "time": "白天获取情报" },
+        { "text": "白天在造船厂出口附近向老人探听情报，再到老人西侧的海滩（不是渔妇所在的西侧码头）拾取显现的第1颗「美丽珍珠」", "location": "tropuhopu", "poi": 7, "time": "白天获取情报" },
         { "text": "白天从西侧码头旁的渔妇处取得第2颗「美丽珍珠」", "location": "tropuhopu", "poi": 8, "time": "白天", "alternatives": ["偷窃", "购买", "强夺", "恳求"] },
         { "text": "夜晚从存档点南侧、与兽人站在一起的岛民处取得第3颗「美丽珍珠」", "location": "tropuhopu", "poi": 12, "time": "夜", "alternatives": ["偷窃", "购买", "强夺", "恳求"] },
         { "text": "集齐三颗后回浮游剧场西侧交给寻找珍珠的男人", "location": "tropuhopu", "poi": 14 }
@@ -670,14 +670,14 @@ OT2.addRegion({
       "name": "旅人的行囊（奥修特开局）",
       "en": "The Traveler's Bag",
       "location": "north_beasting_traverse",
-      "trigger": "以奥修特为初始主角并完成第1章后，在北兽人古道遇到被偷行李的青年阿尔",
+      "trigger": "以奥修特为初始主角并完成第1章后，在北兽人古道遇到被偷行李的冒险者艾尔",
       "giver": { "label": "冒险者艾尔（北兽人古道）", "location": "north_beasting_traverse", "poi": 8 },
       "prerequisites": ["选择奥修特为初始角色并完成第1章"],
       "time": "盗贼只在夜晚出现",
       "steps": [
         { "text": "从艾尔处沿路下坡，再向北寻找石拱门与篝火", "location": "north_beasting_traverse", "path": 0 },
         { "text": "夜晚与篝火旁的阴沉男子交谈并选择夺回行囊，击败现出原形的盗贼", "location": "north_beasting_traverse", "poi": 9, "time": "夜", "caution": "盗贼弱枪／短剑／斧／杖／光，战斗难度很低。" },
-        { "text": "把艾尔的行囊还给阿尔", "location": "north_beasting_traverse", "poi": 8 }
+        { "text": "把行囊还给艾尔", "location": "north_beasting_traverse", "poi": 8 }
       ],
       "reward": "1500叶、滑溜坚果、治愈葡萄×3（后续连锁支线通往隐藏Boss）",
       "difficulty": "易",
@@ -703,7 +703,7 @@ OT2.addRegion({
     { "name": "猛兽之弓", "en": "Raging Beast", "type": "武器", "location": "cavern_of_waves", "how": "海鸣洞穴北路水边隐藏通道宝箱；也可夜晚在猎人公会偷窃/购买兽人猎人", "effect": "物攻+179、回避+56，小概率降低目标回避" },
     { "name": "JP增幅器", "en": "JP Augmentor", "type": "饰品", "location": "cavern_of_waves", "how": "海鸣洞穴东侧岔路尽头宝箱", "effect": "提高获得的JP" },
     { "name": "灵敏手环", "en": "Sprightly Bracelet", "type": "饰品", "location": "western_tropuhopu_traverse", "how": "存档点北上码头左侧楼梯上", "effect": "速度+50" },
-    { "name": "精神腰带", "en": "Mental Belt", "type": "饰品", "location": "southern_nameless_traverse", "how": "存档点北侧右边码头上岸后爬竹梯", "effect": "属攻+65、属防+50" },
+    { "name": "精神腰带", "en": "Mental Belt", "type": "饰品", "location": "southern_nameless_traverse", "how": "从中央码头划到东岸码头，上岸爬竹梯后沿东岸陆路绕到宝箱", "effect": "属攻+65、属防+50" },
     { "name": "海神之枪", "en": "Sea God's Spear", "type": "武器", "location": "sinking_ruins", "how": "30000叶宝箱楼梯东北的遗迹小路", "effect": "物攻+224、命中+91，普通攻击次数+1" },
     { "name": "沉默耐性石", "en": "Articulate Stone", "type": "饰品", "location": "sinking_ruins", "how": "西行路转南处北侧门内", "effect": "防止沉默" },
     { "name": "生锈的弓", "en": "Rusty Bow", "type": "其他", "location": "sinking_ruins", "how": "击败贝希摩斯后开启最深处宝箱", "effect": "交给格拉维尔铁匠，解锁武器大师的弓系技能（首次上交任意生锈武器即解锁武器大师）" },

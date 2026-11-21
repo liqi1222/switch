@@ -65,7 +65,7 @@ OT2.addRegion({
         { "item": "醒神李子", "how": "起点存档点左上坡道旁" },
         { "item": "治愈葡萄", "how": "克里克入队后，向右下楼梯" },
         { "item": "物防强化坚果（Tough Nut）", "how": "进入洞窟后走左侧岔路，出洞后的小平台尽头" },
-        { "item": "精神戒指（Stimulating Ring，最大SP+30）", "how": "洞窟右侧水池，乘小舟到东北码头" }
+        { "item": "精神戒指（Stimulating Ring，最大SP+30）", "how": "洞窟第一个路口右转，下楼梯到水池码头；乘小舟向东北，在另一码头上岸开启" }
       ],
       "npcs": [],
       "shops": [],
@@ -143,12 +143,12 @@ OT2.addRegion({
       "boss": [],
       "treasures": [
         { "item": "光之精灵石", "how": "入口向左（北）上楼梯" },
-        { "item": "醒神李子", "how": "水道中央小岛，乘小舟抵达" },
+        { "item": "醒神李子", "how": "从入口附近码头乘小舟向西，选对岸靠下的码头上岸取箱" },
         { "item": "朝圣者之杖（Pilgrim Rod，物攻+9/属攻+10）", "how": "对岸上楼梯后，大雕像背后的隐藏小路" }
       ],
       "npcs": [],
       "shops": ["出口梯子旁有行商，可补充装备"],
-      "tips": "敌人：红菊石（弱剑/光）、行走白骨（弱杖/光）、巨蛞蝓（弱杖）等。支线「Ort's Next Chapter」也会回到这里，战斗位于西侧雕像旁。"
+      "tips": "敌人：红菊石（弱剑/光）、行走白骨（弱杖/光）、巨蛞蝓（弱杖）等。支线「Ort's Next Chapter」也会回到这里；按正路渡水，沿通往大圣堂出口的路线触发战斗。"
     },
     {
       "id": "eastern_flamechurch_pass",
@@ -184,7 +184,7 @@ OT2.addRegion({
         { "item": "醒神李子（大）", "how": "从东弗拉姆教堂山道进入后沿路上坡，台阶左侧" },
         { "item": "影弓（Shadow Bow，物攻+55/属攻+55，小概率致盲）", "how": "存档点向西，上台阶后向右穿过岩石" },
         { "item": "雷之精灵石（大）", "how": "存档点向东过吊桥后右侧" },
-        { "item": "潜力恢复的荔枝", "how": "过吊桥后下梯子，乘小舟向西" }
+        { "item": "潜力恢复的荔枝", "how": "过吊桥后从东侧梯子下到水潭，乘小舟向西，上岸开箱" }
       ],
       "npcs": [
         { "name": "神官（公会内）", "item": "青金石杖（Lapis Rod）", "method": "偷窃/购买", "note": "神官公会教会内" },
@@ -219,7 +219,7 @@ OT2.addRegion({
       "story": [],
       "boss": [],
       "treasures": [
-        { "item": "察知手环（Enlightening Bracelet，回避+50）", "how": "进入后先不上码头，乘小舟向西到另一个码头" },
+        { "item": "察知手环（Enlightening Bracelet，回避+50）", "how": "进入后先不上主码头，继续乘小舟向西，到另一个码头上岸开箱" },
         { "item": "全体醒神李子（Inspiriting Plum Basket）", "how": "上码头后存档点向北（东侧）" },
         { "item": "10000叶", "how": "存档点向西，北转处左侧楼梯下的隐藏通道" },
         { "item": "还魂橄榄（大）", "how": "北侧主路转东时左侧遗迹内的小楼梯" },
@@ -405,8 +405,8 @@ OT2.addRegion({
       ],
       "treasures": [
         { "item": "14000叶", "how": "进入后一直向右的小房间" },
-        { "item": "噩梦瓶装（Bottled Nightmares）×2", "how": "向左两个房间内的两个宝箱" },
-        { "item": "火之精灵石（特大）", "how": "再往前的长房间（可用于修复圣窗）" }
+        { "item": "噩梦瓶装（Bottled Nightmares）×2", "how": "沿主路折返向西，第一个侧室内的两个宝箱" },
+        { "item": "火之精灵石（特大）", "how": "再往前有两个门口相通的房间，存档点之前（可用于修复圣窗）" }
       ],
       "npcs": [],
       "shops": [],
@@ -445,9 +445,9 @@ OT2.addRegion({
         { "name": "父亲", "en": "Father", "level": "31", "weakness": ["枪", "短剑", "斧", "风", "光"], "tips": "8盾、HP约58000，弱点不变。物理伤害很高且有全体降物攻/降速攻击，用盗贼降其物攻、剑士挑衅+反击承伤，配合神官群体回复。HP低于75%后，HP不足一半的角色会被标记，未及时回复会被「致命一击」秒杀；黄血后速度提升每回合2动，蓄力的「暗杀」为单体即死。可偷取回春果酱，商人可收取8000叶" }
       ],
       "treasures": [
-        { "item": "全体治愈葡萄（Healing Grape Bunch）", "how": "入口右行越过第一道楼梯，讲台区南侧" },
-        { "item": "玄黑匕首（Black Dagger，物攻+118/速度+55，小概率致盲）", "how": "讲台后方红色宝箱" },
-        { "item": "全体醒神李子", "how": "回到楼梯上行绕过讲台，下来后向左" },
+        { "item": "全体治愈葡萄（Healing Grape Bunch）", "how": "入口沿地面经过二楼楼梯但不上，从讲台的小楼梯旁取箱" },
+        { "item": "玄黑匕首（Black Dagger，物攻+118/速度+55，小概率致盲）", "how": "上讲台前的小楼梯，开讲台后方红箱" },
+        { "item": "全体醒神李子", "how": "回到二楼楼梯，上楼经回廊，再由远端楼梯下到底层，在楼梯旁取箱" },
         { "item": "还魂橄榄（大）", "how": "存档点再向右" }
       ],
       "npcs": [],
@@ -584,6 +584,7 @@ OT2.addRegion({
     ["flamechurch_pilgrims_way", "flamechurch_cathedral_entrance"],
     ["flamechurch_cathedral_entrance", "flamechurch_cathedral"],
     ["flamechurch_cathedral_entrance", "cathedral_cellars"],
+    ["cathedral_cellars", "flamechurch_cathedral"],
     ["flamechurch", "eastern_flamechurch_pass"],
     ["eastern_flamechurch_pass", "borderfall"],
     ["borderfall", "altar_of_the_flamebringer"],
@@ -987,14 +988,14 @@ OT2.addRegion({
           "poi": 16
         },
         {
-          "text": "进入大圣堂地下，从入口向左上楼梯，沿西侧通道到雕像旁与奥尔特会合",
+          "text": "进入大圣堂地下，乘小舟去通往大圣堂的对岸主码头，上楼梯后沿正路走向出口梯子",
           "location": "cathedral_cellars",
-          "poi": 2
+          "path": 5
         },
         {
-          "text": "击败可疑男子们；敌人弱枪、弓、火、光",
+          "text": "到出口前会在途中触发战斗，击败可疑男子们；敌人弱枪、弓、火、光",
           "location": "cathedral_cellars",
-          "poi": 2
+          "poi": 8
         }
       ],
       "reward": "10000叶、誓约之剑（Sword of Oaths）",
