@@ -55,6 +55,7 @@
   const G = DATA.global || null;
   const trackables = window.OTProgress.collect(regions, G, DATA.details);
   const trackableByKey = new Map(trackables.map((entry) => [entry.key, entry]));
+  const progressRelations = window.OTProgress.relations(trackables);
   const progressView = { status: "all", region: "all", kind: "all" };
   let progressReturn = null;
 
@@ -94,10 +95,10 @@
   function regionProgress(r) {
     return window.OTProgress.count(regionTrackables(r).map((key) => trackableByKey.get(key)), progress);
   }
-  function announceProgress(key, checked) {
+  function announceProgress(key, checked, linkedCount) {
     const entry = trackableByKey.get(key);
     const live = document.getElementById("progressStatus");
-    if (live && entry) live.textContent = `${checked ? "已完成" : "已取消"}：${entry.label}`;
+    if (live && entry) live.textContent = `${checked ? "已完成" : "已取消"}：${entry.label}${linkedCount ? `；联动${checked ? "勾选" : "取消"} ${linkedCount} 项` : ""}`;
   }
   function refreshProgressSummaries() {
     const head = document.querySelector(".p-head .progress");
@@ -113,16 +114,17 @@
     });
   }
   function setProgress(key, checked) {
-    if (checked) progress[key] = 1; else delete progress[key];
+    const result = window.OTProgress.applyProgress(progress, progressRelations, key, checked);
+    const keys = new Set(result.keys);
     saveProgress();
     document.querySelectorAll("[data-pkey],[data-dp-key]").forEach((box) => {
-      if (box.dataset.pkey !== key && box.dataset.dpKey !== key) return;
+      if (!keys.has(box.dataset.pkey) && !keys.has(box.dataset.dpKey)) return;
       box.checked = checked;
       const card = box.closest(".card,.progress-item,tr");
       if (card) card.classList.toggle("done", checked);
     });
     if (window.OTDetail) window.OTDetail.onProgress();
-    announceProgress(key, checked);
+    announceProgress(key, checked, result.changed.filter((linkedKey) => linkedKey !== key).length);
     if (state.globalTab === "progress") {
       rerenderProgress();
     } else refreshProgressSummaries();

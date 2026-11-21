@@ -17,6 +17,24 @@
   const exBossKey = (boss) => key(boss.region || "global", "exboss", boss.name);
   const labels = { story: "主线", sidequest: "支线", finale: "终章", exboss: "EX Boss", item: "重点道具", treasure: "宝箱", npc: "NPC", job: "职业" };
 
+  function normalizeItemName(value) {
+    return String(value == null ? "" : value)
+      .replace(/^隐藏物[:：]\s*/, "")
+      .replace(/[×xX*]\s*\d+\s*$/, "")
+      .replace(/\s+/g, "")
+      .trim();
+  }
+
+  function itemNames(value) {
+    return Array.from(new Set(String(value == null ? "" : value).split(/[、，,；;]/).map(normalizeItemName).filter(Boolean)));
+  }
+
+  // 只接受获取文本中明确写出的“支线「…」…奖励”，不把任务解锁的 NPC 等当作直接奖励。
+  function rewardQuestName(how) {
+    const match = String(how || "").match(/支线「([^」]+)」[^；。]*奖励/);
+    return match ? match[1] : "";
+  }
+
   function collect(regions, global, details) {
     const entries = [];
     const byKey = new Map();
@@ -47,6 +65,7 @@
       }));
       arr(region.items).forEach((item) => add({
         key: itemKey(rid, item), kind: "item", label: item.name, rid, lid: item.location,
+        itemNames: [normalizeItemName(item.name)], rewardQuest: rewardQuestName(item.how),
         source: { view: "region", rid, tab: "items", anchor: `item-${item.name}` }
       }));
       arr(region.jobs).forEach((job) => {
@@ -63,10 +82,12 @@
         const detail = details && details[rid] && details[rid][location.id];
         arr(location.treasures).forEach((treasure, index) => add({
           key: treasureKey(rid, location.id, index, treasure), kind: "treasure", label: treasure.item, rid, lid: location.id,
+          itemNames: itemNames(treasure.item),
           source: { view: "location", rid, lid: location.id, poi: poiFor(detail, "tr", index) }
         }));
         arr(location.npcs).forEach((npc, index) => add({
           key: npcKey(rid, location.id, index, npc), kind: "npc", label: npc.item ? `${npc.name}：${npc.item}` : npc.name, rid, lid: location.id,
+          itemNames: itemNames(npc.item),
           source: { view: "location", rid, lid: location.id, poi: poiFor(detail, "npc", index) }
         }));
       });
@@ -85,6 +106,77 @@
       source: { view: "global", tab: "finale", anchor: `exboss-${boss.name}` }
     }));
     return entries;
+  }
+
+  // 关联图不依赖勾选状态：同一地点的同名取得项双向同步；任务仅在完成时单向带出明确奖励。
+  function relations(entries) {
+    const groups = {};
+    const rewards = {};
+    const kinds = {};
+    const itemIndex = new Map();
+    const questsByName = new Map();
+    arr(entries).forEach((entry) => {
+      kinds[entry.key] = entry.kind;
+      if (entry.kind === "sidequest") {
+        if (!questsByName.has(entry.label)) questsByName.set(entry.label, []);
+        questsByName.get(entry.label).push(entry.key);
+      }
+      if (!["item", "treasure", "npc"].includes(entry.kind) || !entry.rid || !entry.lid) return;
+      arr(entry.itemNames).map(normalizeItemName).filter(Boolean).forEach((name) => {
+        const id = JSON.stringify([entry.rid, entry.lid, name]);
+        if (!itemIndex.has(id)) itemIndex.set(id, []);
+        itemIndex.get(id).push(entry.key);
+      });
+    });
+    itemIndex.forEach((keys) => keys.forEach((entryKey) => {
+      // 一个 NPC 可能列出多个道具；先合并直接同名边，再求连通分量闭包。
+      groups[entryKey] = Array.from(new Set([entryKey].concat(groups[entryKey] || [], keys)));
+    }));
+    const closed = new Set();
+    Object.keys(groups).forEach((start) => {
+      if (closed.has(start)) return;
+      const component = [];
+      const queue = [start];
+      closed.add(start);
+      for (let i = 0; i < queue.length; i++) {
+        const member = queue[i];
+        component.push(member);
+        groups[member].forEach((linkedKey) => {
+          if (closed.has(linkedKey)) return;
+          closed.add(linkedKey);
+          queue.push(linkedKey);
+        });
+      }
+      component.sort();
+      component.forEach((member) => { groups[member] = component.slice(); });
+    });
+    arr(entries).forEach((entry) => {
+      if (entry.kind !== "item" || !entry.rewardQuest) return;
+      const quests = questsByName.get(entry.rewardQuest) || [];
+      if (quests.length !== 1) return;
+      if (!rewards[quests[0]]) rewards[quests[0]] = [];
+      rewards[quests[0]].push(entry.key);
+    });
+    return { groups, rewards, kinds };
+  }
+
+  function applyProgress(progress, graph, key, checked) {
+    const targets = new Set([key]);
+    function addGroup(entryKey) {
+      ((graph && graph.groups[entryKey]) || []).forEach((linkedKey) => targets.add(linkedKey));
+    }
+    if (graph && graph.kinds[key] === "sidequest") {
+      if (checked) (graph.rewards[key] || []).forEach((rewardKey) => {
+        targets.add(rewardKey);
+        addGroup(rewardKey);
+      });
+    } else addGroup(key);
+    const changed = [];
+    targets.forEach((entryKey) => {
+      if (!!progress[entryKey] !== !!checked) changed.push(entryKey);
+      if (checked) progress[entryKey] = 1; else delete progress[entryKey];
+    });
+    return { keys: Array.from(targets), changed };
   }
 
   function filter(entries, progress, filters) {
@@ -135,5 +227,5 @@
     return result;
   }
 
-  window.OTProgress = { labels, storyKey, sidequestKey, itemKey, treasureKey, npcKey, jobKey, finaleKey, exBossKey, collect, filter, count, group, listHtml, progressText, migrateProgress };
+  window.OTProgress = { labels, storyKey, sidequestKey, itemKey, treasureKey, npcKey, jobKey, finaleKey, exBossKey, collect, normalizeItemName, relations, applyProgress, filter, count, group, listHtml, progressText, migrateProgress };
 })();

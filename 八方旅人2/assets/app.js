@@ -54,6 +54,7 @@
   const G = DATA.global || null;
   const trackables = window.OTProgress.collect(regions, G, DATA.details);
   const trackableByKey = new Map(trackables.map((entry) => [entry.key, entry]));
+  const progressRelations = window.OTProgress.relations(trackables);
   const progressView = { status: "all", region: "all", kind: "all" };
   let progressReturn = null;
 
@@ -83,10 +84,10 @@
   function regionProgress(r) {
     return window.OTProgress.count(regionTrackables(r).map((key) => trackableByKey.get(key)), progress);
   }
-  function announceProgress(key, checked) {
+  function announceProgress(key, checked, linkedCount) {
     const entry = trackableByKey.get(key);
     const live = document.getElementById("progressStatus");
-    if (live && entry) live.textContent = `${checked ? "已完成" : "已取消"}：${entry.label}`;
+    if (live && entry) live.textContent = `${checked ? "已完成" : "已取消"}：${entry.label}${linkedCount ? `；联动${checked ? "勾选" : "取消"} ${linkedCount} 项` : ""}`;
   }
   function refreshProgressSummaries() {
     const head = document.querySelector(".p-head .progress");
@@ -102,16 +103,17 @@
     });
   }
   function setProgress(key, checked) {
-    if (checked) progress[key] = 1; else delete progress[key];
+    const result = window.OTProgress.applyProgress(progress, progressRelations, key, checked);
+    const keys = new Set(result.keys);
     saveProgress();
     document.querySelectorAll("[data-pkey],[data-dp-key]").forEach((box) => {
-      if (box.dataset.pkey !== key && box.dataset.dpKey !== key) return;
+      if (!keys.has(box.dataset.pkey) && !keys.has(box.dataset.dpKey)) return;
       box.checked = checked;
       const card = box.closest(".card,.progress-item,tr");
       if (card) card.classList.toggle("done", checked);
     });
     if (window.OTDetail) window.OTDetail.onProgress();
-    announceProgress(key, checked);
+    announceProgress(key, checked, result.changed.filter((linkedKey) => linkedKey !== key).length);
     if (state.globalTab === "progress") {
       rerenderProgress();
     } else refreshProgressSummaries();
@@ -595,13 +597,17 @@
     Object.entries(markerEls).forEach(([key, g]) => {
       const [rid] = key.split("/");
       const type = g.classList[1].replace("type-", "");
+      const worldFeatured = !state.region && !!regions[rid].locById[g.dataset.loc]?.showOnWorld;
       let show;
       if (state.region) show = rid === state.region || zoomedIn;
-      else show = zoomedIn || type === "town" || type === "port";
+      else show = worldFeatured || zoomedIn || type === "town" || type === "port";
       if (state.hiddenTypes.has(type) && !(state.location && key === state.region + "/" + state.location)) show = false;
       g.style.display = show ? "" : "none";
       const label = g.querySelector(".m-label");
-      label.style.display = (state.region || zoomedIn) ? "" : "none";
+      label.style.display = (state.region || zoomedIn || worldFeatured) ? "" : "none";
+      label.setAttribute("x", worldFeatured ? 0 : 11);
+      label.setAttribute("y", worldFeatured ? -12 : 4);
+      label.setAttribute("text-anchor", worldFeatured ? "middle" : "start");
     });
     REGION_ORDER.forEach((id) => {
       labelEls[id].style.opacity = state.region === id ? 0.12 : state.region ? 0.5 : 1;
@@ -812,8 +818,9 @@
     if (!loc) return lid ? esc(lid) : "";
     return `<a class="loc-link" href="javascript:void 0" data-open-loc="${esc(r.id)}/${esc(lid)}">📍${esc(loc.name)}</a>`;
   }
-  function regionLink(rid, text) {
+  function regionLink(rid, text, lid) {
     if (!regions[rid]) return esc(text || rid || "");
+    if (lid && regions[rid].locById[lid]) return `<a class="loc-link" href="javascript:void 0" data-open-loc="${esc(rid)}/${esc(lid)}">📍${esc(text || regions[rid].locById[lid].name)}</a>`;
     return `<a href="javascript:void 0" data-open-region="${esc(rid)}">${esc(text || regions[rid].name)}</a>`;
   }
   function chips(list) { return list.filter(Boolean).map(([t, cls]) => `<span class="chip ${cls || ""}">${t}</span>`).join(""); }
@@ -1143,7 +1150,7 @@
     if (arr(G.exBosses).length) h += `<h3>EX / 隐藏 Boss</h3>` + G.exBosses.map((b) => {
       const key = window.OTProgress.exBossKey(b);
       return `<div class="card ${progress[key] ? "done" : ""}" data-progress-key="${esc(key)}" data-anchor="exboss-${esc(b.name)}"><div class="card-title">${checkbox(key, b.name)}<span class="ttl">⚔ ${esc(b.name)}</span><span class="spacer"></span>${b.level ? `<span class="chip red">Lv ${esc(b.level)}</span>` : ""}</div>` +
-        `<div class="row"><b>地点：</b>${regionLink(b.region, b.location || "")}</div>` + row("触发：", b.how) + row("打法：", b.tips) + `</div>`;
+        `<div class="row"><b>地点：</b>${regionLink(b.region, b.location || "", b.locationId)}</div>` + row("触发：", b.how) + row("打法：", b.tips) + `</div>`;
     }).join("");
     return h || `<p class="empty">暂无</p>`;
   }

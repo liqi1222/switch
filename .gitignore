@@ -1,6 +1,7 @@
 # Track independent game guides and their documentation.
 /*
 !/.gitignore
+!/AGENTS.md
 !/README.md
 !/八方旅人1/
 !/八方旅人2/
@@ -8,5 +9,8 @@
 !/勇者斗恶龙2/
 !/docs/
 !/tests/
+!/package.json
+!/scripts/
+!/scripts/dev-server.js
 **/__pycache__/
 **/*.pyc

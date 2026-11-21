@@ -407,3 +407,121 @@ test('组合筛选与统计使用同一完成状态', () => {
   assert.equal(P.progressText(1, 3, true), '完成进度 1/3（33%）· 勾选记录保存在本机浏览器');
   assert.equal(P.progressText(1, 3, false), '完成进度 1/3（33%）· 当前勾选仅在本次会话有效');
 });
+
+test('真实支线完成自动勾选明确奖励且取消任务保留已取得道具', () => {
+  const box = fixture();
+  const P = box.OTProgress;
+  const r = box.OT2.regions.brightlands;
+  const quest = r.sidequests.find((q) => q.name === '保镖贝萝妮卡的后续');
+  const item = r.items.find((i) => i.name === '保镖的绷带');
+  assert.ok(quest && item);
+  const entries = P.collect(box.OT2.regions, box.OT2.global, box.OT2.details);
+  const graph = P.relations(entries);
+  const questKey = P.sidequestKey(r.id, quest);
+  const itemKey = P.itemKey(r.id, item);
+  assert.deepEqual(Array.from(graph.rewards[questKey]), [itemKey]);
+
+  const progress = {};
+  const checked = P.applyProgress(progress, graph, questKey, true);
+  assert.equal(progress[questKey], 1);
+  assert.equal(progress[itemKey], 1);
+  assert.deepEqual(Array.from(checked.changed).sort(), [questKey, itemKey].sort());
+  assert.deepEqual(Array.from(P.applyProgress(progress, graph, questKey, true).changed), [], '重复勾选不应循环或重复报告');
+
+  const unchecked = P.applyProgress(progress, graph, questKey, false);
+  assert.deepEqual(Array.from(unchecked.changed), [questKey]);
+  assert.equal(progress[questKey], undefined);
+  assert.equal(progress[itemKey], 1, '取消任务不撤销可能已单独取得的奖励');
+
+  const manual = {};
+  P.applyProgress(manual, graph, itemKey, true);
+  assert.equal(manual[itemKey], 1);
+  assert.equal(manual[questKey], undefined, '手动取得奖励不能反向完成任务');
+});
+
+test('真实同地点重点道具与宝箱及NPC道具双向同步并可整体取消', () => {
+  const box = fixture();
+  const P = box.OTProgress;
+  const r = box.OT2.regions.harborlands;
+  const loc = r.locations.find((l) => l.id === 'northern_conning_creek_coast');
+  const item = r.items.find((i) => i.name === '一模一样的三叉戟' && i.location === loc.id);
+  const treasureIndex = loc.treasures.findIndex((t) => t.item === item.name);
+  const npcIndex = loc.npcs.findIndex((n) => String(n.item).split('、').includes(item.name));
+  assert.ok(item && treasureIndex >= 0 && npcIndex >= 0);
+  const entries = P.collect(box.OT2.regions, box.OT2.global, box.OT2.details);
+  const graph = P.relations(entries);
+  const keys = [
+    P.itemKey(r.id, item),
+    P.treasureKey(r.id, loc.id, treasureIndex, loc.treasures[treasureIndex]),
+    P.npcKey(r.id, loc.id, npcIndex, loc.npcs[npcIndex])
+  ];
+  assert.deepEqual(Array.from(graph.groups[keys[0]]).sort(), keys.slice().sort());
+
+  const progress = {};
+  P.applyProgress(progress, graph, keys[2], true);
+  keys.forEach((key) => assert.equal(progress[key], 1, key));
+  const unchecked = P.applyProgress(progress, graph, keys[1], false);
+  keys.forEach((key) => assert.equal(progress[key], undefined, key));
+  assert.deepEqual(Array.from(unchecked.changed).sort(), keys.slice().sort());
+});
+
+test('多道具NPC桥接的同地点关联组具有完整传递闭包且重复操作幂等', () => {
+  const box = fixture();
+  const P = box.OTProgress;
+  const r = box.OT2.regions.winterlands;
+  const loc = r.locations.find((l) => l.id === 'frigit_isle');
+  const npc = loc.npcs[0];
+  const npcKey = P.npcKey(r.id, loc.id, 0, npc);
+  assert.equal(npcKey, 'winterlands|npc|frigit_isle#0:囚犯（第1章开场）:奥斯瓦尔德的笔记、治愈葡萄');
+  const entries = P.collect(box.OT2.regions, box.OT2.global, box.OT2.details);
+  const byKey = new Map(entries.map((entry) => [entry.key, entry]));
+  const graph = P.relations(entries);
+  const component = Array.from(graph.groups[npcKey]);
+  assert.equal(component.length, 4);
+  assert.equal(component.filter((key) => byKey.get(key).kind === 'npc').length, 3);
+  assert.equal(component.filter((key) => byKey.get(key).kind === 'treasure').length, 1);
+  assert.ok(component.some((key) => byKey.get(key).label.includes('治愈葡萄')));
+  assert.ok(component.some((key) => key.endsWith('|tr|frigit_isle#1:醒神李子')));
+
+  component.forEach((member) => {
+    assert.deepEqual(Array.from(graph.groups[member]), component, '每个成员必须持有同一完整闭包');
+    const progress = {};
+    P.applyProgress(progress, graph, member, true);
+    component.forEach((key) => assert.equal(progress[key], 1, `从 ${member} 勾选 ${key}`));
+    assert.deepEqual(Array.from(P.applyProgress(progress, graph, member, true).changed), [], '重复勾选不应循环或重复报告');
+    P.applyProgress(progress, graph, member, false);
+    component.forEach((key) => assert.equal(progress[key], undefined, `从 ${member} 取消 ${key}`));
+  });
+});
+
+test('真实跨地点同名重点道具不会因名称相同而联动', () => {
+  const box = fixture();
+  const P = box.OTProgress;
+  const entries = P.collect(box.OT2.regions, box.OT2.global, box.OT2.details);
+  const sameName = entries.filter((e) => e.kind === 'item' && e.label === '石英杖');
+  assert.ok(sameName.length >= 2);
+  assert.ok(sameName.some((e) => e.rid !== sameName[0].rid || e.lid !== sameName[0].lid));
+  const graph = P.relations(entries);
+  const progress = {};
+  P.applyProgress(progress, graph, sameName[0].key, true);
+  sameName.slice(1).forEach((entry) => assert.equal(progress[entry.key], undefined, entry.key));
+});
+
+test('任务完成后才解锁的NPC道具不会被识别为任务直接奖励', () => {
+  const P = fixture().OTProgress;
+  const entries = P.collect({ test: {
+    id: 'test',
+    sidequests: [{ name: '解锁之后', location: 'town' }],
+    items: [{ name: '解锁道具', location: 'town', how: '支线「解锁之后」完成后可偷取' }],
+    locations: [{ id: 'town', npcs: [{ name: '新NPC', item: '解锁道具', note: '支线完成后出现' }] }]
+  } }, null, null);
+  const graph = P.relations(entries);
+  const questKey = entries.find((e) => e.kind === 'sidequest').key;
+  const itemKey = entries.find((e) => e.kind === 'item').key;
+  assert.equal(graph.rewards[questKey], undefined);
+  const progress = {};
+  P.applyProgress(progress, graph, questKey, true);
+  assert.equal(progress[itemKey], undefined);
+  P.applyProgress(progress, graph, itemKey, true);
+  assert.equal(progress[entries.find((e) => e.kind === 'npc').key], 1, '仍可手动登记同地点NPC道具');
+});

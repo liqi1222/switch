@@ -340,3 +340,79 @@ test('搜索组合输入期间忽略Enter方向键和Escape', () => {
     assert.deepEqual(harness.calls, []);
   }
 });
+
+
+test('setProgress原子同步关联键、所有复选框视图、本地存储与aria-live', () => {
+  const P = load();
+  const entries = [
+    { key: 'r|sq|任务', kind: 'sidequest', label: '任务', rid: 'r' },
+    { key: 'r|item|奖励@town', kind: 'item', label: '奖励', rid: 'r', lid: 'town', itemNames: ['奖励'], rewardQuest: '任务' },
+    { key: 'r|tr|town#0:奖励', kind: 'treasure', label: '奖励', rid: 'r', lid: 'town', itemNames: ['奖励'] },
+    { key: 'r|item|奖励@other', kind: 'item', label: '同名奖励', rid: 'r', lid: 'other', itemNames: ['奖励'] }
+  ];
+  const controls = [];
+  function control(key, attribute) {
+    const card = { done: false, classList: { toggle(name, value) { if (name === 'done') card.done = value; } } };
+    const element = { dataset: { [attribute]: key }, checked: false, card, closest: () => card };
+    controls.push(element);
+    return element;
+  }
+  control(entries[0].key, 'pkey');
+  control(entries[1].key, 'pkey');
+  control(entries[1].key, 'dpKey');
+  control(entries[2].key, 'pkey');
+  control(entries[3].key, 'pkey');
+  const legacyKey = 'wildlands|npc|oresrush#0:旧NPC:旧道具';
+  const saved = { [legacyKey]: 1 };
+  const live = { textContent: '' };
+  let detailRefreshes = 0;
+  const box = {
+    window: { OTProgress: P, OTDetail: { onProgress() { detailRefreshes++; } } },
+    trackables: entries,
+    trackableByKey: new Map(entries.map((entry) => [entry.key, entry])),
+    progressRelations: P.relations(entries),
+    localStorage: {
+      getItem: () => JSON.stringify(saved),
+      setItem(key, value) {
+        assert.equal(key, 'ot2-guide-progress-v1');
+        Object.keys(saved).forEach((savedKey) => delete saved[savedKey]);
+        Object.assign(saved, JSON.parse(value));
+      }
+    },
+    state: { globalTab: null, region: null },
+    regions: {},
+    document: {
+      getElementById: (id) => id === 'progressStatus' ? live : null,
+      querySelector: () => null,
+      querySelectorAll: (selector) => selector === '[data-pkey],[data-dp-key]' ? controls : []
+    }
+  };
+  vm.createContext(box);
+  const source = sourceSection(readSource('八方旅人2/assets/app.js'), '  const PROGRESS_KEY = "ot2-guide-progress-v1";', '  // ---------------- 几何工具');
+  vm.runInContext(`${source}\nthis.__setProgress = setProgress;`, box);
+
+  box.__setProgress(entries[0].key, true);
+  assert.equal(saved[entries[0].key], 1);
+  assert.equal(saved[entries[1].key], 1);
+  assert.equal(saved[entries[2].key], 1);
+  assert.equal(saved[entries[3].key], undefined);
+  assert.equal(saved[legacyKey], 1, '既有本地进度键必须原样保留');
+  controls.forEach((element) => {
+    const expected = element.dataset.pkey !== entries[3].key;
+    assert.equal(element.checked, expected);
+    assert.equal(element.card.done, expected);
+  });
+  assert.match(live.textContent, /已完成：任务；联动勾选 2 项/);
+  assert.equal(detailRefreshes, 1);
+
+  box.__setProgress(entries[2].key, false);
+  assert.equal(saved[entries[0].key], 1, '取消取得项不反向取消支线');
+  assert.equal(saved[entries[1].key], undefined);
+  assert.equal(saved[entries[2].key], undefined);
+  controls.filter((element) => [entries[1].key, entries[2].key].includes(element.dataset.pkey || element.dataset.dpKey)).forEach((element) => {
+    assert.equal(element.checked, false);
+    assert.equal(element.card.done, false);
+  });
+  assert.match(live.textContent, /已取消：奖励；联动取消 1 项/);
+  assert.equal(detailRefreshes, 2);
+});

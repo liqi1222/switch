@@ -199,6 +199,7 @@
     });
   }
   function roadBadgePoint(p,pois,used) {
+    if(Array.isArray(p.badgeAt))return p.badgeAt;
     const pts=arr(p.pts),lens=pts.slice(1).map((b,i)=>Math.hypot(b[0]-pts[i][0],b[1]-pts[i][1])),total=lens.reduce((a,b)=>a+b,0);
     if (!pts.length) return [0,0];
     const sample=f=>{let left=total*f;for(let i=0;i<lens.length;i++){if(left<=lens[i] || i===lens.length-1){const t=lens[i]?left/lens[i]:0;return [pts[i][0]+(pts[i+1][0]-pts[i][0])*t,pts[i][1]+(pts[i+1][1]-pts[i][1])*t];}left-=lens[i];}return pts[0];};

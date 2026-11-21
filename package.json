@@ -1,0 +1,9 @@
+{
+  "name": "switch-game-guides",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Switch 游戏攻略本地预览",
+  "scripts": {
+    "dev": "node scripts/dev-server.js"
+  }
+}

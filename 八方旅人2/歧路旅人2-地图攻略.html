@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>歧路旅人2 · 索里斯希亚全地图互动攻略</title>
+  <link rel="icon" href="data:,">
   <style>
 :root {
   --bg: #0b1522;
@@ -1069,7 +1070,7 @@ OT2.setGlobal({
     { "name": "蠢动的大花（Carnivorous Plant）", "region": "brightlands", "location": "被遗弃的水路（Abandoned Walkway）", "level": "20", "how": "迷宫深处的固定 Boss。", "tips": "弱点：剑、火、冰、光。该迷宫的冰元素可偷取「全能精灵石」（学者第3张证素材）。" },
     { "name": "沙漠虫（Lord of the Sands）", "region": "hinoeuma", "location": "流沙监牢 Quicksand Gaol（西塞伊沙路）", "level": "30", "how": "迷宫深处的区域 Boss。", "tips": "弱点：剑、短剑、斧、冰、光。击败获得「流沙魔物的肝脏」（猎人第2张职业证）。" },
     { "name": "戴特摩尔（Manymaws）", "region": "wildlands", "location": "未完工的隧道 Unfinished Tunnel", "level": "34", "how": "支线「The Cave Monster」相关，击败即完成该支线，守护「Enfeebling Amulet」。", "tips": "每回合 2 动，开场即施放毒/沉默/失明/混乱/睡眠的 Foul Odor，带防异常饰品与解状态手段；低血量后变异并改变弱点。" },
-    { "name": "历战之鲛（Battle-Worn Shark）", "region": "sundering_sea", "location": "分隔之海西侧海域（白天出海遭遇）", "level": "34（海域等级，社区建议平均 50 级）", "how": "购船后在海上触发，击败一次后白天可在海上随机遇到并捕获。", "tips": "两阶段弱点不同（一阶枪、短剑、杖、火；二阶剑、短剑、斧、雷）。被奥修特捕获后可作强力全体攻击召唤兽。" },
+    { "name": "历战狂鲨（Battle-Worn Shark）", "region": "sundering_sea", "locationId": "shark_bay", "location": "卡纳尔布来因西南方、康宁湾东北侧的海湾入口（巡游的鲨鱼鳍）", "level": "34（海域等级，社区建议平均 50 级）", "how": "购船后从卡纳尔布来因出航，向西南方航行，撞上海湾入口的鲨鱼鳍即可触发；击败一次后白天可在海上随机遇到并捕获。", "tips": "两阶段弱点不同（一阶枪、短剑、杖、火；二阶剑、短剑、斧、雷）。被奥修特捕获后可作强力全体攻击召唤兽。" },
     { "name": "基加提亚斯（Gigantes）", "region": "sundering_sea", "location": "无名孤岛 Nameless Isle（兽人之滨停泊处向北航行）", "level": "38", "how": "迷宫终点 Boss；支线「From the Far Reaches of Hell」需在此击败它后向出现的 Georges Lazuli 获取情报。", "tips": "弱点：剑、弓、火、冰、雷。开场使用 Harden 提高护盾且每次行动继续叠盾，要尽早集中 BP 多段攻击破防。" },
     { "name": "噬梦（Devourer of Dreams）", "region": "crestlands", "location": "无缘墓地 Forsaken Graveyard", "level": "40", "how": "迷宫深处的固定 Boss。", "tips": "弱点：剑、斧、杖、风。" },
     { "name": "试刀杀人的卡鲁马（Karma）", "region": "hinoeuma", "location": "腐朽的寺院 Decaying Temple（东塞伊沙路）", "level": "40", "how": "支线相关 Boss。寺院红色宝箱内有商人传说武器「火龙之矛」。", "tips": "弱点：枪、短剑、斧、杖、冰、雷，弱点多，全体多段攻击即可快速破防。" },
@@ -3550,13 +3551,13 @@ OT2.addRegion({
       "desc": "西轮敦街道河流南端的巨大地下洞窟，传说中的巨鱼「德鲁斯塔鱼」栖息于此。",
       "story": [],
       "boss": [
-        { "name": "德鲁斯塔鱼", "en": "Delsta Devil", "level": "34", "weakness": ["枪", "短剑", "弓", "雷"], "tips": "HP约5700、护盾4，强度接近精英怪。需先从洞内小屋的老钓鱼迷身上获得「特制的鱼饵」，在存档点处乘船向右（东）找到水面的巨大鱼影使用鱼饵触发战斗。" }
+        { "name": "德鲁斯塔鱼", "en": "Delsta Devil", "level": "34", "weakness": ["枪", "短剑", "弓", "雷"], "tips": "HP约5700、护盾4，强度接近精英怪。需先从洞内小屋的老钓鱼迷身上获得「特制的鱼饵」，从存档点下方码头乘船沿水域向东，找到水面的巨大鱼影使用鱼饵触发战斗。" }
       ],
       "treasures": [
-        { "item": "静寂之盾", "how": "金色宝箱：存档点前第三个码头乘船向东，沿画面下缘的小岛上" },
-        { "item": "石英杖", "how": "存档点处乘船向东，金色宝箱" },
-        { "item": "13500叶", "how": "存档点旁梯子爬上去后右侧的红色宝箱" },
-        { "item": "醒神李子（大）", "how": "金色宝箱：进入后立刻向左，西侧码头旁" }
+        { "item": "寂静之盾", "how": "又称静寂之盾。金色宝箱：从存档点下方码头乘船穿过下方水域，在对岸（南岸）登陆" },
+        { "item": "石英杖", "how": "从存档点下方码头沿水域向东，靠北岸登陆开启金色宝箱" },
+        { "item": "13500叶", "how": "存档点旁梯子爬上去后，沿右侧陆路抵达红色宝箱" },
+        { "item": "恢复SP的李子（大）", "how": "入口左侧岸边：从西侧码头上岸开启宝箱" }
       ],
       "npcs": [
         { "name": "老钓鱼迷（洞内小屋）", "item": "特制的鱼饵", "method": "偷窃/购买/强夺", "note": "支线「招牌菜」关键道具，身上另有两件道具可顺手拿" }
@@ -4024,18 +4025,18 @@ OT2.addRegion({
           "path": 10
         },
         {
-          "text": "在噬船之口存档点旁爬梯子；右侧红箱是 13500 叶，取鱼饵则走另一侧码头",
+          "text": "在噬船之口存档点旁爬梯子；沿右侧陆路取13500叶，取鱼饵则前往另一侧码头，穿过中间水池进入小屋",
           "location": "ships_maw",
           "path": 3
         },
         {
-          "text": "从梯子上方的码头向西渡水，进入小屋，从老钓鱼迷处取得「特制的鱼饵」",
+          "text": "从梯子上方的北侧码头向北渡水，进入小屋，从老钓鱼迷处取得「特制的鱼饵」",
           "location": "ships_maw",
           "path": 5,
           "alternatives": ["可用偷窃、购买、恳求或强夺取得鱼饵。"]
         },
         {
-          "text": "返回存档点下方码头，乘船向东；可先靠南岸拿静寂之盾，再继续到石英杖附近水域",
+          "text": "返回存档点下方码头，乘船进入下方水域；支路向南渡水可到对岸拿寂静之盾（静寂之盾），主航线向东通往石英杖附近水域",
           "location": "ships_maw",
           "path": 7
         },
@@ -4334,8 +4335,8 @@ OT2.addRegion({
     { "name": "尼克斯王室的家谱", "en": "Nyx Royal Family Tree", "type": "其他", "location": "abandoned_village", "how": "无人村东侧屋内村民（偷窃/购买3000叶/恳求/强夺）", "effect": "支线「王族的后裔」所需" },
     { "name": "火焰护符", "en": "Inferno Amulet", "type": "饰品", "location": "old_clocktower", "how": "旧钟楼入口爬梯子后钟的左侧宝箱", "effect": "减轻火属性伤害，对亚耶罗巴特很有用" },
     { "name": "炽天使之枪", "en": "Seraphim Spear", "type": "武器", "location": "old_clocktower", "how": "旧钟楼存档点左侧→机关顶部沿齿轮轴向南的宝箱", "effect": "物攻+296 速度+96，攻击时概率使目标属攻下降2回合；仅此一把" },
-    { "name": "静寂之盾", "en": "Shield of Serenity", "type": "防具", "location": "ships_maw", "how": "噬船之口一层金色宝箱" },
-    { "name": "石英杖", "en": "Quartz Rod", "type": "武器", "location": "ships_maw", "how": "噬船之口存档点乘船向东的金色宝箱" },
+    { "name": "寂静之盾", "en": "Shield of Serenity", "type": "防具", "location": "ships_maw", "how": "又称静寂之盾；噬船之口下方水域对岸（南岸）的金色宝箱" },
+    { "name": "石英杖", "en": "Quartz Rod", "type": "武器", "location": "ships_maw", "how": "噬船之口存档点下方码头沿水域向东，北岸的金色宝箱" },
     { "name": "幻象之弓", "en": "Mirage Bow", "type": "武器", "location": "southern_cb_highroad", "how": "乘船向北进峡谷，右侧小洞内宝箱" },
     { "name": "龙之锁子甲", "en": "Dragon Mail", "type": "防具", "location": "deserted_highroad", "how": "废弃街道存档点下楼梯左侧宝箱（索洛奈第4章后可进入）", "effect": "物防+195 属防+105，减轻火属性伤害" },
     { "name": "破灭凶刃", "en": "Ruinous Dagger", "type": "武器", "location": "lostseed_castle", "how": "洛斯特席德城三岔口向上爬长梯的红色宝箱", "effect": "物攻+317 命中-75，攻击时低概率即死" },
@@ -9216,12 +9217,13 @@ OT2.addRegion({
     },
     {
       "id": "shark_bay",
-      "name": "海湾入口的鲨鱼鳍",
+      "name": "历战狂鲨",
       "en": "Battle-Worn Shark (Bay Entrance)",
       "type": "field",
+      "showOnWorld": true,
       "pos": [22, 68],
       "level": "34",
-      "desc": "卡纳尔布来因正南、通往卡纳尔布来因与康宁湾之间海湾的入口处有一片巡游的鲨鱼鳍，撞上即与历战狂鲨开战，击败后海湾开放。",
+      "desc": "卡纳尔布来因西南方、康宁湾东北侧的海湾入口处有一片巡游的鲨鱼鳍，撞上即与历战狂鲨开战，击败后海湾开放。",
       "story": [],
       "boss": [
         { "name": "历战狂鲨", "en": "Battle-Worn Shark", "level": "约40", "weakness": ["枪", "短剑", "杖", "火"], "tips": "HP 60,000，护盾9，开场即每回合行动两次。HP降到约70%时「观察」，弱点变为剑/短剑/斧/雷。会用「吞噬」附加恐惧，并对恐惧状态的角色发动「疯狂进食」追打；蓄力后「饱餐」全体重击并吸血。带卡丝蒂或神官解除恐惧、保留BP在第二阶段破盾。掉落落幕种族之剑。" }
@@ -14124,48 +14126,65 @@ OT2.addDetail("brightlands", {
   },
   "ships_maw": {
     "theme": "cave",
-    "size": [100, 70],
-    "note": "乘船从北侧洞口进入：进入后立刻向左的西侧码头有金色宝箱（SP 李子（大）），正路下到存档点；存档点旁爬梯子上去右侧是红箱 13500 叶，向左渡过水池进入老钓鱼迷的小屋；回存档点乘船向东：沿画面下缘的小岛有金色宝箱静寂之盾，尽头是金色宝箱石英杖，并在巨大鱼影处使用鱼饵挑战德鲁斯塔鱼。",
+    "size": [120, 88],
+    "note": "按换船点拆分：01 为陆路，到 02 处换船；02 为水路，到 07 下方的上岸点结束，再沿 07 陆路到存档点。03 为洞口及入口宝箱水路，04 为梯子，05 为上层右侧陆路，06 为小屋中间水池水路。水陆交界自动换船，蓝色标记统一为水域。入口左侧支路通往恢复SP的李子（大），上层右侧陆路通往13500叶，经北侧码头穿过中间水池到小屋找老钓鱼迷。下方水域可渡水到对岸取寂静之盾，向东可往石英杖与德鲁斯塔鱼所在位置。",
     "zones": [
-      { "kind": "water", "rect": [46, 0, 8, 8] },
-      { "kind": "room", "rect": [6, 4, 88, 22], "label": "一层" },
-      { "kind": "rock", "rect": [26, 28, 22, 6] },
-      { "kind": "water", "rect": [14, 30, 10, 8] },
-      { "kind": "building", "rect": [2, 28, 10, 8], "label": "小屋" },
-      { "kind": "water", "poly": [[24, 48], [96, 40], [98, 68], [24, 68]] }
+      { "kind": "water", "poly": [[56, 0], [64, 0], [64, 15], [54, 20], [42, 25], [33, 31], [25, 31], [20, 26], [8, 25], [6, 15], [14, 12], [27, 13], [35, 16], [45, 12], [56, 10]] },
+      { "kind": "rock", "rect": [6, 14, 9, 9] },
+      { "kind": "room", "rect": [52, 3, 64, 42], "label": "上层平台", "labelAt": [111, 7] },
+      { "kind": "building", "rect": [69, 6, 12, 10], "label": "小屋" },
+      { "kind": "water", "poly": [[67, 15], [82, 15], [84, 30], [76, 35], [66, 35], [66, 26]] },
+      { "kind": "water", "poly": [[20, 55], [28, 54], [33, 59], [45, 59], [54, 60], [58, 64], [66, 67], [67, 71], [58, 73], [42, 69], [28, 69], [20, 65]] },
+      { "kind": "water", "poly": [[8, 69], [22, 66], [40, 67], [56, 66], [72, 70], [92, 68], [112, 64], [119, 67], [119, 81], [112, 83], [92, 82], [72, 81], [56, 80], [40, 79], [24, 76], [8, 78]], "label": "水域", "labelAt": [22, 72] },
+      { "kind": "rock", "rect": [42, 82, 12, 5] },
+      { "kind": "rock", "rect": [108, 62, 10, 9] }
     ],
     "paths": [
-      { "kind": "boat", "pts": [[50, 2], [50, 9]], "label": "乘船进入" },
-      { "kind": "main", "pts": [[50, 9], [58, 18], [54, 30], [40, 40], [30, 44]] },
-      { "kind": "minor", "pts": [[50, 9], [34, 12], [18, 12]], "label": "一层向左" },
+      { "kind": "main", "pts": [[30, 30], [26, 35], [32, 40], [29, 46], [28, 52], [22, 58]], "badgeAt": [30, 30], "label": "陆路：01 到 02 换船点" },
+      {
+        "kind": "boat",
+        "pts": [[22, 58], [24, 64], [40, 64], [54, 62], [58, 67], [62, 69]],
+        "badgeAt": [22, 58],
+        "label": "水路：02 换船至 07 下方上岸点",
+        "route": {
+          "from": "02 换船点",
+          "to": "07 下方上岸点",
+          "steps": [
+            "在 02 处自动换船",
+            "沿水域行进至 07 下方的上岸点",
+            "上岸后沿 07 陆路前往存档点"
+          ]
+        }
+      },
+      { "kind": "boat", "pts": [[60, 2], [60, 13], [50, 18], [40, 24], [30, 30], [40, 24], [50, 18], [34, 18], [24, 20], [18, 22]], "badgeAt": [24, 20], "label": "洞口及入口左侧宝箱水路" },
       {
         "kind": "ladder",
-        "pts": [[30, 44], [28, 34]],
+        "pts": [[64, 60], [64, 45]],
         "label": "存档点旁梯子",
         "route": {
           "from": "存档点",
-          "to": "梯子上的岔路",
+          "to": "右上方的上层岔路",
           "steps": [
-            "在存档点保存后爬旁边的梯子",
-            "上去后向右可取红箱 13500 叶",
-            "找鱼饵则不要停在红箱处，转向另一侧码头"
+            "从 01 沿陆路到 02，换船后在 07 下方上岸，再沿 07 到存档点",
+            "保存后爬旁边的梯子，沿右侧陆路取红箱13500叶",
+            "找鱼饵则到北侧码头，穿过中间水池进入小屋"
           ],
           "sources": [
             { "label": "ArrPeeGeeZ · 存档点岔路", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_64.html" }
           ]
         }
       },
-      { "kind": "minor", "pts": [[28, 34], [40, 32], [44, 30]], "label": "上去后右侧" },
+      { "kind": "minor", "pts": [[64, 45], [64, 38], [70, 34], [84, 38], [100, 35], [108, 28], [105, 20]], "label": "上层右侧陆路：通往13500叶" },
       {
         "kind": "boat",
-        "pts": [[28, 34], [18, 34], [12, 34]],
-        "label": "渡过水池",
+        "pts": [[70, 34], [70, 28], [75, 24], [75, 16]],
+        "label": "穿过中间水池往小屋",
         "route": {
-          "from": "梯子上方码头",
+          "from": "上层北侧码头",
           "to": "老钓鱼迷的小屋",
           "steps": [
-            "从梯子上方的另一侧码头乘船",
-            "横渡水池到对岸",
+            "从梯子上方的北侧码头乘船",
+            "向北穿过中间水池到对岸",
             "进入小屋，从老钓鱼迷处取得特制鱼饵"
           ],
           "sources": [
@@ -14173,37 +14192,38 @@ OT2.addDetail("brightlands", {
           ]
         }
       },
-      { "kind": "minor", "pts": [[30, 44], [34, 50]] },
+      { "kind": "minor", "pts": [[62, 69], [64, 60]], "label": "陆路：07 下方上岸点至存档点" },
       {
         "kind": "boat",
-        "pts": [[34, 50], [56, 54], [76, 52], [86, 46]],
-        "label": "存档点乘船向东",
+        "pts": [[62, 69], [62, 75], [76, 75], [90, 76], [100, 79], [108, 76], [112, 70]],
+        "label": "下方水域：向东通往石英杖与鱼影",
         "route": {
           "from": "存档点下方码头",
-          "to": "东北部鱼影水域",
+          "to": "东部鱼影水域",
           "steps": [
-            "取得鱼饵后回存档点，从下方码头乘船向东",
-            "沿画面下缘航行，可靠南侧小岛拿静寂之盾",
-            "继续向东到石英杖所在空地附近，寻找巨大鱼影"
+            "取得鱼饵后回存档点，从下方码头乘船进入水域",
+            "沿水域向东航行，可靠北岸登陆开启石英杖宝箱",
+            "继续到附近巨大鱼影处，使用鱼饵挑战德鲁斯塔鱼"
           ],
           "sources": [
             { "label": "ArrPeeGeeZ · 东部水域与鱼影", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_64.html" }
           ]
         }
       },
-      { "kind": "boat", "pts": [[56, 54], [68, 60]], "label": "巨大鱼影" }
+      { "kind": "boat", "pts": [[62, 75], [58, 78], [52, 80], [48, 84]], "label": "渡水到对岸（南岸）：寂静之盾" }
     ],
     "pois": [
-      { "kind": "exit", "at": [50, 2], "to": "western_cb_highroad", "label": "洞口（乘船）", "lp": "r" },
-      { "kind": "ship", "at": [26, 12], "label": "西侧码头", "lp": "t" },
-      { "kind": "chest", "at": [18, 12], "tr": [3], "lp": "b", "note": "金色宝箱：进入后立刻向左，西侧码头旁（醒神李子（大））。" },
-      { "kind": "save", "at": [30, 44], "label": "存档点", "lp": "l" },
-      { "kind": "chest_red", "at": [44, 30], "tr": [2], "lp": "r" },
-      { "kind": "npc", "at": [10, 34], "label": "老钓鱼迷", "npc": [0], "lp": "b", "note": "偷窃/购买/强夺「特制的鱼饵」。" },
-      { "kind": "ship", "at": [34, 50], "label": "码头", "lp": "b" },
-      { "kind": "chest", "at": [88, 44], "tr": [1], "lp": "l", "note": "金色宝箱（石英杖）。" },
-      { "kind": "chest", "at": [80, 50], "tr": [0], "lp": "b", "note": "金色宝箱（静寂之盾）：存档点前第三个码头乘船向东，沿画面下缘的小岛上。" },
-      { "kind": "boss", "at": [68, 60], "label": "德鲁斯塔鱼（鱼影）", "lp": "r", "note": "在鱼影处使用特制的鱼饵触发战斗。" }
+      { "kind": "exit", "at": [60, 2], "to": "western_cb_highroad", "label": "洞口（乘船）", "lp": "r" },
+      { "kind": "ship", "at": [18, 22], "label": "西侧码头", "lp": "b" },
+      { "kind": "chest", "at": [10, 18], "tr": [3], "label": "恢复SP的李子·大", "lp": "t", "note": "入口左侧岸边宝箱：恢复SP的李子（大）。" },
+      { "kind": "save", "at": [60, 59], "label": "存档点", "lp": "l" },
+      { "kind": "chest_red", "at": [105, 20], "tr": [2], "lp": "r" },
+      { "kind": "npc", "at": [75, 11], "label": "老钓鱼迷", "npc": [0], "lp": "r", "note": "偷窃/购买/强夺「特制的鱼饵」。" },
+      { "kind": "ship", "at": [62, 69], "label": "下方北侧码头", "lp": "t" },
+      { "kind": "chest", "at": [113, 66], "tr": [1], "lp": "l", "note": "金色宝箱（石英杖）：水域北岸。" },
+      { "kind": "chest", "at": [48, 85], "tr": [0], "lp": "l", "note": "金色宝箱（寂静之盾／静寂之盾）：穿过下方水域，在对岸（南岸）登陆。" },
+      { "kind": "boss", "at": [100, 79], "label": "德鲁斯塔鱼（鱼影）", "lp": "r", "note": "在鱼影处使用特制的鱼饵触发战斗。" },
+      { "kind": "ship", "at": [70, 34], "label": "上层北侧码头", "lp": "l" }
     ]
   },
   "southern_cb_highroad": {
@@ -32484,6 +32504,7 @@ OT2.encounters = {
     });
   }
   function roadBadgePoint(p,pois,used) {
+    if(Array.isArray(p.badgeAt))return p.badgeAt;
     const pts=arr(p.pts),lens=pts.slice(1).map((b,i)=>Math.hypot(b[0]-pts[i][0],b[1]-pts[i][1])),total=lens.reduce((a,b)=>a+b,0);
     if (!pts.length) return [0,0];
     const sample=f=>{let left=total*f;for(let i=0;i<lens.length;i++){if(left<=lens[i] || i===lens.length-1){const t=lens[i]?left/lens[i]:0;return [pts[i][0]+(pts[i+1][0]-pts[i][0])*t,pts[i][1]+(pts[i+1][1]-pts[i][1])*t];}left-=lens[i];}return pts[0];};
@@ -32590,6 +32611,24 @@ OT2.encounters = {
   const exBossKey = (boss) => key(boss.region || 'global', 'exboss', boss.name);
   const labels = { story: '主线', sidequest: '支线', crossed: '交汇篇', finale: '最终章', exboss: 'EX Boss', item: '重点道具', treasure: '宝箱', npc: 'NPC', job: '职业证' };
 
+  function normalizeItemName(value) {
+    return String(value == null ? '' : value)
+      .replace(/^隐藏物[:：]\s*/, '')
+      .replace(/[×xX*]\s*\d+\s*$/, '')
+      .replace(/\s+/g, '')
+      .trim();
+  }
+
+  function itemNames(value) {
+    return Array.from(new Set(String(value == null ? '' : value).split(/[、，,；;]/).map(normalizeItemName).filter(Boolean)));
+  }
+
+  // 只接受获取文本中明确写出的“支线「…」…奖励”，不把任务解锁的 NPC 等当作直接奖励。
+  function rewardQuestName(how) {
+    const match = String(how || '').match(/支线「([^」]+)」[^；。]*奖励/);
+    return match ? match[1] : '';
+  }
+
   function collect(regions, global, details) {
     const entries = [];
     const byKey = new Map();
@@ -32620,6 +32659,7 @@ OT2.encounters = {
       }));
       arr(region.items).forEach((item) => add({
         key: itemKey(rid, item), kind: 'item', label: item.name, rid, lid: item.location,
+        itemNames: [normalizeItemName(item.name)], rewardQuest: rewardQuestName(item.how),
         source: { view: 'region', rid, tab: 'items', anchor: `item-${item.name}` }
       }));
       arr(region.jobs).forEach((job) => {
@@ -32636,10 +32676,12 @@ OT2.encounters = {
         const detail = details && details[rid] && details[rid][location.id];
         arr(location.treasures).forEach((treasure, index) => add({
           key: treasureKey(rid, location.id, index, treasure), kind: 'treasure', label: treasure.item, rid, lid: location.id,
+          itemNames: itemNames(treasure.item),
           source: { view: 'location', rid, lid: location.id, poi: poiFor(detail, 'tr', index) }
         }));
         arr(location.npcs).forEach((npc, index) => add({
           key: npcKey(rid, location.id, index, npc), kind: 'npc', label: npc.item ? `${npc.name}：${npc.item}` : npc.name, rid, lid: location.id,
+          itemNames: itemNames(npc.item),
           source: { view: 'location', rid, lid: location.id, poi: poiFor(detail, 'npc', index) }
         }));
       });
@@ -32662,6 +32704,77 @@ OT2.encounters = {
       source: { view: 'global', tab: 'finale', anchor: `exboss-${boss.name}` }
     }));
     return entries;
+  }
+
+  // 关联图不依赖勾选状态：同一地点的同名取得项双向同步；任务仅在完成时单向带出明确奖励。
+  function relations(entries) {
+    const groups = {};
+    const rewards = {};
+    const kinds = {};
+    const itemIndex = new Map();
+    const questsByName = new Map();
+    arr(entries).forEach((entry) => {
+      kinds[entry.key] = entry.kind;
+      if (entry.kind === 'sidequest') {
+        if (!questsByName.has(entry.label)) questsByName.set(entry.label, []);
+        questsByName.get(entry.label).push(entry.key);
+      }
+      if (!['item', 'treasure', 'npc'].includes(entry.kind) || !entry.rid || !entry.lid) return;
+      arr(entry.itemNames).map(normalizeItemName).filter(Boolean).forEach((name) => {
+        const id = JSON.stringify([entry.rid, entry.lid, name]);
+        if (!itemIndex.has(id)) itemIndex.set(id, []);
+        itemIndex.get(id).push(entry.key);
+      });
+    });
+    itemIndex.forEach((keys) => keys.forEach((entryKey) => {
+      // 一个 NPC 可能列出多个道具；先合并直接同名边，再求连通分量闭包。
+      groups[entryKey] = Array.from(new Set([entryKey].concat(groups[entryKey] || [], keys)));
+    }));
+    const closed = new Set();
+    Object.keys(groups).forEach((start) => {
+      if (closed.has(start)) return;
+      const component = [];
+      const queue = [start];
+      closed.add(start);
+      for (let i = 0; i < queue.length; i++) {
+        const member = queue[i];
+        component.push(member);
+        groups[member].forEach((linkedKey) => {
+          if (closed.has(linkedKey)) return;
+          closed.add(linkedKey);
+          queue.push(linkedKey);
+        });
+      }
+      component.sort();
+      component.forEach((member) => { groups[member] = component.slice(); });
+    });
+    arr(entries).forEach((entry) => {
+      if (entry.kind !== 'item' || !entry.rewardQuest) return;
+      const quests = questsByName.get(entry.rewardQuest) || [];
+      if (quests.length !== 1) return;
+      if (!rewards[quests[0]]) rewards[quests[0]] = [];
+      rewards[quests[0]].push(entry.key);
+    });
+    return { groups, rewards, kinds };
+  }
+
+  function applyProgress(progress, graph, key, checked) {
+    const targets = new Set([key]);
+    function addGroup(entryKey) {
+      ((graph && graph.groups[entryKey]) || []).forEach((linkedKey) => targets.add(linkedKey));
+    }
+    if (graph && graph.kinds[key] === 'sidequest') {
+      if (checked) (graph.rewards[key] || []).forEach((rewardKey) => {
+        targets.add(rewardKey);
+        addGroup(rewardKey);
+      });
+    } else addGroup(key);
+    const changed = [];
+    targets.forEach((entryKey) => {
+      if (!!progress[entryKey] !== !!checked) changed.push(entryKey);
+      if (checked) progress[entryKey] = 1; else delete progress[entryKey];
+    });
+    return { keys: Array.from(targets), changed };
   }
 
   function filter(entries, progress, filters) {
@@ -32703,7 +32816,7 @@ OT2.encounters = {
     return `完成进度 ${done}/${total}（${percent}%）· ${persistent ? '勾选记录保存在本机浏览器' : '当前勾选仅在本次会话有效'}`;
   }
 
-  window.OTProgress = { labels, storyKey, sidequestKey, itemKey, treasureKey, npcKey, jobKey, crossedKey, finaleKey, exBossKey, collect, filter, count, group, listHtml, progressText };
+  window.OTProgress = { labels, storyKey, sidequestKey, itemKey, treasureKey, npcKey, jobKey, crossedKey, finaleKey, exBossKey, collect, normalizeItemName, relations, applyProgress, filter, count, group, listHtml, progressText };
 })();
 
 </script>
@@ -33759,6 +33872,7 @@ OT2.encounters = {
   const G = DATA.global || null;
   const trackables = window.OTProgress.collect(regions, G, DATA.details);
   const trackableByKey = new Map(trackables.map((entry) => [entry.key, entry]));
+  const progressRelations = window.OTProgress.relations(trackables);
   const progressView = { status: "all", region: "all", kind: "all" };
   let progressReturn = null;
 
@@ -33788,10 +33902,10 @@ OT2.encounters = {
   function regionProgress(r) {
     return window.OTProgress.count(regionTrackables(r).map((key) => trackableByKey.get(key)), progress);
   }
-  function announceProgress(key, checked) {
+  function announceProgress(key, checked, linkedCount) {
     const entry = trackableByKey.get(key);
     const live = document.getElementById("progressStatus");
-    if (live && entry) live.textContent = `${checked ? "已完成" : "已取消"}：${entry.label}`;
+    if (live && entry) live.textContent = `${checked ? "已完成" : "已取消"}：${entry.label}${linkedCount ? `；联动${checked ? "勾选" : "取消"} ${linkedCount} 项` : ""}`;
   }
   function refreshProgressSummaries() {
     const head = document.querySelector(".p-head .progress");
@@ -33807,16 +33921,17 @@ OT2.encounters = {
     });
   }
   function setProgress(key, checked) {
-    if (checked) progress[key] = 1; else delete progress[key];
+    const result = window.OTProgress.applyProgress(progress, progressRelations, key, checked);
+    const keys = new Set(result.keys);
     saveProgress();
     document.querySelectorAll("[data-pkey],[data-dp-key]").forEach((box) => {
-      if (box.dataset.pkey !== key && box.dataset.dpKey !== key) return;
+      if (!keys.has(box.dataset.pkey) && !keys.has(box.dataset.dpKey)) return;
       box.checked = checked;
       const card = box.closest(".card,.progress-item,tr");
       if (card) card.classList.toggle("done", checked);
     });
     if (window.OTDetail) window.OTDetail.onProgress();
-    announceProgress(key, checked);
+    announceProgress(key, checked, result.changed.filter((linkedKey) => linkedKey !== key).length);
     if (state.globalTab === "progress") {
       rerenderProgress();
     } else refreshProgressSummaries();
@@ -34300,13 +34415,17 @@ OT2.encounters = {
     Object.entries(markerEls).forEach(([key, g]) => {
       const [rid] = key.split("/");
       const type = g.classList[1].replace("type-", "");
+      const worldFeatured = !state.region && !!regions[rid].locById[g.dataset.loc]?.showOnWorld;
       let show;
       if (state.region) show = rid === state.region || zoomedIn;
-      else show = zoomedIn || type === "town" || type === "port";
+      else show = worldFeatured || zoomedIn || type === "town" || type === "port";
       if (state.hiddenTypes.has(type) && !(state.location && key === state.region + "/" + state.location)) show = false;
       g.style.display = show ? "" : "none";
       const label = g.querySelector(".m-label");
-      label.style.display = (state.region || zoomedIn) ? "" : "none";
+      label.style.display = (state.region || zoomedIn || worldFeatured) ? "" : "none";
+      label.setAttribute("x", worldFeatured ? 0 : 11);
+      label.setAttribute("y", worldFeatured ? -12 : 4);
+      label.setAttribute("text-anchor", worldFeatured ? "middle" : "start");
     });
     REGION_ORDER.forEach((id) => {
       labelEls[id].style.opacity = state.region === id ? 0.12 : state.region ? 0.5 : 1;
@@ -34517,8 +34636,9 @@ OT2.encounters = {
     if (!loc) return lid ? esc(lid) : "";
     return `<a class="loc-link" href="javascript:void 0" data-open-loc="${esc(r.id)}/${esc(lid)}">📍${esc(loc.name)}</a>`;
   }
-  function regionLink(rid, text) {
+  function regionLink(rid, text, lid) {
     if (!regions[rid]) return esc(text || rid || "");
+    if (lid && regions[rid].locById[lid]) return `<a class="loc-link" href="javascript:void 0" data-open-loc="${esc(rid)}/${esc(lid)}">📍${esc(text || regions[rid].locById[lid].name)}</a>`;
     return `<a href="javascript:void 0" data-open-region="${esc(rid)}">${esc(text || regions[rid].name)}</a>`;
   }
   function chips(list) { return list.filter(Boolean).map(([t, cls]) => `<span class="chip ${cls || ""}">${t}</span>`).join(""); }
@@ -34848,7 +34968,7 @@ OT2.encounters = {
     if (arr(G.exBosses).length) h += `<h3>EX / 隐藏 Boss</h3>` + G.exBosses.map((b) => {
       const key = window.OTProgress.exBossKey(b);
       return `<div class="card ${progress[key] ? "done" : ""}" data-progress-key="${esc(key)}" data-anchor="exboss-${esc(b.name)}"><div class="card-title">${checkbox(key, b.name)}<span class="ttl">⚔ ${esc(b.name)}</span><span class="spacer"></span>${b.level ? `<span class="chip red">Lv ${esc(b.level)}</span>` : ""}</div>` +
-        `<div class="row"><b>地点：</b>${regionLink(b.region, b.location || "")}</div>` + row("触发：", b.how) + row("打法：", b.tips) + `</div>`;
+        `<div class="row"><b>地点：</b>${regionLink(b.region, b.location || "", b.locationId)}</div>` + row("触发：", b.how) + row("打法：", b.tips) + `</div>`;
     }).join("");
     return h || `<p class="empty">暂无</p>`;
   }
