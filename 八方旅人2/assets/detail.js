@@ -201,13 +201,15 @@
     const paths = arr(d.paths).filter((p) => Array.isArray(p.pts) && p.pts.length >= 2);
     const order = ["water", "main", "bridge", "stairs", "minor", "ladder", "cable", "hidden", "boat"];
     const k = mini ? 1.25 : 1;
+    const lowerBoats = new Set(arr(d.crossings).filter(c => c.drawBelow).map(c => d.paths[c.under]));
+    const below = lowerBoats.size ? el("g", { class: "dp-boat-below" }, g) : null;
     const casing = el("g", { class: "dp-casing" }, g), fillG = el("g", { class: "dp-fill" }, g), top = el("g", {}, g);
     order.forEach((kind) => paths.filter((p) => (PATH_W[p.kind] ? p.kind : "minor") === kind).forEach((p) => {
       const dd = lineD(p.pts, p.smooth !== false && kind !== "stairs" && kind !== "ladder");
       const [cw, fw] = PATH_W[kind];
       const base = { d: dd, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" };
       if (kind === "water") { el("path", Object.assign({}, base, { stroke: "#6fb0d8", "stroke-width": fw * k }), casing); return; }
-      if (kind === "boat") { el("path", Object.assign({}, base, { stroke: th.dark ? "#eaf6ff" : "#2f6f9a", "stroke-width": fw * k, "stroke-dasharray": "2 1.6" }), top); return; }
+      if (kind === "boat") { el("path", Object.assign({}, base, { stroke: th.dark ? "#eaf6ff" : "#2f6f9a", "stroke-width": fw * k, "stroke-dasharray": "2 1.6" }), lowerBoats.has(p) ? below : top); return; }
       if (kind === "cable") {
         el("path", Object.assign({}, base, { stroke: "#483050", "stroke-width": cw * k }), top);
         el("path", Object.assign({}, base, { stroke: "#d6a6e5", "stroke-width": fw * k }), top);

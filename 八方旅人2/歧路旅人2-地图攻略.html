@@ -8582,12 +8582,12 @@ OT2.addRegion({
       "story": [],
       "boss": [],
       "treasures": [
-        { "item": "盐渍海鲜", "how": "入口右路下到码头，向西划一小段" },
-        { "item": "治愈葡萄串", "how": "存档点向西走到尽头" },
-        { "item": "还魂橄榄(L)", "how": "回头第一个北向路，下一个岔路左转下楼梯" },
-        { "item": "JP增幅器（JP Augmentor）", "how": "继续向东的岔路一直往东" },
-        { "item": "猛兽之弓（Raging Beast，物攻+179/回避+56）", "how": "北路绕下楼梯到水边，右转后北侧隐藏通道" },
-        { "item": "破灭的遗物（Ruinous Relic）×3", "how": "楼梯旁码头划船向北，洞窟最深处三个宝箱" }
+        { "item": "盐渍海鲜", "how": "从洞口走右路到水边，向西划过南端水道，在西岸上岸后沿短路取箱" },
+        { "item": "治愈葡萄串", "how": "从洞口经存档点旁的西路往北，在第一个岔口向西走到尽头" },
+        { "item": "还魂橄榄(L)", "how": "沿西路继续往北，下一个岔口走左侧弯路，到西北侧宝箱" },
+        { "item": "JP增幅器（JP Augmentor）", "how": "从中央三岔口走偏南的陆路跨过水道，到东侧尽头；不用下水" },
+        { "item": "猛兽之弓（Raging Beast，物攻+179/回避+56）", "how": "到东侧坡口后沿上层外圈绕到北侧宝箱；走水路时先从中段向东靠岸，再上坡" },
+        { "item": "破灭的遗物（Ruinous Relic）×3", "how": "从南端水道转向北，沿下层划到北端，上岸后沿短路走到洞窟最深处的三个宝箱" }
       ],
       "npcs": [],
       "shops": [],
@@ -8986,8 +8986,8 @@ OT2.addRegion({
     { "name": "身经百战之弓", "en": "Battle-Tested Bow", "type": "武器", "location": "beasting_village", "how": "通关奥修特剧情后，偷窃/购买白天人类区东侧的科哈泽", "effect": "终盘最强级弓" },
     { "name": "猩红守护石", "en": "Scarlet Stone of Protection", "type": "饰品", "location": "beasting_village", "how": "通关奥修特剧情后偷窃/购买科哈泽" },
     { "name": "兽人岛见闻录", "en": "Dispatches from Beastling Island", "type": "其他", "location": "beasting_village", "how": "偷窃/购买存档点附近的外来旅人", "effect": "蒙特维斯支线「搜集奇书」所需（隐藏Boss连锁任务的一环）" },
-    { "name": "猛兽之弓", "en": "Raging Beast", "type": "武器", "location": "cavern_of_waves", "how": "海鸣洞穴北路水边隐藏通道宝箱；也可夜晚在猎人公会偷窃/购买兽人猎人", "effect": "物攻+179、回避+56，小概率降低目标回避" },
-    { "name": "JP增幅器", "en": "JP Augmentor", "type": "饰品", "location": "cavern_of_waves", "how": "海鸣洞穴东侧岔路尽头宝箱", "effect": "提高获得的JP" },
+    { "name": "猛兽之弓", "en": "Raging Beast", "type": "武器", "location": "cavern_of_waves", "how": "海鸣洞穴东侧坡口上坡，沿外圈陆路绕至北侧宝箱；也可夜晚在猎人公会偷窃/购买兽人猎人", "effect": "物攻+179、回避+56，小概率降低目标回避" },
+    { "name": "JP增幅器", "en": "JP Augmentor", "type": "饰品", "location": "cavern_of_waves", "how": "海鸣洞穴中央三岔口走偏南的陆路跨过水道，东侧尽头宝箱", "effect": "提高获得的JP" },
     { "name": "灵敏手环", "en": "Sprightly Bracelet", "type": "饰品", "location": "western_tropuhopu_traverse", "how": "存档点北上码头左侧楼梯上", "effect": "速度+50" },
     { "name": "精神腰带", "en": "Mental Belt", "type": "饰品", "location": "southern_nameless_traverse", "how": "从中央码头划到东岸码头，上岸爬竹梯后沿东岸陆路绕到宝箱", "effect": "属攻+65、属防+50" },
     { "name": "海神之枪", "en": "Sea God's Spear", "type": "武器", "location": "sinking_ruins", "how": "30000叶宝箱楼梯东北的遗迹小路", "effect": "物攻+224、命中+91，普通攻击次数+1" },
@@ -21175,47 +21175,44 @@ OT2.addDetail("totohaha", {
   },
   "cavern_of_waves": {
     "theme": "cave",
-    "size": [100, 70],
-    "note": "停泊所划独木舟到达的海蚀洞（Lv48）：入口右路下到码头可划去盐渍海鲜；存档点西尽头是治愈葡萄串；回头走第一个北向路到三岔口——左转下楼梯是还魂橄榄(L)、向东一直走是JP增幅器、北路绕下楼梯到水边，右转北侧隐藏通道是猛兽之弓，楼梯旁码头划船北上到最深处三个宝箱。",
+    "size": [124, 132],
+    "note": "海鸣洞穴无 Boss；Lv48，洞内为随机遇敌。打开细节图后，点「目录 → 怪物」查看弱点和掉落。洞口和存档点在南边。右路下到南端水道：向西渡水上岸取盐渍海鲜，沿水道向北则可到洞底取三个破灭的遗物。上坡后的一圈是上层陆路，独木舟从下方经过，交叉处不能换乘。中段水路可向东靠岸，再步行到坡口。",
     "zones": [
-      { "kind": "room", "rect": [2, 52, 24, 16] },
-      { "kind": "water", "poly": [[20, 64], [60, 62], [64, 70], [20, 70]] },
-      { "kind": "room", "rect": [2, 36, 30, 14] },
-      { "kind": "room", "rect": [14, 22, 28, 14] },
-      { "kind": "room", "rect": [46, 34, 44, 12] },
-      { "kind": "water", "poly": [[44, 4], [58, 2], [64, 18], [62, 30], [50, 30], [46, 18]], "label": "地下水域" },
-      { "kind": "room", "rect": [18, 0, 32, 10] },
-      { "kind": "rock", "rect": [74, 2, 24, 26] },
-      { "kind": "rock", "rect": [66, 50, 32, 18] }
+      { "kind": "water", "poly": [[65, 22], [67, 20], [70, 19.5], [81, 19.5], [82, 21], [82, 27], [81, 31], [79, 34], [79, 39], [82, 45], [85, 49], [89, 54], [90, 58], [90, 61], [89, 64], [89.5, 69], [89.5, 75], [89, 78], [87, 82], [86, 85], [85.5, 90], [84.5, 91], [77, 91], [73, 90], [71.5, 88.5], [71, 85], [71, 79], [72, 74], [72.3, 68], [72.5, 64], [74, 58], [73, 55], [70, 50], [68, 46], [67, 40], [66, 35], [65, 29]], "label": "洞内水道", "labelAt": [69, 27] }
     ],
     "paths": [
-      { "kind": "main", "pts": [[4, 66], [14, 60], [20, 52], [22, 46]] },
-      { "kind": "minor", "pts": [[14, 60], [28, 60], [40, 64]], "label": "入口右路下到码头" },
-      { "kind": "boat", "pts": [[40, 64], [28, 67]], "label": "向西划一小段" },
-      { "kind": "minor", "pts": [[22, 46], [12, 42], [4, 40]], "label": "存档点向西到尽头" },
-      { "kind": "main", "pts": [[22, 46], [34, 44], [36, 36]], "label": "回头第一个北向路" },
-      { "kind": "stairs", "pts": [[36, 36], [28, 32], [20, 28]], "label": "岔路左转下楼梯" },
-      { "kind": "minor", "pts": [[36, 36], [50, 38], [66, 40], [84, 42]], "label": "向东的岔路一直往东" },
-      { "kind": "main", "pts": [[36, 36], [34, 26], [42, 20]], "label": "北路" },
-      { "kind": "stairs", "pts": [[42, 20], [50, 24], [56, 28]], "label": "绕下楼梯到水边" },
-      { "kind": "minor", "pts": [[56, 28], [68, 28]], "label": "水边右转" },
-      { "kind": "hidden", "pts": [[68, 28], [70, 20], [72, 14]], "label": "北侧隐藏通道" },
-      { "kind": "boat", "pts": [[56, 28], [54, 16], [48, 6]], "label": "楼梯旁码头划船向北" },
-      { "kind": "minor", "pts": [[48, 6], [40, 5], [32, 5], [24, 5]], "label": "洞窟最深处" }
+      { "kind": "main", "pts": [[62, 127], [62, 116], [56, 113], [48, 110], [45, 107], [43, 100], [40, 93], [39, 85]], "label": "洞口、存档点与西路", "note": "从南侧洞口进洞，在分岔旁存档。取西侧宝箱或继续深入都走左路。" },
+      { "kind": "main", "pts": [[62, 116], [71, 116], [78, 114], [83, 109], [89, 103], [90, 98], [92, 92], [91, 88], [89, 86], [86, 85]], "label": "右路到南端登船处" },
+      { "kind": "boat", "pts": [[86, 85], [80, 85], [71, 85]], "label": "南端向西渡水", "note": "从右路尽头登船，横渡后在西岸下船，接道路 14。中途可转入道路 12，沿主水道北上。" },
+      { "kind": "minor", "pts": [[39, 85], [35, 86], [30, 86], [25, 85], [19, 84], [12, 83]], "label": "西侧岔路尽头" },
+      { "kind": "main", "pts": [[39, 85], [38, 79], [38, 71], [37, 63]], "label": "西侧主路北上" },
+      { "kind": "minor", "pts": [[37, 63], [33, 62], [29, 59], [28, 54], [28, 47], [30, 42], [34, 38], [39, 36], [45, 36], [49, 33]], "label": "西北弯路到宝箱" },
+      { "kind": "main", "pts": [[62, 62], [65, 65], [72.3, 67], [80.8, 69.4], [89, 70.8], [99, 72.2], [108, 73.6], [114, 74]], "label": "中段陆路到东侧宝箱", "note": "步行跨过水道到 JP 增幅器宝箱；与下方舟路交叉处不相通。" },
+      { "kind": "main", "pts": [[37, 63], [44, 64], [51, 62], [62, 62]], "label": "西侧岔口到洞中央" },
+      { "kind": "main", "pts": [[62, 62], [61, 58], [62, 53], [64, 48], [69, 48], [77.2, 48.4], [86, 48.6], [93, 50], [99, 52], [99, 56], [98, 61], [98, 65]], "label": "上层环路与东侧坡道", "note": "上坡后沿上层陆路绕行。水道从下方通过；只有走到东侧坡口下坡，再往西到岸边，才能登船。" },
+      { "kind": "minor", "pts": [[89, 64], [93, 64], [98, 65]], "label": "东岸上岸点到坡口" },
+      { "kind": "minor", "pts": [[98, 65], [103, 64], [107, 62], [110, 58], [112, 53], [112, 47], [108, 44], [102, 42], [96, 40], [90, 38.5], [86, 38]], "label": "东侧绕上去取猛兽之弓", "note": "从东侧坡口沿外圈陆路绕到北边的宝箱。由水道过来时，先靠东岸下船，再步行上坡。" },
+      { "kind": "boat", "pts": [[80, 85], [80, 78], [80.8, 69.4], [81, 64], [79, 57], [77.2, 48.4], [75.8, 40], [74.4, 31], [74, 24], [74, 19.5]], "label": "沿下层水道划到北端", "note": "不可在穿过陆路的位置上岸。要去最深处，沿水道划至北端，再走道路 13。" },
+      { "kind": "minor", "pts": [[74, 19.5], [74, 17], [73.2, 15], [73.2, 11]], "label": "北端上岸到三个遗物箱" },
+      { "kind": "minor", "pts": [[71, 85], [67, 85], [63, 84], [61.5, 82], [61.5, 78], [62.5, 74], [63, 73]], "label": "南端西岸到盐渍海鲜" },
+      { "kind": "boat", "pts": [[81, 64], [84.5, 63], [89, 64]], "label": "中段向东划到坡下岸边", "note": "在中段水道向东靠岸。上岸后接道路 10 到坡口；不从交叉处直接登上上层陆路。" }
+    ],
+    "crossings": [
+      { "at": [80.8, 69.4], "labelAt": [92, 76], "over": 6, "under": 11, "drawBelow": true, "note": "水路从陆路下方经过" },
+      { "at": [77.2, 48.4], "labelAt": [90, 44], "over": 8, "under": 11, "drawBelow": true, "note": "上层环路／下层水道" }
     ],
     "pois": [
-      { "kind": "exit", "at": [4, 66], "to": "beasting_bay_anchorage", "label": "划船回停泊所", "lp": "t" },
-      { "kind": "chest", "at": [28, 67], "tr": [0], "lp": "r" },
-      { "kind": "save", "at": [22, 46], "label": "存档点", "lp": "t" },
-      { "kind": "chest", "at": [4, 40], "tr": [1], "lp": "t" },
-      { "kind": "chest", "at": [20, 28], "tr": [2], "lp": "t" },
-      { "kind": "chest", "at": [84, 42], "tr": [3], "lp": "l" },
-      { "kind": "chest", "at": [72, 14], "tr": [4], "lp": "r" },
-      { "kind": "chest", "at": [24, 5], "tr": [5], "label": "破灭的遗物①", "lp": "b" },
-      { "kind": "chest", "at": [32, 5], "tr": [5], "label": "破灭的遗物②", "lp": "t" },
-      { "kind": "chest", "at": [40, 5], "tr": [5], "label": "破灭的遗物③", "lp": "b" },
-      { "kind": "landmark", "at": [36, 36], "label": "三岔口", "lp": "r" },
-      { "kind": "danger", "at": [60, 40], "label": "Lv48·胖凯特/巨鳄", "lp": "b" }
+      { "kind": "exit", "at": [62, 127], "to": "beasting_bay_anchorage", "label": "洞口（回停泊所）", "lp": "b" },
+      { "kind": "chest", "at": [63, 73], "tr": [0], "lp": "l" },
+      { "kind": "save", "at": [62, 109], "label": "存档点", "lp": "r" },
+      { "kind": "chest", "at": [12, 83], "tr": [1], "lp": "t" },
+      { "kind": "chest", "at": [49, 33], "tr": [2], "lp": "t" },
+      { "kind": "chest", "at": [114, 74], "tr": [3], "lp": "t" },
+      { "kind": "chest", "at": [86, 38], "tr": [4], "lp": "t" },
+      { "kind": "chest", "at": [66, 11], "tr": [5], "label": "破灭的遗物①", "lp": "l" },
+      { "kind": "chest", "at": [73.2, 11], "tr": [5], "label": "破灭的遗物②", "lp": "t" },
+      { "kind": "chest", "at": [81, 11], "tr": [5], "label": "破灭的遗物③", "lp": "r" },
+      { "kind": "landmark", "at": [62, 62], "label": "三岔口", "lp": "l" }
     ]
   }
 });
@@ -29356,6 +29353,252 @@ OT2.encounters = {
       }
     },
     "totohaha": {
+      "cavern_of_waves": {
+        "checked": "2026-11-22",
+        "note": "海鸣洞穴（危险等级 Lv48）没有 Boss。下列是地点攻略记录的随机遇敌，没有固定刷新点；未核实的水陆和昼夜条件不作推断。",
+        "sources": [
+          {
+            "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+            "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+          },
+          {
+            "label": "游民星空 · 中文魔物名及弱点",
+            "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+          }
+        ],
+        "enemies": [
+          {
+            "name": "巨鳄（巨大短鼻鳄）",
+            "en": "Giant Gator",
+            "weakness": [
+              "斧",
+              "杖",
+              "雷"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "",
+            "drop": "恩典草芽",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              },
+              {
+                "label": "hyperWiki · 巨鳄弱点、掉落和可偷物品",
+                "url": "https://hyperwiki.jp/octra2/enemy/en274/"
+              }
+            ]
+          },
+          {
+            "name": "恶魔水母",
+            "en": "Demon Jellyfish",
+            "weakness": [
+              "剑",
+              "斧",
+              "杖",
+              "雷"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "",
+            "drop": "活力石榴(M)",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "河川苍蝇异种",
+            "en": "Horse Fly",
+            "weakness": [
+              "枪",
+              "光",
+              "暗"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "",
+            "drop": "治愈葡萄(M)",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "巨大黑死尸蝇",
+            "en": "Lord of the Flies",
+            "weakness": [
+              "枪",
+              "弓",
+              "风",
+              "光"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "",
+            "drop": "活力荔枝(M)",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "古代遗物·光兵",
+            "en": "Light Revenant",
+            "weakness": [
+              "剑",
+              "弓",
+              "杖",
+              "暗"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "",
+            "drop": "醒神李子篮",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "古代遗物（风兽）·异型",
+            "en": "Wind Remnant Mk. II",
+            "weakness": [
+              "剑",
+              "枪",
+              "斧",
+              "雷"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "",
+            "drop": "风之精灵石(L)",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "托卡托卡",
+            "en": "Ducaduca",
+            "weakness": [
+              "短剑",
+              "弓",
+              "冰",
+              "暗"
+            ],
+            "time": "all",
+            "terrain": "water",
+            "condition": "仅水上",
+            "drop": "还魂橄榄(M)",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "玫七鳃鳗",
+            "en": "Thorny Eeel",
+            "weakness": [
+              "斧",
+              "弓",
+              "冰"
+            ],
+            "time": "all",
+            "terrain": "water",
+            "condition": "仅水上",
+            "drop": "活力荔枝(M)",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "胖凯特（布尔乔亚凯特林）",
+            "en": "Chubby Cait",
+            "weakness": [
+              "剑",
+              "短剑",
+              "斧",
+              "杖"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "稀有遇敌",
+            "drop": "完全恢复果酱（仅掉落）",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              },
+              {
+                "label": "hyperWiki · 胖凯特弱点及掉落",
+                "url": "https://hyperwiki.jp/octra2/enemy/en623/"
+              }
+            ]
+          }
+        ]
+      },
       "north_beasting_traverse": {
         "checked": "2026-11-08",
         "note": "怪物保留英文攻略名；阵容随危险等级或剧情变化。来源标注了弱点交叉核对；其余条目仍待复核。",
@@ -33300,13 +33543,15 @@ OT2.encounters = {
     const paths = arr(d.paths).filter((p) => Array.isArray(p.pts) && p.pts.length >= 2);
     const order = ["water", "main", "bridge", "stairs", "minor", "ladder", "cable", "hidden", "boat"];
     const k = mini ? 1.25 : 1;
+    const lowerBoats = new Set(arr(d.crossings).filter(c => c.drawBelow).map(c => d.paths[c.under]));
+    const below = lowerBoats.size ? el("g", { class: "dp-boat-below" }, g) : null;
     const casing = el("g", { class: "dp-casing" }, g), fillG = el("g", { class: "dp-fill" }, g), top = el("g", {}, g);
     order.forEach((kind) => paths.filter((p) => (PATH_W[p.kind] ? p.kind : "minor") === kind).forEach((p) => {
       const dd = lineD(p.pts, p.smooth !== false && kind !== "stairs" && kind !== "ladder");
       const [cw, fw] = PATH_W[kind];
       const base = { d: dd, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" };
       if (kind === "water") { el("path", Object.assign({}, base, { stroke: "#6fb0d8", "stroke-width": fw * k }), casing); return; }
-      if (kind === "boat") { el("path", Object.assign({}, base, { stroke: th.dark ? "#eaf6ff" : "#2f6f9a", "stroke-width": fw * k, "stroke-dasharray": "2 1.6" }), top); return; }
+      if (kind === "boat") { el("path", Object.assign({}, base, { stroke: th.dark ? "#eaf6ff" : "#2f6f9a", "stroke-width": fw * k, "stroke-dasharray": "2 1.6" }), lowerBoats.has(p) ? below : top); return; }
       if (kind === "cable") {
         el("path", Object.assign({}, base, { stroke: "#483050", "stroke-width": cw * k }), top);
         el("path", Object.assign({}, base, { stroke: "#d6a6e5", "stroke-width": fw * k }), top);

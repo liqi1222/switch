@@ -7063,6 +7063,252 @@ OT2.encounters = {
       }
     },
     "totohaha": {
+      "cavern_of_waves": {
+        "checked": "2026-11-22",
+        "note": "海鸣洞穴（危险等级 Lv48）没有 Boss。下列是地点攻略记录的随机遇敌，没有固定刷新点；未核实的水陆和昼夜条件不作推断。",
+        "sources": [
+          {
+            "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+            "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+          },
+          {
+            "label": "游民星空 · 中文魔物名及弱点",
+            "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+          }
+        ],
+        "enemies": [
+          {
+            "name": "巨鳄（巨大短鼻鳄）",
+            "en": "Giant Gator",
+            "weakness": [
+              "斧",
+              "杖",
+              "雷"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "",
+            "drop": "恩典草芽",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              },
+              {
+                "label": "hyperWiki · 巨鳄弱点、掉落和可偷物品",
+                "url": "https://hyperwiki.jp/octra2/enemy/en274/"
+              }
+            ]
+          },
+          {
+            "name": "恶魔水母",
+            "en": "Demon Jellyfish",
+            "weakness": [
+              "剑",
+              "斧",
+              "杖",
+              "雷"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "",
+            "drop": "活力石榴(M)",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "河川苍蝇异种",
+            "en": "Horse Fly",
+            "weakness": [
+              "枪",
+              "光",
+              "暗"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "",
+            "drop": "治愈葡萄(M)",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "巨大黑死尸蝇",
+            "en": "Lord of the Flies",
+            "weakness": [
+              "枪",
+              "弓",
+              "风",
+              "光"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "",
+            "drop": "活力荔枝(M)",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "古代遗物·光兵",
+            "en": "Light Revenant",
+            "weakness": [
+              "剑",
+              "弓",
+              "杖",
+              "暗"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "",
+            "drop": "醒神李子篮",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "古代遗物（风兽）·异型",
+            "en": "Wind Remnant Mk. II",
+            "weakness": [
+              "剑",
+              "枪",
+              "斧",
+              "雷"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "",
+            "drop": "风之精灵石(L)",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "托卡托卡",
+            "en": "Ducaduca",
+            "weakness": [
+              "短剑",
+              "弓",
+              "冰",
+              "暗"
+            ],
+            "time": "all",
+            "terrain": "water",
+            "condition": "仅水上",
+            "drop": "还魂橄榄(M)",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "玫七鳃鳗",
+            "en": "Thorny Eeel",
+            "weakness": [
+              "斧",
+              "弓",
+              "冰"
+            ],
+            "time": "all",
+            "terrain": "water",
+            "condition": "仅水上",
+            "drop": "活力荔枝(M)",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              }
+            ]
+          },
+          {
+            "name": "胖凯特（布尔乔亚凯特林）",
+            "en": "Chubby Cait",
+            "weakness": [
+              "剑",
+              "短剑",
+              "斧",
+              "杖"
+            ],
+            "time": "all",
+            "terrain": "any",
+            "condition": "稀有遇敌",
+            "drop": "完全恢复果酱（仅掉落）",
+            "weaknessChecked": true,
+            "sources": [
+              {
+                "label": "ArrPeeGeeZ · 海鸣洞穴走法及遇敌",
+                "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_98.html"
+              },
+              {
+                "label": "游民星空 · 中文魔物名及弱点",
+                "url": "https://www.gamersky.com/handbook/202302/1568268.shtml"
+              },
+              {
+                "label": "hyperWiki · 胖凯特弱点及掉落",
+                "url": "https://hyperwiki.jp/octra2/enemy/en623/"
+              }
+            ]
+          }
+        ]
+      },
       "north_beasting_traverse": {
         "checked": "2026-11-08",
         "note": "怪物保留英文攻略名；阵容随危险等级或剧情变化。来源标注了弱点交叉核对；其余条目仍待复核。",
