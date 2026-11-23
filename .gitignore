@@ -7,8 +7,8 @@
 !/八方旅人2/
 !/勇者斗恶龙1/
 !/勇者斗恶龙2/
-!/docs/
-!/tests/
+/docs/
+/tests/
 !/package.json
 !/scripts/
 !/scripts/dev-server.js
