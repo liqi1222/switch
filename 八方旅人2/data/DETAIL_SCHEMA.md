@@ -62,7 +62,7 @@ kind：main 主路/大街 / minor 小路、岔路、支道 / hidden 隐藏通道
 kind：exit 出入口 / save 存档点 / inn 旅店 / tavern 酒馆 / shop 杂货店 / weapon 武器店 / armor 防具店 / item 道具店 / church 教会 / guild 公会、职业祠 / npc 关键 NPC / boss Boss / chest 普通（木）宝箱 / chest_red 红宝箱 / chest_purple 紫宝箱（需开锁）/ hidden 隐藏物、闪光点 / stairs 楼梯 / gate 门、机关、封印 / ship 船、渡口 / peddler 行商 / danger 强敌、危险区域 / landmark 地标 / camp 营地 / shrine 祠堂、祭坛 / house 民宅。
 
 字段：
-- `at`：坐标（必须落在某条道路上或道路旁 1~3 单位内）。
+- `at`：坐标（必须落在某条道路上或道路旁 1~3 单位内）。攻略确认存在但位置待核实的宝箱使用 `unplaced: true` 和原 `tr`，省略 `at`，可在目录中查看和勾选。
 - `label`：显示名（可省略：宝箱自动用道具名，出口自动显示「往 xx」）。
 - `lp`：标签方位 `r`/`l`/`t`/`b`，默认右侧；避免标签相互重叠时调整。
 - `note`：补充说明（显示在悬停信息框）。

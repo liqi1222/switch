@@ -153,3 +153,12 @@
   .atlas-entry small { max-height:none; overflow:visible; }
   .dp-info { left:8px; right:8px; bottom:28px; max-width:none; max-height:58%; overflow:auto; }
 }
+.dp-walkthrough {
+  padding: 4px 12px;
+  max-height: 25%;
+  overflow: auto;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(201,162,74,.3);
+}
+.dp-walkthrough summary { cursor: pointer; color: #ffd98a; }
+.dp-walkthrough p { margin: 5px 0; line-height: 1.6; }

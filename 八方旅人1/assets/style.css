@@ -335,12 +335,12 @@ mark { background: #ffe58a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .dp-legend .lg-poi { width: 16px; height: 16px; border-radius: 4px; background: rgba(201, 162, 74, 0.25); font-style: normal; font-size: 11px; text-align: center; line-height: 16px; color: #fff; }
 .dp-legend .lg-path { width: 22px; height: 0; border-top: 4px solid #fbf2d6; border-radius: 2px; }
 .dp-legend .lg-minor { border-top-width: 2px; }
-.dp-legend .lg-hidden { border-top: 2px dotted #e05a48; }
-.dp-legend .lg-stairs { border-top: 4px dashed #c9b48a; }
-.dp-legend .lg-ladder { border-top: 3px dashed #9b7a46; }
+.dp-legend .lg-hidden { border-top: 2px solid #e98765; }
+.dp-legend .lg-stairs, .dp-legend .lg-ladder { height: 4px; border-top: 0; }
+.dp-legend .lg-stairs { background: repeating-linear-gradient(90deg, #c9b48a 0 3px, #635545 3px 4px); }
+.dp-legend .lg-ladder { background: repeating-linear-gradient(90deg, #9b7a46 0 2px, #473a29 2px 3px); }
 .dp-legend .lg-bridge { border-top-color: #b88a50; }
-.dp-legend .lg-water { border-top-color: #6fb0d8; }
-.dp-legend .lg-boat { border-top: 2px dashed #cfe6f7; }
+.dp-legend .lg-water, .dp-legend .lg-boat { border-top: 2px dashed #cfe6f7; }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn.detail-open { background: var(--gold-dark); color: #fff8e6; border-color: var(--gold-dark); margin: 4px 0 6px; }
 .btn.detail-open:hover { background: #a07c2c; }

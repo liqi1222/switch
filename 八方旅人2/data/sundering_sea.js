@@ -11,7 +11,7 @@ OT2.addRegion({
     "【隐藏职业】击败大漩涡中的海坊主后，东侧海域的魔途之岛可取得隐藏职业「魔术师（Arcanist）」；女帝的船骸里的「生锈的短剑」可用于解锁「武器大师」并重铸为舞者之刃。",
     "【额外职业执照】女帝的船骸的「盗贼王的青色宝玉」→盗贼公会第3张执照；海坊主掉落的「海怪的胡须」→猎人公会第3张执照。",
     "【海上强敌】历战狂鲨（卡纳尔布来因南侧海湾入口的鲨鱼鳍）、海坊主（托托哈哈岛与明之地之间海峡的大漩涡）、无名孤岛的基加提亚斯、恶食之巢的翼蜥蜴重种，均为可在再遇时捕获的十星魔物。",
-    "【终盘隐藏Boss】完成「旅行者的包」「世界三大奇书」「边狱之书」后，东南海域「？？？」岛的异界之门开启，支线「异界之门」需分两队连战全知之眼与黑咒帝加尔德拉（全游戏最强，建议80级以上）。",
+    "【终盘隐藏Boss】完成「旅人的行囊」「收集稀有书籍」「边狱之书」后，东南海域「？？？」岛的异界之门开启，支线「异界之门」需分两队连战全知之眼与黑咒帝加尔德拉（全游戏最强，建议80级以上）。",
     "【练级刷钱】魔途之岛迷宫的鲜血亡魂（Blood Revenant）单只724 EXP、1,980叶币，是公认的中后期最佳练级/刷钱点之一；海上漂浮宝箱还有EXP增幅器、白金护盾、海兽大弓、至高装饰甲胄等好装备。"
   ],
 
@@ -28,8 +28,8 @@ OT2.addRegion({
       "boss": [],
       "treasures": [],
       "npcs": [],
-      "shops": ["买船前：定期船往返新德尔斯塔港-停泊处，船费2,500叶币；买船后此处停泊自己的船。"],
-      "tips": "停泊处本身属于荒野之地，这里只标注其在海图上的出航位置。沿荒野之地海岸往北可拾取白金护盾、增强活力的坚果（大）等海上宝箱。"
+      "shops": ["定期船往返新德尔斯塔港-停泊处，船费2,500叶币；从栈桥也可登上买下的大特莉号。"],
+      "tips": "从荒野之地的港侧岸边步道走到栈桥尽头登船。沿荒野之地海岸往北可拾取白金护盾、增强活力的坚果（大）等海上宝箱。"
     },
     {
       "id": "anchorage_new_delsta",
@@ -53,13 +53,13 @@ OT2.addRegion({
       "type": "port",
       "pos": [24, 48],
       "level": "",
-      "desc": "港湾之地的港口城镇，船坞位于城中；出航后北上是女帝的船骸，南下是洛克岛与历战狂鲨把守的海湾。",
+      "desc": "港湾之地的港口城镇，信步沿主街到东南渡船栈桥。出航后北上是女帝的船骸，南下是洛克岛与历战狂鲨把守的海湾。",
       "story": [],
       "boss": [],
       "treasures": [],
       "npcs": [],
       "shops": ["买船前：定期船往返兽人之滨-停泊处，船费1,000叶币。"],
-      "tips": "距离海域中央的维达尼亚岛最近，最终章常从这里出航。周边海上宝箱：北方的还魂橄榄（大）、东北的兽之领巾、西方的沉没的黄金像。"
+      "tips": "距离海域中央的维达尼亚岛最近，最终章常从这里出航。周边海上宝箱：北方的还魂橄榄（特大）、东北的兽之领巾、西方的沉没的黄金像。"
     },
     {
       "id": "anchorage_beasting_bay",
@@ -117,8 +117,8 @@ OT2.addRegion({
       "story": [],
       "boss": [],
       "treasures": [
-        { "item": "奥克托林的章鱼罐 Octopuff Pot", "how": "登岛过存档点往上走，向右再向南绕回，普通宝箱" },
-        { "item": "12,000叶币", "how": "灯塔正西侧，普通宝箱" }
+        { "item": "奥克托林的章鱼罐 Octopuff Pot", "how": "沿存档点北阶到 A，走东路，沿崖边折南到尽头" },
+        { "item": "12,000叶币", "how": "从 A 西行，经过灯塔支路口继续走到西端崖边" }
       ],
       "npcs": [
         { "name": "岛上的灯塔守卫", "item": "光埃尔莫反射板 Aelmorite Reflector（支线道具）", "method": "购买", "note": "灯塔内。白天由帕尔提提欧花1,500叶币购买；无法偷窃，也可夜间由阿格妮娅（约26级以上）恳求获得。" },
@@ -134,14 +134,14 @@ OT2.addRegion({
       "type": "dungeon",
       "pos": [26, 20],
       "level": "48",
-      "desc": "搁浅在西北海域（克拉克雷吉港-停泊处以东、卡纳尔布来因以北）的巨大沉船迷宫，没有Boss，但有盗贼执照道具与武器大师用的生锈武器。",
+      "desc": "搁浅在西北海域的巨大沉船迷宫。从克拉克雷吉港-停泊处向东或从卡纳尔布来因向北航行，驶到船骸东侧有灯的木栈桥进入。下大特莉号后沿破旧栈桥向西，再转北可存档。",
       "story": [],
       "boss": [],
       "treasures": [
-        { "item": "一篮SP恢复梅子 Inspiriting Plum Basket", "how": "从码头存档点往西，乘小舟向画面前方再折返东侧" },
-        { "item": "雷之精灵石（大） Thunder Soulstone (L)", "how": "继续乘小舟向东，爬梯子进入第一个房间深处" },
-        { "item": "落幕种族之枪 Lost Tribe's Spear", "how": "登上码头旁楼梯后往东，爬梯子上到平台" },
-        { "item": "诅咒之盾 Cursed Shield", "how": "连上三段楼梯后，在船最左端找一条通回第二层的楼梯，往画面前方走" },
+        { "item": "一篮SP恢复梅子 Inspiriting Plum Basket", "how": "从存档点往西到 A，下阶乘独木舟，在 B 向南划到底，靠岸再向右走到宝箱" },
+        { "item": "雷之精灵石（大） Thunder Soulstone (L)", "how": "从 B 向西划到梯下码头，上岸爬梯到 C，向北再转右进入小室" },
+        { "item": "落幕种族之枪 Lost Tribe's Spear", "how": "走东侧陆路或西侧斜道到桅杆东侧的 D，爬梯后向左走到小平台尽头" },
+        { "item": "诅咒之盾 Cursed Shield", "how": "从 E 向西到船尾横向甲板，绕北侧下楼，进下层短廊后往左" },
         { "item": "盗贼王的青色宝玉 Master Thief's Sapphire Stone", "how": "最西侧最上层船长室下方、没有门的昏暗小房间里" },
         { "item": "生锈的短剑 Rusty Dagger", "how": "最西侧最上层的船长室，船长遗骸身后的宝箱" }
       ],
@@ -165,7 +165,7 @@ OT2.addRegion({
       "treasures": [],
       "npcs": [],
       "shops": [],
-      "tips": "岛上流程很短，石阶下方有存档点，存档后上楼即进入最终战。击败维德后此岛消失，之后无法再进入；想继续养成或完成收集，建议保留最终章之前的存档。"
+      "tips": "驾驶大特莉号从维达尼亚岛南侧接近中央石崖开口，出现「登岛」提示时确认。切换场景后直接到短阶前空地，左侧可存档。登短阶到火台平台，再沿中央长阶进城，在圆盘祭坛前打最终战。击败维德后岛屿消失。"
     },
     {
       "id": "nameless_isle",
@@ -174,16 +174,16 @@ OT2.addRegion({
       "type": "dungeon",
       "pos": [40, 60],
       "level": "38",
-      "desc": "兽人之滨-停泊处正北方的热带岛屿（世界中央偏南），深处盘踞着基加提亚斯，历史学家乔治斯·拉兹里在此考察。",
+      "desc": "兽人之滨-停泊处正北方的热带岛屿。驶到岛南木栈桥进入，下大特莉号后沿栈桥向西、再向北上沙滩。深处盘踞着基加提亚斯，历史学家乔治斯·拉兹里在此考察。",
       "story": [],
       "boss": [
         { "name": "基加提亚斯", "en": "Gigantes", "level": "38", "weakness": ["剑", "弓", "火", "冰", "雷"], "tips": "HP 50,000，初始护盾9，开场「坚固」再+2，之后每次行动护盾+2，还会锁住部分弱点，拖得越久越难破盾。用剑士「激进斩」、猎人「精准射击」、学者「属性连击」等多段技能速破，并留一人专职治疗；后期使用「气势冲击」全体攻击并提升自身攻击。" }
       ],
       "treasures": [
-        { "item": "晕厥耐性石 Conscious Stone", "how": "起点附近乘独木舟后，往东北爬梯子" },
+        { "item": "晕厥耐性石 Conscious Stone", "how": "渡内湖上岸后沿阶道往西到 A，爬火把旁的梯子，再往左开箱" },
         { "item": "石英斧 Quartz Axe", "how": "木桥南侧下梯子" },
-        { "item": "一串HP恢复葡萄 Healing Grape Bunch", "how": "木桥旁的楼梯下方" },
-        { "item": "一气呵成之爪 Finisher's Claws", "how": "击败基加提亚斯后，树下的宝箱" }
+        { "item": "一串HP恢复葡萄 Healing Grape Bunch", "how": "到吊桥西侧 B，向西沿阶路下去，到尽头开箱" },
+        { "item": "一气呵成之爪 Finisher's Claws", "how": "过吊桥后绕向东北，到巨树下击败基加提亚斯再开箱" }
       ],
       "npcs": [
         { "name": "历史学家 乔治斯·拉兹里", "item": "情报「未知语言的解读方法」", "method": "探听", "note": "击败基加提亚斯后才出现。用奥斯瓦尔德的「调查」、卡丝蒂的「打听」、光的「收买」或泰米诺斯的「揭露」任一情报类指令获取，支线「边狱之书」必需。" },
@@ -219,17 +219,17 @@ OT2.addRegion({
       "type": "dungeon",
       "pos": [10, 78],
       "level": "52",
-      "desc": "位于卡纳尔布来因与康宁湾之间海湾内（需先击败历战狂鲨）的阴暗洞窟，遍地冒险者遗骨，深处是翼蜥蜴重种的巢穴。",
+      "desc": "卡纳尔布来因与康宁湾之间的海湾北侧洞窟。击败历战狂鲨后驾大特莉号靠近洞口并确认进入，切换场景后乘洞内独木舟到右前方点灯的木码头上岸。深处是翼蜥蜴重种的巢穴。",
       "story": [],
       "boss": [
         { "name": "翼蜥蜴重种", "en": "Tyrannodrake", "level": "52", "weakness": ["剑", "枪", "短剑", "斧", "弓", "杖"], "tips": "HP 145,000，护盾10。核心机制「适应进化」：每被打中一种弱点就移除该弱点，直到只剩1个。用多段攻击一次打满，并把自己最擅长的武器留作最后一个弱点。约半血时「变异」重置为6个弱点：枪/短剑/斧/风/光/暗。蓄力技「腐臭吐息」会全体伤害并降低最大HP 500。无视弱点削盾的手段很好用：泰米诺斯的潜在力、舞娘「破坏之踢」、奥斯瓦尔德EX技能「究极魔法」等。" }
       ],
       "treasures": [
-        { "item": "龙卷长柄刀 Tornado Glaive", "how": "击败翼蜥蜴重种后巢穴深处的宝箱" },
-        { "item": "落幕种族之弓 Lost Tribe's Bow", "how": "巢穴深处宝箱" },
-        { "item": "进化之獠牙 Fang of Ferocity", "how": "巢穴深处宝箱" },
-        { "item": "腐龙精华 Decaying Dragon's Essence ×2", "how": "巢穴内宝箱（共两个）" },
-        { "item": "安神草 Herb of Serenity", "how": "洞窟内宝箱" }
+        { "item": "龙卷长柄刀 Tornado Glaive", "how": "击败翼蜥蜴重种后，往巢穴右后方远端开箱" },
+        { "item": "落幕种族之弓 Lost Tribe's Bow", "how": "从巢穴入口看，沿左侧石壁走到箱前" },
+        { "item": "进化之獠牙 Fang of Ferocity", "how": "击败守卫后，从巢穴中央向北走到底" },
+        { "item": "腐龙精华 Decaying Dragon's Essence ×2", "how": "从巢穴南口看，右手边近处和左后方岩壁旁各一箱" },
+        { "item": "安神草 Herb of Serenity", "how": "攻略实景标为熟睡草。上岸后到岔路 A，往东再折北去岩壁前的宝箱" }
       ],
       "npcs": [],
       "shops": [],
@@ -249,7 +249,7 @@ OT2.addRegion({
       ],
       "treasures": [
         { "item": "海兽大弓 Leviathan Greatbow", "how": "穿过漩涡后紧邻漩涡外侧的漂浮宝箱" },
-        { "item": "一篮SP恢复梅子 Inspiriting Plum Basket", "how": "漩涡北侧沿岸北上，新德尔斯塔附近海面" },
+        { "item": "一篮SP恢复梅子 Inspiriting Plum Basket", "how": "穿过漩涡后沿明之地西岸北上，在新德尔斯塔附近海面" },
         { "item": "至高装饰甲胄 Sublime Ornamental Armor", "how": "魔途之岛北方海面" },
         { "item": "双面之花 Dual Flower", "how": "魔途之岛南方，海图东南角" },
         { "item": "安神草 Herb of Serenity", "how": "特洛甫霍普南方海面（漩涡后的东侧海域）" }
@@ -270,7 +270,7 @@ OT2.addRegion({
       "boss": [],
       "treasures": [
         { "item": "古代诅咒护符 Ancient Cursed Talisman（1/4）", "how": "从入口走东侧路线，第一个宝箱" },
-        { "item": "古代诅咒护符 Ancient Cursed Talisman（2/4）", "how": "继续往东南，迷宫东缘第二个宝箱" },
+        { "item": "古代诅咒护符 Ancient Cursed Talisman（2/4）", "how": "回到第一只宝箱前的折廊，先向东再向南，沿迷宫东缘绕北，到下一处岔口向北开箱" },
         { "item": "返咒项圈 Blessing in Disguise", "how": "绕到告示牌背后往南，迷宫西南部入口左侧" },
         { "item": "古代诅咒护符 Ancient Cursed Talisman（3/4）", "how": "迷宫西南角" },
         { "item": "古代诅咒护符 Ancient Cursed Talisman（4/4）", "how": "迷宫中央偏西" },
@@ -278,7 +278,7 @@ OT2.addRegion({
         { "item": "大贤者之杖 Great Sage's Staff", "how": "迷宫西北部，岔路往西" }
       ],
       "npcs": [
-        { "name": "魔术师的后裔", "item": "魔术师之证 Proof of the Arcanist（解锁魔术师）", "method": "对话", "note": "回到入口第一块告示牌「寻找真正的道路」，在其左侧沿闪烁蓝光的隐形道路往西走，尽头孤塔上即是；夜间蓝光更明显。对话后此人消失。" }
+        { "name": "魔术师的后裔", "item": "魔术师之证 Proof of the Arcanist（解锁魔术师）", "method": "对话", "note": "从入口长梯顶直走到第一块告示牌「寻找真正的道路」。夜间找告示牌左侧的蓝光，从那里一路向西，越过下层走廊并走出迷宫西缘，直到孤塔。对话后此人消失。" }
       ],
       "shops": [],
       "tips": "只有鲜血残骸（Blood Remnant）与鲜血亡魂（Blood Revenant）两种魔物，均弱剑与冰；遇敌率较低。鲜血亡魂HP约16,000，单只724 EXP、67 JP、1,980叶币（帕尔提提欧「收集」可翻倍），双亡魂组合收益最高，是50~70级的热门练级点；配合EXP增幅器、学者「获得EXP提升」、盗贼「暗中生活」等更佳。注意两只亡魂同时出现时「超新星」可能一击团灭。"
@@ -297,15 +297,15 @@ OT2.addRegion({
         { "name": "黑咒帝加尔德拉", "en": "Galdera, the Fallen", "level": "80+", "weakness": ["枪", "短剑", "弓", "冰"], "tips": "由另一队4人接战。本体HP 250,000、护盾99，部位：Abyssal Maw（剑/枪/斧/弓）、Blade of the Fallen（火/冰/雷/风/光）、Sundering Arm（剑/短剑/斧/火/光），各HP 150,000。先清部位，本体才会参战并每回合4动、持续加盾，破盾只是次要事项，应专注防御与输出：光的「神之加护」配合舞娘「赛尔提克的诱惑」全体无敌、武器大师+禁忌之药的极限输出等。" }
       ],
       "treasures": [
-        { "item": "天空石 Skystone", "how": "存档点西北方遗迹旁" },
-        { "item": "龙之领巾 Dragon's Scarf", "how": "存档点北方遗迹旁" },
-        { "item": "复苏草之芽 Herb-of-Grace Bud ×3", "how": "岛东岸并排的三个宝箱" }
+        { "item": "天空石 Skystone", "how": "从存档点向西，从两处残台之间向北穿入，再折西到有倒柱的石板平台开银箱" },
+        { "item": "龙之领巾 Dragon's Scarf", "how": "从存档点向东转入向北的中央石板道，登宽阶前向西折南，在两根断圆柱间开红箱" },
+        { "item": "复苏草之芽 Herb-of-Grace Bud ×3", "how": "沿遗迹南道向东，转北绕过断墙。树下左右近处各有一只银箱，中间一只稍靠后。每箱一枚，实机物品名为「芸香花蕾」" }
       ],
       "npcs": [
         { "name": "旅行者 阿尔", "item": "支线「异界之门」", "method": "对话", "note": "门开启后在门内受伤倒地，对话接任务；击败加尔德拉后揭晓真名「阿尔弗雷德·霍恩堡」并永久离开。" }
       ],
       "shops": [],
-      "tips": "需先击败海坊主才能驶入此海域；宝箱在门未开时也可拿。门内阿尔北方有存档点，往上走即开战并要求把8人分成两队。奖励「隔离缎带」可屏蔽随机遇敌。"
+      "tips": "需先击败海坊主才能驶入此海域；宝箱在门未开时也可拿。从门内阿尔处向北登两段宽石阶，穿红色内门，在上层平台存档。登上平台北侧的窄长石阶后，把八人分成两队连战。奖励「隔离缎带」可屏蔽随机遇敌。"
     }
   ],
 
@@ -334,9 +334,9 @@ OT2.addRegion({
       "steps": [
         "在营火处调查开启最终章（之后无法回头，建议另存一个档）",
         "按搭档组合（帕尔提提欧+奥斯瓦尔德、光+阿格妮娅等）点燃四处圣火，弗拉姆教堂村需先击败阿尔卡奈特",
-        "从任一停泊处（卡纳尔布来因最近）出航，驶向海域中央的维达尼亚岛",
-        "登岛后在石阶下的存档点存档、回复",
-        "登上石阶，与维德/邪神维德连战（8人全员参战）"
+        "从停泊处驾驶大特莉号出航，抵达海域中央，从维达尼亚岛南侧接近石崖开口并选择「登岛」",
+        "登岛后在第一段短阶左侧存档并整备，登短阶抵达四座火台之间的平台",
+        "沿中央长阶登上贝达尼亚城，在圆盘祭坛前与维德、邪神维德连战"
       ],
       "boss": "维德（弱点：剑/斧/杖/雷/光→短剑/弓/火/暗）、邪神维德（弱点：剑/短剑/弓/风/光）",
       "tips": "最终章期间海上是唯一仍有普通（非暗影）遇敌的地方。全员至少55级、最好60~70级，备好前后两队，后排队伍更要强（第一形态半血后由后排接战）。出发前备足回复道具与叶币。击败维德后维达尼亚岛消失。"
@@ -375,7 +375,7 @@ OT2.addRegion({
       "steps": [
         { "text": "在卡纳尔布莱恩道具店旁码头乘独木舟，沿水道北上到北侧灯塔接取支线", "location": "harborlands/canalbrine", "path": 8 },
         { "text": "在新德尔斯塔港停泊所坐自己的船出航，向北抵达灯塔守卫之岛", "location": "anchorage_new_delsta", "path": 5 },
-        { "text": "从南侧栈桥登岛，经过存档点后沿台阶向上，再进入西北侧灯塔", "location": "lighthouse_island", "path": 2 },
+        { "text": "从西南栈桥登岛，向东上岸后转北到存档点。沿台阶到 A，向西走塔梯支路进灯塔", "location": "lighthouse_island", "path": 2 },
         { "text": "从岛上的灯塔守卫处取得「艾尔莫莱特反射镜」", "location": "lighthouse_island", "poi": 5, "alternatives": ["购买", "恳求"], "caution": "反射镜不能偷窃或强夺；白天购买需1500叶。" },
         { "text": "返回卡纳尔布莱恩北侧灯塔，把反射镜交给镇里的灯塔守", "location": "harborlands/canalbrine", "poi": 10 }
       ],
@@ -434,8 +434,8 @@ OT2.addRegion({
       "steps": [
         { "text": "从海上总图前往大漩涡，先击败海坊主打通东南海域", "location": "whirlpool", "poi": 2 },
         { "text": "穿过漩涡后沿南航路抵达「？？？」岛", "location": "whirlpool", "path": 6 },
-        { "text": "登岛进入巨门，与受伤的阿尔对话接受任务，在门内北侧存档点存档并整备两支四人队伍", "location": "gate_of_finis", "poi": 10 },
-        { "text": "第一队对战全知之眼与三只亡者；第二队接着对战黑咒帝加尔德拉及其三个部位", "location": "gate_of_finis", "poi": 11, "caution": "两场连续终盘战斗，出发前为八人都整备装备、回复与破防手段。" },
+        { "text": "登岛进入巨门，与受伤的阿尔对话接任务。向北登两段宽石阶，穿过红色内门，到上层平台存档并整备八人", "location": "gate_of_finis", "poi": 10 },
+        { "text": "从存档平台登上北侧的窄长石阶，按提示编成两队。第一队对战全知之眼与三只亡者，第二队对战黑咒帝加尔德拉及其三个部位", "location": "gate_of_finis", "poi": 11, "caution": "两场连续终盘战斗，出发前为八人都整备装备、回复与破防手段。" },
         { "text": "胜利后阿尔揭晓真名阿尔弗雷德·霍恩堡并离去", "location": "gate_of_finis", "poi": 11 }
       ],
       "reward": "隔离缎带（Spurning Ribbon，屏蔽随机遇敌）、成就「异界之门」",
@@ -449,7 +449,7 @@ OT2.addRegion({
 
   "items": [
     { "name": "落幕种族之剑", "en": "Lost Tribe's Blade", "type": "武器", "location": "shark_bay", "how": "首次击败历战狂鲨必定掉落", "effect": "剑" },
-    { "name": "魔术眼镜", "en": "Gimmick Goggles", "type": "防具", "location": "shark_bay", "how": "击败历战狂鲨后进入海湾，西侧海面宝箱", "effect": "物防+65、属防+43、回避+59" },
+    { "name": "魔术眼镜", "en": "Gimmick Goggles", "type": "防具", "location": "shark_bay", "how": "击败历战狂鲨后驶入湾内，在西端海面开浮箱", "effect": "物防+65、属防+43、回避+59" },
     { "name": "海怪的胡须", "en": "Sea Monster's Whisker", "type": "其他", "location": "whirlpool", "how": "首次击败海坊主必定掉落", "effect": "交给猎人公会会长换取第3张猎人执照" },
     { "name": "海兽大弓", "en": "Leviathan Greatbow", "type": "武器", "location": "whirlpool", "how": "穿过大漩涡后紧邻的漂浮宝箱", "effect": "物攻+296、暴击+89；极小概率降低目标物攻" },
     { "name": "至高装饰甲胄", "en": "Sublime Ornamental Armor", "type": "防具", "location": "whirlpool", "how": "漩涡后东侧海域，魔途之岛北方海面宝箱", "effect": "物防+180、属防+180；减少火/冰/雷/风属性伤害" },
@@ -468,19 +468,19 @@ OT2.addRegion({
     { "name": "石英杖", "en": "Quartz Rod", "type": "武器", "location": "nameless_isle", "how": "击败基加提亚斯后，从历史学家乔治斯·拉兹里身上偷窃/购买", "effect": "杖" },
     { "name": "盗贼王的青色宝玉", "en": "Master Thief's Sapphire Stone", "type": "其他", "location": "shipwreck_empress", "how": "女帝的船骸最西侧船长室下方的昏暗小房间宝箱", "effect": "夜间交给克劳克班克工业区的盗贼公会会长，换第3张盗贼执照" },
     { "name": "生锈的短剑", "en": "Rusty Dagger", "type": "武器", "location": "shipwreck_empress", "how": "女帝的船骸船长室，船长遗骸身后的宝箱", "effect": "交给荒野之地格拉维尔的退休铁匠波尔塔重铸为「舞者之刃」（物攻+300），解锁武器大师技能「舞者之刃：恶作剧舞步」；若是第一把生锈武器，同时解锁武器大师职业" },
-    { "name": "落幕种族之枪", "en": "Lost Tribe's Spear", "type": "武器", "location": "shipwreck_empress", "how": "女帝的船骸码头旁楼梯上去往东，爬梯子上的平台宝箱", "effect": "物攻+386、速度-101；极小概率使目标睡眠" },
-    { "name": "诅咒之盾", "en": "Cursed Shield", "type": "防具", "location": "shipwreck_empress", "how": "女帝的船骸船体最左端通回第二层的楼梯旁宝箱", "effect": "物防+133、属防+133、回避-66；搭配返咒项圈后负面数值转为正面" },
-    { "name": "雷之精灵石（大）", "en": "Thunder Soulstone (L)", "type": "道具", "location": "shipwreck_empress", "how": "女帝的船骸乘小舟向东，爬梯子后第一个房间深处宝箱" },
+    { "name": "落幕种族之枪", "en": "Lost Tribe's Spear", "type": "武器", "location": "shipwreck_empress", "how": "桅杆以东的 D 爬梯上层，往左走到平台尽头", "effect": "物攻+386、速度-101；极小概率使目标睡眠" },
+    { "name": "诅咒之盾", "en": "Cursed Shield", "type": "防具", "location": "shipwreck_empress", "how": "船尾横向甲板绕北侧下楼，进下层短廊往左", "effect": "物防+133、属防+133、回避-66；搭配返咒项圈后负面数值转为正面" },
+    { "name": "雷之精灵石（大）", "en": "Thunder Soulstone (L)", "type": "道具", "location": "shipwreck_empress", "how": "浅滩的西侧梯下码头上岸，爬梯后转北进入小室" },
     { "name": "龙卷长柄刀", "en": "Tornado Glaive", "type": "武器", "location": "curious_nest", "how": "击败翼蜥蜴重种后巢穴宝箱", "effect": "物攻+337、回避+105；风属性攻击威力提升" },
-    { "name": "落幕种族之弓", "en": "Lost Tribe's Bow", "type": "武器", "location": "curious_nest", "how": "恶食之巢深处宝箱", "effect": "物攻+371、命中-103；极小概率使目标中毒" },
-    { "name": "进化之獠牙", "en": "Fang of Ferocity", "type": "饰品", "location": "curious_nest", "how": "恶食之巢深处宝箱", "effect": "BOOST（增幅）时伤害提升" },
+    { "name": "落幕种族之弓", "en": "Lost Tribe's Bow", "type": "武器", "location": "curious_nest", "how": "恶食之巢的守卫场地左侧石壁旁", "effect": "物攻+371、命中-103；极小概率使目标中毒" },
+    { "name": "进化之獠牙", "en": "Fang of Ferocity", "type": "饰品", "location": "curious_nest", "how": "恶食之巢守卫身后的正北尽头", "effect": "BOOST（增幅）时伤害提升" },
     { "name": "返咒项圈", "en": "Blessing in Disguise", "type": "饰品", "location": "lost_isle", "how": "魔途之岛迷宫西南部宝箱", "effect": "将其他装备的负面数值转为正面（配合诅咒之盾、古代诅咒护符、落幕种族系列武器）" },
     { "name": "大贤者之杖", "en": "Great Sage's Staff", "type": "武器", "location": "lost_isle", "how": "魔途之岛迷宫西北部宝箱", "effect": "物攻+162、属攻+324、速度+108" },
     { "name": "落幕种族短剑", "en": "Lost Tribe's Dagger", "type": "武器", "location": "lost_isle", "how": "魔途之岛迷宫中央偏东宝箱", "effect": "物攻+362、速度-103；极小概率使目标黑暗" },
     { "name": "古代诅咒护符", "en": "Ancient Cursed Talisman", "type": "饰品", "location": "lost_isle", "how": "魔途之岛迷宫内共4个宝箱", "effect": "带有负面数值的饰品，与返咒项圈搭配使用" },
     { "name": "魔术师之证", "en": "Proof of the Arcanist", "type": "职业证", "location": "lost_isle", "how": "沿入口告示牌左侧的隐形道路找到魔术师的后裔对话获得", "effect": "解锁隐藏职业魔术师（Arcanist），技能用JP学习" },
-    { "name": "龙之领巾", "en": "Dragon's Scarf", "type": "饰品", "location": "gate_of_finis", "how": "「？？？」岛存档点北方遗迹旁宝箱", "effect": "行动后恢复SP" },
-    { "name": "天空石", "en": "Skystone", "type": "饰品", "location": "gate_of_finis", "how": "「？？？」岛存档点西北方遗迹旁宝箱" },
+    { "name": "龙之领巾", "en": "Dragon's Scarf", "type": "饰品", "location": "gate_of_finis", "how": "从「？？？」岛存档点向东转北，在登中央宽阶前向西折南，到断圆柱间开红箱", "effect": "行动后恢复SP" },
+    { "name": "天空石", "en": "Skystone", "type": "饰品", "location": "gate_of_finis", "how": "「？？？」岛西侧从两处残台之间向北穿入，折西到有倒柱的石板平台开银箱" },
     { "name": "隔离缎带", "en": "Spurning Ribbon", "type": "饰品", "location": "gate_of_finis", "how": "完成支线「异界之门」（击败加尔德拉）奖励", "effect": "屏蔽随机遇敌" }
   ],
 

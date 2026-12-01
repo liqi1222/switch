@@ -27,7 +27,7 @@ OT2.addRegion({
       "boss": [],
       "treasures": [
         { "item": "轻钱袋（Light Coin Pouch）", "how": "帕尔提提欧家一楼最里面的房间宝箱" },
-        { "item": "速度增强果实（Light Nut）", "how": "宝箱：旅店后方的楼梯上去，进入武器店内" },
+        { "item": "速度增强果实（Light Nut）", "how": "走旅店后方楼梯上屋顶，再从道具店屋顶下阶，取柜台后的宝箱。" },
         { "item": "还魂橄榄（Olive of Life）", "how": "隐藏物品：探听入口大水桶下的NPC，位于北侧" },
         { "item": "糖果（Candy）", "how": "隐藏物品：探听北侧小孩，位于旅店外" },
         { "item": "活力戒指（Empowering Ring）", "how": "隐藏物品：夜晚收买酒馆外的男子，位于其南侧" }
@@ -81,10 +81,10 @@ OT2.addRegion({
       "boss": [],
       "treasures": [
         { "item": "治愈葡萄（Healing Grape）", "how": "银矿（回忆时期）宝箱" },
-        { "item": "500叶", "how": "银矿遗址宝箱" },
-        { "item": "启迪戒指（Enlightening Ring）", "how": "银矿遗址宝箱" },
-        { "item": "光之精灵石（Light Soulstone）", "how": "银矿遗址宝箱" },
-        { "item": "醒神李子（Inspiriting Plum）", "how": "银矿遗址宝箱" }
+        { "item": "500叶", "how": "现代银矿遗址入口，在存档点旁取箱。" },
+        { "item": "启迪戒指（Enlightening Ring）", "how": "沿木坡上到自下数第二层，进入最右端破木板的矿口，向右穿过暗道。出洞后过木板，再爬梯开箱。" },
+        { "item": "光之精灵石（Light Soulstone）", "how": "沿坡道到顶，先上左侧梯子取箱，再回来过铁轨。" },
+        { "item": "醒神李子（Inspiriting Plum）", "how": "向东跨过铁轨，在轨道尽头下坡取箱，原路回坡顶进入隧道。" }
       ],
       "npcs": [],
       "shops": [],
@@ -145,9 +145,9 @@ OT2.addRegion({
       "story": [],
       "boss": [],
       "treasures": [
-        { "item": "库克力弯刀（Kukri）", "how": "宝箱" },
-        { "item": "治愈葡萄M（Healing Grape (M)）", "how": "宝箱" },
-        { "item": "毒粉瓶（Bottle of Poison Dust）", "how": "宝箱" }
+        { "item": "库克力弯刀（Kukri）", "how": "从港外主路的分岔往南，到瞭望港口的崖上。" },
+        { "item": "治愈葡萄M（Healing Grape (M)）", "how": "进东库罗普提尔森道西口后，从主路北岔一直走到头。" },
+        { "item": "毒粉瓶（Bottle of Poison Dust）", "how": "港口北面过步桥，沿上坡的右侧木板短岔。" }
       ],
       "npcs": [
         { "name": "可疑的男子（Suspicious Man）", "item": "凤凰扇（Phoenix Fan）", "method": "偷窃/购买", "note": "日之野支线「库国的宝物」所需宝物之一" },
@@ -167,10 +167,10 @@ OT2.addRegion({
       "story": [],
       "boss": [],
       "treasures": [
-        { "item": "活力荔枝（Empowering Lychee）", "how": "宝箱" },
-        { "item": "喧嚣药草（Herb of Clamor）", "how": "宝箱" },
-        { "item": "6400叶", "how": "宝箱（其中一个位于通往祭坛的隐藏隧道内）" },
-        { "item": "暗之精灵石M（Shadow Soulstone (M)）", "how": "宝箱" }
+        { "item": "活力荔枝（Empowering Lychee）", "how": "从南口上坡后折西，在岩坡旁攀梯。" },
+        { "item": "喧嚣药草（Herb of Clamor）", "how": "到隧道入口附近的存档点，走西南短岔。" },
+        { "item": "6400叶", "how": "沿横向轨道向东后下梯，梯底侧道的宝箱。" },
+        { "item": "暗之精灵石M（Shadow Soulstone (M)）", "how": "铁轨最东岔口往南进第二处矿洞，内侧宝箱。" }
       ],
       "npcs": [
         { "name": "监工（Overseer）", "item": "—", "method": "挑战", "note": "挡在未完成隧道入口，需挑战/挑衅/伏击打昏" }
@@ -295,8 +295,8 @@ OT2.addRegion({
       "story": ["奥修特 第2章（泰拉篇）", "泰米诺斯 第3章（克拉克里奇篇）"],
       "boss": [],
       "treasures": [
-        { "item": "还魂橄榄M（Olive of Life (M)）", "how": "入口附近楼梯下的宝箱" },
-        { "item": "来自地狱尽头（From the Far Reaches of Hell）", "how": "南侧梯子下，打昏挡路的学者后进屋开宝箱（关键道具）" },
+        { "item": "还魂橄榄M（Olive of Life (M)）", "how": "从镇西入口存档点往东南，下楼梯到突出平台取箱。" },
+        { "item": "来自地狱尽头（From the Far Reaches of Hell）", "how": "到镇东南的民宅，下梯后让守门学者昏倒，再进屋开箱。" },
         { "item": "物攻增强果实L（Fortifying Nut (M)）", "how": "隐藏物品：探听石匠（昼在道具店外、夜在酒馆内）后出现，位于镇东侧的空房子内" },
         { "item": "钢之弓（Steel Bow）", "how": "隐藏物品：夜晚在东侧房屋外的三位老人中，探听右边的女子后出现，位于武器店外" },
         { "item": "银盾（Silver Shield）", "how": "隐藏物品：探听入口的吉他手后出现，沿入口向东北方向的小路上行不远处" },
@@ -341,8 +341,8 @@ OT2.addRegion({
       ],
       "treasures": [
         { "item": "活力石榴M（Energizing Pomegranate (M)）", "how": "入口梯下去后向东" },
-        { "item": "守护手镯（Protective Bracelet）", "how": "到两部梯子后从左梯下去，拿完再上来" },
-        { "item": "骑士巨弓（Knight's Greatbow）", "how": "下右梯前在梯口附近取箱" },
+        { "item": "守护手镯（Protective Bracelet）", "how": "下第一架梯子，左转沿火把向西走到双梯平台。从左梯下到下层，再走木架取箱，之后返回双梯平台。" },
+        { "item": "骑士巨弓（Knight's Greatbow）", "how": "沿火把向西到双梯平台，先在右梯上方取箱，再从这里下到存档点。" },
         { "item": "火之护符（Fire Amulet）", "how": "从右梯下到存档点，向右取箱；泰拉火属性攻击可用它防护" }
       ],
       "npcs": [],
@@ -360,8 +360,8 @@ OT2.addRegion({
       "story": ["泰米诺斯 第3章（克拉克里奇篇）"],
       "boss": [],
       "treasures": [
-        { "item": "治愈葡萄M（Healing Grape (M)）", "how": "离开克拉克里奇稍向东，在主路北侧" },
-        { "item": "9200叶", "how": "沿拱门旁下阶，从左侧拱门进，宝箱位于另一拱门下" },
+        { "item": "治愈葡萄M（Healing Grape (M)）", "how": "过入口存档点后稍向东，再上北侧短阶，在崖壁前开箱。" },
+        { "item": "9200叶", "how": "在双拱旁沿短阶下到低处，从左拱进去，在右拱里开箱。" },
         { "item": "瓶装噩梦（Bottled Nightmares）", "how": "剧情后向西折返，宝箱在两间小屋中的左屋" }
       ],
       "npcs": [],
@@ -379,13 +379,13 @@ OT2.addRegion({
       "story": ["泰米诺斯 第3章（克拉克里奇篇）", "最终章相关（为了黎明的旅途）"],
       "boss": [],
       "treasures": [
-        { "item": "活力石榴L（Energizing Pomegranate (L)）", "how": "入口向东下台阶，留意右手边" },
-        { "item": "元素长袍（Elemental Robe）", "how": "笔记桌西北侧下台阶，走到隐藏通道尽头" },
-        { "item": "翡翠之杖（Jade Staff）", "how": "笔记桌往北走到底，再向右看" }
+        { "item": "活力石榴L（Energizing Pomegranate (L)）", "how": "从入口存档点向东下第一段石阶，往右到拱门旁开箱。" },
+        { "item": "元素长袍（Elemental Robe）", "how": "从笔记桌西北侧下台阶，沿上层遮住的暗道走到红箱，取箱后原路上阶。" },
+        { "item": "翡翠之杖（Jade Staff）", "how": "从笔记桌往北走到底，右转进窄路取箱。" }
       ],
       "npcs": [],
       "shops": [],
-      "tips": "泰米诺斯第3章克拉克里奇篇没有Boss战。敌人：傀儡骷髅（弱斧/杖/风/光）、光之残骸、吸血蝙蝠等。最终章开始后壁画被破坏，露出圣火。"
+      "tips": "泰米诺斯第3章克拉克里奇篇没有Boss战。敌人：傀儡骷髅（弱斧/杖/风/光）、光之残骸、吸血蝙蝠等。最终章开始后，遗迹内可收集散落的手记纸片。从被破坏的壁画处进入圣火室，队伍中带上帕特提欧和奥兹巴尔多，在火台前使用闪亮的镜子。"
     },
     {
       "id": "west_gravell_wilds",
@@ -400,19 +400,19 @@ OT2.addRegion({
         { "name": "影之少年", "en": "Shadowy Boy", "level": "45+", "weakness": ["杖", "雷", "光"], "tips": "隐藏事件：夜晚在格拉维尔村口外等待到黎明，白天抱着玩偶的少年会出现在村外（格拉维尔区域出口附近），用泰米诺斯「胁迫」揭穿并触发战斗。15盾，弱点杖/雷/光，需要对应的武器或属性手段。击败后附近出现隐藏物品日影之杖（物攻+171、属攻+335，光/暗属性威力提升）。" }
       ],
       "treasures": [
-        { "item": "碎星剑（Starsplitter）", "how": "宝箱" },
-        { "item": "23500叶", "how": "宝箱" },
-        { "item": "活力石榴L（Energizing Pomegranate (L)）", "how": "宝箱" },
-        { "item": "雷之精灵石L（Thunder Soulstone (L)）", "how": "宝箱" },
-        { "item": "宁静药草（Herb of Serenity）", "how": "宝箱" },
-        { "item": "致盲粉瓶（Bottle of Blinding Dust）", "how": "宝箱" },
+        { "item": "碎星剑（Starsplitter）", "how": "到格拉维尔西侧第二座吊桥的东端，往北穿过拱形岩洞，上梯到岩台开箱。" },
+        { "item": "23500叶", "how": "从靠近格拉维尔的吊桥东端走南侧石阶，再沿木架边的梯子下去，向西到树旁开箱。" },
+        { "item": "活力石榴L（Energizing Pomegranate (L)）", "how": "从南口存档点往左沿支路绕到梯口，下梯开箱。" },
+        { "item": "雷之精灵石L（Thunder Soulstone (L)）", "how": "从通往白色幽谷的南侧小桥东端，沿宽石阶向南下行。阶脚左边临崖的树下有宝箱。" },
+        { "item": "宁静药草（Herb of Serenity）", "how": "从南侧小桥西端登宽阶。在第二座吊桥西端往左绕过树，走到岩壁小径尽头。" },
+        { "item": "致盲粉瓶（Bottle of Blinding Dust）", "how": "南口存档点向右到岔口，沿下路走到梯子并上梯，再从右侧坡道下到回转支路尽头。" },
         { "item": "日影之杖（Sunshadow Staff）", "how": "隐藏物品：击败影之少年后出现" }
       ],
       "npcs": [
         { "name": "商人（靠近格拉维尔的桥边）", "item": "情报「狩猎委托」", "method": "探听", "note": "支线「阿尔皮欧涅的后续」所需" }
       ],
       "shops": [],
-      "tips": "白色幽谷入口：从格拉维尔往西过第一座吊桥，再沿南边的桥折回，在桥下找到梯子一路下行。纹之地边境神官公会会长也提到过日影之杖的传说。"
+      "tips": "白色幽谷入口：从格拉维尔往西下阶，过第一座吊桥，再下宽石阶过第二座吊桥。到西端下阶，向东过南侧小桥，绕岩壁折回到桥下梯口。下第一段梯，越过木台短阶，再下第二段长梯。纹之地边境神官公会会长也提到过日影之杖的传说。"
     },
     {
       "id": "ivory_ravine",
@@ -427,16 +427,16 @@ OT2.addRegion({
         { "name": "深渊之物", "en": "Deep One", "level": "50+", "weakness": ["剑", "斧", "火", "光"], "tips": "HP约138000，盾10→13，每回合行动2次，HP50%时「突变」：弱点变为枪、短剑、弓、冰，并增加至3次行动。开场宣告「第七灾厄将至」，第一~第六灾厄依次越来越强，「第六灾厄」使全员HP变为1，随后蓄力「大灾厄」造成全体9999伤害，必须在此之前击破或击倒。「绝望一击」致沉默/昏迷、「恐怖一击」致恐惧、「海之呼唤」全体伤害并回血、「慢动作」降速。建议早早致盲它削弱物理攻击，第一阶段用斧剑多段破盾，第二阶段用弓（「箭雨」等）；装备暗属性抗性饰品。掉落灾厄之眼（物攻/属攻+120）。" }
       ],
       "treasures": [
-        { "item": "失落部族之斧（Lost Tribe's Axe）", "how": "入口南侧不过吊桥，沿左侧楼梯与梯子下去的宝箱" },
-        { "item": "混乱粉瓶（Bottle of Befuddling Dust）", "how": "过桥后在下一座吊桥前沿梯子下去" },
-        { "item": "暮霭（Evening Mist）", "how": "过第二座桥后北侧宝箱；法系角色用的强力弓" },
-        { "item": "巨人之棍（Giant's Club）", "how": "存档点右侧楼梯到底后左侧宝箱" }
+        { "item": "失落部族之斧（Lost Tribe's Axe）", "how": "入口梯脚向西下木阶和梯子，再沿下层木台向东绕到宝箱。" },
+        { "item": "混乱粉瓶（Bottle of Befuddling Dust）", "how": "向东过第一座吊桥后连续下阶，到第二座桥东端，从右侧沿两段梯子下去，宝箱在梯底东边。" },
+        { "item": "暮霭（Evening Mist）", "how": "向西过第二座吊桥后绕下短阶，再向西过第三座吊桥，北侧木阶顶部有宝箱。" },
+        { "item": "巨人之棍（Giant's Club）", "how": "从第三座吊桥西端向南下到存档点，再走其右侧楼梯到底，向左到宝箱。" }
       ],
       "npcs": [
         { "name": "迷路的少女（Lost Girl）", "item": "支线「失踪的少女」", "method": "引导", "note": "位于谷底水中小岛，需先击败深渊之物" }
       ],
       "shops": [],
-      "tips": "极其黑暗。最后一个宝箱旁有存档点，乘小舟驶向小岛时触发Boss战。"
+      "tips": "第三座吊桥西端南侧有存档点。下到谷底后，从东侧码头乘小舟驶向小岛，途中会触发深渊之物战。"
     },
     {
       "id": "gravell",
@@ -508,7 +508,7 @@ OT2.addRegion({
         { "item": "深渊之杖（Abyssal Rod）", "how": "过最深处第一座长桥后走右侧小路" },
         { "item": "活力荔枝L（Empowering Lychee (L)）", "how": "最深处第一座长桥前往右" },
         { "item": "治愈葡萄串（Healing Grape Bunch）", "how": "最深处两座桥之间、第二座桥前" },
-        { "item": "暗之精灵石L（Shadow Soulstone (L)）", "how": "走上第二座桥、还没到对面时走右岔" }
+        { "item": "暗之精灵石L（Shadow Soulstone (L)）", "how": "沿第二座桥靠近北端，在祭坛前台阶之前走右岔，宝箱在门廊前" }
       ],
       "npcs": [],
       "shops": [],
@@ -611,7 +611,7 @@ OT2.addRegion({
       "steps": [
         "在格拉维尔查看村民情况",
         "夜晚「强夺」失去神智的村民手中的黑水晶（共数人）",
-        "经通往达斯克鲁因灵殿之路进入灵殿最深处",
+        "从通往达斯克鲁因灵殿之路进入灵殿，沿弧形阶梯下到底，取左岔再下阶换图到最深处。沿入口石阶下行，过两座长桥后登阶到祭坛",
         "击败哈维教授，之后「调查」艾莲娜"
       ],
       "boss": "哈维教授（弱点：枪、斧、火、冰、雷；HP约3万以下变为短剑、弓、光、暗）＋纯粹元素×2",
@@ -627,10 +627,10 @@ OT2.addRegion({
       "giver": { "label": "小贩（银矿出口旁）", "location": "oresrush", "poi": 17 },
       "steps": [
         {
-          "text": "从小贩处向西返回中央广场，再沿西北道路前往欧兹拉修铸造厂",
+          "text": "从小贩处沿主街往西返回中央岔口，再沿北路进入欧兹拉修铸造厂。",
           "location": "oresrush",
           "path": 2,
-          "caution": "不要继续走东口；东口通往银矿遗址，铸造厂在西北方向。"
+          "caution": "东口通往银矿遗址；铸造厂需从主街的中央岔口向北。"
         },
         {
           "text": "从铸造厂前空地走左侧支路，找到被粗鲁商人挡住的房屋",
@@ -732,7 +732,7 @@ OT2.addRegion({
           "poi": 1
         },
         {
-          "text": "从工头向西跟铁轨转南（道路01），经过旧矿车后沿道路08下行、过轨道桥，到深处存档点整备",
+          "text": "从工头沿道路01向西，在北侧回环的西端转入道路02南下到旧矿车。继续沿铁轨道路08下坡，经道路17过轨道桥，再走道路18到深处存档点整备",
           "location": "unfinished_tunnel",
           "path": 7,
           "caution": "天然磁石需在矿车处离开铁轨，经木板下到下层后走岩壁侧道，不必打 Boss；万口怪在存档点以南。"
@@ -769,26 +769,26 @@ OT2.addRegion({
       ],
       "steps": [
         {
-          "text": "从格拉维尔西口进入西格拉维尔荒道，向西通过第一座吊桥",
+          "text": "从格拉维尔西口进入西格拉维尔荒道，下阶向西过第一座吊桥，再沿宽石阶向西过第二座吊桥",
           "location": "west_gravell_wilds",
           "path": 1
         },
         {
-          "text": "过桥后向南，经第二座较小的桥向东折返",
+          "text": "从第二座吊桥西端下阶，沿南侧小桥向东折返，绕过岩壁回到桥下梯口",
           "location": "west_gravell_wilds",
           "path": 5,
-          "caution": "白色幽谷不在主路尽头；必须走南侧小桥到长梯顶部。"
+          "caution": "过小桥后沿东端平台绕岩壁，再向西到梯口。"
         },
         {
-          "text": "从桥另一端连续下两段梯子，进入白色幽谷",
+          "text": "沿第一段梯降到木台，走过短阶，再沿第二段长梯下到白色幽谷",
           "location": "west_gravell_wilds",
           "path": 7
         },
         {
-          "text": "在白色幽谷过两座吊桥，下行到谷底存档点，再走其右侧楼梯到水边",
+          "text": "在白色幽谷先向东过第一座吊桥，再依次向西过第二、第三座吊桥。从桥西平台下到存档点，走其右侧楼梯到底，再向东到码头",
           "location": "ivory_ravine",
           "path": 10,
-          "caution": "谷底水域南侧上岸；少女在北边小岛，不能直接步行过去。"
+          "caution": "在谷底南岸码头乘舟，到北边小岛的木码头靠岸。"
         },
         {
           "text": "乘小舟向北驶向小岛，击败途中出现的深渊之物，取得「浑浊水晶手镯」",
@@ -810,6 +810,10 @@ OT2.addRegion({
       "reward": "15000叶、姐妹护符（Sisters' Amulet，速度+100、会心+100）",
       "difficulty": "难",
       "sources": [
+        {
+          "label": "实况 · 从格拉维尔进谷、乘舟登岛",
+          "url": "https://www.bilibili.com/video/BV1sY411B7Wd/?t=22"
+        },
         {
           "label": "ArrPeeGeeZ · 失踪的少女完整流程",
           "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_16.html"
@@ -963,8 +967,8 @@ OT2.addRegion({
     { "name": "贤王之盾", "en": "Wise King's Shield", "type": "防具", "location": "gravell", "how": "支线「寻找神之武器」集齐6把神器后的奖励", "effect": "物防/属防+110，战斗开始时提升物防" },
     { "name": "姐妹护符", "en": "Sisters' Amulet", "type": "饰品", "location": "gravell", "how": "支线「失踪的少女」奖励", "effect": "速度+100、会心+100" },
     { "name": "灾厄之眼", "en": "Eye of Calamity", "type": "饰品", "location": "ivory_ravine", "how": "深渊之物必定掉落", "effect": "物攻+120、属攻+120，战斗开始时降低敌方物攻与属攻" },
-    { "name": "暮霭", "en": "Evening Mist", "type": "武器", "location": "ivory_ravine", "how": "白色幽谷第二座桥后北侧宝箱", "effect": "适合法系角色的强力弓" },
-    { "name": "失落部族之斧", "en": "Lost Tribe's Axe", "type": "武器", "location": "ivory_ravine", "how": "白色幽谷入口南侧下行的宝箱" },
+    { "name": "暮霭", "en": "Evening Mist", "type": "武器", "location": "ivory_ravine", "how": "白色幽谷第三座吊桥西端，向北上木阶取箱", "effect": "适合法系角色的强力弓" },
+    { "name": "失落部族之斧", "en": "Lost Tribe's Axe", "type": "武器", "location": "ivory_ravine", "how": "白色幽谷入口梯脚向西下阶、下梯，再折向东取箱" },
     { "name": "碎星剑", "en": "Starsplitter", "type": "武器", "location": "west_gravell_wilds", "how": "西格拉维尔荒道宝箱" },
     { "name": "深渊之杖", "en": "Abyssal Rod", "type": "武器", "location": "duskruin_shrine", "how": "达斯克鲁因灵殿最深处宝箱" },
     { "name": "会心项链", "en": "Critical Necklace", "type": "饰品", "location": "duskruin_shrine", "how": "达斯克鲁因灵殿宝箱" },
@@ -986,7 +990,7 @@ OT2.addRegion({
     { "name": "坚固的十字镐", "en": "Sturdy Pickaxe", "type": "其他", "location": "oresrush", "how": "向欧兹拉修武器店内退休矿工购买（5500叶）", "effect": "冬之地支线「石中剑」→生锈的剑（武器大师）" },
     { "name": "旅人斗篷", "en": "Traveler's Mantle", "type": "防具", "location": "oresrush", "how": "偷窃/购买帕普，也可在武器店购买（3100叶）" },
     { "name": "精准耳环", "en": "Unerring Earring", "type": "饰品", "location": "oresrush", "how": "偷窃/购买欧兹拉修栅栏另一侧的NPC", "effect": "发明家技能「会心瞄准镜」素材" },
-    { "name": "启迪戒指", "en": "Enlightening Ring", "type": "饰品", "location": "silver_mine", "how": "银矿遗址宝箱" },
+    { "name": "启迪戒指", "en": "Enlightening Ring", "type": "饰品", "location": "silver_mine", "how": "沿木坡上到自下数第二层，进入最右端破木板的矿口。向右穿过暗道，出洞后过木板，再爬梯开箱。" },
     { "name": "阿尔皮欧涅护符", "en": "Alpione's Amulet", "type": "饰品", "location": "gravell", "how": "支线「阿尔皮欧涅的后续」奖励" },
     { "name": "华丽帽子", "en": "Gaudy Hat", "type": "防具", "location": "gravell", "how": "支线「伸手摘星」奖励" },
     { "name": "抵抗果实L", "en": "Resistant Nut (L)", "type": "道具", "location": "unfinished_tunnel", "how": "支线「洞窟里的怪物」奖励", "effect": "大幅提升属防" }

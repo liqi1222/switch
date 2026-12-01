@@ -186,8 +186,11 @@ function validateDetails() {
       const exits = new Set();
       (d.pois || []).forEach((p, i) => {
         if (!POI_KINDS.has(p.kind)) errors.push(`${where}: pois[${i}] 未知 kind ${p.kind}`);
-        if (!inB(p.at)) errors.push(`${where}: pois[${i}] 坐标缺失或越界 ${JSON.stringify(p.at)}`);
-        (Array.isArray(p.tr) ? p.tr : p.tr == null ? [] : [p.tr]).forEach((t) => {
+        const treasureRefs = Array.isArray(p.tr) ? p.tr : p.tr == null ? [] : [p.tr];
+        if (p.unplaced === true) {
+          if (!p.kind?.startsWith("chest") || !treasureRefs.length || p.at !== undefined) errors.push(`${where}: pois[${i}] 未定位标记必须关联宝箱且没有坐标`);
+        } else if (!inB(p.at)) errors.push(`${where}: pois[${i}] 坐标缺失或越界 ${JSON.stringify(p.at)}`);
+        treasureRefs.forEach((t) => {
           if (!Number.isInteger(t) || !(l.treasures || [])[t]) errors.push(`${where}: pois[${i}] tr 索引无效 ${t}`); else linked.add(t);
         });
         (Array.isArray(p.npc) ? p.npc : p.npc == null ? [] : [p.npc]).forEach((t) => {

@@ -196,7 +196,9 @@
     const p = z.poly;
     return [p.reduce((a, q) => a + q[0], 0) / p.length, p.reduce((a, q) => a + q[1], 0) / p.length + 0.7];
   }
-  const PATH_W = { main: [5.4, 3.7], minor: [3.3, 2.1], stairs: [4.4, 3.2], bridge: [5, 3.4], ladder: [2.8, 1.8], water: [0, 3], boat: [0, 0.8], hidden: [0, 1.1] };
+  const PATH_W = { main: [5.4, 3.7], minor: [3.3, 2.1], stairs: [4.4, 3.2], bridge: [5, 3.4], ladder: [2.8, 1.8], water: [0, 1.2], boat: [0, 0.8], hidden: [0, 1.1] };
+  const WATER_ROUTE_DASH = "2 1.6";
+  const isWaterRoute = (p) => p.kind === "water" || p.kind === "boat";
   function drawPaths(g, d, th, mini) {
     const paths = arr(d.paths).filter((p) => Array.isArray(p.pts) && p.pts.length >= 2);
     const order = ["water", "main", "bridge", "stairs", "minor", "ladder", "hidden", "boat"];
@@ -206,9 +208,14 @@
       const dd = lineD(p.pts, p.smooth !== false && kind !== "stairs" && kind !== "ladder");
       const [cw, fw] = PATH_W[kind];
       const base = { d: dd, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" };
-      if (kind === "water") { el("path", Object.assign({}, base, { stroke: "#6fb0d8", "stroke-width": fw * k }), casing); return; }
-      if (kind === "boat") { el("path", Object.assign({}, base, { stroke: th.dark ? "#eaf6ff" : "#2f6f9a", "stroke-width": fw * k, "stroke-dasharray": "2 1.6" }), top); return; }
-      if (kind === "hidden") { el("path", Object.assign({}, base, { stroke: "#c0392b", "stroke-width": fw * k, "stroke-dasharray": "0.2 1.6", "stroke-linecap": "round" }), top); return; }
+      if (isWaterRoute(p)) {
+        el("path", { ...base, stroke: th.dark ? "#eaf6ff" : "#2f6f9a", "stroke-width": fw * k, "stroke-dasharray": WATER_ROUTE_DASH }, top);
+        return;
+      }
+      if (kind === "hidden") {
+        el("path", { ...base, stroke: th.dark ? "#e98765" : "#b54b32", "stroke-width": fw * k }, top);
+        return;
+      }
       if (kind === "bridge") {
         el("path", Object.assign({}, base, { stroke: "#5d3f1c", "stroke-width": cw * k, "stroke-linecap": "butt" }), casing);
         el("path", Object.assign({}, base, { stroke: "#b88a50", "stroke-width": fw * k, "stroke-linecap": "butt" }), fillG);
@@ -223,7 +230,6 @@
       }
       el("path", Object.assign({}, base, { stroke: th.casing, "stroke-width": cw * k, opacity: kind === "minor" ? 0.85 : 1 }), casing);
       el("path", Object.assign({}, base, { stroke: kind === "minor" ? th.minor : th.road, "stroke-width": fw * k }), fillG);
-      if (kind === "minor" && !mini) el("path", Object.assign({}, base, { stroke: th.casing, "stroke-width": 0.22, "stroke-dasharray": "1 1.2", opacity: 0.45 }), top);
     }));
     if (!mini) paths.forEach((p) => {
       if (!p.label) return;
@@ -618,8 +624,11 @@
     }
     if (entry.type === "path" || entry.type === "enemy") {
       const g=el("g",{class:"dp-selection","pointer-events":"none"},svg);
-      const routes=entry.type === "path" ? [entry.data] : arr(ctx.d.paths).filter(p=>entry.data.terrain === "water" ? ["water","boat"].includes(p.kind) : entry.data.terrain === "land" ? !["water","boat"].includes(p.kind) : true);
-      routes.forEach(p=>el("path",{d:lineD(p.pts,false),fill:"none",stroke:"#ec4061","stroke-width":1.3,"stroke-dasharray":"2 1","stroke-linecap":"round"},g));
+      const routes=entry.type === "path" ? [entry.data] : arr(ctx.d.paths).filter(p=>entry.data.terrain === "water" ? isWaterRoute(p) : entry.data.terrain === "land" ? !isWaterRoute(p) : true);
+      routes.forEach(p => el("path", {
+        d: lineD(p.pts, false), fill: "none", stroke: "#ec4061", "stroke-width": 1.3,
+        "stroke-dasharray": isWaterRoute(p) ? WATER_ROUTE_DASH : null, "stroke-linecap": "round"
+      }, g));
     }
     if (fromCatalog) pane.querySelector('[data-dp="info-close"]').focus({ preventScroll: true });
   }

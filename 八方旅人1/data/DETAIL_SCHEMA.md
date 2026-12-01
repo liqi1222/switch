@@ -44,7 +44,7 @@ kind：building 主要建筑 / house 民宅 / plaza 广场 / water 水域 / clif
 { "kind": "minor", "pts": [[55, 30], [60, 12]], "label": "右上方岔路" }
 { "kind": "hidden", "pts": [[80, 50], [92, 58]], "label": "隐藏小路" }
 ```
-kind：main 主路/大街 / minor 小路、岔路、支道 / hidden 隐藏通道（不易发现的路、需绕到建筑后方的路）/ stairs 台阶、坡道、楼梯 / bridge 桥 / ladder 梯子、藤蔓 / water 河流、水渠 / boat 航线、渡船路线。
+kind：main 主路/大街 / minor 小路、岔路、支道 / hidden 隐藏的陆路通道 / stairs 台阶、坡道、楼梯 / bridge 桥 / ladder 梯子、藤蔓 / water 可通行的水路 / boat 航线、渡船路线。水路和航线用虚线，水面的范围在 zones 中用 water 填充。
 - 道路之间要**首尾相接**（岔路的起点要落在主路的某个折点上），形成连通的路网。
 - 带 `label` 的岔路会在侧栏列出，攻略里有名字或有特征的岔路请写上 label（如「上坡后左岔路」「通往小山洞」）。
 - `"smooth": false` 可关闭圆滑处理（适合城镇里的直角街道）。

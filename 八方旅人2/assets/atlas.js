@@ -33,6 +33,25 @@
     return p.label || arr(p.tr).map(i=>loc?.treasures?.[i]?.item).filter(Boolean).join('、') ||
       arr(p.npc).map(i=>loc?.npcs?.[i]?.name).filter(Boolean).join('、') || labels[p.kind] || "要点";
   }
+  function mapPosition([x,y], size = [100,70]) {
+    const [w,h] = size;
+    const eastWest = x < w/3 ? "西" : x > 2*w/3 ? "东" : "";
+    const northSouth = y < h/3 ? "北" : y > 2*h/3 ? "南" : "";
+    return (eastWest + northSouth || "中") + "部";
+  }
+  function roadPosition(path, size) {
+    if (!path.pts?.length) return "";
+    const a = mapPosition(path.pts[0],size);
+    const b = mapPosition(path.pts[path.pts.length-1],size);
+    return a === b ? "两端均在图中" + a : "图上两端：" + a + "、" + b;
+  }
+  function exitAccess(rid, lid, to) {
+    if (!to) return null;
+    const [region,location] = to.includes("/") ? to.split("/") : [rid,to];
+    const access = window.OT2?.access?.[region]?.[location];
+    const from = region === rid ? lid : rid + "/" + lid;
+    return arr(access?.from).includes(from) ? access : null;
+  }
   function roadName(d, index, rid, loc) {
     const p=d.paths[index];
     if(p.label && !/^(主路|小路|岔路|支路|通道|水路|主干道)$/.test(p.label)) return p.label;
@@ -121,8 +140,9 @@
       const ownTime = /[/／]/.test(p.label || "") || (p.kind === "npc" && ns.length > 1 && time === "all") ? "all" : timeOf(/^(?:仅)?(?:白天|夜晚|日间|夜间)|仅(?:白天|夜晚)/.test(p.note || "") ? p.note : "", p.label);
       const category = p.kind === "exit" ? "exit" : p.kind.startsWith("chest") || p.kind === "hidden" ? "treasure" : p.kind === "npc" ? "npc" : facility.has(p.kind) ? "facility" : "landmark";
       const label = poiName(rid,loc,p);
+      const position = p.at ? mapPosition(p.at,d.size) : "";
       result.push({id:"poi-"+i,type:"poi",index:i,category,categories:[...new Set([category,...(ns.length ? ["npc"] : []),...(isNavigationAnchor(p) ? ["anchor"] : [])])],label,kind:p.kind,at:p.at,time:ownTime !== "all" ? ownTime : p.kind === "npc" ? time : "all",npcTime:ownTime !== "all" ? ownTime : time,
-        text:["图点 "+(i+1),label,p.note,p.to,...ns.flatMap(n => [n.name,n.item,n.method,n.note]),...ts.flatMap(t => [t.item,t.how])].filter(Boolean).join(" "),
+        position,unplaced:p.unplaced === true,text:["图点 "+(i+1),position,label,p.note,p.to,...ns.flatMap(n => [n.name,n.item,n.method,n.note]),...ts.flatMap(t => [t.item,t.how])].filter(Boolean).join(" "),
         note:p.note || ns.map(n => n.note).filter(Boolean).join("；") || (ts[0] && ts[0].how) || labels[p.kind] || "", data:p});
     });
     npcs.forEach((n,i) => {
@@ -132,9 +152,10 @@
     });
     arr(d.paths).forEach((p,i) => {
       const route=p.route || {}, number=String(i+1).padStart(2,"0"), connections=roadConnections(d,i), label=roadName(d,i,rid,loc);
+      const position=roadPosition(p,d.size);
       const note=route.from && route.to ? route.from+" → "+route.to : p.note || (connections.length ? "图上相接："+connections.map(n=>String(n+1).padStart(2,"0")).join("、") : "本段尚无逐步攻略");
       result.push({id:"path-"+i,type:"path",index:i,number,rid,location:loc,category:"path",categories:["path"],label,kind:p.kind,
-        pts:p.pts,time:"all",text:["道路 "+number,label,pathLabels[p.kind],p.note,route.from,route.to,...arr(route.steps),route.caution].filter(Boolean).join(" "),note,connections,data:p});
+        position,pts:p.pts,time:"all",text:["道路 "+number,position,label,pathLabels[p.kind],p.note,route.from,route.to,...arr(route.steps),route.caution].filter(Boolean).join(" "),note,connections,data:p});
     });
     arr(d.junctions).forEach((j,i)=>result.push({id:"junction-"+i,type:"junction",index:i,category:"anchor",categories:["anchor"],kind:"junction",label:"岔路 "+j.label,at:j.at,time:"all",text:[j.label,j.note].join(" "),note:j.note,data:j}));
     arr(area(rid,loc.id)?.enemies).forEach((e,i) => result.push({id:"enemy-"+i,type:"enemy",index:i,category:"enemy",categories:["enemy"],label:e.name,kind:"enemy",time:e.time || "all",
@@ -208,12 +229,33 @@
     return [.5,.3,.7,.18,.82].map(sample).sort((a,b)=>score(b)-score(a))[0];
   }
   const roadLink=(d,i,rid,loc)=>`<button type="button" class="atlas-road-link" data-road-select="${i}">道路 ${String(i+1).padStart(2,"0")} · ${esc(roadName(d,i,rid,loc))}</button>`;
+  function endpointTreasures(path,d,loc) {
+    if (!path.pts?.length || !loc?.treasures) return [];
+    const ends = [path.pts[0],path.pts[path.pts.length-1]];
+    const pois = arr(d?.pois);
+    const found = [];
+    for (const poi of pois) {
+      if (!ends.some(([x,y])=>poi.at?.[0]===x && poi.at[1]===y)) continue;
+      for (const i of arr(poi.tr)) {
+        const treasure = loc.treasures[i];
+        if (!treasure?.how || pois.some(q=>q!==poi && arr(q.tr).includes(i))) continue;
+        found.push(treasure);
+      }
+    }
+    return found;
+  }
   function roadHtml(e,d) {
     const p=e.data || {},r=p.route || {};
     let h=`<div class="dpi-title"><b>道路 ${esc(e.number)} · ${esc(e.label)}</b><span>${esc(pathLabels[e.kind] || "道路")} · ${e.kind==='boat' ? (r.mode || "水路／航线") : e.kind==='ladder' ? "梯子上下换层" : e.kind==='cable' ? "必须乘缆车，不能步行" : "按图中路段通行"}</span></div>`;
+    if(d && p.pts?.length)h+=`<div class="muted">${esc(roadPosition(p,d.size))}</div>`;
     if(r.from && r.to)h+=`<p class="atlas-route-ends"><b>起点</b> ${esc(r.from)}<br><b>终点</b> ${esc(r.to)}</p>`;
     if(arr(r.steps).length)h+=`<ol class="atlas-route-steps">${r.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`;
-    else h+=`<p>${esc(p.note || "本段尚未补录逐步走法；请对照图上参照点与连接路段。")}</p>`;
+    else {
+      const treasures = endpointTreasures(p,d,e.location);
+      if(p.note)h+=`<p>${esc(p.note)}</p>`;
+      for(const t of treasures)h+=`<p><b>图上端点 · ${esc(t.item)}</b><br>${esc(t.how)}</p>`;
+      if(!p.note && !treasures.length)h+="<p>本段尚未补录逐步走法，可对照图上参照点与连接路段。</p>";
+    }
     if(r.caution)h+=`<p class="atlas-route-caution">注意：${esc(r.caution)}</p>`;
     if(d){
       const refs=[
@@ -232,7 +274,7 @@
   }
   function listHtml(list) {
     if (!list.length) return `<div class="atlas-empty"><p>没有匹配的道路或要点。可清空搜索或切换分类／时段。</p><button type="button" class="atlas-reset" data-atlas-reset>清除筛选</button></div>`;
-    return list.map(e=>`<button type="button" class="atlas-entry" data-atlas-entry="${esc(e.id)}"><span class="atlas-entry-kind">${e.type==='poi'?'图点 '+(e.index+1)+' · ':''}${esc(e.type === "path" ? "道路 "+e.number+" · "+(pathLabels[e.kind] || "道路") : e.type === "enemy" ? "区域遇敌" : e.type === "junction" ? "路口参照" : isSignpost(e.data) ? "路标" : labels[e.kind] || "要点")}</span><b>${esc(e.label)}</b><small>${esc(e.unplaced ? "未定位 · "+e.note : e.note)}</small></button>`).join("");
+    return list.map(e=>`<button type="button" class="atlas-entry" data-atlas-entry="${esc(e.id)}"><span class="atlas-entry-kind">${e.type==='poi'?'图点 '+(e.index+1)+' · ':''}${esc(e.type === "path" ? "道路 "+e.number+" · "+(pathLabels[e.kind] || "道路") : e.type === "enemy" ? "区域遇敌" : e.type === "junction" ? "路口参照" : isSignpost(e.data) ? "路标" : labels[e.kind] || "要点")}${e.position ? " · "+esc(e.position) : ""}</span><b>${esc(e.label)}</b><small>${esc(e.unplaced ? "未定位 · "+e.note : e.note)}</small></button>`).join("");
   }
   function mount(options) {
     const {host,svg,rid,loc,d,onSelect,onZone,onReset} = options;
@@ -240,7 +282,7 @@
     const second = window.OT2?.encounters?.edition === 2;
     const zones = arr(d.zones).map((z,i)=>({z,i})).filter(({z})=>z.label && pointsOf(z).length);
     host.innerHTML = `<div class="atlas-browser-head"><b>小区域探索</b><button type="button" class="atlas-reset">重置</button></div>`+
-      `<label class="atlas-search-label">查找道路、设施、NPC、怪物<input class="atlas-find" type="search" placeholder="名称、道具或弱点…" autocomplete="off"></label>`+
+      `<label class="atlas-search-label">查找道路、设施、NPC、怪物<input class="atlas-find" type="search" placeholder="名称、方位、道具或弱点…" autocomplete="off"></label>`+
       `<div class="atlas-options"><label>街区／建筑／楼层<select class="atlas-zone"><option value="">全图</option>${zones.map(({z,i})=>`<option value="${i}">${esc(z.label)}</option>`).join("")}</select></label>`+
       (second ? `<label>资料时段<select class="atlas-time"><option value="all">全部时段</option><option value="day">白天</option><option value="night">夜晚</option></select></label>` : "")+`</div>`+
       `<div class="atlas-categories" role="group" aria-label="地图要点分类">${categories.map(([id,label])=>`<button type="button" data-atlas-category="${id}" aria-pressed="${id==='all'}">${label}</button>`).join("")}</div>`+
@@ -248,14 +290,14 @@
     const results=host.querySelector('.atlas-results'), count=host.querySelector('.atlas-count');
     function update() {
       const shown = filter(all,state), ids=new Set(shown.map(e=>e.id));
-      count.textContent = `显示 ${shown.length} / ${all.length} 项 · 点击定位并查看详情`;
+      count.textContent = `显示 ${shown.length} / ${all.length} 项 · 点击查看详情`;
       results.innerHTML=listHtml(shown);
       host.querySelectorAll('[data-atlas-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.atlasCategory===state.category)));
       svg.querySelectorAll('[data-atlas-poi]').forEach(g=>{g.style.display=ids.has(g.dataset.atlasPoi)||g.dataset.atlasAnchor==="true"?"":"none";});
       // 道路保留作方向参照，只过滤要点；怪物以区域资料呈现。
       const a=area(rid,loc.id), cov=host.querySelector('.atlas-coverage');
       cov.innerHTML=state.category==='enemy' ? (!a ? encounterHtml(rid,loc) : `<p>随机遇敌以区域表示。${esc(a.note || "")}</p>${sourcesHtml(a.sources)}`) :
-        `<p>未标坐标的 NPC 可查攻略；其具体位置尚未核实。存档点、已确认路牌与出口始终保留。道路与设施为攻略相对位置示意。</p>${sourcesHtml(d.sources)}`;
+        `<p>未定位的要点可在目录查看。存档点、已确认路牌与出口始终保留。道路与设施为攻略相对位置示意。</p>${sourcesHtml(d.sources)}`;
       if (options.onFilter) options.onFilter();
     }
     const find=host.querySelector('.atlas-find');
@@ -286,5 +328,5 @@
     update();
     return { refresh:update, focus };
   }
-  window.OTAtlas = {entries,filter,bounds,pointsOf,area,categories,labels,pathLabels,esc,enemyHtml,encounterHtml,listHtml,sourcesHtml,timeOf,mount,roadHtml,roadConnections,roadBadgePoint,junctionHtml,isSignpost,isNavigationAnchor,poiName,roadName,layoutLabels};
+  window.OTAtlas = {entries,filter,bounds,pointsOf,area,categories,labels,pathLabels,esc,enemyHtml,encounterHtml,listHtml,sourcesHtml,timeOf,mount,roadHtml,roadConnections,roadBadgePoint,junctionHtml,isSignpost,isNavigationAnchor,poiName,roadName,layoutLabels,mapPosition,exitAccess};
 })();

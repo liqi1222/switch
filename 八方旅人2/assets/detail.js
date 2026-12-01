@@ -197,17 +197,46 @@
     return [p.reduce((a, q) => a + q[0], 0) / p.length, p.reduce((a, q) => a + q[1], 0) / p.length + 0.7];
   }
   const PATH_W = { main: [5.4, 3.7], minor: [3.3, 2.1], stairs: [4.4, 3.2], bridge: [5, 3.4], ladder: [2.8, 1.8], water: [0, 3], boat: [0, 0.8], cable: [1.4, 0.65], hidden: [0, 1.1] };
+  const roadCurve = p => lineD(p.pts, p.smooth !== false && p.kind !== "stairs" && p.kind !== "ladder");
+  let nextCrossingMask = 0;
+  function drawCrossingMasks(g, d, scale) {
+    const masks = new Map();
+    const [w, h] = sizeOf(d);
+    const bounds = { x: -10, y: -10, width: w + 20, height: h + 20 };
+    let defs;
+    for (const crossing of arr(d.crossings)) {
+      const over = d.paths[crossing.over], under = d.paths[crossing.under];
+      if (!crossing.drawBelow || !over?.pts?.length || !under || under.kind === "boat") continue;
+      defs ??= el("defs", {}, g);
+      const id = "dp-crossing-" + (++nextCrossingMask);
+      let mask = masks.get(under);
+      if (!mask) {
+        mask = el("mask", { id, maskUnits: "userSpaceOnUse", ...bounds }, defs);
+        el("rect", { ...bounds, fill: "#fff" }, mask);
+        masks.set(under, mask);
+      }
+      const [casing, fill] = PATH_W[over.kind] || PATH_W.minor;
+      const width = (casing || fill) * scale;
+      const clip = el("clipPath", { id: id + "-area" }, defs);
+      el("circle", { cx: crossing.at[0], cy: crossing.at[1], r: width / 2 + 2.5 }, clip);
+      el("path", { d: roadCurve(over), fill: "none", stroke: "#000", "stroke-width": width,
+        "stroke-linecap": "round", "clip-path": `url(#${clip.id})` }, mask);
+    }
+    return new Map([...masks].map(([road, mask]) => [road, `url(#${mask.id})`]));
+  }
   function drawPaths(g, d, th, mini) {
     const paths = arr(d.paths).filter((p) => Array.isArray(p.pts) && p.pts.length >= 2);
     const order = ["water", "main", "bridge", "stairs", "minor", "ladder", "cable", "hidden", "boat"];
     const k = mini ? 1.25 : 1;
-    const lowerBoats = new Set(arr(d.crossings).filter(c => c.drawBelow).map(c => d.paths[c.under]));
+    const lowerBoats = new Set(arr(d.crossings).filter(c => c.drawBelow).map(c => d.paths[c.under]).filter(p => p?.kind === "boat"));
+    const crossingMasks = drawCrossingMasks(g, d, k);
     const below = lowerBoats.size ? el("g", { class: "dp-boat-below" }, g) : null;
     const casing = el("g", { class: "dp-casing" }, g), fillG = el("g", { class: "dp-fill" }, g), top = el("g", {}, g);
     order.forEach((kind) => paths.filter((p) => (PATH_W[p.kind] ? p.kind : "minor") === kind).forEach((p) => {
-      const dd = lineD(p.pts, p.smooth !== false && kind !== "stairs" && kind !== "ladder");
+      const dd = roadCurve(p);
       const [cw, fw] = PATH_W[kind];
       const base = { d: dd, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" };
+      if (crossingMasks.has(p)) base.mask = crossingMasks.get(p);
       if (kind === "water") { el("path", Object.assign({}, base, { stroke: "#6fb0d8", "stroke-width": fw * k }), casing); return; }
       if (kind === "boat") { el("path", Object.assign({}, base, { stroke: th.dark ? "#eaf6ff" : "#2f6f9a", "stroke-width": fw * k, "stroke-dasharray": "2 1.6" }), lowerBoats.has(p) ? below : top); return; }
       if (kind === "cable") {
@@ -240,6 +269,7 @@
       const t = el("text", { x: 0, y: 0, transform: `translate(${(x + Math.sin(r) * off).toFixed(2)},${(y - Math.cos(r) * off).toFixed(2)}) rotate(${up.toFixed(1)})`, class: "dp-plabel", fill: th.ink, stroke: th.halo }, g);
       t.textContent = p.label;
     });
+    return { lowerBoats, crossingMasks };
   }
   // 沿折线一半长度处的点与切线角度
   function midAlong(pts) {
@@ -357,10 +387,13 @@
   }
 
   function infoHtml(p, ctx) {
-    let h = `<div class="dpi-title"><b>${esc(poiLabel(p, ctx) || KIND_LABEL[p.kind] || "")}</b><span>图点 ${ctx.d.pois.indexOf(p)+1} · ${esc(KIND_LABEL[p.kind] || p.kind)}</span></div>`;
+    let h = `<div class="dpi-title"><b>${esc(poiLabel(p, ctx) || KIND_LABEL[p.kind] || "")}</b><span>图点 ${ctx.d.pois.indexOf(p)+1} · ${esc(KIND_LABEL[p.kind] || p.kind)}${p.at ? " · 图中"+window.OTAtlas.mapPosition(p.at,ctx.d.size) : " · 未定位"}</span></div>`;
     if (p.kind === "exit") {
       const t = parseTo(ctx.rid, p.to);
       if (t) h += `<div>通往 <a data-dp-go="${esc(t.rid)}/${esc(t.lid)}">${esc(t.loc.name)}</a>${t.rid !== ctx.rid ? `（${esc(t.region.name)}）` : ""} · 点击图标前往</div>`;
+      const access = window.OTAtlas.exitAccess(ctx.rid,ctx.loc.id,p.to);
+      if (access?.unlock) h += `<p><b>相关条件</b> ${esc(access.unlock)}</p>`;
+      if (access?.how) h += `<p><b>入口走法</b> ${esc(access.how)}</p>`;
     }
     if (p.note) h += `<div>${esc(p.note)}</div>`;
     const trs = arr(p.tr).filter((i) => ctx.loc.treasures[i]);
@@ -453,7 +486,7 @@
     const ctx = { rid, loc, d, th, size, poiEls: [], labelObstacles:[], pinned: null };
     const g = el("g", {}, svg);
     drawZones(el("g", { class: "dp-zones" }, g), d, th, false, true);
-    drawPaths(el("g", { class: "dp-paths" }, g), d, th, false);
+    ctx.pathLayers = drawPaths(el("g", { class: "dp-paths" }, g), d, th, false);
     drawRoadGuides(el("g",{class:"dp-road-guides"},g),ctx);
     const pg = el("g", { class: "dp-pois" }, g);
     const order = { exit: 0, save: 1, boss: 9 };
@@ -480,6 +513,7 @@
       <div class="dp-tools"><button type="button" class="btn" data-dp="catalog" aria-expanded="false" aria-controls="dpBrowser">目录</button><button class="btn" data-dp="source-return" hidden>← 返回</button><button class="btn icon" data-dp="in" title="放大">＋</button><button class="btn icon" data-dp="out" title="缩小">－</button>
       <button class="btn icon" data-dp="reset" title="复位">⟲</button><button class="btn" data-dp="expand" aria-pressed="false">展开</button><button class="btn" data-dp="roads">道路：编号</button><button class="btn" data-dp="legend">图例</button><button type="button" class="btn" data-dp="more" aria-expanded="false">更多</button></div><button class="btn dp-close" data-dp="close" title="收起细节图（Esc）">收起 ✕</button></div>
       <div class="dp-access" hidden></div>
+      <details class="dp-walkthrough"><summary>本图走法与方位</summary><p></p></details>
       <div class="dp-body"><div class="dp-canvas"><svg class="dp-svg" xmlns="${NS}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="地点道路和要点地图"></svg><div class="dp-info" hidden></div><div class="dp-legend" hidden></div>
       <div class="dp-foot">攻略示意图 · 道路及要点为相对位置 · 滚轮缩放／拖动平移</div></div><aside id="dpBrowser" class="dp-browser" aria-label="小区域地图目录"></aside></div>`;
     stage.appendChild(pane);
@@ -592,7 +626,7 @@
     if (!cur) return;
     cur.ctx.pinned = null; hideInfo();
     cur.ctx.poiEls.forEach(({g})=>g.classList.remove("sel"));
-    svg.querySelector(".dp-selection")?.remove();
+    svg.querySelectorAll(".dp-selection").forEach(g=>g.remove());
     svg.querySelectorAll(".dp-road-badge").forEach(g=>g.classList.remove("sel"));
   }
   function resetAtlasView() { if (cur) { resetAtlasSelection(); cur.vb=cur.home.slice(); applyVb(); } }
@@ -604,7 +638,8 @@
     setCatalog(false);
     pane.querySelectorAll('[data-atlas-entry]').forEach(b=>b.classList.toggle('active',b.dataset.atlasEntry===entry.id));
     if (entry.type === "poi") {
-      cur.vb=A.bounds(entry,ctx.size);applyVb();ctx.pinned=entry.data;showInfo(entry.data,ctx,true);
+      if (!entry.unplaced) { cur.vb=A.bounds(entry,ctx.size);applyVb(); }
+      ctx.pinned=entry.data;showInfo(entry.data,ctx,true);
       if (fromCatalog) pane.querySelector('[data-dp="info-close"]').focus({ preventScroll: true });
       return;
     }
@@ -624,13 +659,19 @@
       renderInfo(`<div class="dpi-title"><b>${esc(n.name)}</b><span>NPC · 具体坐标尚未核实</span></div><p>${esc(n.note || "")}</p><div>${esc(n.item || "")}</div><div>${esc(n.method || "")}</div>`);
     }
     if (entry.type === "path" || entry.type === "enemy") {
-      const g=el("g",{class:"dp-selection","pointer-events":"none"},svg);
+      const pathsLayer=svg.querySelector(".dp-paths");
+      const below=pathsLayer.querySelector(".dp-boat-below");
+      const selectionLayer=parent=>el("g",{class:"dp-selection","pointer-events":"none"},parent);
+      const g=selectionLayer(pathsLayer);
+      const { lowerBoats, crossingMasks } = ctx.pathLayers;
+      const lowerSelection=below && selectionLayer(below);
       const routes=entry.type === "path" ? [entry.data] : arr(ctx.d.paths).filter(p=>entry.data.terrain === "water" ? ["water","boat"].includes(p.kind) : entry.data.terrain === "land" ? !["water","boat","cable"].includes(p.kind) : true);
       routes.forEach(p=>{
-        const attrs={d:lineD(p.pts,false),fill:"none",stroke:"#ec4061","stroke-width":1.3,"stroke-linecap":"round"};
+        const attrs={d:roadCurve(p),fill:"none",stroke:"#ec4061","stroke-width":1.3,"stroke-linecap":"round"};
         if (["boat","water"].includes(p.kind)) attrs["stroke-dasharray"]="2 1";
         if (p.kind === "hidden") attrs["stroke-dasharray"]="0.2 1.6";
-        el("path",attrs,g);
+        if (crossingMasks.has(p)) attrs.mask = crossingMasks.get(p);
+        el("path",attrs,lowerSelection && lowerBoats.has(p) ? lowerSelection : g);
       });
     }
     if (fromCatalog) pane.querySelector('[data-dp="info-close"]').focus({ preventScroll: true });
@@ -691,6 +732,10 @@
     const nPaths = arr(d.paths).length, nPoi = arr(d.pois).length;
     subEl.textContent = `${r.name} · 细节示意图 · ${nPaths} 段道路 · ${nPoi} 处要点`;
     buildLegend(cur.ctx);
+    const walkthrough = pane.querySelector(".dp-walkthrough");
+    walkthrough.hidden = !d.note;
+    walkthrough.open = false;
+    walkthrough.querySelector("p").textContent = d.note || "";
     const acc = accessOf(rid, lid), accEl = pane.querySelector(".dp-access");
     accEl.hidden = !acc;
     if (acc) {
@@ -815,17 +860,17 @@
     if (d) {
       const kinds = {};
       arr(d.paths).forEach((p) => (kinds[PATH_W[p.kind] ? p.kind : "minor"] = (kinds[PATH_W[p.kind] ? p.kind : "minor"] || 0) + 1));
-      const linked = new Set(arr(d.pois).flatMap((p) => arr(p.tr)));
+      const linked = new Set(arr(d.pois).filter((p) => p.at).flatMap((p) => arr(p.tr)));
       h += `<h3>细节地图</h3>`;
       if (d.note) h += `<p>${esc(d.note)}</p>`;
       h += `<p class="muted">${Object.entries(kinds).map(([k, n]) => PATH_LABEL[k] + " " + n).join(" · ")}${l.treasures.length ? ` · 宝箱标注 ${[...linked].filter((i) => l.treasures[i]).length}/${l.treasures.length}` : ""}</p>`;
       h += `<button class="btn detail-open" data-detail-open="1">🗺 打开细节示意图</button>`;
       const exits = arr(d.pois).filter((p) => p.kind === "exit");
       if (exits.length) {
-        h += `<table class="kv"><tr><th>出入口</th><th>通往</th></tr>` + exits.map((p) => {
+        h += `<table class="kv"><tr><th>图内方位</th><th>出入口</th><th>通往</th></tr>` + exits.map((p) => {
           const t = parseTo(r.id, p.to);
           const name = t ? `<a href="javascript:void 0" data-open-loc="${esc(t.rid)}/${esc(t.lid)}">📍${esc(t.loc.name)}</a>${t.rid !== r.id ? ` <span class="muted">${esc(t.region.name)}</span>` : ""}` : esc(p.note || "—");
-          return `<tr><td>${esc(p.label || p.dir || "出口")}</td><td>${name}</td></tr>`;
+          return `<tr><td>${window.OTAtlas.mapPosition(p.at,d.size)}</td><td>${esc(p.label || p.dir || "出口")}</td><td>${name}</td></tr>`;
         }).join("") + `</table>`;
       }
       const branches = arr(d.paths).filter((p) => p.label && p.kind !== "main");

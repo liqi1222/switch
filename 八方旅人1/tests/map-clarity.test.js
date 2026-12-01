@@ -92,6 +92,69 @@ test('两作17地区全部生产SVG：图点标签不重叠、不遮挡图标、
   assert.equal(result.issues.length,0,JSON.stringify(result.issues.slice(0,10)));
 });
 
+test('无垢巢窟的石碑与紫箱相接，极点权杖走独立的岩缝', () => {
+  const {OT2, OTAtlas} = load('八方旅人1');
+  const map = OT2.details.highlands.untouched_sanctum;
+  const quest = OT2.regions.highlands.sidequests.find(q => q.name === '历史研究家诺艾尔（I）');
+  const stone = map.pois[quest.steps.find(step => step.location === 'untouched_sanctum').poi];
+  const chest = index => map.pois.find(p => p.tr?.includes(index));
+  const reaches = (index, poi) => {
+    const point = map.paths[index].pts.at(-1);
+    assert.deepEqual(point, poi.at);
+  };
+
+  assert.equal(stone.label, '菲里恩石碑');
+  assert.equal(map.paths[2].kind, 'hidden');
+  assert.deepEqual(map.paths[2].pts[0], chest(0).at);
+  reaches(2, chest(1));
+  reaches(4, stone);
+  reaches(5, chest(2));
+  assert.ok(OTAtlas.roadConnections(map, 4).includes(5));
+});
+
+test('夜啼之森保留池塘，两岸步道在东西岔口会合', () => {
+  const {OT2} = load('八方旅人1');
+  const map = OT2.details.flatlands.whistlewood;
+  const banks = map.paths.filter(road => /^池塘[南北]岸/.test(road.label));
+  assert.equal(map.zones.filter(zone => zone.kind === 'water').length, 1);
+  assert.equal(banks.length, 2);
+  assert.ok(banks.every(road => road.kind === 'main'));
+  assert.deepEqual(banks[0].pts[0], banks[1].pts[0]);
+  assert.deepEqual(banks[0].pts.at(-1), banks[1].pts.at(-1));
+  assert.equal(map.paths.some(road => road.kind === 'boat' || road.kind === 'water'), false);
+});
+
+test('王家之墓的紫箱走楼梯下层，支线跳到守墓人', () => {
+  const {OT2, OTAtlas} = load('八方旅人1');
+  const map = OT2.details.highlands.tomb_of_kings;
+  const [{over, under}] = map.crossings;
+  const helm = map.pois.find(p => p.tr?.includes(0));
+  const quest = OT2.regions.highlands.sidequests.find(q => q.name === '王家的秘密');
+  const gravekeeper = map.pois[quest.steps.find(step => step.location === 'tomb_of_kings').poi];
+
+  assert.equal(gravekeeper.label, '无名守墓人');
+  assert.equal(map.paths[under].kind, 'hidden');
+  assert.deepEqual(map.paths[under].pts.at(-1), helm.at);
+  assert.ok(OTAtlas.roadConnections(map, under).includes(5));
+  assert.ok(!OTAtlas.roadConnections(map, under).includes(over));
+});
+
+test('里欧洞窟之路在两座桥之间的岛上取得舒缓粉', () => {
+  const {OT2, OTAtlas} = load('八方旅人1');
+  const map = OT2.details.riverlands.path_of_rhiyo;
+  const islandW = map.paths[1], islandE = map.paths[7];
+  const dust = map.pois.find(p => p.tr?.includes(1));
+
+  assert.equal(islandW.kind, 'bridge');
+  assert.equal(islandE.kind, 'bridge');
+  assert.equal(map.zones.filter(zone => zone.kind === 'water').length, 2);
+  assert.ok(OTAtlas.roadConnections(map, 1).includes(6));
+  assert.ok(OTAtlas.roadConnections(map, 6).includes(2));
+  assert.ok(OTAtlas.roadConnections(map, 2).includes(7));
+  assert.deepEqual(map.paths[4].pts[0], islandE.pts[0]);
+  assert.deepEqual(map.paths[4].pts.at(-1), dust.at);
+});
+
 test('简短图签保留出口目的地、大小、时段与位置未核实提示',()=>{
   const {OTAtlas:A}=load('八方旅人2');
   for(const [text,expected] of [

@@ -131,10 +131,10 @@ OT2.addRegion({
       "boss": [],
       "treasures": [
         { "item": "破公者（Justice Breaker，短剑）", "how": "从入口一路向左到墙边分岔，北上沿发光斜坡后走右侧隐藏路（紫色宝箱，需提里昂开锁）" },
-        { "item": "醒神李子（大）（Inspiriting Plum (M)）", "how": "入口向右绕到岩石后、下阶梯前（普通宝箱）" },
+        { "item": "醒神李子（大）（Inspiriting Plum (M)）", "how": "入口向右，经过右侧阶梯后再下斜坡。" },
         { "item": "回春果酱（Refreshing Jam）", "how": "入口左侧尽头分岔处向南（红宝箱）" },
         { "item": "治愈葡萄串（Healing Grape Bunch）", "how": "入口左侧第一道下行阶梯后，火盆左侧石拱下的隐藏斜坡（红宝箱）" },
-        { "item": "SP全体回复梅（Inspiriting Plum Basket）", "how": "存档点正南（红宝箱）" },
+        { "item": "SP全体回复梅（Inspiriting Plum Basket）", "how": "中央存档点先往下，在下方分岔转左。" },
         { "item": "还魂橄榄（大）（Olive of Life (M)）", "how": "存档点向左，分岔处向右绕行（普通宝箱）" },
         { "item": "20,000叶", "how": "存档点右下阶梯走到底的空地（红宝箱）" }
       ],
@@ -496,8 +496,8 @@ OT2.addRegion({
         { "item": "空钱包（Empty Coin Pouch）", "how": "通往教堂的阶梯顶端（普通宝箱）" },
         { "item": "银袋子（Silver-filled Pouch）", "how": "教堂左侧，沿海滩前进（红宝箱）" },
         { "item": "睡眠之瓶（Bottle of Sleeping Dust）", "how": "市场码头右侧堆积的货物中（普通宝箱）" },
-        { "item": "25,000叶", "how": "拍卖行后方左侧（红宝箱）" },
-        { "item": "耀眼的艺术品（Dazzling Artwork，可卖钱）", "how": "拍卖行后方右侧（红宝箱）" }
+        { "item": "25,000叶", "how": "拍卖场内后墙、并排两口红箱的左箱。" },
+        { "item": "耀眼的艺术品（Dazzling Artwork，可卖钱）", "how": "拍卖场内后墙、并排两口红箱的右箱。" }
       ],
       "npcs": [
         { "name": "拍卖行门口卫兵（Guard）", "item": "守护项链；皇帝之剑（Emperor's Blade，掉落约5%）", "method": "购买/偷窃、比试/唆使", "note": "强度9" },
@@ -681,12 +681,14 @@ OT2.addRegion({
       "name": "玛莉公主，在那之后",
       "en": "Princess Mary, Redux",
       "location": "rippletide",
-      "trigger": "完成塞拉斯第4章后，在利布尔泰德（酒馆旁/桥前）与玛莉公主交谈",
+      "trigger": "完成塞拉斯第4章后，在利布尔泰德酒馆西侧与玛莉公主交谈",
+      "giver": { "label": "查看玛莉公主的位置", "location": "rippletide", "poi": 22 },
       "steps": [
-        "经北利布尔泰德海道进入隐蔽的波隐岩窟（危险度45）",
-        "在洞窟西南侧找到学者保罗，使用引导/诱惑",
-        "带回利布尔泰德码头交给玛莉公主"
+        { "text": "到北利布尔泰德海道，从插旗斜坡绕向岩石背面，沿 5 号隐藏路进入波隐岩窟（危险度45）。", "location": "north_rippletide_coast", "path": 4 },
+        { "text": "从洞口向左走，到左侧分岔后沿 14 号路下到西南侧，找到学者保罗并使用引导或诱惑。", "location": "undertow_cove", "path": 13, "poi": 11 },
+        { "text": "带保罗回利布尔泰德北码头，找玛莉公主交任务。", "location": "rippletide", "path": 0 }
       ],
+      "sources": [{ "label": "ArrPeeGeeZ · 玛莉公主支线", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side.html" }, { "label": "Hrs-Game · 波隐岩窟", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0808.html" }],
       "reward": "9,000叶、绝对零度之杖（Absolute Zero Staff，冰属性伤害提升）",
       "difficulty": "中"
     },
@@ -716,11 +718,13 @@ OT2.addRegion({
       "en": "Scourge of the Seas",
       "location": "goldshore_manor_district",
       "trigger": "与贵族街存档点东侧的菜鸟渔夫交谈（附近海域有海兽，无法出海）",
+      "giver": { "label": "查看菜鸟渔夫的位置", "location": "goldshore_manor_district", "poi": 4 },
       "steps": [
-        "对菜鸟渔夫使用购买/偷窃取得「海兽之蛋」（必须持有，海兽才会出现）",
-        "前往西葛鲁德修亚海道西端的噬船海穴，在西北角临海空地击败海兽",
-        "事后海兽猎人出现，归还海兽之蛋"
+        "向菜鸟渔夫购买或偷取「海兽之蛋」，随身带去洞窟。",
+        { "text": "从葛鲁德修亚西口进西葛鲁德修亚海道，过第一座吊桥后从中央岔口下坡，过第二座吊桥后沿西岸北行，从洞口进入噬船海穴。", "location": "west_goldshore_coast", "poi": 1 },
+        { "text": "沿洞厅 1 号主路绕行，经过最后一个存档点到西北空地触发海兽战。战后由海兽猎人归还海兽之蛋。", "location": "captains_bane", "poi": 12 }
       ],
+      "sources": [{ "label": "ArrPeeGeeZ · 凶暴的海兽支线", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side.html" }, { "label": "Hrs-Game · 噬船海穴", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0813.html" }],
       "reward": "7,000叶、海兽之盾（Leviathan Shield，冰属性伤害减半）",
       "difficulty": "难"
     },
@@ -729,7 +733,12 @@ OT2.addRegion({
       "en": "In Search of Father (II)",
       "location": "moonstruck_coast",
       "trigger": "完成平原地区的「寻找父亲的旅行者克里斯（1）」后，在月隐海道（从北斯托冈德山道进入）与克里斯交谈",
-      "steps": ["前往格兰波特，对镇子左侧的行商人使用购买/偷窃取得「青金石」", "回到月隐海道交给克里斯"],
+      "giver": { "label": "查看克里斯的位置", "location": "moonstruck_coast", "poi": 9 },
+      "steps": [
+        { "text": "到格兰波特，在通往武器防具店的楼梯前找行商人，购买或偷取「青金石」。", "location": "grandport", "poi": 8 },
+        { "text": "沿月隐海道 8 号路回剧团所在的东侧空地，将青金石交给克里斯。", "location": "moonstruck_coast", "poi": 9 }
+      ],
+      "sources": [{ "label": "ArrPeeGeeZ · 寻找父亲的旅行者（2）", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side.html" }],
       "reward": "9,000叶；真结局相关剧情推进",
       "difficulty": "中"
     },
