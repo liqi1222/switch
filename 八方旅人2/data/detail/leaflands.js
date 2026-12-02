@@ -2,16 +2,17 @@ OT2.addDetail("leaflands", {
   "cropdale": {
     "theme": "village",
     "size": [100, 70],
-    "note": "从东口进村，存档点在东街。去阿格妮娅家，沿东街向西过桥，沿西岸道路到村子西端。村中三条横向通道经桥相连；去森林小道走北桥，到西北端出村。从南侧台阶下到码头，向东划到对岸的木码头，上岸往北取治愈葡萄；还魂橄榄要向西划入主河道，再转北从三座桥下穿过，到有木梯的远端码头。",
+    "note": "从东口进村沿东街向西，入口小桥旁的酒馆外有存档点和织工。祭典花环在酒馆门右侧花园。杂货店、旅店和阿格妮娅家在主河道西岸。去森林小道，从西岸沿石阶往北，在店铺旁的北口出村。稀有石在最南石桥东端、南侧码头旁的水车屋外。从南侧码头向东划到对岸木码头，上岸往北取治愈葡萄。向西划入主河道再转北，从三座桥下穿过，到远端木码头上岸爬梯取还魂橄榄。",
     "zones": [
       { "kind": "farm", "rect": [3, 3, 16, 14], "label": "覆盆子田" },
       { "kind": "water", "poly": [[45, 0], [54, 0], [55, 28], [56, 48], [55, 55], [45, 55], [45, 30]] },
       { "kind": "water", "poly": [[84, 30], [100, 29], [100, 34], [84, 35]] },
       { "kind": "water", "poly": [[45, 51], [62, 49], [62, 54], [67, 55], [68, 58], [72, 61], [73, 63], [59, 64], [45, 55]] },
       { "kind": "building", "rect": [3, 24, 12, 8], "label": "阿格妮娅家" },
-      { "kind": "building", "rect": [22, 10, 12, 8], "label": "酒馆" },
-      { "kind": "building", "rect": [72, 29, 10, 7], "label": "道具店" },
-      { "kind": "building", "rect": [84, 45, 10, 7], "label": "旅店" },
+      { "kind": "building", "rect": [72, 29, 10, 7], "label": "酒馆" },
+      { "kind": "garden", "rect": [83, 33, 5, 5] },
+      { "kind": "building", "rect": [30, 6, 10, 6], "label": "道具店" },
+      { "kind": "building", "rect": [24, 20, 12, 7], "label": "旅店" },
       { "kind": "building", "rect": [70, 4, 14, 8], "label": "养猪户家" },
       { "kind": "house", "rect": [26, 45, 8, 6] },
       { "kind": "house", "rect": [4, 40, 8, 6] },
@@ -26,7 +27,7 @@ OT2.addDetail("leaflands", {
       { "kind": "main", "pts": [[44, 38], [36, 38], [26, 36], [16, 34], [9, 33]] },
       { "kind": "minor", "pts": [[56, 38], [56, 27], [56, 16]], "label": "东岸向北接北侧桥" },
       { "kind": "bridge", "pts": [[56, 16], [44, 16]], "label": "北侧桥" },
-      { "kind": "minor", "pts": [[44, 16], [44, 38]], "label": "西岸桥头相通" },
+      { "kind": "minor", "pts": [[44, 16], [44, 25], [44, 30], [44, 38]], "label": "西岸桥头相通" },
       { "kind": "minor", "pts": [[90, 41], [90, 36]] },
       { "kind": "bridge", "pts": [[90, 36], [90, 28]], "label": "入口右侧桥" },
       { "kind": "minor", "pts": [[90, 28], [86, 20], [82, 13]], "label": "往养猪户家" },
@@ -38,37 +39,43 @@ OT2.addDetail("leaflands", {
       { "kind": "boat", "pts": [[50, 52], [50, 30]], "label": "从南段桥与中央桥下经过" },
       { "kind": "boat", "pts": [[50, 30], [50, 10]], "label": "从北侧桥下经过" },
       { "kind": "boat", "pts": [[50, 10], [49, 5], [45, 5]], "label": "划到村子远端的码头" },
-      { "kind": "hidden", "pts": [[26, 36], [28, 44], [30, 53]] },
+      { "kind": "minor", "pts": [[56, 47], [59, 47], [59, 44]], "label": "从南段桥东端到水车屋旁的稀有石", "smooth": false },
       { "kind": "ladder", "pts": [[45, 5], [44, 3]], "label": "北端码头上岸后爬梯" },
       { "kind": "minor", "pts": [[44, 38], [44, 47]], "label": "中央桥西端向南接南段桥" },
       { "kind": "minor", "pts": [[56, 38], [56, 47], [62, 47]], "label": "从南段桥东端转往码头台阶" },
-      { "kind": "minor", "pts": [[44, 16], [40, 16], [32, 16], [28, 16], [28, 6]], "label": "北桥西端至森林小道", "smooth": false }
+      { "kind": "minor", "pts": [[44, 16], [40, 16], [32, 16], [28, 16], [28, 6]], "label": "北桥西端至森林小道", "smooth": false },
+      { "kind": "minor", "pts": [[76, 40], [76, 37]], "label": "东街转向酒馆门口", "smooth": false, "route": { "from": "东口存档点旁", "to": "入口小桥旁的酒馆", "steps": ["从东口沿东街往西，在存档点附近找门前有酒杯招牌的屋子。", "门外可找织工，进店后夜晚可找酒馆的女孩，白天可找葡萄专家。"], "sources": [{ "label": "实机 · 织工、酒馆门面与入口小桥", "url": "https://www.bilibili.com/video/BV1384y1E7s2/?t=4" }, { "label": "实机 · 夜间酒馆委托", "url": "https://www.bilibili.com/video/BV1L24y1V7un/" }] } },
+      { "kind": "minor", "pts": [[83, 40.5], [85, 37]], "label": "去酒馆门右侧的花园", "smooth": false },
+      { "kind": "stairs", "pts": [[44, 30], [37, 30], [31, 27]], "label": "西岸上石阶到旅店", "smooth": false },
+      { "kind": "minor", "pts": [[40, 16], [35, 14], [35, 12]], "label": "西北端的杂货店与门外村民", "smooth": false },
+      { "kind": "minor", "pts": [[44, 38], [41, 36]], "label": "中央桥西端的树木果实", "smooth": false },
+      { "kind": "minor", "pts": [[9, 33], [9, 31], [9, 28], [12, 27]], "label": "从西岸小路进爱格妮娅家", "smooth": false }
     ],
     "pois": [
       { "kind": "exit", "at": [98, 42], "to": "east_cropdale_trail", "label": "东口", "lp": "t" },
       { "kind": "exit", "at": [28, 6], "to": "forest_path", "label": "北口（往森林小道）", "lp": "t" },
       { "kind": "npc", "at": [90, 32], "label": "吟游诗人（夜）", "npc": [7], "lp": "l" },
       { "kind": "npc", "at": [82, 13], "label": "兽人（养猪户家）", "npc": [6], "lp": "b", "note": "需先打昏门口守卫进入" },
-      { "kind": "item", "at": [76.9, 37.7], "label": "杂货店", "lp": "r" },
-      { "kind": "npc", "at": [70, 33], "label": "道具店外的男子", "npc": [5], "lp": "l" },
-      { "kind": "inn", "at": [88.3, 43.3], "label": "旅店", "lp": "b" },
+      { "kind": "item", "at": [35, 12], "label": "杂货店", "lp": "t" },
+      { "kind": "npc", "at": [35, 15], "label": "杂货店外的村民", "npc": [5], "lp": "b", "note": "「没用的果实」要找杂货店与旅店附近的博古通今的村民。" },
+      { "kind": "inn", "at": [31, 27], "label": "旅店", "lp": "l" },
       { "kind": "npc", "at": [50, 38], "label": "桥上的女子（夜）", "npc": [4], "lp": "b" },
       { "kind": "save", "at": [83, 40.5], "label": "存档点", "lp": "t" },
-      { "kind": "npc", "at": [39, 40.4], "label": "织工", "npc": [0], "lp": "r" },
-      { "kind": "npc", "at": [31.3, 39.5], "label": "屋外的妇人", "npc": [1], "lp": "l" },
-      { "kind": "hidden", "at": [30, 53], "tr": [4], "lp": "l", "note": "向桥上老人探听后出现在南侧中间房屋外" },
+      { "kind": "npc", "at": [79, 39.7], "label": "织工", "npc": [0], "lp": "b" },
+      { "kind": "npc", "at": [66, 40], "label": "屋外的妇人", "npc": [1], "lp": "b" },
+      { "kind": "hidden", "at": [59, 44], "tr": [4], "lp": "r", "note": "向北桥上的老人探听后，到最南石桥东端的水车屋左前方拾取。可沿陆路到桥头。" },
       { "kind": "npc", "at": [50, 16], "label": "桥上的老人", "lp": "t" },
-      { "kind": "npc", "at": [40, 19], "label": "两名小孩", "lp": "b" },
-      { "kind": "hidden", "at": [43.2, 13.7], "tr": [2], "lp": "r", "note": "向北侧桥边的两名小孩探听后出现" },
-      { "kind": "tavern", "at": [33, 20], "label": "酒馆", "lp": "l" },
-      { "kind": "hidden", "at": [26.3, 26.3], "tr": [3], "lp": "l", "note": "探听桥边小孩后出现在酒馆外" },
-      { "kind": "npc", "at": [10, 32], "label": "加鲁德（家中）", "npc": [3], "lp": "b" },
+      { "kind": "npc", "at": [44, 33], "label": "中央桥西端的两名小孩", "lp": "t" },
+      { "kind": "hidden", "at": [41, 36], "tr": [2], "lp": "l", "note": "向中央石桥西端左边的孩子探听，在西桥头花草旁拾取。" },
+      { "kind": "tavern", "at": [76, 37], "label": "酒馆", "lp": "l" },
+      { "kind": "hidden", "at": [85, 37], "tr": [3], "lp": "t", "note": "向中央石桥西端右边的孩子探听，到东街酒馆门右侧的花园拾取。" },
+      { "kind": "npc", "at": [9, 28], "label": "加鲁德（家中）", "npc": [3], "lp": "l" },
       { "kind": "npc", "at": [17.4, 31.8], "label": "村民（阿格妮娅家右侧）", "npc": [2], "lp": "t" },
       { "kind": "ship", "at": [62, 50], "label": "小舟", "lp": "r" },
       { "kind": "chest", "at": [73, 56], "tr": [0], "lp": "r", "note": "从村南乘独木舟向东靠岸，宝箱在木码头北面。" },
       { "kind": "chest", "at": [44, 3], "tr": [1], "lp": "l", "note": "从南侧码头向西后转北，从三座桥下划到北端码头，上岸爬梯" },
       { "kind": "hidden", "at": [79.5, 14], "tr": [5], "lp": "l", "note": "探听阿格妮娅家右侧的村民后出现在东北养猪户屋外" },
-      { "kind": "npc", "at": [12, 29], "label": "帕拉（阿格妮娅家·剧情后）", "lp": "r", "note": "支线「美香的后日谈」：观看制作和服剧情后，用带人同行的地图指令带她去库国。相对位置示意。" },
+      { "kind": "npc", "at": [12, 27], "label": "帕拉（阿格妮娅家·剧情后）", "lp": "t", "note": "支线「美香的后日谈」中，从西岸进爱格妮娅家看完制衣剧情，再用带人同行的地图指令带她去库国。" },
       { "kind": "ship", "at": [45, 5], "label": "北端码头", "lp": "t" },
       { "kind": "ship", "at": [72, 62], "label": "东岸木码头", "lp": "b" }
     ],
@@ -76,12 +83,16 @@ OT2.addDetail("leaflands", {
       { "at": [50, 47], "labelAt": [44, 49], "over": 13, "under": 14, "drawBelow": true, "note": "南段桥面与下方水路不相通。" },
       { "at": [50, 38], "labelAt": [53, 43], "over": 1, "under": 14, "drawBelow": true, "note": "中央桥面与下方水路不相通。" },
       { "at": [50, 16], "labelAt": [54, 22], "over": 4, "under": 15, "drawBelow": true, "note": "北侧桥面与下方水路不相通。" }
+    ],
+    "sources": [
+      { "label": "实机 · 入口酒馆、石桥和西岸楼梯", "url": "https://www.bilibili.com/video/BV1384y1E7s2/?t=30" },
+      { "label": "游民星空 · 四件隐藏物与两岸宝箱实机图", "url": "https://www.gamersky.com/handbook/202302/1570550_45.shtml" }
     ]
   },
   "festival_grounds": {
     "theme": "field",
     "size": [100, 70],
-    "note": "从森林小道北端进会场，穿过摊位来到舞台前。舞台左右各有台阶，500叶宝箱在右侧台阶外的地面小棚旁。会场没有随机遇敌，图上距离为示意。",
+    "note": "从森林小道北端进会场，沿彩旗之间的石阶向北走到摊位和舞台。舞台左右各有台阶。去500叶宝箱时在右阶外侧继续沿地面向北，到小棚旁开箱。会场没有随机遇敌。",
     "zones": [
       { "kind": "forest", "poly": [[0, 0], [30, 0], [22, 20], [8, 30], [0, 34]] },
       { "kind": "forest", "poly": [[100, 0], [72, 0], [80, 22], [92, 32], [100, 34]] },
@@ -93,13 +104,14 @@ OT2.addDetail("leaflands", {
       { "kind": "house", "rect": [71, 8, 10, 8], "label": "小棚" }
     ],
     "paths": [
-      { "kind": "main", "pts": [[50, 68], [50, 56], [50, 46], [50, 28]] },
+      { "kind": "main", "pts": [[50, 46], [50, 28]], "label": "摊位之间向北到舞台前" },
       { "kind": "stairs", "pts": [[36, 28], [38, 18]], "label": "舞台左侧台阶" },
       { "kind": "minor", "pts": [[50, 46], [38, 38], [30, 33], [36, 28], [50, 28]] },
       { "kind": "minor", "pts": [[50, 46], [62, 38], [70, 33], [64, 28], [50, 28]] },
-      { "kind": "minor", "pts": [[64, 28], [73, 25], [75, 18]], "label": "从右阶外侧到500叶", "route": { "from": "祭典会场舞台前", "to": "500叶宝箱", "steps": ["从森林小道进会场，向北穿过摊位。", "沿舞台右侧台阶外的地面走到小棚旁开箱。"], "sources": [{ "label": "Samurai Gamers · 500叶宝箱实景", "url": "https://samurai-gamers.com/wp-content/uploads/2023/02/agnea-chest-2-festival-1024x577.jpg" }, { "label": "NightlyGamingBinge · 阿格妮娅第1章", "url": "https://nightlygamingbinge.com/octopath-traveler-ii-agnea-chapter-1/" }]}},
+      { "kind": "minor", "pts": [[64, 28], [73, 25], [75, 18]], "label": "从右阶外侧到500叶", "route": { "from": "祭典会场舞台前", "to": "500叶宝箱", "steps": ["从森林小道进会场，沿彩旗间的石阶向北穿过摊位。", "走到舞台右阶的阶脚，沿台阶外侧的地面向北，在小棚旁开箱。"], "sources": [{ "label": "水子哥 · 28:34–28:42 沿右阶外侧开箱", "url": "https://www.bilibili.com/video/BV1uc411x7Lj/?t=1714" }, { "label": "Samurai Gamers · 500叶宝箱实景", "url": "https://samurai-gamers.com/wp-content/uploads/2023/02/agnea-chest-2-festival-1024x577.jpg" }]}},
       { "kind": "stairs", "pts": [[64, 28], [62, 18]], "label": "舞台右侧台阶" },
-      { "kind": "minor", "pts": [[38, 18], [50, 14], [62, 18]], "label": "舞台" }
+      { "kind": "minor", "pts": [[38, 18], [50, 14], [62, 18]], "label": "舞台" },
+      { "kind": "stairs", "pts": [[50, 68], [50, 56], [50, 46]], "label": "彩旗下的入口石阶" }
     ],
     "pois": [
       { "kind": "exit", "at": [50, 68], "to": "forest_path", "label": "南口（往森林小道）", "lp": "r" },
@@ -108,7 +120,7 @@ OT2.addDetail("leaflands", {
       { "kind": "landmark", "at": [30, 33], "label": "摊位", "lp": "l" },
       { "kind": "landmark", "at": [70, 33], "label": "摊位", "lp": "r" },
       { "kind": "npc", "at": [62, 38], "label": "筹备祭典的负责人", "lp": "r", "note": "阿格妮娅第1章在森林小道和库罗普提尔分别用「诱惑」招募帮手，再领回会场。" },
-      { "kind": "chest", "at": [75, 18], "tr": [0], "lp": "r", "note": "舞台右侧台阶外，地面小棚旁。" }
+      { "kind": "chest", "at": [75, 18], "tr": [0], "lp": "r", "note": "在舞台右侧台阶的外侧沿地面向北，小棚旁。" }
     ]
   },
   "forest_path": {
@@ -229,19 +241,19 @@ OT2.addDetail("leaflands", {
   "animal_trail": {
     "theme": "forest",
     "size": [100, 70],
-    "note": "在森林小道乘独木舟过水后上岸，从兽径西口步行进图。入口后的直道上有第1部的狂暴杜欧尔杜欧尔和第2部的怪异的影子。走到分岔后，南支绕到东南的宁静药草宝箱；北支两次向北转折，到什卡巴果空地和存档点。第2部继续向东到尽头，挑战潜伏之影。",
+    "note": "在森林小道乘独木舟过水后上岸，从野兽道西口步行进图。入口后的直道上有第1部的狂暴杜欧尔杜欧尔和第2部的怪异的影子。直道东侧分岔的南支绕过树丛，再折回红色的宁静药草宝箱。取箱后回岔口走北支，经短阶到什卡巴果空地和存档点。第2部继续向东到尽头，挑战潜伏之影。",
     "zones": [
       { "kind": "forest", "poly": [[0, 0], [100, 0], [100, 16], [70, 20], [40, 14], [0, 22]] },
       { "kind": "forest", "poly": [[0, 58], [40, 52], [56, 70], [0, 70]] },
       { "kind": "forest", "poly": [[74, 52], [100, 44], [100, 70], [72, 70]] },
-      { "kind": "grass", "circle": [84, 24, 7], "label": "中央空地" },
-      { "kind": "grass", "rect": [84, 18, 14, 14], "label": "兽径尽头" }
+      { "kind": "grass", "circle": [84, 24, 7] },
+      { "kind": "grass", "rect": [84, 18, 14, 14], "label": "野兽道尽头" }
     ],
     "paths": [
       { "kind": "main", "pts": [[2, 40], [12, 40]], "label": "森林小道陆口" },
       { "kind": "main", "pts": [[12, 40], [32, 40], [42, 40], [59, 40]], "label": "西口向东至分岔" },
       { "kind": "main", "pts": [[59, 40], [59, 34], [75, 34], [75, 24], [84, 24]], "label": "北支折上空地和存档点", "smooth": false },
-      { "kind": "minor", "pts": [[59, 40], [59, 47], [64, 47], [64, 60], [76, 60], [76, 53]], "label": "南支绕到宁静药草宝箱", "smooth": false, "route": { "to": "宁静药草宝箱", "steps": ["从入口向东，过剧情战后到分岔。", "走南支，沿小路绕到东南侧开箱；沿原路回到分岔，再走北支去空地。"], "sources": [{ "label": "ArrPeeGeeZ · 兽径实走路线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_13.html" }, { "label": "桀呐 · 野兽道手绘路网", "url": "https://www.bilibili.com/opus/788598902476505095" }], "from": "剧情战以东的分岔" }},
+      { "kind": "minor", "pts": [[59, 40], [59, 47], [64, 47], [64, 60], [76, 60], [76, 53]], "label": "南支绕到宁静药草宝箱", "smooth": false, "route": { "to": "宁静药草宝箱", "steps": ["从入口向东，过剧情战后到分岔。", "走南支绕过树丛，向北折回红色宝箱。取箱后原路回岔口，上短阶去空地。"], "sources": [{ "label": "锁屏怪 · 10:54–11:14 宝箱支路与主路的短阶", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=32&t=654" }, { "label": "桀呐 · 野兽道手绘路网", "url": "https://www.bilibili.com/opus/788598902476505095" }], "from": "剧情战以东的分岔" }},
       { "kind": "main", "pts": [[84, 24], [97, 24]], "label": "空地向东至尽头" }
     ],
     "pois": [
@@ -250,7 +262,7 @@ OT2.addDetail("leaflands", {
       { "kind": "landmark", "at": [85, 29], "label": "什卡巴果", "lp": "b" },
       { "kind": "npc", "at": [80, 27], "label": "乌利乌利", "lp": "l" },
       { "kind": "save", "at": [87, 24], "label": "存档点", "lp": "t" },
-      { "kind": "chest", "at": [76, 53], "tr": [0], "lp": "r", "note": "交汇篇第1部剧情后才可拿" },
+      { "kind": "chest_red", "at": [76, 53], "tr": [0], "lp": "r", "note": "第1部击败多尔朵尔后，在树丛东侧从南面接近红箱。" },
       { "kind": "boss", "at": [42, 40], "label": "狂暴杜欧尔杜欧尔（第1部，入口后向东即遇）", "lp": "b" },
       { "kind": "boss", "at": [97, 24], "label": "潜伏之影（第2部）", "lp": "b" },
       { "kind": "landmark", "at": [59, 40], "label": "分岔（南侧宝箱、北侧空地）", "lp": "r" },
@@ -268,7 +280,8 @@ OT2.addDetail("leaflands", {
       {"kind":"water","poly":[[17,21],[26,21],[27,47],[27,54],[25,59],[23,60],[23,67],[15,67],[15,56],[19,54],[19,44],[18,33]]},
       {"kind":"forest","poly":[[0,0],[70,0],[67,9],[53,12],[47,23],[28,20],[12,21],[0,18]]},
       {"kind":"forest","poly":[[75,42],[100,40],[100,70],[66,70],[66,53]]},
-      {"kind":"deck","rect":[26,47,5,5],"label":"渡口"}
+      {"kind":"deck","rect":[26,47,5,5],"label":"渡口"},
+      {"kind":"deck","rect":[19,20,4,3]}
     ],
     "paths": [
       {"kind":"main","pts":[[3,34],[9,34],[18,34]],"label":"西口到桥头","smooth":false},
@@ -276,10 +289,10 @@ OT2.addDetail("leaflands", {
       {"kind":"main","pts":[[27,34],[48,34],[54,34],[58,30],[78,30],[78,6],[96,6]],"label":"过桥到存档点，再折北往港口","smooth":false},
       {"kind":"main","pts":[[54,34],[54,47],[54,51],[34,51],[34,58],[45,58],[45,67]],"label":"存档点南行，折向西再往南口","smooth":false},
       {"kind":"minor","pts":[[34,51],[30,51],[29,49],[26,49]],"label":"南路岔口向西到渡口","smooth":false},
-      {"kind":"boat","pts":[[26,49],[23,49],[23,56],[19,58],[19,65]],"label":"沿河向南通南库罗普提尔森道","smooth":false},
+      {"kind":"boat","pts":[[26,49],[23,49],[23,56],[19,58],[19,65]],"label":"沿河向南通南库罗普提尔森道","smooth":false,"route":{"from":"南侧陆路旁的木码头","to":"南库罗普提尔森道水口","steps":["上船后沿下游驶离本图，保持乘船状态进入南库罗普提尔森道。","去星落之泉时，过下一张地图的石拱桥再向西找木码头。"],"sources":[{"label":"幻幻OvO · P27 南森道水口与桥下航行 2:44","url":"https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=27&t=164"}]}},
       {"kind":"minor","pts":[[78,30],[83,38]],"label":"北路南侧支路（1600叶）","smooth":false},
       {"kind":"minor","pts":[[54,47],[70,47],[70,41]],"label":"南侧空地偏东的活力荔枝","smooth":false},
-      {"kind":"boat","pts":[[23,49],[23,34],[22,22]],"label":"从桥下北上至圆盾靠岸点","smooth":false,"route":{"to":"圆盾宝箱","steps":["沿南侧陆路到下游岔口，向西到独木舟渡口。","乘独木舟向北穿过桥下，在北端靠岸，向西走到瀑布边的圆盾宝箱。"],"sources":[{"label":"ArrPeeGeeZ · 圆盾宝箱","url":"https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_44.html"},{"label":"桀呐 · 东、南库罗普提尔森道手绘路网","url":"https://www.bilibili.com/opus/788598902476505095"}],"from":"河边码头"}},
+      {"kind":"boat","pts":[[23,49],[23,34],[22,22]],"label":"从桥下北上至圆盾靠岸点","smooth":false,"route":{"to":"圆盾宝箱","steps":["沿南侧陆路到下游岔口，向西到独木舟渡口。","乘独木舟向北穿过桥下，在左岸带灯的木码头上岸，沿短坡走到瀑布边的圆盾宝箱。"],"sources":[{"label":"水子哥 · P9 穿桥下、左岸停船与圆盾 4:25–4:38","url":"https://www.bilibili.com/video/BV1uc411x7Lj/?t=265"},{"label":"桀呐 · 东、南库罗普提尔森道手绘路网","url":"https://www.bilibili.com/opus/788598902476505095"}],"from":"河边码头"}},
       {"kind":"minor","pts":[[9,34],[9,42],[13,42]],"label":"桥前南侧栅门内","smooth":false},
       {"kind":"minor","pts":[[22,22],[18,22],[18,18]],"label":"北端靠岸后取圆盾","smooth":false}
     ],
@@ -299,6 +312,10 @@ OT2.addDetail("leaflands", {
     ],
     "crossings": [
       {"at":[23,34],"over":1,"under":8,"labelAt":[34,24],"drawBelow":true,"note":"圆盾走桥下水路，桥面与水路不相通。"}
+    ],
+    "sources": [
+      {"label":"水子哥 · P9 村口宝箱、桥和圆盾水路 4:10–4:43","url":"https://www.bilibili.com/video/BV1uc411x7Lj/?t=250"},
+      {"label":"Shy夏夏 · 东库罗普提尔森道四个宝箱的简中名与实景","url":"https://www.gamersky.com/handbook/202302/1570550_43.shtml"}
     ]
   },
   "south_cropdale_trail": {
@@ -385,16 +402,16 @@ OT2.addDetail("leaflands", {
   "north_wellgrove_trail": {
     "theme": "forest",
     "size": [100,70],
-    "note": "南库罗普提尔森道入口在东侧，往西南下坡到东西向横道。横道东端穿过隐蔽路段取风之精灵石M；往西先经过通往舞踏姬祭坛的北向支路，再到存档点。存档点以南的道路绕向西南出口，去东韦尔格罗夫森道。往汀巴雷因走东北斜坡上北部回环，从西北出口离开。往南口走时，先沿西边第一段南向台阶取卫兵之盾，再向西北进大树凹地取活力石榴L。",
+    "note": "从东侧入口下坡到横道，沿横道向东进山洞拿风之精灵石M。沿横道向西接近存档点。找舞踏姬祭坛时，从存档点朝东走，到路标往南下短木阶，再转西，绕到树根后的洞口。存档点西侧的岔路通往东韦尔格罗夫森道，并可取卫兵之盾和活力石榴L。往汀巴雷因则从东北坡上北部回环，在西北出口离开。",
     "zones": [
       {"kind":"forest","poly":[[0,0],[28,0],[28,14],[16,21],[0,19]]},
       {"kind":"forest","poly":[[77,42],[100,38],[100,70],[67,70]]},
       {"kind":"forest","poly":[[23,50],[42,53],[58,70],[21,70]]}
     ],
     "paths": [
-      {"kind":"main","pts":[[97,35],[79,35],[67,43],[67,54]],"label":"南库罗普提尔森道至东侧横道","smooth":false,"route":{"to":"往南汀巴雷因森道的西口","steps":["由南库罗普提尔森道西行下坡，绕过祭坛岔口后到存档点。","从存档点沿斜坡向东北，绕到北侧回环，再沿西北支路走到南汀巴雷因森道。"],"sources":[{"label":"ArrPeeGeeZ · 往南汀巴雷因森道的西口","url":"https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_57.html"},{"label":"桀呐 · 北、东韦尔格罗夫森道手绘路网","url":"https://www.bilibili.com/opus/788598902476505095"},{"label":"Game8 · 北、东韦尔格罗夫森道宝箱表","url":"https://game8.jp/octopathtraveler2/515253"}],"from":"从库罗普提尔来的岔路"}},
+      {"kind":"main","pts":[[97,35],[79,35],[67,43],[67,54]],"label":"南库罗普提尔森道至东侧横道","smooth":false,"route":{"to":"往南汀巴雷因森道的西口","steps":["由南库罗普提尔森道西行下坡，绕过祭坛岔口后到存档点。","从存档点沿斜坡向东北，绕到北侧回环，再沿西北支路走到南汀巴雷因森道。"],"sources":[{"label":"水子哥 · 1:09–2:22 森道岔路及宝箱","url":"https://www.bilibili.com/video/BV1aa4y1C7wx/?t=69"},{"label":"Shy夏夏 · 森道五个宝箱及祭坛","url":"https://www.gamersky.com/handbook/202302/1570550_108.shtml"},{"label":"桀呐 · 北、东韦尔格罗夫森道手绘路网","url":"https://www.bilibili.com/opus/788598902476505095"}],"from":"从库罗普提尔来的岔路"}},
       {"kind":"main","pts":[[34,46],[29,46],[15,46],[8,46],[8,66]],"label":"存档点往西南出口","smooth":false},
-      {"kind":"hidden","pts":[[55,54],[55,50],[51,50],[51,42]],"label":"路标旁绕到倒木后的祭坛入口","smooth":false,"route":{"from":"存档点东侧的岔路","to":"舞踏姬祭坛","steps":["从存档点向东，在岔路向南。","在路标边找到大树，绕到倒木后面的洞口。"],"sources":[{"label":"RPG Site · 舞踏姬祭坛","url":"https://www.rpgsite.net/feature/13852-octopath-traveler-ii-ex-skills-unlock-guide"},{"label":"桀呐 · 北、东韦尔格罗夫森道手绘路网","url":"https://www.bilibili.com/opus/788598902476505095"},{"label":"Game8 · 北、东韦尔格罗夫森道宝箱表","url":"https://game8.jp/octopathtraveler2/515253"}]}},
+      {"kind":"hidden","pts":[[55,54],[55,62],[51,62],[51,59]],"label":"路标旁下阶，绕到树根后的祭坛入口","smooth":false,"route":{"from":"存档点东侧的岔路","to":"舞踏姬祭坛","steps":["从存档点向东，到路标旁向南下短木阶。","阶脚向西，绕到树根前向北走进被树冠挡住的洞口。"],"sources":[{"label":"伊汐清尘 · 0:22–0:33 从森道下阶进入祭坛","url":"https://www.bilibili.com/video/BV1L54y1c7xA/?p=14&t=22"},{"label":"RPG Site · 舞踏姬祭坛","url":"https://www.rpgsite.net/feature/13852-octopath-traveler-ii-ex-skills-unlock-guide"}]}},
       {"kind":"minor","pts":[[35,29],[35,33]],"label":"北部纵路尽头的还魂橄榄M","smooth":false},
       {"kind":"minor","pts":[[12,15],[35,15],[35,23],[35,29],[47,29],[57,23]],"label":"西北出口下方的深处回环","smooth":false},
       {"kind":"stairs","pts":[[29,46],[29,51],[24,54]],"label":"存档点以西第一处南侧台阶","smooth":false},
@@ -408,21 +425,21 @@ OT2.addDetail("leaflands", {
       {"kind":"exit","at":[12,15],"to":"south_timberain_trail","label":"往南汀巴雷因森道","lp":"r"},
       {"kind":"exit","at":[97,35],"to":"south_cropdale_trail","label":"往南库罗普提尔森道","lp":"t"},
       {"kind":"exit","at":[8,66],"to":"east_wellgrove_trail","label":"往东韦尔格罗夫森道","lp":"r"},
-      {"kind":"exit","at":[51,42],"to":"altar_lady_of_grace","label":"舞踏姬祭坛入口","dir":"北","lp":"l"},
-      {"kind":"landmark","at":[51,47],"label":"半遮的原木","lp":"b"},
+      {"kind":"exit","at":[51,59],"to":"altar_lady_of_grace","label":"舞踏姬祭坛入口","dir":"南","lp":"l"},
+      {"kind":"landmark","at":[51,62],"label":"挡住洞口视线的大树","lp":"b"},
       {"kind":"chest","at":[83,54],"tr":[0],"lp":"r","note":"从库罗普提尔一侧下坡接到横道后，沿横道向东走进隐蔽支路。"},
       {"kind":"chest","at":[24,54],"tr":[1],"lp":"b","note":"存档点向西，从第一段向南的台阶下去。"},
       {"kind":"chest","at":[18,36],"tr":[2],"lp":"t","note":"继续往西，在靠近南口的岔路向北进大树旁的凹地。"},
       {"kind":"chest","at":[35,33],"tr":[3],"lp":"r","note":"从存档点走东北坡，沿北部回环下支绕到纵路南端。"},
-      {"kind":"chest","at":[38,9],"tr":[4],"lp":"l","note":"北部回环分岔后向北走，沿最高处的折返路走到西端。"},
+      {"kind":"chest_red","at":[38,9],"tr":[4],"lp":"l","note":"北部回环分岔后向北走，沿最高处的折返路走到西端。"},
       {"kind":"save","at":[34,46],"label":"存档点","lp":"t"},
-      {"kind":"landmark","at":[55,50],"navigation":"signpost","label":"路标","lp":"r"}
+      {"kind":"landmark","at":[55,54],"navigation":"signpost","label":"路标","lp":"t"}
     ]
   },
   "altar_lady_of_grace": {
     "theme": "shrine",
     "size": [100, 70],
-    "note": "从北韦尔格罗夫森道倒木后的洞口进入，沿跨过深处的长石阶直走，到立柱环绕的多边形祭坛平台。阿格妮娅在队时，调查平台中央偏北的舞踏姬神像可获得EX技能。",
+    "note": "从北韦尔格罗夫森道的树洞进入，沿长石阶到立柱环绕的祭坛平台。阿格妮娅在队时，调查平台中央偏北的舞姬神像可获得EX技能。",
     "zones": [
       { "kind": "pit", "poly": [[15, 5], [85, 5], [86, 35], [74, 53], [64, 70], [36, 70], [26, 53], [14, 35]] },
       { "kind": "rock", "poly": [[0, 0], [19, 0], [16, 19], [18, 34], [29, 55], [34, 70], [0, 70]] },
@@ -438,7 +455,7 @@ OT2.addDetail("leaflands", {
     ],
     "paths": [
       { "kind": "main", "pts": [[50, 68], [50, 63], [50, 57]], "label": "洞口内侧" },
-      { "kind": "stairs", "pts": [[50, 57], [50, 44]], "label": "长石阶起段", "route": { "to": "舞踏姬神像", "steps": ["在森道存档点南边找路标和大树，从倒木后进洞。", "沿长石阶直走到柱廊平台，让阿格妮娅调查神像。"], "sources": [{ "label": "Tuzi · 6:27–6:33 祭坛实录", "url": "https://www.bilibili.com/video/BV1UM41177WZ/?t=387" }, { "label": "ArrPeeGeeZ · 舞踏姬祭坛入口", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-ex.html" }], "from": "洞口内侧" }},
+      { "kind": "stairs", "pts": [[50, 57], [50, 44]], "label": "长石阶起段", "route": { "to": "舞姬神像", "steps": ["在北韦尔格罗夫森道从存档点朝东到路标，向南下木阶，再转西找树洞。", "进洞后沿长石阶直走到柱廊平台，让阿格妮娅调查神像。"], "sources": [{ "label": "伊汐清尘 · 0:22–0:51 入口至神像", "url": "https://www.bilibili.com/video/BV1L54y1c7xA/?p=14&t=22" }], "from": "洞口内侧" }},
       { "kind": "stairs", "pts": [[50, 44], [50, 34]], "label": "长石阶通柱廊平台" },
       { "kind": "main", "pts": [[50, 34], [50, 23], [50, 16]], "label": "到平台北侧的神像" }
     ],
@@ -448,7 +465,7 @@ OT2.addDetail("leaflands", {
       { "kind": "landmark", "at": [50, 57], "label": "长石阶起点", "lp": "l" },
       { "kind": "stairs", "at": [50, 44], "label": "跨低处的长石阶", "lp": "r" },
       { "kind": "landmark", "at": [50, 34], "label": "柱廊平台", "lp": "r" },
-      { "kind": "shrine", "at": [50, 16], "label": "舞踏姬神像", "lp": "r", "note": "阿格妮娅在队时调查获得EX技能「Windy Refrain」" }
+      { "kind": "shrine", "at": [50, 16], "label": "舞姬神像", "lp": "r", "note": "阿格妮娅在队时调查获得EX技能「Windy Refrain」" }
     ],
     "sources": [
       { "label": "Tuzi · 6:27–6:33 祭坛实录", "url": "https://www.bilibili.com/video/BV1UM41177WZ/?t=387" },
@@ -566,15 +583,15 @@ OT2.addDetail("leaflands", {
       {"kind":"hidden","at":[67,51],"tr":[8],"lp":"r","note":"百货商店2楼中央休息区北侧花坛旁（第3章后，探听唱片店前商人）"},
       {"kind":"npc","at":[35,48],"label":"忧郁女孩","lp":"t","note":"支线「孩子的心愿」委托人；母亲与继父需同时带来。相对位置示意。"},
       {"kind":"npc","at":[35,54],"label":"女孩的母亲","lp":"b","note":"旅店与武器店之间；用引导／诱惑／雇佣／结交让她同行。"},
-      {"kind":"npc","at":[30,32],"label":"散步的镇民（夜）","lp":"r","note":"宅邸阶梯下；收买取得「米沙的后续」所需「棕色外套男子」。"},
-      {"kind":"npc","at":[66,56],"label":"热心的镇民（白天）","lp":"l","note":"百货商店前；探查／探听取得「垃圾收集者」。"},
+      {"kind":"npc","at":[30,32],"label":"大晚上散步的市民","lp":"r","note":"宅邸阶梯下。收买可取得「穿棕色外套的年轻人的情报」。"},
+      {"kind":"npc","at":[66,56],"label":"积极的市民（白天）","lp":"l","note":"百货商店前。探查或打听可取得「捡垃圾的巡逻人的情报」。"},
       {"kind":"save","at":[81,56],"label":"存档点","lp":"b"}
     ]
   },
   "alrond_estate": {
     "theme": "manor",
     "size": [100,70],
-    "note": "从韦尔格罗夫北侧进宅邸前院，沿中轴向北。靠南的第一处岔口向东沿桥边上行，取活力荔枝L。继续北行，靠近正门的第二处岔口向西再折北，取灵巧斗篷。宅邸内沿中轴过厅，两侧有支路，米沙在底层右侧房间。帕尔提提欧第3章在最北面的阿尔隆德房间迎战萨斯顿。",
+    "note": "从韦尔格罗夫北侧进宅邸前院，沿中轴向北。过桥后第一处岔口向东，取活力荔枝L。接近正门时沿门前西侧支路绕到屋旁，取灵巧斗篷。米沙在大厅一层的最右侧房间，走主楼梯上层则可到阿尔隆德的房间。帕尔提提欧第3章在该房间迎战萨斯顿。",
     "zones": [
       {"kind":"grass","poly":[[0,51],[24,46],[48,51],[100,48],[100,70],[0,70]]},
       {"kind":"water","rect":[39,53,26,4]},
@@ -588,9 +605,9 @@ OT2.addDetail("leaflands", {
       {"kind":"main","pts":[[50,50],[50,37],[50,31]],"label":"沿庭院中轴向北到正门","smooth":false},
       {"kind":"minor","pts":[[50,37],[20,37],[20,29]],"label":"正门前往西，再向北取灵巧斗篷","smooth":false},
       {"kind":"minor","pts":[[50,50],[86,50],[86,38]],"label":"过桥向东，折北取活力荔枝L","smooth":false},
-      {"kind":"stairs","pts":[[50,31],[50,24],[50,17],[50,10],[50,6]],"label":"大厅通往最北面的阿尔隆德房间","smooth":false,"route":{"to":"宅邸内","steps":["从南口沿中轴向北，过桥继续到正门。","进屋后穿过大厅，到北面的阿尔隆德房间。"],"sources":[{"label":"ArrPeeGeeZ · 宅邸内","url":"https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_3.html"},{"label":"桀呐 · 北、东韦尔格罗夫森道手绘路网","url":"https://www.bilibili.com/opus/788598902476505095"},{"label":"ArrPeeGeeZ · 韦尔格罗夫设施与宅邸宝箱","url":"https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area.html"}],"from":"宅邸前院"}},
+      {"kind":"stairs","pts":[[50,31],[50,24],[50,17],[50,10],[50,6]],"label":"大厅通往最北面的阿尔隆德房间","smooth":false,"route":{"to":"宅邸内","steps":["从南口沿中轴向北，过桥并上石阶进正门。","沿大厅中央红毯上主楼梯，到北面的阿尔隆德房间。"],"sources":[{"label":"水子哥 · 8:02–9:00 宅邸入口、前院与大厅楼梯","url":"https://www.bilibili.com/video/BV1LK411h7rF/?t=482"},{"label":"Shy夏夏 · 宅邸外两个宝箱","url":"https://www.gamersky.com/handbook/202302/1570550_111.shtml"}],"from":"宅邸前院"}},
       {"kind":"minor","pts":[[50,37],[74,37]],"label":"前庭东侧便道","smooth":false},
-      {"kind":"minor","pts":[[29,26],[29,31],[50,31],[71,31],[71,26]],"label":"宅邸内两侧短廊","smooth":false},
+      {"kind":"minor","pts":[[29,26],[29,31],[50,31],[71,31],[71,26]],"label":"大厅一层两侧短廊","smooth":false,"route":{"from":"大厅中央楼梯脚","to":"管家米尚","steps":["进正门，在大厅楼梯脚向东沿一层短廊走。","进入最右侧的房间，帕尔提提欧的故事全篇完成后可接支线。"],"sources":[{"label":"实录 · 0:56–1:16 下到大厅右侧房间","url":"https://www.bilibili.com/video/BV1bb411Q72o/?p=129&t=56"}]}},
       {"kind":"minor","pts":[[50,24],[36,20],[36,14],[50,14],[64,14],[64,20],[50,24]],"label":"内厅两侧围廊","smooth":false}
     ],
     "pois": [
@@ -599,7 +616,7 @@ OT2.addDetail("leaflands", {
       {"kind":"chest","at":[20,29],"tr":[1],"lp":"t","note":"接近正门时向西，再转北取箱。"},
       {"kind":"chest","at":[86,38],"tr":[0],"lp":"l","note":"过桥后第一处岔口向东，折向北取箱。"},
       {"kind":"gate","at":[50,31],"label":"宅邸正门","lp":"r"},
-      {"kind":"npc","at":[70,27],"label":"管家米沙（底层右侧房间）","npc":[0],"lp":"l"},
+      {"kind":"npc","at":[71,26],"label":"管家米沙（一层最右侧房间）","npc":[0],"lp":"l"},
       {"kind":"boss","at":[50,6],"label":"雾中之敌（萨斯顿）","lp":"r","note":"阿尔隆德的房间"},
       {"kind":"landmark","at":[64,49],"label":"前院","lp":"t"}
     ]
@@ -618,7 +635,7 @@ OT2.addDetail("leaflands", {
     "paths": [
       {"kind":"main","pts":[[97,54],[78,54],[70,54],[70,50],[57,50],[57,40]],"label":"东口往西至火把环路东侧","smooth":false},
       {"kind":"bridge","pts":[[42,50],[51,55]],"label":"钱箱支路的第一座小桥","smooth":false},
-      {"kind":"minor","pts":[[58,60],[61,62],[61,56]],"label":"第二座小桥后转回钱箱","smooth":false,"route":{"to":"10000叶宝箱","steps":["从环路走到西口，沿向东南的支路连过两座小桥。","过第二座桥后沿短路转向北，在折返处开箱。"],"sources":[{"label":"ArrPeeGeeZ · 10000叶宝箱","url":"https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_28.html"},{"label":"桀呐 · 叶之地手绘路网","url":"https://www.bilibili.com/opus/788598902476505095"}],"from":"火把环路西口的南岔"}},
+      {"kind":"minor","pts":[[58,60],[61,62],[61,56]],"label":"第二座小桥后转回钱箱","smooth":false,"route":{"to":"10000叶宝箱","steps":["从环路走到西口，走向东南的支路，步行过两座小桥。","下第二座桥后向右拐，沿短路折向北走到藏在树后的宝箱。"],"sources":[{"label":"水子哥 · 12:46–13:05 过小桥取10000叶","url":"https://www.bilibili.com/video/BV1aa4y1C7wx/?t=766"},{"label":"ArrPeeGeeZ · 10000叶宝箱","url":"https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_28.html"},{"label":"桀呐 · 隐秘之森手绘路网","url":"https://www.bilibili.com/opus/788598902476505095"}],"from":"火把环路西口的南岔"}},
       {"kind":"hidden","pts":[[47,32],[51,24],[51,16]],"label":"火把环路北面至小乌鸦","smooth":false,"route":{"to":"小乌鸦宝箱","steps":["沿环路的短支路上隐藏横道。","到横道中央以后向北到尽头开箱。"],"sources":[{"label":"ArrPeeGeeZ · 小乌鸦宝箱","url":"https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_28.html"},{"label":"桀呐 · 叶之地手绘路网","url":"https://www.bilibili.com/opus/788598902476505095"}],"from":"火把环路"}},
       {"kind":"main","pts":[[42,50],[30,50],[30,36],[30,29]],"label":"环路西口至存档阶前","smooth":false},
       {"kind":"stairs","pts":[[30,50],[19,50],[19,39]],"label":"西侧折向北取清爽果酱","smooth":false},
@@ -796,16 +813,17 @@ OT2.addDetail("leaflands", {
   "south_timberain_trail": {
     "theme": "forest",
     "size": [120, 70],
-    "note": "东口连北韦尔格罗夫森道，沿南侧主路向西，再经台阶向北到城外桥南的存档点，过桥即到汀巴雷因。由存档点走向西的岔路，再沿台阶南下通往韦罗兹家宅邸。东口北侧支路通往彩虹下的清爽果酱。主路东段上台阶后向左到南岸码头，可乘船到湖心凉亭，或在东北码头上岸，经梯子到第二处码头再乘船进入瀑布后。",
+    "note": "东口连北韦尔格罗夫森道，沿南侧主路向西，再经台阶向北到城外桥南的存档点，过桥即到汀巴雷因。由存档点走向西的岔路，再沿台阶南下通往韦罗兹家宅邸。东口北侧支路通往彩虹下的清爽果酱。主路东段上台阶后向左到南岸码头，可乘船到湖心凉亭，或在东北码头上岸，在梯脚旁寻找支线证物。沿梯上行到第二处码头，再乘船穿过彩虹下的瀑布，在洞内木码头上岸取睡神之剑。",
     "zones": [
-      { "kind": "water", "poly": [[50, 28], [60, 23], [73, 25], [88, 34], [101, 45], [94, 54], [72, 57], [56, 49]], "label": "湖" },
-      { "kind": "water", "poly": [[84, 2], [102, 2], [102, 16], [96, 22], [86, 23], [80, 17]] },
+      { "kind": "water", "poly": [[50, 28], [60, 23], [73, 25], [76, 30], [90, 35], [100, 44], [95, 47], [84, 47], [74, 48], [64, 50], [56, 46]], "label": "湖" },
+      { "kind": "water", "poly": [[92, 8], [102, 8], [102, 16], [96, 22], [86, 23], [84, 17]] },
       { "kind": "forest", "poly": [[0, 0], [20, 0], [18, 22], [8, 34], [0, 34]] },
       { "kind": "forest", "poly": [[32, 38], [48, 34], [54, 48], [44, 64], [24, 66], [20, 54]] },
       { "kind": "forest", "poly": [[104, 28], [120, 24], [120, 54], [108, 50]] },
       { "kind": "cliff", "poly": [[60, 14], [82, 12], [88, 20], [76, 30], [66, 26]], "label": "瀑布上层" },
-      { "kind": "rock", "rect": [92, 2, 8, 7], "label": "瀑布后" },
-      { "kind": "deck", "rect": [66, 38, 8, 7], "label": "湖心凉亭" }
+      { "kind": "rock", "rect": [92, 1, 8, 7] },
+      { "kind": "deck", "rect": [94, 7, 4, 3] },
+      { "kind": "deck", "rect": [66, 38, 8, 7] }
     ],
     "paths": [
       { "kind": "main", "pts": [[118, 62], [104, 62], [82, 62], [64, 58], [52, 52], [44, 44]], "label": "东口沿南侧主路向西" },
@@ -818,16 +836,16 @@ OT2.addDetail("leaflands", {
         "label": "独木舟向东北到对岸码头",
         "route": {
           "from": "汀巴雷因南口",
-          "to": "被盗之剑所在东北码头",
+          "to": "能上岸找被盗之剑的东北码头",
           "steps": [
             "从汀巴雷因南口进入，向南经过存档点并下两段台阶",
             "沿主路向东，上湖畔台阶后向左到南岸码头",
-            "乘独木舟向东北到对岸码头，在水边拾取被盗之剑"
+            "乘独木舟向东北到对岸码头。上岸后走到梯脚右手边拾取被盗之剑。"
           ],
           "caution": "需要接取支线「正义的证明」后，证物才会出现。",
           "sources": [
             { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
-            { "label": "NightlyGamingBinge · 叶之地支线", "url": "https://nightlygamingbinge.com/octopath-traveler-ii-leaflands-side-stories/" }
+            { "label": "123注销 · P133 靠岸后在梯脚取证物 4:23–4:33", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=133&t=263" }
           ]
         }
       },
@@ -840,26 +858,28 @@ OT2.addDetail("leaflands", {
       {
         "kind": "boat",
         "pts": [[88, 20], [92, 14], [96, 8]],
-        "label": "再次乘船进入瀑布后",
+        "label": "再次乘船穿过瀑布，在洞内靠岸",
         "route": {
           "from": "南岸码头",
-          "to": "瀑布后的催眠之剑",
+          "to": "瀑布后的小码头",
           "steps": [
             "从南岸码头乘独木舟到东北码头并上岸",
             "爬上梯子，沿上层路向东到第二处码头",
-            "再次乘独木舟进入瀑布后，开启催眠之剑宝箱"
+            "再次乘独木舟穿过彩虹下的瀑布，在洞内木码头下船。上岸向里一步开启睡神之剑宝箱。"
           ],
           "sources": [
-            { "label": "Game8 · 南汀巴雷因森道", "url": "https://game8.co/games/Octopath-Traveler-2/archives/406445" }
+            { "label": "水子哥 · P38 梯子、第二次乘船及洞内上岸 2:22–2:38", "url": "https://www.bilibili.com/video/BV1SC411B7EQ/?t=142" }
           ]
         }
-      }
+      },
+      { "kind": "minor", "pts": [[96, 8], [96, 5], [96, 3]], "label": "洞内码头上岸取睡神之剑", "smooth": false },
+      { "kind": "minor", "pts": [[76, 30], [77, 28], [79, 28]], "label": "在梯脚右侧拾取支线证物", "smooth": false }
     ],
     "pois": [
       { "kind": "exit", "at": [118, 62], "to": "north_wellgrove_trail", "label": "往北韦尔格罗夫森道", "lp": "t" },
       { "kind": "exit", "at": [28, 2], "to": "timberain", "label": "往汀巴雷因", "lp": "r" },
       { "kind": "exit", "at": [2, 62], "to": "house_wellows_manor", "label": "往韦罗兹家宅邸", "lp": "t" },
-      { "kind": "hidden", "at": [80, 30], "tr": [4], "lp": "r", "note": "东北码头水边；支线「正义的证明」进行中才会出现" },
+      { "kind": "hidden", "at": [79, 28], "tr": [4], "lp": "r", "note": "东北码头上岸后，梯脚右侧。支线「正义的证明」进行中才会出现。" },
       { "kind": "chest", "at": [20, 8], "tr": [0], "lp": "b", "note": "汀巴雷因南口下台阶后向左，第一条北岔路的石墙后" },
       { "kind": "save", "at": [28, 24], "label": "存档点", "lp": "l", "note": "北到汀巴雷因，西南下台阶到宅邸，东南沿主路到东口" },
       { "kind": "chest", "at": [38, 56], "tr": [1], "lp": "b", "note": "存档点南侧；主路向东后拐回左侧的隐藏小路尽头" },
@@ -868,8 +888,14 @@ OT2.addDetail("leaflands", {
       { "kind": "ship", "at": [76, 30], "label": "东北码头", "lp": "l", "note": "被盗之剑在旁；上岸爬梯可前往瀑布后" },
       { "kind": "stairs", "at": [72, 22], "label": "梯子／上层路", "lp": "l" },
       { "kind": "ship", "at": [88, 20], "label": "第二处码头", "lp": "b" },
-      { "kind": "chest", "at": [96, 8], "tr": [2], "lp": "b", "note": "第二次乘船进入瀑布后" },
-      { "kind": "chest", "at": [88, 50], "tr": [3], "lp": "b", "note": "从东口先向北再向左，彩虹下方" }
+      { "kind": "chest", "at": [96, 3], "tr": [2], "lp": "r", "note": "第二次乘船穿过瀑布后，在洞内码头上岸再取箱。" },
+      { "kind": "chest", "at": [88, 50], "tr": [3], "lp": "b", "note": "从东口先向北再向左，彩虹下方" },
+      { "kind": "ship", "at": [96, 8], "label": "洞内木码头", "lp": "r" }
+    ],
+    "sources": [
+      { "label": "水子哥 · P38 东口、四个宝箱及瀑布船路 1:05–3:17", "url": "https://www.bilibili.com/video/BV1SC411B7EQ/?t=65" },
+      { "label": "123注销 · P133 乘舟到东北码头及取证 4:23–4:33", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=133&t=263" },
+      { "label": "Shy夏夏 · 四个宝箱简中名与实景", "url": "https://www.gamersky.com/handbook/202302/1570706_37.shtml" }
     ]
   },
   "house_wellows_manor": {
@@ -909,7 +935,7 @@ OT2.addDetail("leaflands", {
       { "kind": "chest", "at": [93, 15], "tr": [1], "lp": "t", "note": "东翼存档点旁的门通向餐厅，宝箱在餐厅东侧桌旁" },
       { "kind": "stairs", "at": [32, 39], "label": "西翼楼梯", "lp": "l" },
       { "kind": "npc", "at": [52, 12], "label": "幽灵女子（夜）", "lp": "t", "note": "二楼中央被划破肖像画的房间，纹之地支线「神秘的盒子」交付对象" },
-      { "kind": "chest", "at": [12, 33], "tr": [2], "lp": "l", "note": "从2F西翼大房间下地板梯，沿蓝绿色地毯穿门，再向左进有红宝箱的房间。" },
+      { "kind": "chest_red", "at": [12, 33], "tr": [2], "lp": "l", "note": "从2F西翼大房间下地板梯，沿蓝绿色地毯穿门，再向左进有红宝箱的房间。" },
       { "kind": "chest", "at": [108, 36], "tr": [0], "lp": "r", "note": "1F东翼右侧房间" },
       { "kind": "stairs", "at": [21, 15], "label": "西翼下层梯口", "lp": "t" },
       { "kind": "save", "at": [96, 25], "label": "存档点", "lp": "b", "note": "进入宅邸后的东翼；旁边的两扇门都通往餐厅" },
@@ -988,10 +1014,10 @@ OT2.addDetail("leaflands", {
   "timberain_castle_square": {
     "theme": "castle",
     "size": [100, 70],
-    "note": "从城里向北进入王城前广场。绕过中央喷泉，向北是城门，门前西侧短路有风之精灵石L。向西绕到老兵把守的仓库，打昏他后从仓库右侧门进入隐蔽通道，向北转东走到生锈的长枪。长廊经过城门引道下方，两层不互通。喷泉以东分出楼梯和右侧建筑支路。",
+    "note": "从城里沿石阶进入城前广场。绕过中央喷泉，向北是城门，门前西侧有风之精灵石L。沿喷泉西侧下长阶，在塔门让老兵失去意识。进塔后贴右侧走隐蔽长廊，到尽头拾取生锈的长枪。长廊从城门引道下方通过。喷泉以东的上层栏杆旁可找蒂芙尼，东侧楼梯和城墙边各有一处需要打听情报的隐藏道具。",
     "zones": [
       { "kind": "plaza", "rect": [42, 28, 14, 12], "label": "喷泉" },
-      { "kind": "building", "rect": [5, 48, 14, 13], "label": "仓库" },
+      { "kind": "building", "rect": [5, 48, 14, 13], "label": "西侧塔楼" },
       { "kind": "wall", "rect": [40, 0, 18, 4] },
       { "kind": "building", "rect": [70, 22, 11, 6], "label": "右侧建筑" },
       { "kind": "garden", "rect": [77, 44, 20, 12], "label": "花坛" }
@@ -999,12 +1025,12 @@ OT2.addDetail("leaflands", {
     "paths": [
       { "kind": "main", "pts": [[49, 66], [49, 40]], "label": "南口至喷泉" },
       { "kind": "main", "pts": [[49, 28], [49, 10], [49, 5]], "label": "北侧城门引道" },
-      { "kind": "minor", "pts": [[42, 36], [35, 36], [35, 47], [28, 47], [16, 57], [12, 57]], "label": "西侧折道通仓库（老兵把守）", "smooth": false },
+      { "kind": "stairs", "pts": [[42, 36], [35, 36], [35, 47], [28, 47], [16, 57], [12, 57]], "label": "沿喷泉西侧下阶去老兵把守的塔楼", "smooth": false },
       { "kind": "stairs", "pts": [[56, 35], [63, 35], [73, 41], [79, 41], [79, 37], [92, 43], [97, 43]], "label": "绕右侧楼梯向东", "smooth": false },
       { "kind": "minor", "pts": [[63, 35], [63, 25], [75, 25], [75, 20]], "label": "右侧建筑支路", "smooth": false },
-      { "kind": "hidden", "pts": [[9, 54], [9, 15], [79, 15]], "label": "仓库暗道向北后折东", "smooth": false, "route": { "to": "生锈的长枪", "steps": ["让把门的老兵失去意识，再进仓库。", "贴仓库内右侧找暗道，向北走到转角，再沿长廊向东开箱。"], "sources": [{ "label": "ArrPeeGeeZ · 生锈的长枪", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_19.html" }, { "label": "桀呐 · 汀巴雷因城前广场", "url": "https://www.bilibili.com/opus/788598902476505095" }], "from": "广场西边的仓库" }},
+      { "kind": "hidden", "pts": [[9, 54], [9, 15], [79, 15]], "label": "塔楼内的隐蔽通道", "smooth": false, "route": { "to": "生锈的长枪", "steps": ["从广场西侧下阶到塔门，让把门的老兵失去意识，再进塔。", "贴塔内右侧进入暗道，沿长廊走到底开箱。"], "sources": [{ "label": "水子哥 · 4:21–4:55 西阶、老兵、暗道与长枪", "url": "https://www.bilibili.com/video/BV1SC411B7EQ/?t=261" }, { "label": "Shy夏夏 · 城前广场宝箱和隐藏道具", "url": "https://www.gamersky.com/handbook/202302/1570550_149.shtml" }], "from": "广场西侧的塔楼" }},
       { "kind": "minor", "pts": [[49, 10], [34, 10]], "label": "城门左侧宝箱" },
-      { "kind": "minor", "pts": [[12, 57], [9, 57], [9, 54]], "label": "经仓库内侧门进暗道" },
+      { "kind": "minor", "pts": [[12, 57], [9, 57], [9, 54]], "label": "从塔内右侧进暗道" },
       { "kind": "main", "pts": [[49, 40], [42, 40], [42, 36], [42, 28], [49, 28]], "label": "喷泉西侧环道", "smooth": false },
       { "kind": "main", "pts": [[49, 40], [56, 40], [56, 35], [56, 28], [49, 28]], "label": "喷泉东侧环道", "smooth": false },
       { "kind": "minor", "pts": [[35, 36], [23, 36]], "label": "广场西侧短道" }
@@ -1012,20 +1038,23 @@ OT2.addDetail("leaflands", {
     "pois": [
       { "kind": "exit", "at": [49, 66], "to": "timberain", "label": "往汀巴雷因", "lp": "r" },
       { "kind": "gate", "at": [49, 18], "label": "城门", "lp": "l", "note": "卡丝蒂第4章前被铁栅封住，之后由守卫把守，需打昏守卫进城" },
-      { "kind": "npc", "at": [13, 57], "label": "老兵", "npc": [0], "lp": "b", "note": "驱魔之弓持有者；挡住仓库入口，需打昏" },
-      { "kind": "chest", "at": [79, 15], "tr": [0], "lp": "t", "note": "打昏老兵后进仓库右侧门，沿暗道向北再向东到尽头" },
+      { "kind": "npc", "at": [13, 57], "label": "老兵", "npc": [0], "lp": "b", "note": "持有驱魔之弓。让他失去意识即可进塔楼。" },
+      { "kind": "chest_red", "at": [79, 15], "tr": [0], "lp": "t", "note": "从塔内右侧入暗道，沿长廊走到底。" },
       { "kind": "chest", "at": [34, 10], "tr": [1], "lp": "t", "note": "城门左侧" },
-      { "kind": "npc", "at": [52, 23], "label": "北侧小女孩", "lp": "r" },
-      { "kind": "hidden", "at": [76, 44], "tr": [2], "lp": "b", "note": "探听北侧小女孩后出现在右侧楼梯下" },
-      { "kind": "npc", "at": [83, 43], "label": "楼梯下的老人", "npc": [3], "lp": "b" },
+      { "kind": "npc", "at": [58, 29], "label": "喷泉旁的少女", "lp": "r", "note": "可打听右侧楼梯旁的隐藏道具。" },
+      { "kind": "hidden", "at": [76, 44], "tr": [2], "label": "属攻坚果（大）", "lp": "b", "note": "向喷泉旁的少女打听，然后到右侧楼梯旁拾取增强属攻的坚果（大）。" },
+      { "kind": "npc", "at": [83, 43], "label": "东侧栏杆旁的老人", "npc": [3], "lp": "b", "note": "可打听城门右侧城墙边的金块。" },
       { "kind": "npc", "at": [75, 25], "label": "建筑内士兵", "npc": [4], "lp": "r" },
       { "kind": "npc", "at": [53, 52], "label": "王室园丁", "npc": [1], "lp": "r" },
-      { "kind": "npc", "at": [57, 42], "label": "蒂芙尼", "npc": [2], "lp": "b" },
-      { "kind": "npc", "at": [59, 36], "label": "花艺师罗兰（喷泉右侧）", "lp": "t", "note": "支线「少女的心愿」目标；用引导／诱惑／雇佣／结交让她同行。相对位置示意。" },
-      { "kind": "exit", "at": [49, 5], "to": "timberain_castle", "label": "穿过城门进入汀巴雷因城", "lp": "r" }
+      { "kind": "npc", "at": [63, 30], "label": "千金蒂芙尼", "npc": [2], "lp": "r", "note": "喷泉东侧的上层栏杆旁，委托「没指望的婚姻」。" },
+      { "kind": "npc", "at": [59, 36], "label": "花艺师罗兰（喷泉右侧）", "lp": "t", "note": "支线「少女的心愿」目标。用引导、诱惑、雇佣或收服让花匠同行。" },
+      { "kind": "exit", "at": [49, 5], "to": "timberain_castle", "label": "穿过城门进入汀巴雷因城", "lp": "r" },
+      { "kind": "npc", "at": [43, 27], "label": "喷泉旁的商人", "lp": "l", "note": "可打听西侧花池的奇特的古董。" },
+      { "kind": "hidden", "at": [28, 35], "tr": [3], "lp": "t", "note": "向喷泉旁的商人打听，然后去广场西侧花池拾取。" },
+      { "kind": "hidden", "at": [74, 19], "tr": [4], "lp": "l", "note": "向东侧栏杆旁的老人打听，然后去城门右侧的城墙边，在靠近小屋的箱堆旁拾取。" }
     ],
     "crossings": [
-      { "at": [49, 15], "over": 1, "under": 5, "labelAt": [62, 18], "note": "城门引道与仓库暗道不相通。" }
+      { "at": [49, 15], "over": 1, "under": 5, "labelAt": [57, 14], "note": "城门引道与塔楼暗道之间无出入口。" }
     ]
   },
   "timberain_castle": {

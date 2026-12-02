@@ -1,12 +1,12 @@
 import sys
+from reference_paths import input_image, output_image
 from PIL import Image
 
 # usage: overlay.py ref.webp out.png s ox oy rx0 ry0   (ref_x = rx0 + (wx-ox)*s)
-D = "C:\\Users\\36301\\AppData\\Local\\Temp\\ot2ref\\"
 ref, out = sys.argv[1], sys.argv[2]
 s, ox, oy, rx0, ry0 = map(float, sys.argv[3:8])
-R = Image.open(D + ref).convert("RGB")
-world = Image.open(D + "world.png").convert("RGB")
+R = Image.open(input_image(ref)).convert("RGB")
+world = Image.open(input_image("world.png")).convert("RGB")
 # world unit covering ref (0,0)-(W,H)
 wx_a = ox + (0 - rx0) / s; wy_a = oy + (0 - ry0) / s
 wx_b = ox + (R.width - rx0) / s; wy_b = oy + (R.height - ry0) / s
@@ -20,4 +20,4 @@ for ty in range(0, R.height, tile):
             box = (tx, ty, min(tx + tile, R.width), min(ty + tile, R.height))
             out_im.paste(crop.crop(box), box)
 out_im = out_im.resize((1100, int(R.height * 1100 / R.width)))
-out_im.save(D + out)
+out_im.save(output_image(out))

@@ -1,11 +1,12 @@
 from PIL import Image, ImageDraw, ImageFont
 import sys
+from reference_paths import input_image, output_image
 
 # usage: igrid.py src out x0 y0 x1 y1 step [outwidth]
 src, out = sys.argv[1], sys.argv[2]
 x0, y0, x1, y1, step = map(int, sys.argv[3:8])
 ow = int(sys.argv[8]) if len(sys.argv) > 8 else 1100
-img = Image.open(rf"C:\Users\36301\AppData\Local\Temp\ot2ref\{src}").convert("RGB").crop((x0, y0, x1, y1))
+img = Image.open(input_image(src)).convert("RGB").crop((x0, y0, x1, y1))
 scale = ow / img.width
 img = img.resize((int(img.width * scale), int(img.height * scale)), Image.LANCZOS)
 d = ImageDraw.Draw(img)
@@ -25,5 +26,5 @@ for gy in range((y0 // step) * step, y1 + 1, step):
     major = gy % (step * 2) == 0
     d.line([(0, py), (img.width, py)], fill=(0, 0, 255) if major else (150, 150, 255), width=1)
     if major: d.text((2, py + 2), str(gy), fill=(0, 0, 255), font=font)
-img.save(rf"C:\Users\36301\AppData\Local\Temp\ot2ref\{out}")
+img.save(output_image(out))
 print(img.size)

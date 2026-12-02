@@ -3,18 +3,19 @@
 
   const arr = (value) => Array.isArray(value) ? value : (value == null ? [] : [value]);
   const key = (rid, kind, id) => `${rid}|${kind}|${id}`;
-  const storyKey = (rid, story) => key(rid, "story", story.title);
-  const sidequestKey = (rid, quest) => key(rid, "sq", quest.name);
-  const itemKey = (rid, item) => key(rid, "item", `${item.name}@${item.location || ""}`);
-  const treasureKey = (rid, lid, index, treasure) => key(rid, "tr", `${lid}#${index}:${treasure.item}`);
-  const npcKey = (rid, lid, index, npc) => key(rid, "npc", `${lid}#${index}:${npc.name}:${npc.item || ""}`);
+  // 译名修订后的条目继续沿用旧显示名生成进度键。
+  const storyKey = (rid, story) => key(rid, "story", story.progressLabel ?? story.title);
+  const sidequestKey = (rid, quest) => key(rid, "sq", quest.progressLabel ?? quest.name);
+  const itemKey = (rid, item) => key(rid, "item", `${item.progressLabel ?? item.name}@${item.location || ""}`);
+  const treasureKey = (rid, lid, index, treasure) => key(rid, "tr", `${lid}#${index}:${treasure.progressLabel ?? treasure.item}`);
+  const npcKey = (rid, lid, index, npc) => key(rid, "npc", `${lid}#${index}:${npc.progressLabel ?? `${npc.name}:${npc.item || ""}`}`);
   const jobName = (job) => {
     const name = String(job && job.name || "").replace(/\s*[（(].*$/, "");
     return ({ 占星师: "咏星者" })[name] || name;
   };
   const jobKey = (rid, job) => key("global", "job", jobName(job));
-  const finaleKey = (finale) => key("global", "finale", finale.title || "最终章");
-  const exBossKey = (boss) => key(boss.region || "global", "exboss", boss.name);
+  const finaleKey = (finale) => key("global", "finale", finale.progressLabel ?? (finale.title || "最终章"));
+  const exBossKey = (boss) => key(boss.region || "global", "exboss", boss.progressLabel ?? boss.name);
   const labels = { story: "主线", sidequest: "支线", finale: "终章", exboss: "EX Boss", item: "重点道具", treasure: "宝箱", npc: "NPC", job: "职业" };
 
   function normalizeItemName(value) {

@@ -28,10 +28,10 @@ OT2.addRegion({
       "treasures": [
         { "item": "治愈葡萄（Healing Grape）", "how": "从村子南侧码头向东划船，到对岸有路灯的木码头，上岸后向北取宝箱" },
         { "item": "还魂橄榄（Olive of Life）", "how": "从村子南侧码头乘独木舟向西入河，转北从三座桥下划过，到村子远端的码头上岸，爬梯取宝箱" },
-        { "item": "树果（Tree Nut）", "how": "隐藏物品：向北侧桥边的两名小孩探听后出现在小孩附近" },
-        { "item": "祭典花环（Festival Garland）", "how": "隐藏物品：探听桥边小孩后出现在酒馆外" },
-        { "item": "稀有石（Rare Stone）", "how": "隐藏物品：向桥上老人探听后出现在南侧中间房屋外" },
-        { "item": "会心果实M（Critical Nut (M)）", "how": "隐藏物品：探听阿格妮娅家右侧的村民后出现在东北养猪户屋外" }
+        { "item": "树果（Tree Nut）", "how": "向中央石桥西端左边的孩子探听，在西桥头花草旁拾取。" },
+        { "item": "祭典花环（Festival Garland）", "how": "向中央石桥西端右边的孩子探听，在东街酒馆门右侧的花园拾取。" },
+        { "item": "稀有石（Rare Stone）", "how": "向北桥上的老人探听，去最南石桥东端，在南侧码头旁的水车屋左前方拾取。" },
+        { "item": "会心果实M（Critical Nut (M)）", "how": "向西岸靠近爱格妮娅家的村民探听，去东北养猪户门左边、靠石桥与梯子的墙脚拾取。" }
       ],
       "npcs": [
         { "name": "织工（Weaver）", "item": "风之精灵石（Wind Soulstone）", "method": "偷窃", "note": "存档点旁，也是支线「库罗普织物复兴」委托人；另持刺激耳环（Stimulating Earring）" },
@@ -39,7 +39,7 @@ OT2.addRegion({
         { "name": "村民（阿格妮娅家右侧）", "item": "强韧果实（Tough Nut）、清爽果酱（Refreshing Jam）", "method": "偷窃", "note": "过桥后可见；探听可得东北屋外隐藏物品" },
         { "name": "加鲁德（Garud）", "item": "优质背心（Quality Vest）", "method": "偷窃", "note": "阿格妮娅的父亲，在自家里屋" },
         { "name": "桥上的女子", "item": "坚韧之弓（Tenacious Bow）", "method": "恳求/强夺", "note": "仅夜晚出现在中央桥上；收买可得「更丰富的商品」情报" },
-        { "name": "道具店外的男子", "item": "情报「无法抗拒的魅力」（Undeniable Allure）", "method": "探听", "note": "提升阿格妮娅诱惑成功率；旁边女子可探听「井鸢尾的用途」（支线「无用的果实」所需）" },
+        { "name": "道具店外的男子", "item": "情报「无法抗拒的魅力」（Undeniable Allure）", "method": "探听", "note": "在西北杂货店门外。杂货店和旅店附近的博古通今的村民掌握支线「无用的果实」需要的情报。" },
         { "name": "兽人（Beastling）", "item": "清爽果酱（Refreshing Jam）", "method": "偷窃", "note": "东北养猪户家中，需先打昏门口守卫进入" },
         { "name": "吟游诗人（Minstrel）", "item": "情报「更容易探听」", "method": "收买", "note": "夜晚在入口右侧桥上；传言是汀巴雷因国王派来的密探" }
       ],
@@ -195,7 +195,7 @@ OT2.addRegion({
       "type": "field",
       "pos": [63.6, 51.4],
       "level": "14/22/28/34",
-      "desc": "终年下雨的森道，东接南库罗普提尔森道，南接东韦尔格罗夫森道，西通南汀巴雷因森道，东段路标旁的倒木后藏着舞踏姬祭坛。",
+      "desc": "终年下雨的森道，东接南库罗普提尔森道，南接东韦尔格罗夫森道，西北通南汀巴雷因森道。东段路标旁下短木阶，能到藏着舞踏姬祭坛的树洞。",
       "story": [],
       "boss": [],
       "treasures": [
@@ -207,7 +207,7 @@ OT2.addRegion({
       ],
       "npcs": [],
       "shops": [],
-      "tips": "除卡丝蒂剧情外，这是唯一持续降雨的地图。从存档点向东，在岔路转南到路标旁，绕到树边倒木后进入舞踏姬祭坛。"
+      "tips": "找舞踏姬祭坛时，从存档点向东到路标，向南下短木阶，在阶脚转西绕到树根前，从被树冠挡住的洞口进入。"
     },
     {
       "id": "altar_lady_of_grace",
@@ -222,7 +222,7 @@ OT2.addRegion({
       "treasures": [],
       "npcs": [],
       "shops": [],
-      "tips": "从北韦尔格罗夫森道存档点向东，到岔路转南，在路标旁绕到倒木后进洞。沿长石阶直达柱廊平台。阿格妮娅在队时，调查神像获得EX技能「Windy Refrain」（让我方全员下回合最先行动）。"
+      "tips": "从北韦尔格罗夫森道存档点向东，到路标向南下短木阶，转西找树洞。进洞后沿长石阶直达柱廊平台。阿格妮娅在队时，调查神像获得EX技能「Windy Refrain」（让我方全员下回合最先行动）。"
     },
     {
       "id": "east_wellgrove_trail",
@@ -291,7 +291,7 @@ OT2.addRegion({
     },
     {
       "id": "alrond_estate",
-      "name": "阿尔隆德宅邸",
+      "name": "威尔格罗布-阿尔伦多宅邸-",
       "en": "Wellgrove: Alrond's Estate",
       "type": "town",
       "pos": [50.5, 66],
@@ -408,9 +408,9 @@ OT2.addRegion({
       "treasures": [
         { "item": "3000叶", "how": "汀巴雷因南口下台阶后向左，进入第一条北岔路，在石墙后开启宝箱" },
         { "item": "活力石榴M（Energizing Pomegranate (M)）", "how": "存档点南侧：沿主路向东后拐回左侧，隐藏小路尽头" },
-        { "item": "催眠之剑（Hypno Sword）", "how": "从南岸码头乘船到东北码头，上岸爬梯后向东到第二处码头，再次乘船进入瀑布后" },
+        { "item": "催眠之剑（Hypno Sword）", "how": "从南岸码头乘船到东北码头，上岸爬梯后向东到第二处码头。再次乘船穿过瀑布，在洞内木码头上岸再走到宝箱。" },
         { "item": "清爽果酱（Refreshing Jam）", "how": "从北韦尔格罗夫森道入口先向北，再向左到彩虹下方" },
-        { "item": "被盗之剑（Stolen Sword）", "how": "隐藏物品：支线「正义的证明」进行中，从南岸码头乘船到东北码头，在水边拾取" }
+        { "item": "被盗之剑（Stolen Sword）", "how": "隐藏物品：支线「正义的证明」进行中，从南岸码头乘船到东北码头，登岸后在梯脚右侧拾取" }
       ],
       "npcs": [],
       "shops": [],
@@ -478,15 +478,17 @@ OT2.addRegion({
       "story": ["卡丝蒂 第4章"],
       "boss": [],
       "treasures": [
-        { "item": "生锈的长枪（Rusty Polearm）", "how": "打昏广场西侧仓库的老兵，从仓库右侧门进入隐蔽通道，向北到转角，再沿长廊向东走到尽头" },
+        { "item": "生锈的长枪（Rusty Polearm）", "how": "沿喷泉西侧下长阶，到塔门让老兵失去意识。进塔后贴右侧进入暗道，沿长廊走到底开箱。" },
         { "item": "风之精灵石L（Wind Soulstone (L)）", "how": "城门左侧的宝箱" },
-        { "item": "魔力果实M（Magic Nut (M)）", "how": "隐藏物品：探听北侧小女孩，位于右侧楼梯下" }
+        { "item": "魔力果实M（Magic Nut (M)）", "how": "向中央喷泉旁的少女打听，去广场右侧楼梯旁拾取。" },
+        { "item": "奇特的古董（Curious Antique）", "how": "向中央喷泉旁的商人打听，去广场西侧花池拾取。" },
+        { "item": "金块（Gold Nugget）", "how": "向东侧栏杆旁的老人打听，去城门右侧的城墙边，在小屋旁的箱堆处拾取。" }
       ],
       "npcs": [
         { "name": "老兵（Elderly Soldier）", "item": "驱魔之弓（Exorcising Bow）、敏捷项链（Sprightly Necklace）", "method": "偷窃/购买", "note": "驱魔之弓物攻+339、速度+110，购买价61750叶，也可强夺或阿格妮娅约73级恳求；他会挡住仓库入口，需挑战/伏击打昏" },
         { "name": "王室园丁（Royal Gardener）", "item": "恩典药草芽（Herb-of-Grace Bud）", "method": "偷窃", "note": "进广场后右侧第二人；据Neoseeker为药师追加职业证所需" },
         { "name": "蒂芙尼（Tiffany）", "item": "古代头冠（Ancient Circlet）", "method": "偷窃", "note": "支线「被迫的婚约」委托人，头冠适合法系角色" },
-        { "name": "右侧楼梯下的老人", "item": "会心果实L（Critical Nut (L)）", "method": "偷窃", "note": "白天" },
+        { "name": "右侧楼梯下的老人", "item": "会心果实L（Critical Nut (L)）", "method": "偷窃", "note": "白天。也可向他打听城门右侧隐藏的金块。" },
         { "name": "右侧建筑内士兵", "item": "情报「挑衅高手」（Provoke Like a Pro）", "method": "收买", "note": "提升挑衅/挑战相关成功率" }
       ],
       "shops": [],
@@ -689,7 +691,7 @@ OT2.addRegion({
           "poi": 9
         }
       ],
-      "reward": "3000叶、刺激果实（Invigorating Nut）、醒神李子M",
+      "reward": "3,000 叶币、增强SP的坚果 ×1、醒神李子M ×1",
       "difficulty": "易",
       "sources": [
         { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
@@ -700,23 +702,23 @@ OT2.addRegion({
       "name": "醉酒的贵族",
       "en": "The Soused Nobleman",
       "location": "cropdale",
-      "trigger": "阿格妮娅第1章完成后，夜晚在酒馆与女招待交谈",
-      "giver": { "label": "女招待（夜晚酒馆）", "location": "cropdale", "poi": 15 },
+      "trigger": "阿格妮娅第1章完成后，夜晚在东街与「酒馆的女孩」交谈",
+      "giver": { "label": "酒馆的女孩（夜晚）", "location": "cropdale", "poi": 15 },
       "prerequisites": ["完成阿格妮娅第1章"],
       "time": "夜晚",
       "steps": [
         {
-          "text": "从北口小路经北侧桥到西岸，进入酒馆；与醉酒贵族附近的女招待交谈",
+          "text": "从北口进村时沿西岸南行，经中央石桥到东街。由东口进村可直接沿东街到存档点旁有酒杯招牌的酒馆。入内与「酒馆的女孩」交谈。",
           "location": "cropdale",
           "path": 5
         },
         {
-          "text": "用「突袭／挑战／挑衅／安抚」等路径技能让酒馆内的醉酒贵族昏倒，随后完成支线",
+          "text": "对酒馆内醉醺醺的贵族使用「偷袭」「进入梦乡」等地图指令，使他昏倒并观看后续剧情。",
           "location": "cropdale",
           "poi": 15
         }
       ],
-      "reward": "4000叶、繁荣护符（Prosperity Charm）",
+      "reward": "4,000 叶币、繁荣护符 ×1",
       "difficulty": "易",
       "sources": [
         { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
@@ -731,12 +733,12 @@ OT2.addRegion({
       "giver": { "label": "体贴青年（舞娘公会外）", "location": "wellgrove", "poi": 19 },
       "steps": [
         {
-          "text": "前往库罗普提尔，在道具店南侧找到博学的村民，使用探查或探听取得「井鸢尾的用途」",
+          "text": "前往库罗普提尔，在西北杂货店与旅店附近找到博古通今的村民，使用探查或探听取得「维尔艾丽斯果实物尽其用的方法」。",
           "location": "cropdale",
           "poi": 5
         },
         {
-          "text": "回韦尔格罗夫舞娘公会外，把井鸢尾的用途告诉体贴青年",
+          "text": "回韦尔格罗夫舞娘公会外，把维尔艾丽斯果实的用途告诉青年。",
           "location": "wellgrove",
           "poi": 19
         }
@@ -789,12 +791,12 @@ OT2.addRegion({
       "time": "两条目击情报分别在夜晚与白天取得",
       "steps": [
         {
-          "text": "夜晚离开宅邸，在通往宅邸的阶梯下方找到散步的镇民，用「收买」取得「棕色外套男子」情报",
+          "text": "夜晚离开宅邸，在通往宅邸的阶梯下方对大晚上散步的市民用「收买」，取得「穿棕色外套的年轻人的情报」",
           "location": "wellgrove",
           "poi": 30
         },
         {
-          "text": "切换到白天，到百货商店前对热心的镇民使用探查或探听，取得「垃圾收集者」情报",
+          "text": "切换到白天，到百货商店前对积极的市民使用「探查」或「打听」，取得「捡垃圾的巡逻人的情报」",
           "location": "wellgrove",
           "poi": 31
         },
@@ -915,7 +917,7 @@ OT2.addRegion({
       "prerequisites": ["完成支线「无罪的证明」", "完成支线「有罪的证明」后切换一次昼夜"],
       "steps": [
         {
-          "text": "从汀巴雷因南口进入南汀巴雷因森道，向南经过存档点并下两段台阶；沿主路向东，上湖畔台阶后向左到南岸码头，乘独木舟向东北到对岸码头，在水边拾取「被盗之剑」",
+          "text": "从汀巴雷因南口进入南汀巴雷因森道，向南经过存档点并下两段台阶。沿主路向东，上湖畔台阶后向左到南岸码头，乘独木舟到东北码头。上岸后在梯脚右侧拾取「被盗之剑」。",
           "location": "south_timberain_trail",
           "path": 4,
           "poi": 3,
@@ -943,33 +945,33 @@ OT2.addRegion({
       "name": "被迫的婚约",
       "en": "A Forced Hand",
       "location": "timberain_castle_square",
-      "trigger": "在汀巴雷因城广场东侧与蒂芙尼交谈",
-      "giver": { "label": "蒂芙尼（城广场东侧）", "location": "timberain_castle_square", "poi": 10 },
+      "trigger": "在汀巴雷因城广场东侧上层的栏杆旁与千金蒂芙尼交谈",
+      "giver": { "label": "千金蒂芙尼（广场东侧上层）", "location": "timberain_castle_square", "poi": 10 },
       "steps": [
         {
-          "text": "前往纹之地蒙特维斯大图书馆北端，找到马尔杰罗",
+          "text": "前往蒙特维斯-大图书馆-，越过中央咨询台到北端。可向马鲁杰罗的侍者打听「马鲁杰罗的人品」，也可用「引导／诱惑／雇佣／收服」邀请马鲁杰罗本人同行。",
           "location": "crestlands/montwise_library",
           "poi": 18
         },
         {
-          "text": "用「引导／诱惑／雇佣／结交」带马尔杰罗回城广场见蒂芙尼；也可反向带蒂芙尼到图书馆见马尔杰罗",
+          "text": "回城前广场找蒂芙尼，告诉她「马鲁杰罗的人品」，或带马鲁杰罗本人和她见面。",
           "location": "timberain_castle_square",
           "poi": 10,
-          "alternatives": ["带马尔杰罗见蒂芙尼", "带蒂芙尼见马尔杰罗"],
-          "caution": "两种带人方向都可完成，但对话不同；奖励相同。"
+          "alternatives": ["交付「马鲁杰罗的人品」", "带马鲁杰罗见蒂芙尼"],
+          "caution": "交付情报和安排见面的剧情不同，奖励相同。"
         }
       ],
       "reward": "15000叶、精神腰带（Mental Belt）",
       "difficulty": "中",
       "sources": [
-        { "label": "ArrPeeGeeZ · 叶之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_17.html" },
-        { "label": "Game8 · 叶之地", "url": "https://game8.co/games/Octopath-Traveler-2/archives/405324" }
+        { "label": "实录 · 从侍者处取得情报，再回广场报告", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=131&t=28" },
+        { "label": "Siliconera · 带马鲁杰罗同行的解法", "url": "https://www.siliconera.com/how-to-complete-a-forced-hand-in-octopath-traveler-2/" }
       ]
     }
   ],
   "items": [
     { "name": "驱魔之弓", "en": "Exorcising Bow", "type": "武器", "location": "timberain_castle_square", "how": "城广场西侧老兵：偷窃、购买（61750叶）、强夺，或阿格妮娅约73级恳求", "effect": "物攻+339、速度+110，攻击时小几率降低目标属性攻击" },
-    { "name": "生锈的长枪", "en": "Rusty Polearm", "type": "武器", "location": "timberain_castle_square", "how": "打昏老兵后进入仓库，右侧门后长通道尽头的宝箱", "effect": "交给荒野之地格拉维尔的波尔塔可解锁武器大师并重铸为神器长枪" },
+    { "name": "生锈的长枪", "en": "Rusty Polearm", "type": "武器", "location": "timberain_castle_square", "how": "让老兵失去意识后进入西侧塔楼，从塔内右侧进暗道，到长廊尽头开箱。", "effect": "交给荒野之地格拉维尔的波尔塔可解锁武器大师并重铸为神器长枪" },
     { "name": "英雄之斧", "en": "Hero's Axe", "type": "武器", "location": "timberain", "how": "白天向汀巴雷因过桥后东南侧士兵偷窃/购买（Game8记为法官持有）", "effect": "物攻+340、速度+102" },
     { "name": "祝福法衣", "en": "Blessed Vestments", "type": "防具", "location": "timberain", "how": "向法院前的法官偷窃（成功率低）或购买（约3万叶以内）", "effect": "属攻+74、物防+130、属防+215" },
     { "name": "活力项链", "en": "Empowering Necklace", "type": "饰品", "location": "timberain", "how": "与英雄之斧为同一NPC持有，偷窃/购买", "effect": "最大HP+1000" },
@@ -1009,6 +1011,6 @@ OT2.addRegion({
     "汀巴雷因城广场老兵的驱魔之弓是终盘顶级弓之一，61750叶可直接用帕尔提提欧购买；拿完后打昏他进入仓库取生锈的长枪。",
     "跨地区支线关联：日之野「米卡的后续」需引导库罗普提尔阿格妮娅家中的帕拉；日之野「逃跑的马」可在东韦尔格罗夫森道打昏盗马贼；纹之地「神秘的盒子」需把盒子送到韦罗兹家宅邸。",
     "完成「米沙的后续」后可招募富豪阿尔隆德，社区常用他来提升经验获取效率进行练级。",
-    "北韦尔格罗夫森道终年下雨，舞踏姬祭坛入口藏在悬崖下原木后，阿格妮娅在队时调查神像获得EX技能。"
+    "北韦尔格罗夫森道的舞踏姬祭坛入口藏在路标南边短木阶旁的树洞里，阿格妮娅在队时调查神像获得EX技能。"
   ]
 });

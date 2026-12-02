@@ -92,10 +92,10 @@ test('两作17地区全部生产SVG：图点标签不重叠、不遮挡图标、
   assert.equal(result.issues.length,0,JSON.stringify(result.issues.slice(0,10)));
 });
 
-test('无垢巢窟的石碑与紫箱相接，极点权杖走独立的岩缝', () => {
+test('无垢巢穴的石碑与紫箱相接，极点权杖走独立的岩缝', () => {
   const {OT2, OTAtlas} = load('八方旅人1');
   const map = OT2.details.highlands.untouched_sanctum;
-  const quest = OT2.regions.highlands.sidequests.find(q => q.name === '历史研究家诺艾尔（I）');
+  const quest = OT2.regions.highlands.sidequests.find(q => q.en === 'Noelle, Seeker of Knowledge (I)');
   const stone = map.pois[quest.steps.find(step => step.location === 'untouched_sanctum').poi];
   const chest = index => map.pois.find(p => p.tr?.includes(index));
   const reaches = (index, poi) => {
@@ -122,6 +122,20 @@ test('夜啼之森保留池塘，两岸步道在东西岔口会合', () => {
   assert.deepEqual(banks[0].pts[0], banks[1].pts[0]);
   assert.deepEqual(banks[0].pts.at(-1), banks[1].pts.at(-1));
   assert.equal(map.paths.some(road => road.kind === 'boat' || road.kind === 'water'), false);
+  for (const index of [1, 2, 4]) {
+    assert.equal(map.pois.find(poi => poi.tr?.includes(index)).kind, 'chest_red');
+  }
+});
+
+test('瑞布斯的宅邸 800 叶钱箱在西门外，图点和走法均标为红箱', () => {
+  const {OT2} = load('八方旅人1');
+  const map = OT2.details.cliftlands.ravus_manor;
+  const chest = map.pois.find(poi => poi.tr?.includes(2));
+  const road = map.paths.find(path => path.route?.to === '800叶');
+  assert.equal(chest.kind, 'chest_red');
+  assert.deepEqual(road.pts.at(-1), chest.at);
+  assert.match(chest.note, /打开红色钱箱/);
+  assert.match(road.route.steps.at(-1), /打开红色钱箱/);
 });
 
 test('王家之墓的紫箱走楼梯下层，支线跳到守墓人', () => {

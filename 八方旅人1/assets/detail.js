@@ -159,7 +159,7 @@
 
   function trKey(rid, loc, i) {
     const t = loc.treasures[i];
-    return t ? api.pkey(rid, "tr", loc.id + "#" + i + ":" + t.item) : null;
+    return t ? window.OTProgress.treasureKey(rid, loc.id, i, t) : null;
   }
   const shortItem = (s) => String(s || "").replace(/^隐藏物[:：]\s*/, "").replace(/[（(].*?[)）]/g, "").split(/[、，,]/)[0].trim().slice(0, 12);
 

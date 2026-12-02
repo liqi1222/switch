@@ -50,7 +50,7 @@ OT2.addDetail("flatlands", {
       },
       { "kind": "minor", "pts": [[60, 55], [77, 55], [91, 54], [103, 52]], "smooth": false, "label": "王城前右侧低路",
         "route": { "from": "王城前南口", "to": "地下研究室入口",
-          "steps": ["从城下町上来后，沿右手低路走到尽头；塞拉斯第1章开放。"],
+          "steps": ["从城下町上来后，沿右手低路走到尽头；赛拉斯第1章开放。"],
           "sources": [{ "label": "Hrs-Game · 王城前、王立学院及图书馆", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0701.html" }]
         }
       },
@@ -99,7 +99,7 @@ OT2.addDetail("flatlands", {
     ],
     "pois": [
       { "kind": "exit", "at": [116, 74], "to": "east_atlasdam_flats", "label": "东门", "lp": "t" },
-      { "kind": "exit", "at": [103, 52], "to": "subterranean_study", "label": "地下研究室入口", "lp": "r", "note": "塞拉斯第1章开始前入口被木板封住。" },
+      { "kind": "exit", "at": [103, 52], "to": "subterranean_study", "label": "地下研究室入口", "lp": "r", "note": "赛拉斯第1章开始前入口被木板封住。" },
       { "kind": "chest", "at": [32, 15], "tr": [0], "lp": "l" },
       { "kind": "chest", "at": [34, 15], "tr": [1], "lp": "l" },
       { "kind": "chest", "at": [39, 15], "tr": [2], "lp": "r" },
@@ -116,7 +116,7 @@ OT2.addDetail("flatlands", {
       { "kind": "item", "at": [76, 68], "label": "道具店", "lp": "l" },
       { "kind": "save", "at": [112, 74], "label": "入口存档点", "lp": "b" },
       { "kind": "npc", "at": [109, 67], "label": "城门守卫", "npc": [7], "lp": "t" },
-      { "kind": "npc", "at": [108, 81], "label": "可疑的放贷人", "npc": [1], "lp": "l", "note": "旁边是教师特拉西奥（支线「特拉西奥的教导(I)」）。" }
+      { "kind": "npc", "at": [108, 81], "label": "可疑的放贷人", "npc": [1], "lp": "l", "note": "旁边是教师提拉奇亚（支线「教师提拉奇亚（1）」）。" }
     ],
     "sources": [
       { "label": "Hrs-Game · 阿特拉斯达姆城下町", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0700.html" },
@@ -133,7 +133,7 @@ OT2.addDetail("flatlands", {
   "subterranean_study": {
     "theme": "cave",
     "size": [112, 75],
-    "note": "入口南侧岔路向左可拿治愈葡萄，向右上坡后可拿沉默治疗药草。洞中分清挂灯岔口、斜坡后暗径与商人旁楼梯。罗素、旧硬币与光之精灵石都从上层存档点一带前往。",
+    "note": "入口南侧岔路向左可拿HP恢复的葡萄，向右上坡后可拿沉默治疗药草。洞中分清挂灯岔口、斜坡后暗径与商人旁楼梯。罗素、旧硬币与光之精灵石都从上层存档点一带前往。",
     "zones": [
       { "kind": "room", "rect": [50, 3, 25, 11], "label": "罗素的研究室" }
     ],
@@ -145,7 +145,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[55, 64], [44, 64], [35, 64], [27, 61], [22, 56], [15, 59]], "smooth": false, "label": "入口左侧死路",
-        "route": { "from": "洞口南岔口", "to": "治愈葡萄",
+        "route": { "from": "洞口南岔口", "to": "HP恢复的葡萄",
           "steps": ["入洞不久向左沿短道走到底开箱。"],
           "sources": [{ "label": "Hrs-Game · 地下研究室攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0703.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -157,7 +157,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[28, 35], [27, 29], [27, 26], [22, 24], [18, 22], [18, 19], [22, 17], [28, 18], [30, 21], [25, 24]], "smooth": false, "label": "北洞石柱回弯",
-        "route": { "from": "挂灯岔路", "to": "醒神李子",
+        "route": { "from": "挂灯岔路", "to": "SP恢复的李子",
           "steps": ["在挂灯岔路继续向北，绕过洞内岩柱，在绕回来的通道尽头开箱。"],
           "sources": [{ "label": "Hrs-Game · 地下研究室攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0703.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -182,8 +182,8 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[75, 31], [84, 33], [93, 33], [104, 33]], "smooth": false, "label": "楼梯前东侧死路",
-        "route": { "from": "商人楼梯脚", "to": "光明之草",
-          "steps": ["到楼梯脚后继续朝东，短道尽头有光明之草。"],
+        "route": { "from": "商人楼梯脚", "to": "黑暗治疗药草",
+          "steps": ["到楼梯脚后继续朝东，短道尽头有黑暗治疗药草。"],
           "sources": [{ "label": "Hrs-Game · 地下研究室攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0703.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -242,7 +242,7 @@ OT2.addDetail("flatlands", {
       { "label": "Hrs-Game · 地下研究室攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0703.html" },
       { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" },
       { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" },
-      { "label": "TrueAchievements · 塞拉斯第一章实走", "url": "https://www.trueachievements.com/game/Octopath-Traveler/walkthrough/3" }
+      { "label": "TrueAchievements · 赛拉斯第一章实走", "url": "https://www.trueachievements.com/game/Octopath-Traveler/walkthrough/3" }
     ],
     "reviewNote": "已对照洞窟攻略图和逐箱实走，包括疾风之服的暗径和上层三条走向。道路和图点坐标为相对示意。",
     "junctions": [],
@@ -253,7 +253,7 @@ OT2.addDetail("flatlands", {
   "east_atlasdam_flats": {
     "theme": "field",
     "size": [112, 68],
-    "note": "从城门向东到存档点附近的分岔，北侧窄道接北平原。下方山路沿几个回头弯到北利布尔泰德海道；醒神李子在存档点下，500 叶在东侧回弯尽头。",
+    "note": "从城门向东到存档点附近的分岔，北侧窄道接北平原。下方山路沿几个回头弯到北利布尔泰德海道；SP恢复的李子在存档点下，500 叶在东侧回弯尽头。",
     "zones": [],
     "paths": [
       { "kind": "main", "pts": [[5, 19], [31, 19], [47, 19], [55, 21], [61, 21]], "smooth": false, "label": "阿特拉斯达姆城门到存档点",
@@ -280,8 +280,8 @@ OT2.addDetail("flatlands", {
           "sources": [{ "label": "Hrs-Game · 东／北阿特拉斯达姆平原图与宝箱", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0704.html" }]
         }
       },
-      { "kind": "minor", "pts": [[61, 21], [60, 27]], "smooth": false, "label": "存档点南侧的醒神李子",
-        "route": { "from": "存档点岔路 A", "to": "醒神李子",
+      { "kind": "minor", "pts": [[61, 21], [60, 27]], "smooth": false, "label": "存档点南侧的SP恢复的李子",
+        "route": { "from": "存档点岔路 A", "to": "SP恢复的李子",
           "steps": ["存档点向南走几步，开靠在路边的箱子。"],
           "sources": [{ "label": "Hrs-Game · 东／北阿特拉斯达姆平原图与宝箱", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0704.html" }]
         }
@@ -299,7 +299,7 @@ OT2.addDetail("flatlands", {
       { "kind": "exit", "at": [68, 64], "to": "coastlands/north_rippletide_coast", "label": "往北利布尔泰德海道", "lp": "r", "dir": "南" },
       { "kind": "chest", "at": [104, 43], "tr": [0], "lp": "l" },
       { "kind": "chest", "at": [60, 27], "tr": [1], "lp": "r" },
-      { "kind": "npc", "at": [54, 21], "label": "受伤的旅人基特", "npc": [0], "lp": "b" },
+      { "kind": "npc", "at": [54, 21], "label": "受伤的旅行青年", "npc": [0], "lp": "b" },
       { "kind": "landmark", "at": [61, 21], "label": "主路岔口", "lp": "l" },
       { "kind": "landmark", "at": [79, 61], "label": "南侧回弯", "lp": "l" },
       { "kind": "save", "at": [59, 17], "label": "存档点", "lp": "t" }
@@ -308,9 +308,9 @@ OT2.addDetail("flatlands", {
       { "label": "Hrs-Game · 东／北阿特拉斯达姆平原图与宝箱", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0704.html" },
       { "label": "SteamAH · 一代宝箱清单和位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }
     ],
-    "reviewNote": "按攻略图核对两段平原的出口与本图两个宝箱。基特只在对应主角开局出现，点位按存档点附近示意。道路和图点坐标为相对示意。",
+    "reviewNote": "按攻略图核对两段平原的出口与本图两个宝箱。克里斯只在对应主角开局出现，点位按存档点附近示意。道路和图点坐标为相对示意。",
     "junctions": [
-      { "label": "A", "at": [61, 21], "roads": [0, 1, 2, 4], "note": "向北进北平原，向东接下坡路，醒神李子就在南边。" },
+      { "label": "A", "at": [61, 21], "roads": [0, 1, 2, 4], "note": "向北进北平原，向东接下坡路，SP恢复的李子就在南边。" },
       { "label": "B", "at": [71, 49], "roads": [2, 5], "note": "回头经过东侧岔路可取 500 叶，沿回弯向南通海道。" }
     ]
   },
@@ -344,8 +344,8 @@ OT2.addDetail("flatlands", {
           "sources": [{ "label": "Hrs-Game · 东／北阿特拉斯达姆平原图与宝箱", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0704.html" }]
         }
       },
-      { "kind": "minor", "pts": [[23, 20], [18, 22], [14, 23]], "smooth": false, "label": "雪道口东南的还魂橄榄（大）",
-        "route": { "from": "北侧横道西段", "to": "还魂橄榄（大）",
+      { "kind": "minor", "pts": [[23, 20], [18, 22], [14, 23]], "smooth": false, "label": "雪道口东南的复活的橄榄（大）",
+        "route": { "from": "北侧横道西段", "to": "复活的橄榄（大）",
           "steps": ["去雪道的横路西端有一条向左下的小枝，走到箱子即可。"],
           "sources": [{ "label": "Hrs-Game · 东／北阿特拉斯达姆平原图与宝箱", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0704.html" }]
         }
@@ -411,14 +411,14 @@ OT2.addDetail("flatlands", {
       },
       { "kind": "main", "pts": [[85, 43], [81, 47], [79, 55], [70, 60], [60, 62], [45, 63], [42, 56], [40, 47], [36, 42], [37, 34]], "smooth": false, "label": "池塘南岸绕到西侧分岔",
         "route": { "from": "东岸岔路 A", "to": "西岸岔路 B",
-          "steps": ["从东岸转向南，沿池塘外沿绕行，经过活力石榴附近后回到西侧。"],
+          "steps": ["从东岸转向南，沿池塘外沿绕行，经过BP恢复的石榴附近后回到西侧。"],
           "sources": [{ "label": "Hrs-Game · 夜啼之森池塘、宝箱与古斯塔夫", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0715.html" }]
         }
       },
       { "kind": "main", "pts": [[37, 34], [28, 34], [20, 36], [17, 31], [17, 22], [21, 17], [17, 13], [15, 9]], "smooth": false, "label": "西岸经存档点去古斯塔夫空地",
         "route": { "from": "西岸岔路 B", "to": "西北空地",
           "steps": ["西行顺着外侧道路折向北，过存档点后在空地找古斯塔夫。"],
-          "caution": "欧贝利克第 4 章完成后古斯塔夫才会出现。",
+          "caution": "欧尔贝克第 4 章完成后古斯塔夫才会出现。",
           "sources": [{ "label": "Hrs-Game · 夜啼之森池塘、宝箱与古斯塔夫", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0715.html" }]
         }
       },
@@ -440,20 +440,20 @@ OT2.addDetail("flatlands", {
           "sources": [{ "label": "Hrs-Game · 夜啼之森池塘、宝箱与古斯塔夫", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0715.html" }]
         }
       },
-      { "kind": "minor", "pts": [[59, 22], [49, 22], [41, 25], [38, 29], [37, 34]], "smooth": false, "label": "遗迹左侧的抗魔坚果",
+      { "kind": "minor", "pts": [[59, 22], [49, 22], [41, 25], [38, 29], [37, 34]], "smooth": false, "label": "遗迹左侧的增强属防的坚果",
         "route": { "from": "火把与藤蔓旁", "to": "西岸岔路 B",
-          "steps": ["从遗迹支路向左，经过抗魔坚果箱，再回到西岸路口。"],
+          "steps": ["从遗迹支路向左，经过增强属防的坚果箱，再回到西岸路口。"],
           "sources": [{ "label": "Hrs-Game · 夜啼之森池塘、宝箱与古斯塔夫", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0715.html" }]
         }
       },
-      { "kind": "minor", "pts": [[20, 36], [15, 43], [16, 50], [20, 55], [25, 64]], "smooth": false, "label": "西侧小回绕与治愈葡萄串",
-        "route": { "from": "存档点南侧岔路", "to": "治愈葡萄串",
+      { "kind": "minor", "pts": [[20, 36], [15, 43], [16, 50], [20, 55], [25, 64]], "smooth": false, "label": "西侧小回绕与HP全体恢复的葡萄",
+        "route": { "from": "存档点南侧岔路", "to": "HP全体恢复的葡萄",
           "steps": ["从存档点原路向南，经西侧回绕，再向东南到下方开箱。"],
           "sources": [{ "label": "Hrs-Game · 夜啼之森池塘、宝箱与古斯塔夫", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0715.html" }]
         }
       },
-      { "kind": "minor", "pts": [[45, 63], [43, 56], [44, 54]], "smooth": false, "label": "池塘西南的活力石榴",
-        "route": { "from": "南岸西侧折弯", "to": "活力石榴",
+      { "kind": "minor", "pts": [[45, 63], [43, 56], [44, 54]], "smooth": false, "label": "池塘西南的BP恢复的石榴",
+        "route": { "from": "南岸西侧折弯", "to": "BP恢复的石榴",
           "steps": ["从池塘南岸往其西南角内侧走几步，取路边宝箱。"],
           "sources": [{ "label": "Hrs-Game · 夜啼之森池塘、宝箱与古斯塔夫", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0715.html" }]
         }
@@ -468,14 +468,14 @@ OT2.addDetail("flatlands", {
     "pois": [
       { "kind": "exit", "at": [104, 61], "to": "north_atlasdam_flats", "label": "往北阿特拉斯达姆平原", "lp": "l", "dir": "东" },
       { "kind": "chest", "at": [44, 54], "tr": [0], "lp": "r", "note": "池塘西南岸边。" },
-      { "kind": "chest", "at": [102, 35], "tr": [1], "lp": "t", "note": "东岸岔路走右上短路。" },
-      { "kind": "chest", "at": [87, 23], "tr": [2], "lp": "r", "note": "池塘北边遗迹支路的东端。" },
+      { "kind": "chest_red", "at": [102, 35], "tr": [1], "lp": "t", "note": "东岸岔路走右上短路。" },
+      { "kind": "chest_red", "at": [87, 23], "tr": [2], "lp": "r", "note": "池塘北边遗迹支路的东端。" },
       { "kind": "chest", "at": [25, 64], "tr": [3], "lp": "r", "note": "存档点往南沿西侧回绕。" },
-      { "kind": "chest", "at": [38, 29], "tr": [4], "lp": "b", "note": "遗迹支路往西、靠近西岸岔路。" },
+      { "kind": "chest_red", "at": [38, 29], "tr": [4], "lp": "b", "note": "遗迹支路往西、靠近西岸岔路。" },
       { "kind": "save", "at": [17, 22], "label": "存档点", "lp": "l" },
       { "kind": "landmark", "at": [59, 22], "label": "遗迹入口（火把与藤蔓）", "lp": "t" },
       { "kind": "landmark", "at": [36, 42], "label": "池塘西岸转弯", "lp": "l" },
-      { "kind": "npc", "at": [15, 9], "label": "古斯塔夫", "npc": [0], "lp": "r", "note": "欧贝利克第4章完成后出现。" }
+      { "kind": "npc", "at": [15, 9], "label": "古斯塔夫", "npc": [0], "lp": "r", "note": "欧尔贝克第4章完成后出现。" }
     ],
     "sources": [
       { "label": "Hrs-Game · 夜啼之森池塘、宝箱与古斯塔夫", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0715.html" },
@@ -493,7 +493,7 @@ OT2.addDetail("flatlands", {
   "western_noblecourt_flats": {
     "theme": "field",
     "size": [132, 72],
-    "note": "从南侧进开阔平原，向东上缓坡找笨拙的少年，再往右绕到风之护符和硕学王的祠堂。向西经西缘树后红箱可到虚无王座。中部以存档点定位，东路经剧团帐篷进诺布尔寇德，北口通西维斯帕米尔平原。",
+    "note": "从南侧进开阔平原，向东上缓坡找笨拙的少年，再往右绕到风之避邪符和硕学王的祠堂。向西经西缘树后红箱可到虚无的王座。中部以存档点定位，东路经剧团帐篷进诺布尔寇德，北口通西维斯帕米尔平原。",
     "zones": [
       { "kind": "grass", "rect": [36, 27, 65, 31], "label": "开阔平原" }
     ],
@@ -516,9 +516,9 @@ OT2.addDetail("flatlands", {
           "sources": [{ "label": "Hrs-Game · 西诺布尔寇德平原攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0705.html" }, { "label": "ArrPeeGeeZ · 西诺布尔寇德平原实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-western_19.html" }]
         }
       },
-      { "kind": "minor", "pts": [[48, 38], [42, 35], [35, 31], [26, 28], [21, 28], [15, 24], [15, 18]], "smooth": false, "label": "存档点西北至虚无王座",
-        "route": { "from": "中部存档点", "to": "虚无王座",
-          "steps": ["从存档点向西北沿坡找山壁，绕过西侧突出岩块，继续向北进虚无王座。"],
+      { "kind": "minor", "pts": [[48, 38], [42, 35], [35, 31], [26, 28], [21, 28], [15, 24], [15, 18]], "smooth": false, "label": "存档点西北至虚无的王座",
+        "route": { "from": "中部存档点", "to": "虚无的王座",
+          "steps": ["从存档点向西北沿坡找山壁，绕过西侧突出岩块，继续向北进虚无的王座。"],
           "sources": [{ "label": "Hrs-Game · 西诺布尔寇德平原攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0705.html" }, { "label": "ArrPeeGeeZ · 西诺布尔寇德平原实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-western_19.html" }]
         }
       },
@@ -530,7 +530,7 @@ OT2.addDetail("flatlands", {
       },
       { "kind": "minor", "pts": [[88, 45], [91, 50], [99, 54], [106, 56], [112, 55], [116, 51], [116, 48]], "smooth": false, "label": "少年右手坡到祠堂",
         "route": { "from": "笨拙的少年", "to": "硕学王的祠堂",
-          "steps": ["在少年右边沿较陡的坡绕过岩脊，经过风之护符所在的岔口到祠堂门前。"],
+          "steps": ["在少年右边沿较陡的坡绕过岩脊，经过风之避邪符所在的岔口到祠堂门前。"],
           "sources": [{ "label": "Hrs-Game · 西诺布尔寇德平原攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0705.html" }, { "label": "ArrPeeGeeZ · 西诺布尔寇德平原实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-western_19.html" }]
         }
       },
@@ -541,13 +541,13 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[26, 28], [30, 23], [35, 15]], "smooth": false, "label": "西北岩沿的石榴",
-        "route": { "from": "虚无王座外斜坡", "to": "活力石榴",
+        "route": { "from": "虚无的王座外斜坡", "to": "BP恢复的石榴",
           "steps": ["从西北坡走向岩沿，在开阔草地北缘取箱。"],
           "sources": [{ "label": "Hrs-Game · 西诺布尔寇德平原攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0705.html" }, { "label": "ArrPeeGeeZ · 西诺布尔寇德平原实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-western_19.html" }]
         }
       },
       { "kind": "minor", "pts": [[94, 30], [90, 27], [86, 26], [84, 24]], "smooth": false, "label": "帐篷西后方短岔",
-        "route": { "from": "剧团帐篷附近", "to": "治愈葡萄（大）",
+        "route": { "from": "剧团帐篷附近", "to": "HP恢复的葡萄（大）",
           "steps": ["从帐篷后绕向左，在道路北侧的草地开箱。"],
           "sources": [{ "label": "Hrs-Game · 西诺布尔寇德平原攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0705.html" }, { "label": "ArrPeeGeeZ · 西诺布尔寇德平原实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-western_19.html" }]
         }
@@ -559,8 +559,8 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[116, 48], [112, 48], [111, 46], [110, 44]], "smooth": false, "label": "祠堂外陡坡宝箱",
-        "route": { "from": "硕学王祠堂门外", "to": "风之护符",
-          "steps": ["由少年右侧坡上去后，在祠堂外岩脊边走短岔，开风之护符箱。"],
+        "route": { "from": "硕学王祠堂门外", "to": "风之避邪符",
+          "steps": ["由少年右侧坡上去后，在祠堂外岩脊边走短岔，开风之避邪符箱。"],
           "sources": [{ "label": "Hrs-Game · 西诺布尔寇德平原攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0705.html" }, { "label": "ArrPeeGeeZ · 西诺布尔寇德平原实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-western_19.html" }]
         }
       },
@@ -571,8 +571,8 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[48, 38], [44, 44], [39, 49], [30, 53], [22, 54], [14, 54], [11, 49], [11, 41], [16, 35], [21, 32], [21, 28]], "smooth": false, "label": "平原西侧回环",
-        "route": { "from": "中部存档点", "to": "虚无王座西缘斜坡",
-          "steps": ["从存档点绕去西侧低坡，经过树后红箱岔路，再沿西缘北上接回通虚无王座的西北坡。"],
+        "route": { "from": "中部存档点", "to": "虚无的王座西缘斜坡",
+          "steps": ["从存档点绕去西侧低坡，经过树后红箱岔路，再沿西缘北上接回通虚无的王座的西北坡。"],
           "sources": [{ "label": "Hrs-Game · 西诺布尔寇德平原攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0705.html" }, { "label": "ArrPeeGeeZ · 西诺布尔寇德平原实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-western_19.html" }]
         }
       }
@@ -581,15 +581,15 @@ OT2.addDetail("flatlands", {
       { "kind": "exit", "at": [75, 66], "to": "north_atlasdam_flats", "label": "往北阿特拉斯达姆平原", "lp": "r", "dir": "南" },
       { "kind": "exit", "at": [124, 26], "to": "noblecourt", "label": "诺布尔寇德", "lp": "t", "dir": "东" },
       { "kind": "exit", "at": [68, 8], "to": "western_wispermill_flats", "label": "往西维斯帕米尔平原", "lp": "r", "dir": "北" },
-      { "kind": "exit", "at": [15, 18], "to": "hollow_throne", "label": "虚无王座", "lp": "t", "dir": "北" },
+      { "kind": "exit", "at": [15, 18], "to": "hollow_throne", "label": "虚无的王座", "lp": "t", "dir": "北" },
       { "kind": "exit", "at": [116, 48], "to": "shrine_of_the_sage", "label": "硕学王的祠堂", "lp": "t", "dir": "东南" },
       { "kind": "chest_red", "at": [18, 46], "tr": [0], "lp": "b" },
       { "kind": "chest", "at": [35, 15], "tr": [1], "lp": "t" },
       { "kind": "chest", "at": [84, 24], "tr": [2], "lp": "t" },
       { "kind": "chest", "at": [96, 11], "tr": [3], "lp": "t" },
-      { "kind": "chest", "at": [110, 44], "tr": [4], "lp": "t" },
+      { "kind": "chest_red", "at": [110, 44], "tr": [4], "lp": "t" },
       { "kind": "npc", "at": [88, 45], "label": "笨拙的少年（盗墓贼）", "npc": [0], "lp": "l" },
-      { "kind": "camp", "at": [94, 30], "label": "剧团帐篷", "npc": [1], "lp": "t", "note": "完成「旅人基特」后剧团团长在此扎营。" },
+      { "kind": "camp", "at": [94, 30], "label": "剧团帐篷", "npc": [1], "lp": "t", "note": "完成「旅行青年」后剧团团长在此扎营。" },
       { "kind": "save", "at": [48, 38], "label": "中部存档点", "lp": "l" }
     ],
     "sources": [
@@ -665,7 +665,7 @@ OT2.addDetail("flatlands", {
   "hollow_throne": {
     "theme": "ruins",
     "size": [111, 78],
-    "note": "从下方入口上短阶到存档点附近。右壁暗径有解毒石，西面长廊接石拱和下层宝箱。由石拱北上进遗迹，右阶接 4,000 叶和银斧两条支路，左阶接王座。",
+    "note": "从下方入口上短阶到存档点附近。右壁暗径有猛毒耐性石，西面长廊接石拱和下层宝箱。由石拱北上进遗迹，右阶接 4,000 叶和银斧两条支路，左阶接王座。",
     "zones": [
       { "kind": "room", "rect": [40, 49, 53, 14], "label": "洞窟下层" },
       { "kind": "room", "rect": [29, 4, 26, 14], "label": "王座之间" }
@@ -674,86 +674,86 @@ OT2.addDetail("flatlands", {
       { "kind": "main", "pts": [[75, 69], [75, 62], [78, 61], [75, 56], [61, 56], [52, 56], [39, 55]], "smooth": false, "label": "入口阶上西廊",
         "route": { "from": "西诺布尔寇德平原来路", "to": "第一层石拱",
           "steps": ["进门走上短阶，经过存档点后沿石铺走廊向西到石拱。"],
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }]
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无的王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }]
         }
       },
       { "kind": "stairs", "pts": [[39, 55], [39, 49], [39, 42]], "smooth": false, "label": "石拱后的左阶",
         "route": { "from": "第一层石拱", "to": "上层过场廊西端",
           "steps": ["穿过第一层的石拱，沿左边楼梯向北上去。"],
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无的王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "main", "pts": [[39, 42], [31, 41], [31, 36], [41, 32], [46, 32]], "smooth": false, "label": "上层西回廊",
         "route": { "from": "过场廊西端", "to": "王座下层岔口",
           "steps": ["在楼梯上端向左回转，沿西侧石廊绕到王座下方。"],
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无的王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "stairs", "pts": [[46, 32], [46, 25], [44, 20]], "smooth": false, "label": "王座前最后楼梯",
         "route": { "from": "王座下层岔口", "to": "王座前平台",
           "steps": ["沿最后一段石阶北上，到通往王座之间的平台。"],
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }]
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无的王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }]
         }
       },
-      { "kind": "minor", "pts": [[44, 12], [47, 10], [50, 8]], "smooth": false, "label": "月光剑宝箱",
-        "route": { "from": "王座守护者", "to": "月光剑",
+      { "kind": "minor", "pts": [[44, 12], [47, 10], [50, 8]], "smooth": false, "label": "月之刃宝箱",
+        "route": { "from": "王座守护者", "to": "月之刃",
           "steps": ["击败守护者后进王座之间，在王座右侧开宝箱。"],
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }]
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无的王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }]
         }
       },
       { "kind": "hidden", "pts": [[44, 20], [39, 19], [37, 17]], "smooth": false, "label": "王座前的阴影小径",
-        "route": { "from": "最后一段楼梯上方", "to": "治愈葡萄（大）",
-          "steps": ["上最后一段楼梯后查看西侧阴影，沿短道取治愈葡萄。"],
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+        "route": { "from": "最后一段楼梯上方", "to": "HP恢复的葡萄（大）",
+          "steps": ["上最后一段楼梯后查看西侧阴影，沿短道取HP恢复的葡萄。"],
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[46, 25], [50, 25], [55, 27]], "smooth": false, "label": "王座下层折返",
-        "route": { "from": "王座下层岔口", "to": "还魂橄榄（大）",
+        "route": { "from": "王座下层岔口", "to": "复活的橄榄（大）",
           "steps": ["走到最后楼梯附近，从途中沿窄拱下的通道向东折回，开下端宝箱。"],
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无的王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "hidden", "pts": [[75, 56], [86, 56], [101, 56], [101, 66]], "smooth": false, "label": "入口右墙暗径",
-        "route": { "from": "存档点上方", "to": "解毒石",
+        "route": { "from": "存档点上方", "to": "猛毒耐性石",
           "steps": ["入口存档点旁上楼后马上沿右墙穿过隐蔽段，再折向南端开箱。"],
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无的王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[39, 55], [39, 60], [33, 60], [23, 65], [17, 69]], "smooth": false, "label": "下层石拱西南坡",
-        "route": { "from": "第一层石拱", "to": "活力石榴（特大）",
+        "route": { "from": "第一层石拱", "to": "BP恢复的石榴（特大）",
           "steps": ["石拱前往西南走下短坡，进洞窟左下角取箱。"],
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }]
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无的王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }]
         }
       },
       { "kind": "minor", "pts": [[33, 60], [27, 57], [18, 53], [15, 49], [22, 49], [29, 49]], "smooth": false, "label": "石拱左侧折坡",
-        "route": { "from": "石拱西南坡岔口", "to": "复苏果酱",
+        "route": { "from": "石拱西南坡岔口", "to": "HP/SP/BP恢复的果酱",
           "steps": ["在石拱前朝西，再沿向上折返的坡道进左侧小室开箱。"],
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无的王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "stairs", "pts": [[57, 46], [57, 41], [66, 41], [74, 38], [74, 31], [62, 31]], "smooth": false, "label": "右阶上层银斧回廊",
         "route": { "from": "过场廊东阶口", "to": "银斧",
           "steps": ["从上层过场廊走右侧楼梯向上，再沿上方通道回转到紫箱。"],
-          "caution": "需要提里昂开锁。",
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "caution": "需要泰里翁开锁。",
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无的王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "main", "pts": [[39, 42], [45, 42], [45, 46], [57, 46]], "smooth": false, "label": "遗迹层横廊",
         "route": { "from": "过场廊西端", "to": "过场廊东阶口",
           "steps": ["从石拱后的楼梯上端绕过石壁，沿下凹的横廊到另一侧楼梯。"],
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "stairs", "pts": [[57, 46], [62, 47], [62, 52], [51, 52], [51, 49]], "smooth": false, "label": "右阶下的壁龛",
         "route": { "from": "过场廊东阶口", "to": "4,000 叶",
           "steps": ["从遗迹层到右阶口后走下行楼梯，绕进两处阶梯之间的壁龛开 4,000 叶宝箱。"],
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无的王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "main", "pts": [[44, 20], [44, 12]], "smooth": false, "label": "王座前厅",
         "route": { "from": "王座前平台", "to": "王座守护者",
           "steps": ["走完阶梯从前厅向上进入王座之间，王座守护者就在前方。"],
-          "sources": [{ "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }]
+          "sources": [{ "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" }, { "label": "ArrPeeGeeZ · 虚无的王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" }]
         }
       }
     ],
@@ -764,7 +764,7 @@ OT2.addDetail("flatlands", {
       { "kind": "chest_red", "at": [29, 49], "tr": [2], "lp": "t" },
       { "kind": "chest_red", "at": [51, 49], "tr": [3], "lp": "t" },
       { "kind": "save", "at": [78, 61], "label": "存档点", "lp": "r" },
-      { "kind": "chest_purple", "at": [62, 31], "tr": [4], "lp": "t", "note": "由过场廊走右侧楼梯，沿上层回头通道到紫箱；需提里昂开锁。" },
+      { "kind": "chest_purple", "at": [62, 31], "tr": [4], "lp": "t", "note": "由过场廊走右侧楼梯，沿上层回头通道到紫箱；需泰里翁开锁。" },
       { "kind": "chest", "at": [55, 27], "tr": [5], "lp": "r" },
       { "kind": "chest", "at": [37, 17], "tr": [6], "lp": "l" },
       { "kind": "chest_red", "at": [50, 8], "tr": [7], "lp": "t", "note": "击败王座守护者后才能开启。" },
@@ -772,8 +772,8 @@ OT2.addDetail("flatlands", {
       { "kind": "landmark", "at": [39, 55], "label": "第一层石拱", "lp": "b" }
     ],
     "sources": [
-      { "label": "Hrs-Game · 虚无王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" },
-      { "label": "ArrPeeGeeZ · 虚无王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" },
+      { "label": "Hrs-Game · 虚无的王座攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0716.html" },
+      { "label": "ArrPeeGeeZ · 虚无的王座实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-hollow.html" },
       { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }
     ],
     "reviewNote": "宝箱位置、两侧楼梯的去向及王座走法已对照攻略地图和实走。道路和图点坐标为相对示意。",
@@ -792,7 +792,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "main", "pts": [[93, 28], [85, 24], [77, 24], [73, 20], [73, 16], [76, 13], [79, 10], [88, 12], [95, 8], [104, 8]], "smooth": false, "label": "存档点和村口",
-        "route": { "from": "还魂橄榄岔口", "to": "维斯帕米尔",
+        "route": { "from": "复活的橄榄岔口", "to": "维斯帕米尔",
           "steps": ["从东侧弯道沿主路往北回转到村外存档点", "沿东向道路经过红旗和牧羊人，到维斯帕米尔村口。"],
           "sources": [{ "label": "Hrs-Game · 西维斯帕米尔平原攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0710.html" }, { "label": "ArrPeeGeeZ · 西维斯帕米尔平原实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-western.html" }]
         }
@@ -810,7 +810,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[93, 28], [98, 31], [102, 32], [105, 36], [105, 40], [103, 43]], "smooth": false, "label": "断墙东侧宝箱",
-        "route": { "from": "东侧回弯上端", "to": "还魂橄榄（大）",
+        "route": { "from": "东侧回弯上端", "to": "复活的橄榄（大）",
           "steps": ["从发抖的商人一带向东走，主路开始北拐时朝右靠近断墙和矮石沿，在支路末开箱。"],
           "sources": [{ "label": "Hrs-Game · 西维斯帕米尔平原攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0710.html" }, { "label": "ArrPeeGeeZ · 西维斯帕米尔平原实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-western.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -822,7 +822,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[60, 21], [65, 21]], "smooth": false, "label": "北弯路边石榴",
-        "route": { "from": "路标东段北弯", "to": "活力石榴（大）",
+        "route": { "from": "路标东段北弯", "to": "BP恢复的石榴（大）",
           "steps": ["由路标向东，主路将转向南时，打开北弯靠右的小宝箱。"],
           "sources": [{ "label": "Hrs-Game · 西维斯帕米尔平原攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0710.html" }, { "label": "ArrPeeGeeZ · 西维斯帕米尔平原实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-western.html" }]
         }
@@ -834,7 +834,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "main", "pts": [[66, 38], [76, 40], [84, 42], [90, 40], [93, 35], [93, 28]], "smooth": false, "label": "商人所在的东向路",
-        "route": { "from": "商人西侧岔口", "to": "还魂橄榄岔口",
+        "route": { "from": "商人西侧岔口", "to": "复活的橄榄岔口",
           "steps": ["沿主路向东经过发抖的商人，再从东北方向折上弯道。"],
           "sources": [{ "label": "Hrs-Game · 西维斯帕米尔平原攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0710.html" }, { "label": "ArrPeeGeeZ · 西维斯帕米尔平原实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-western.html" }]
         }
@@ -898,7 +898,7 @@ OT2.addDetail("flatlands", {
       },
       { "kind": "stairs", "pts": [[36, 44], [40, 34], [38, 25], [29, 24], [22, 20], [24, 9]], "smooth": false, "label": "上街往奥立克宅邸",
         "route": { "from": "西侧街道岔口", "to": "奥立克宅邸",
-          "steps": ["上到高街后向西，经过两名看门人，向北到宅邸正门取箱或推进提里昂第2章。"],
+          "steps": ["上到高街后向西，经过两名看门人，向北到宅邸正门取箱或推进泰里翁第2章。"],
           "sources": [{ "label": "Hrs-Game · 诺布尔寇德西区", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0706.html" }]
         }
       },
@@ -940,13 +940,13 @@ OT2.addDetail("flatlands", {
       },
       { "kind": "minor", "pts": [[38, 25], [53, 25], [67, 25], [80, 25], [86, 25]], "smooth": false, "label": "上街往东区",
         "route": { "from": "上街东段", "to": "东端过桥处",
-          "steps": ["接到上层，向东经过基特附近走向连接桥。"],
+          "steps": ["接到上层，向东经过克里斯附近走向连接桥。"],
           "sources": [{ "label": "Hrs-Game · 诺布尔寇德西区", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0706.html" }]
         }
       },
       { "kind": "minor", "pts": [[76, 49], [76, 46]], "smooth": false, "label": "民家紫箱",
         "route": { "from": "东南民居", "to": "10,000叶",
-          "steps": ["从中央街下台阶，向东走到门口有老妇人的民家；击败守门的老妇人才可进屋，用提里昂开箱。"],
+          "steps": ["从中央街下台阶，向东走到门口有老妇人的民家；击败守门的老妇人才可进屋，用泰里翁开箱。"],
           "sources": [{ "label": "Hrs-Game · 诺布尔寇德西区", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0706.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       }
@@ -970,7 +970,7 @@ OT2.addDetail("flatlands", {
       { "kind": "npc", "at": [88, 58], "label": "奥立克（剧情后）", "npc": [4], "lp": "l" },
       { "kind": "chest", "at": [22, 20], "tr": [0], "lp": "l", "note": "奥立克宅邸正门前。" },
       { "kind": "chest_purple", "at": [76, 46], "tr": [1], "lp": "t", "note": "中央广场右下的民家内，需先击败门口的老婆婆（位置按攻略描述示意）。" },
-      { "kind": "landmark", "at": [90, 25], "label": "桥（基特）", "lp": "t" }
+      { "kind": "landmark", "at": [90, 25], "label": "桥（克里斯）", "lp": "t" }
     ],
     "sources": [
       { "label": "Hrs-Game · 诺布尔寇德西区", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0706.html" },
@@ -1058,7 +1058,7 @@ OT2.addDetail("flatlands", {
       { "kind": "npc", "at": [86, 44], "label": "扬", "npc": [1], "lp": "b" },
       { "kind": "npc", "at": [47, 16], "label": "拾荒者", "npc": [5], "lp": "l" },
       { "kind": "npc", "at": [55, 17], "label": "庭院的商人", "npc": [7], "lp": "r" },
-      { "kind": "npc", "at": [92, 43], "label": "特拉西奥（倚栏杆）", "lp": "b" },
+      { "kind": "npc", "at": [92, 43], "label": "提拉奇亚（倚栏杆）", "lp": "b" },
       { "kind": "npc", "at": [25, 53], "label": "雷维洛", "npc": [2], "lp": "l" },
       { "kind": "npc", "at": [42, 62], "label": "老守墓人", "npc": [6], "lp": "b" },
       { "kind": "landmark", "at": [65, 59], "label": "罗莉之墓", "lp": "l" },
@@ -1091,7 +1091,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[31, 62], [24, 59], [20, 55]], "smooth": false, "label": "前半最左房间",
-        "route": { "from": "前半上楼平台", "to": "还魂橄榄",
+        "route": { "from": "前半上楼平台", "to": "复活的橄榄",
           "steps": ["进入二楼最左一间，在后墙取箱。"],
           "sources": [{ "label": "Hrs-Game · 奥立克宅邸分区图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0708.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1121,20 +1121,20 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[50, 57], [53, 51]], "smooth": false, "label": "第二间的壁炉",
-        "route": { "from": "前半二楼走廊", "to": "醒神李子",
+        "route": { "from": "前半二楼走廊", "to": "SP恢复的李子",
           "steps": ["从左数第二间进入，在壁炉右侧取箱。"],
           "sources": [{ "label": "Hrs-Game · 奥立克宅邸分区图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0708.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[45, 33], [34, 33], [27, 29]], "smooth": false, "label": "后半一楼梯下",
-        "route": { "from": "后半一楼门", "to": "治愈葡萄串",
+        "route": { "from": "后半一楼门", "to": "HP全体恢复的葡萄",
           "steps": ["进后半一楼门，走到左边，箱子在楼梯下方贴墙。"],
           "sources": [{ "label": "Hrs-Game · 奥立克宅邸分区图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0708.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "hidden", "pts": [[104, 26], [106, 20], [99, 14], [88, 12]], "smooth": false, "label": "最右房间的左墙门",
-        "route": { "from": "后半二楼", "to": "隐藏房间的雷之护符",
-          "steps": ["走到最右房间，再穿左墙门进隐藏间，紫箱需提里昂。"],
+        "route": { "from": "后半二楼", "to": "隐藏房间的雷之避邪符",
+          "steps": ["走到最右房间，再穿左墙门进隐藏间，紫箱需泰里翁。"],
           "sources": [{ "label": "Hrs-Game · 奥立克宅邸分区图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0708.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -1150,8 +1150,8 @@ OT2.addDetail("flatlands", {
           "sources": [{ "label": "Hrs-Game · 奥立克宅邸分区图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0708.html" }]
         }
       },
-      { "kind": "minor", "pts": [[97, 42], [87, 38], [83, 34]], "smooth": false, "label": "大桌边回春果酱",
-        "route": { "from": "大桌大厅接点", "to": "回春果酱",
+      { "kind": "minor", "pts": [[97, 42], [87, 38], [83, 34]], "smooth": false, "label": "大桌边HP/SP恢复的果酱",
+        "route": { "from": "大桌大厅接点", "to": "HP/SP恢复的果酱",
           "steps": ["在走下后半楼梯后绕到大厅中央桌边，打开红箱。"],
           "sources": [{ "label": "Hrs-Game · 奥立克宅邸分区图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0708.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1213,7 +1213,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[95, 30], [107, 32], [115, 32]], "smooth": false, "label": "后半吧台后墙",
-        "route": { "from": "后半主通道", "to": "还魂橄榄（特大）",
+        "route": { "from": "后半主通道", "to": "复活的橄榄（特大）",
           "steps": ["走到后半吧台，在吧台后的最右墙旁取普通箱。"],
           "sources": [{ "label": "Hrs-Game · 黑曜会之馆前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0709.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1226,7 +1226,7 @@ OT2.addDetail("flatlands", {
       },
       { "kind": "hidden", "pts": [[60, 51], [53, 49], [49, 46]], "smooth": false, "label": "酒桶暗门",
         "route": { "from": "前半楼上走廊", "to": "酒桶旁的隐蔽储藏室",
-          "steps": ["查看酒桶堆左侧墙面的暗门，过门后在暗处开银币袋红箱。"],
+          "steps": ["查看酒桶堆左侧墙面的暗门，过门后在暗处开放了银块的皮袋红箱。"],
           "sources": [{ "label": "Hrs-Game · 黑曜会之馆前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0709.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -1251,7 +1251,7 @@ OT2.addDetail("flatlands", {
       { "kind": "hidden", "pts": [[91, 57], [101, 57], [108, 52], [115, 50]], "smooth": false, "label": "两房后的元素帽",
         "route": { "from": "元素帽暗门的门槛", "to": "元素帽紫箱",
           "steps": ["穿右侧暗门，连续通过两间房，在最里打开紫箱。"],
-          "caution": "需带提里昂。",
+          "caution": "需带泰里翁。",
           "sources": [{ "label": "Hrs-Game · 黑曜会之馆前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0709.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -1262,13 +1262,13 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "stairs", "pts": [[32, 55], [25, 61], [22, 68], [14, 69]], "smooth": false, "label": "西南楼梯下到一层",
-        "route": { "from": "前半西南楼梯", "to": "醒神李子篮",
+        "route": { "from": "前半西南楼梯", "to": "SP全体恢复的李子",
           "steps": ["从楼梯下去后经一楼门左转，靠后墙取红箱。"],
           "sources": [{ "label": "Hrs-Game · 黑曜会之馆前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0709.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[72, 68], [64, 72], [55, 74]], "smooth": false, "label": "第一楼梯左侧箱",
-        "route": { "from": "第一处楼梯底", "to": "治愈葡萄串",
+        "route": { "from": "第一处楼梯底", "to": "HP全体恢复的葡萄",
           "steps": ["进门后沿首个楼梯左侧，在入口斜对面靠墙开红箱。"],
           "sources": [{ "label": "Hrs-Game · 黑曜会之馆前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0709.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1280,7 +1280,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "stairs", "pts": [[104, 17], [97, 14], [87, 15], [82, 19]], "smooth": false, "label": "后半回头下阶梯",
-        "route": { "from": "后半东侧回头楼梯", "to": "活力石榴（大）",
+        "route": { "from": "后半东侧回头楼梯", "to": "BP恢复的石榴（大）",
           "steps": ["沿后方阶梯下去，光照到的后墙处是宝箱。"],
           "sources": [{ "label": "Hrs-Game · 黑曜会之馆前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0709.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1298,7 +1298,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "hidden", "pts": [[64, 14], [70, 11], [75, 9]], "smooth": false, "label": "大门右侧隐藏室",
-        "route": { "from": "最终门旁岔口", "to": "解毒石",
+        "route": { "from": "最终门旁岔口", "to": "猛毒耐性石",
           "steps": ["找大门右侧的隐藏门，从门缝穿入小间取箱。"],
           "sources": [{ "label": "Hrs-Game · 黑曜会之馆前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0709.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1310,7 +1310,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[64, 18], [58, 17], [51, 19], [45, 17]], "smooth": false, "label": "存档点左侧阳台",
-        "route": { "from": "门前存档点", "to": "醒神李子（大）",
+        "route": { "from": "门前存档点", "to": "SP恢复的李子（大）",
           "steps": ["从存档点往左，穿门到小阳台上取箱。"],
           "sources": [{ "label": "Hrs-Game · 黑曜会之馆前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0709.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1355,20 +1355,20 @@ OT2.addDetail("flatlands", {
       { "kind": "main", "pts": [[103, 45], [96, 45], [91, 43], [89, 41]], "smooth": false, "label": "东口到入口存档点",
         "route": { "from": "西维斯帕米尔平原", "to": "入口存档点",
           "steps": ["由东侧林道进入净化之森，走到第一个存档点。"],
-          "sources": [{ "label": "Hrs-Game · 净化之森攻略地图及两条支线", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0714.html" }, { "label": "ArrPeeGeeZ · 受惊的羊群支线实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side_11.html" }]
+          "sources": [{ "label": "Hrs-Game · 净化之森攻略地图及两条支线", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0714.html" }, { "label": "ArrPeeGeeZ · 害怕的羊支线实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side_11.html" }]
         }
       },
       { "kind": "main", "pts": [[89, 41], [89, 36], [87, 33], [84, 30], [83, 26], [87, 23], [94, 26], [99, 25], [105, 20]], "smooth": false, "label": "玛纳加尔姆的东北坡",
         "route": { "from": "入口存档点", "to": "玛纳加尔姆",
           "steps": ["在入口存档点向北走，沿坡再向东，进入魔狼所在的空地。"],
           "caution": "需向发抖的商人取得情报「魔狼出没之处」。",
-          "sources": [{ "label": "Hrs-Game · 净化之森攻略地图及两条支线", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0714.html" }, { "label": "ArrPeeGeeZ · 受惊的羊群支线实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side_11.html" }]
+          "sources": [{ "label": "Hrs-Game · 净化之森攻略地图及两条支线", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0714.html" }, { "label": "ArrPeeGeeZ · 害怕的羊支线实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side_11.html" }]
         }
       },
       { "kind": "main", "pts": [[89, 41], [91, 48], [88, 53], [83, 54], [76, 51], [72, 47], [70, 41], [70, 35], [67, 31], [63, 29]], "smooth": false, "label": "西向火把路线",
         "route": { "from": "入口存档点", "to": "第一座桥东端",
           "steps": ["从入口存档点循主路往西，在南侧回弯后转向西北，走到第一座桥。"],
-          "sources": [{ "label": "Hrs-Game · 净化之森攻略地图及两条支线", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0714.html" }, { "label": "ArrPeeGeeZ · 莉安娜与伊莉莎的支线实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side_10.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "sources": [{ "label": "Hrs-Game · 净化之森攻略地图及两条支线", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0714.html" }, { "label": "ArrPeeGeeZ · 莉安娜和爱丽莎，在那之后的支线实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side_10.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[89, 41], [85, 38], [80, 36]], "smooth": false, "label": "入口存档点北侧箱",
@@ -1378,15 +1378,15 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "hidden", "pts": [[83, 26], [80, 24], [77, 24], [75, 24]], "smooth": false, "label": "第一火把左侧岩隙",
-        "route": { "from": "入口东北坡第一火把附近", "to": "暴风护符",
+        "route": { "from": "入口东北坡第一火把附近", "to": "龙卷风避邪符",
           "steps": ["从第一处火把往上走，在坡上穿过左边隐藏的石壁缺口取红箱。"],
           "sources": [{ "label": "Hrs-Game · 净化之森攻略地图及两条支线", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0714.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[53, 29], [48, 29], [44, 27]], "smooth": false, "label": "第一桥西口上坡",
-        "route": { "from": "第一座桥西端", "to": "禁断短剑",
+        "route": { "from": "第一座桥西端", "to": "禁忌短剑",
           "steps": ["跨过第一座桥之后往左走，沿坡找到紫箱。"],
-          "caution": "需要提里昂开锁。",
+          "caution": "需要泰里翁开锁。",
           "sources": [{ "label": "Hrs-Game · 净化之森攻略地图及两条支线", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0714.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -1403,22 +1403,22 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[29, 48], [28, 52], [32, 55], [37, 58]], "smooth": false, "label": "祭坛以前的南侧草径",
-        "route": { "from": "第十火把与第二存档点之间", "to": "还魂橄榄（特大）",
+        "route": { "from": "第十火把与第二存档点之间", "to": "复活的橄榄（特大）",
           "steps": ["第十个火把与第二存档点之间往下离开主路，再右转到南侧草径尽头开箱。"],
           "sources": [{ "label": "Hrs-Game · 净化之森攻略地图及两条支线", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0714.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "bridge", "pts": [[63, 29], [58, 29], [53, 29]], "smooth": false, "label": "森林中段第一座桥",
         "route": { "from": "林间桥东端", "to": "林间桥西端",
-          "steps": ["沿西行火把线步行过桥，到对岸后可登坡找禁断短剑。"],
+          "steps": ["沿西行火把线步行过桥，到对岸后可登坡找禁忌短剑。"],
           "sources": [{ "label": "Hrs-Game · 净化之森攻略地图及两条支线", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0714.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "main", "pts": [[53, 29], [57, 24], [53, 21], [46, 21], [39, 22], [36, 27], [35, 33], [34, 40], [29, 48], [22, 41], [14, 45], [12, 39], [14, 27], [14, 18]], "smooth": false, "label": "西端存档点与祭坛",
         "route": { "from": "第一座桥西端", "to": "遗党首领",
           "steps": ["过桥沿坡绕进西段树林，走到第二个存档点，继续上到祭坛。"],
-          "caution": "遗党首领只在「莉安娜与伊莉莎」进行中出现。",
-          "sources": [{ "label": "Hrs-Game · 净化之森攻略地图及两条支线", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0714.html" }, { "label": "ArrPeeGeeZ · 莉安娜与伊莉莎的支线实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side_10.html" }]
+          "caution": "遗党首领只在「莉安娜和爱丽莎，在那之后」进行中出现。",
+          "sources": [{ "label": "Hrs-Game · 净化之森攻略地图及两条支线", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0714.html" }, { "label": "ArrPeeGeeZ · 莉安娜和爱丽莎，在那之后的支线实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side_10.html" }]
         }
       },
       { "kind": "minor", "pts": [[53, 29], [50, 34], [48, 39], [49, 44], [51, 48], [49, 53], [48, 61], [54, 64], [59, 62], [60, 56], [61, 49], [60, 43], [61, 36], [63, 29]], "smooth": false, "label": "第五火把南回环",
@@ -1443,8 +1443,8 @@ OT2.addDetail("flatlands", {
     ],
     "sources": [
       { "label": "Hrs-Game · 净化之森攻略地图及两条支线", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0714.html" },
-      { "label": "ArrPeeGeeZ · 受惊的羊群支线实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side_11.html" },
-      { "label": "ArrPeeGeeZ · 莉安娜与伊莉莎的支线实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side_10.html" },
+      { "label": "ArrPeeGeeZ · 害怕的羊支线实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side_11.html" },
+      { "label": "ArrPeeGeeZ · 莉安娜和爱丽莎，在那之后的支线实走", "url": "https://www.arrpeegeez.com/2022/06/octopath-traveler-walkthrough-side_10.html" },
       { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }
     ],
     "reviewNote": "已核对两个存档点、六个宝箱，以及两条支线目标的不同走向。第一座桥按已知跨越位置示意。道路和图点坐标为相对示意。",
@@ -1453,7 +1453,7 @@ OT2.addDetail("flatlands", {
   "shrine_of_the_starseer": {
     "theme": "cave",
     "size": [112, 68],
-    "note": "从东口沿坡向西进入洞窟。第四个火把附近，向右折返找醒神李子，沿左手回弯可拿光之精灵石。再北上到第六个火把附近的岔口，向左取回春果酱，向北取解毒石，向东经存档点去祭坛。",
+    "note": "从东口沿坡向西进入洞窟。第四个火把附近，向右折返找SP恢复的李子，沿左手回弯可拿光之精灵石。再北上到第六个火把附近的岔口，向左取HP/SP恢复的果酱，向北取猛毒耐性石，向东经存档点去祭坛。",
     "zones": [],
     "paths": [
       { "kind": "main", "pts": [[105, 54], [97, 54], [85, 57], [73, 61], [62, 63], [53, 63], [47, 60], [41, 55], [41, 50]], "smooth": false, "label": "东口下坡与第四火把",
@@ -1475,19 +1475,19 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[48, 29], [40, 29], [32, 31], [26, 32], [21, 30], [18, 27], [18, 21]], "smooth": false, "label": "第六火把西路",
-        "route": { "from": "中段岔口", "to": "回春果酱",
+        "route": { "from": "中段岔口", "to": "HP/SP恢复的果酱",
           "steps": ["由第六个火把左转，沿西边的回弯通道走到末端开红箱。"],
           "sources": [{ "label": "Hrs-Game · 占星师祠堂攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0711.html" }, { "label": "ArrPeeGeeZ · 占星师祠堂实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-shrine-of.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[48, 29], [45, 25], [45, 20], [49, 16], [54, 16], [57, 20]], "smooth": false, "label": "第六火把北侧狭路",
-        "route": { "from": "中段岔口", "to": "解毒石",
-          "steps": ["由中段岔口向北进入狭路，绕一小段弯，在最内侧开解毒石红箱。"],
+        "route": { "from": "中段岔口", "to": "猛毒耐性石",
+          "steps": ["由中段岔口向北进入狭路，绕一小段弯，在最内侧开猛毒耐性石红箱。"],
           "sources": [{ "label": "Hrs-Game · 占星师祠堂攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0711.html" }, { "label": "ArrPeeGeeZ · 占星师祠堂实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-shrine-of.html" }]
         }
       },
       { "kind": "minor", "pts": [[41, 50], [50, 52], [58, 52], [65, 52], [70, 50], [75, 49]], "smooth": false, "label": "第四火把右侧折返",
-        "route": { "from": "第四个火把附近", "to": "醒神李子（大）",
+        "route": { "from": "第四个火把附近", "to": "SP恢复的李子（大）",
           "steps": ["通过第四个火把后向右折返，沿上方步道回到之前经过的位置开箱。"],
           "sources": [{ "label": "Hrs-Game · 占星师祠堂攻略地图", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0711.html" }, { "label": "ArrPeeGeeZ · 占星师祠堂实走", "url": "https://www.arrpeegeez.com/2022/05/octopath-traveler-walkthrough-shrine-of.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1561,7 +1561,7 @@ OT2.addDetail("flatlands", {
       },
       { "kind": "minor", "pts": [[89, 18], [88, 31], [88, 46], [94, 48], [98, 48]], "smooth": false, "label": "沿东侧出村至洞窟",
         "route": { "from": "东北上街", "to": "漆黑洞窟",
-          "steps": ["沿上街最东侧转南，到东南出口；奥菲莉亚第4章剧情后进入。"],
+          "steps": ["沿上街最东侧转南，到东南出口；欧菲莉亚第4章剧情后进入。"],
           "sources": [{ "label": "Hrs-Game · 维斯帕米尔", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0712.html" }]
         }
       },
@@ -1589,7 +1589,7 @@ OT2.addDetail("flatlands", {
       { "kind": "npc", "at": [69, 22], "label": "莉安娜", "npc": [1], "lp": "l" },
       { "kind": "npc", "at": [53, 33], "label": "村民", "npc": [3], "lp": "b" },
       { "kind": "shop", "at": [52, 53], "label": "杂货店", "lp": "l" },
-      { "kind": "npc", "at": [65, 32], "label": "特拉西奥", "lp": "r" },
+      { "kind": "npc", "at": [65, 32], "label": "提拉奇亚", "lp": "r" },
       { "kind": "npc", "at": [84, 18], "label": "苗条的农妇", "npc": [4], "lp": "r" },
       { "kind": "npc", "at": [43, 60], "label": "老妇人", "npc": [2], "lp": "r" },
       { "kind": "chest", "at": [44, 44], "tr": [0], "lp": "r" }
@@ -1606,7 +1606,7 @@ OT2.addDetail("flatlands", {
   "ebony_grotto": {
     "theme": "cave",
     "size": [146, 77],
-    "note": "外段从维斯帕米尔进入，沿两条绕岩通路汇合，经第五支火把附近进入内段。内段火把与存档点用于定位多条隐坡，最后从右侧回环上到马蒂亚斯所在地；金刚石帽在第八、九支火把之间的高台。",
+    "note": "外段从维斯帕米尔进入，沿两条绕岩通路汇合，经第五支火把附近进入内段。内段火把与存档点用于定位多条隐坡，最后从右侧回环上到马提亚斯所在地；金钢合金帽在第八、九支火把之间的高台。",
     "zones": [
       { "kind": "room", "rect": [4, 7, 60, 63], "label": "外段" },
       { "kind": "room", "rect": [76, 7, 68, 63], "label": "内段" }
@@ -1619,13 +1619,13 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[12, 52], [11, 45], [13, 30], [15, 20]], "smooth": false, "label": "入口北端宝箱",
-        "route": { "from": "外段入口存档点", "to": "还魂橄榄（大）",
+        "route": { "from": "外段入口存档点", "to": "复活的橄榄（大）",
           "steps": ["由存档点上去后坚持走左侧，沿岩壁上行到顶。"],
           "sources": [{ "label": "Hrs-Game · 漆黑洞窟前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0713.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
-      { "kind": "hidden", "pts": [[17, 44], [25, 43], [28, 39], [26, 33]], "smooth": false, "label": "石笋后的巨人之棍",
-        "route": { "from": "外段第一个岔口", "to": "巨人之棍",
+      { "kind": "hidden", "pts": [[17, 44], [25, 43], [28, 39], [26, 33]], "smooth": false, "label": "石笋后的巨人棍棒",
+        "route": { "from": "外段第一个岔口", "to": "巨人棍棒",
           "steps": ["从入口存档点上去，岔口往右后立刻再右，从两根大石笋间通过。"],
           "sources": [{ "label": "Hrs-Game · 漆黑洞窟前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0713.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1637,7 +1637,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[40, 29], [40, 38], [49, 39]], "smooth": false, "label": "第三支火把岩缝",
-        "route": { "from": "第三支火把", "to": "外段活力石榴",
+        "route": { "from": "第三支火把", "to": "外段BP恢复的石榴",
           "steps": ["顺第三支火把的斜坡向上，往右穿过岩洞到宝箱。"],
           "sources": [{ "label": "Hrs-Game · 漆黑洞窟前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0713.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1649,7 +1649,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "hidden", "pts": [[56, 56], [48, 59], [43, 55], [43, 50]], "smooth": false, "label": "第五支火把左墙暗坡",
-        "route": { "from": "外段第五支火把", "to": "回春果酱",
+        "route": { "from": "外段第五支火把", "to": "HP/SP恢复的果酱",
           "steps": ["火把左边的岩壁内有隐藏斜坡，上去开箱。"],
           "sources": [{ "label": "Hrs-Game · 漆黑洞窟前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0713.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1661,7 +1661,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[80, 43], [86, 44], [89, 39]], "smooth": false, "label": "内段入口红箱",
-        "route": { "from": "内段换景口", "to": "治愈葡萄串",
+        "route": { "from": "内段换景口", "to": "HP全体恢复的葡萄",
           "steps": ["过换区口立即查看右手边，打开靠近入口的红箱。"],
           "sources": [{ "label": "Hrs-Game · 漆黑洞窟前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0713.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1673,13 +1673,13 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "minor", "pts": [[96, 46], [103, 50], [104, 58], [95, 62]], "smooth": false, "label": "内段存档点下坡回转",
-        "route": { "from": "内段第一个存档点", "to": "内段活力石榴",
+        "route": { "from": "内段第一个存档点", "to": "内段BP恢复的石榴",
           "steps": ["从存档点右走，下小坡后回绕到宝箱。"],
           "sources": [{ "label": "Hrs-Game · 漆黑洞窟前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0713.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "stairs", "pts": [[99, 31], [90, 28], [83, 26]], "smooth": false, "label": "第三支火把往左下坡",
-        "route": { "from": "内段第三支火把", "to": "醒神李子（大）",
+        "route": { "from": "内段第三支火把", "to": "SP恢复的李子（大）",
           "steps": ["在内段第三支火把处走左侧下坡。"],
           "sources": [{ "label": "Hrs-Game · 漆黑洞窟前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0713.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1691,25 +1691,25 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "stairs", "pts": [[104, 24], [104, 16], [97, 12], [88, 14]], "smooth": false, "label": "火把旁斜坡至护符",
-        "route": { "from": "内段第五支火把", "to": "雷暴护符",
+        "route": { "from": "内段第五支火把", "to": "雷电避邪符",
           "steps": ["在第五支火把旁沿坡上去，再循上方通道向左。"],
           "sources": [{ "label": "Hrs-Game · 漆黑洞窟前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0713.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "stairs", "pts": [[121, 46], [119, 38], [122, 32], [125, 35]], "smooth": false, "label": "第八、九火把之间上高台",
-        "route": { "from": "第八至第九支火把间", "to": "金刚石帽",
-          "steps": ["沿两火把之间的左侧斜坡上高台，走到铺石路后向左掉头；紫箱需提里昂。"],
+        "route": { "from": "第八至第九支火把间", "to": "金钢合金帽",
+          "steps": ["沿两火把之间的左侧斜坡上高台，走到铺石路后向左掉头；紫箱需泰里翁。"],
           "sources": [{ "label": "Hrs-Game · 漆黑洞窟前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0713.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "hidden", "pts": [[104, 24], [108, 29], [110, 31]], "smooth": false, "label": "第五支火把下方暗坡",
-        "route": { "from": "内段第五支火把", "to": "解毒石",
+        "route": { "from": "内段第五支火把", "to": "猛毒耐性石",
           "steps": ["从火把向下偏右，在岩缝里找隐藏斜坡，坡尽头取箱。"],
           "sources": [{ "label": "Hrs-Game · 漆黑洞窟前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0713.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "hidden", "pts": [[113, 34], [116, 26], [121, 22], [124, 17]], "smooth": false, "label": "第五、六支火把间的右侧隐藏坡",
-        "route": { "from": "内段第五至第六支火把间", "to": "还魂橄榄（大）",
+        "route": { "from": "内段第五至第六支火把间", "to": "复活的橄榄（大）",
           "steps": ["贴右侧岩壁，在较靠近第六支火把处进入隐藏斜坡。"],
           "sources": [{ "label": "Hrs-Game · 漆黑洞窟前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0713.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1727,7 +1727,7 @@ OT2.addDetail("flatlands", {
         }
       },
       { "kind": "main", "pts": [[132, 28], [135, 21], [139, 15], [139, 8]], "smooth": false, "label": "最终存档通往Boss",
-        "route": { "from": "Boss前存档点", "to": "马蒂亚斯",
+        "route": { "from": "Boss前存档点", "to": "马提亚斯",
           "steps": ["走存档点北侧的上行路，到洞穴终点。"],
           "sources": [{ "label": "Hrs-Game · 漆黑洞窟前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0713.html" }]
         }
@@ -1759,7 +1759,7 @@ OT2.addDetail("flatlands", {
       { "kind": "chest", "at": [124, 17], "tr": [9], "lp": "l" },
       { "kind": "save", "at": [132, 28], "label": "Boss前存档点", "lp": "r" },
       { "kind": "chest_red", "at": [129, 61], "tr": [11], "lp": "l" },
-      { "kind": "boss", "at": [139, 8], "label": "马蒂亚斯", "lp": "l" },
+      { "kind": "boss", "at": [139, 8], "label": "马提亚斯", "lp": "l" },
       { "kind": "landmark", "at": [74, 44], "label": "进入内段", "lp": "t" },
       { "kind": "landmark", "at": [99, 31], "label": "火把③（内段）", "lp": "t" },
       { "kind": "landmark", "at": [135, 47], "label": "火把⑩（内段）", "lp": "b" }
@@ -1770,7 +1770,7 @@ OT2.addDetail("flatlands", {
     ],
     "reviewNote": "宝箱与路线根据分区图及逐箱记录核对，火把序号作为指路参照。道路和图点坐标为相对示意。",
     "junctions": [
-      { "label": "A", "at": [121, 46], "roads": [12, 14, 17], "note": "这里分去金刚石帽高台和最终存档点方向。" }
+      { "label": "A", "at": [121, 46], "roads": [12, 14, 17], "note": "这里分去金钢合金帽高台和最终存档点方向。" }
     ]
   }
 });

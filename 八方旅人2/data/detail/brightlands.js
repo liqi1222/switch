@@ -30,7 +30,7 @@ OT2.addDetail("brightlands", {
       { "kind": "main", "pts": [[66, 32], [60, 24], [52, 18], [40, 18], [27, 17], [27, 2]], "label": "往大剧场（商店街）",
         "route": {"from": "主城区中央街道", "to": "大剧场正门", "steps": ["从店铺间的长台阶向北上行。", "到剧场门前广场后沿正面的石道走到门卫处。"], "sources": [{"label": "水子哥 · 02:22–02:45 从主街经长台阶到大剧场", "url": "https://www.bilibili.com/video/BV1vT4y1h7Ur/?t=142"}]}},
       {"kind": "main", "pts": [[66, 32], [52, 36], [46, 46], [46, 58], [46, 68], [46, 70], [46, 78]], "label": "西南小巷（下水道）"},
-      { "kind": "minor", "pts": [[86, 32], [84, 46], [60, 46], [46, 46]], "label": "南侧街道（旅店）" },
+      { "kind": "minor", "pts": [[86, 32], [84, 46], [62, 46], [60, 46], [46, 46]], "label": "南侧街道（旅店）" },
       { "kind": "ladder", "pts": [[46, 68], [55, 64]], "label": "梯子上屋顶",
         "route": {"from": "主城区西南下水道支巷", "to": "屋顶治愈葡萄", "steps": ["走到下水道支巷附近，找到沿外墙竖起的梯子。", "爬到上层，向右走到屋顶箱子。"], "sources": [{"label": "水子哥 · 10:30 主城区西南巷外墙梯", "url": "https://www.bilibili.com/video/BV19w411J7ZG/?t=630"}, {"label": "ArrPeeGeeZ · 新德尔斯塔宝箱走法", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_25.html"}]}},
       { "kind": "minor", "pts": [[46, 58], [38, 58], [30, 58]], "label": "往后街" },
@@ -69,7 +69,9 @@ OT2.addDetail("brightlands", {
       { "kind": "minor", "pts": [[27, 10], [18, 8]], "label": "剧场内" },
       {"kind": "main", "pts": [[30, 58], [35, 50], [43, 43], [43, 26], [40, 18]], "label": "后街北口接剧场街"},
       {"kind": "minor", "pts": [[10, 25.5], [14, 22], [37, 22], [37, 28]], "label": "上岸沿游戏厅背后往东", "smooth": false,
-        "route": {"from": "游戏厅背后上岸点", "to": "游戏厅东侧阶梯", "steps": ["从背后上岸后沿建筑背面的窄道一路向东。", "绕到建筑东侧，接箱子旁的短阶。"], "sources": [{"label": "DY-Sunflower · 23:29–23:37 绕到东侧开会心坚果箱", "url": "https://www.bilibili.com/video/BV1XM4y1d7Pr/?p=3&t=1409"}]}}
+        "route": {"from": "游戏厅背后上岸点", "to": "游戏厅东侧阶梯", "steps": ["从背后上岸后沿建筑背面的窄道一路向东。", "绕到建筑东侧，接箱子旁的短阶。"], "sources": [{"label": "DY-Sunflower · 23:29–23:37 绕到东侧开会心坚果箱", "url": "https://www.bilibili.com/video/BV1XM4y1d7Pr/?p=3&t=1409"}]}},
+      {"kind": "minor", "pts": [[62, 46], [62, 48], [62, 51]], "label": "从旅店左侧进入富家子弟的住宅", "smooth": false,
+        "route": {"from": "主城区南街旅店外", "to": "任性的富家子弟", "steps": ["沿南街走到旅店，面向街边房屋时往左走。", "从旁边住宅的正门入内，在屋里与委托人交谈。"], "sources": [{"label": "水子哥 · 支线实机开头", "url": "https://www.youtube.com/watch?v=nmTTIFcpAkY"}, {"label": "游民星空 · 委托人房屋实景", "url": "https://www.gamersky.com/handbook/202303/1572068_45.shtml"}]}}
     ],
     "pois": [
       { "kind": "exit", "at": [118, 26], "to": "eastern_nd_highroad", "label": "东门", "lp": "l", "dir": "东北" },
@@ -107,7 +109,7 @@ OT2.addDetail("brightlands", {
       { "kind": "chest_red", "at": [28, 31], "tr": [5, 6, 7], "label": "金库（3箱）", "lp": "t", "note": "禁忌短剑、物理腰带、40000叶，需先让金库看守昏厥。" },
       { "kind": "npc", "at": [18, 20], "label": "精疲力尽的男性", "lp": "b", "note": "大剧场对面，支线「心累！」委托人；相对位置示意。" },
       { "kind": "npc", "at": [22, 23], "label": "树后的胡搅蛮缠女性", "lp": "r", "note": "让男性疲惫的源头；可击晕她，也可用奇迹石替代。" },
-      { "kind": "npc", "at": [102, 54], "label": "任性的富家子弟", "lp": "l", "note": "旅店旁住宅内；需从卡纳尔布莱恩教堂带回父亲。" },
+      { "kind": "npc", "at": [62, 51], "label": "任性的富家子弟", "lp": "b", "note": "旅店在南街，委托人在旅店左侧住宅内。带父亲回来后也在屋内交付。" },
       { "kind": "npc", "at": [32, 55], "label": "担心丈夫的妻子", "lp": "b", "note": "后街道路中段，支线「流连于游戏厅的男子」委托人。" },
       { "kind": "npc", "at": [24, 47], "label": "阴郁的老妇人", "lp": "r", "note": "后街通往游戏厅的道路；探查／探听取得「正义的证明」所需「杀手的动机」。相对位置示意。" },
       {"kind": "ship", "at": [10, 25.5], "label": "游戏厅背后上岸点", "lp": "r"}
@@ -122,7 +124,7 @@ OT2.addDetail("brightlands", {
   "underground_waterway": {
     "theme": "dungeon",
     "size": [100, 70],
-    "note": "第1章从开场的红门前先向东取守护戒指，再折向西。到岔口可朝南下阶、走过桥道，在低处平台左端取治愈葡萄。回到主通道继续西行，从两名同伴之间的梯子爬上横廊，沿另一架梯子下到看守身后，偷袭后过铁门向北回到新德尔斯塔。第4章折回开场红门，用蛇父、蛇母的钥匙打开，进入后下梯去废弃街道。",
+    "note": "第1章从开场红门前向东取守护戒指，再折向西。在岔口朝南下阶，走桥道跨过水沟，在低处平台左端取治愈葡萄。回主道继续西行，从两名同伴之间的梯子爬上横廊，沿另一架梯子下到看守背后。偷袭后过铁门向北，打完出口前的伏击战才回到新德尔斯塔。第4章从新德尔斯塔进下水道，经铁门沿主道向东，返回开场红门用两把钥匙开门，下梯去废弃街道。",
     "zones": [
       {"kind": "water", "rect": [31, 49, 32, 8], "label": "水沟"},
       {"kind": "room", "rect": [64, 26, 34, 16]},
@@ -134,7 +136,7 @@ OT2.addDetail("brightlands", {
     "paths": [
       {"kind": "main", "pts": [[74, 36], [64, 36]], "label": "开场红门前向西到短阶", "smooth": false, "route": {"from": "开场红门前", "to": "西行短阶顶", "steps": ["从红门前沿靠墙的石道向西，走到向下的短阶。"], "sources": [{"label": "实机 · 幻幻 第1集 08:46–08:51", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=1&t=526"}, {"label": "实机 · 幻幻 第1集 09:55–10:02", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=1&t=595"}]}},
       {"kind": "minor", "pts": [[74, 36], [85, 36], [92, 38]], "label": "开场东侧尽头取守护戒指", "smooth": false, "route": {"from": "开场红门前", "to": "守护戒指宝箱", "steps": ["先向东沿来时的通道走到尽头取箱，再向西折回红门前。"], "sources": [{"label": "ArrPeeGeeZ · 索洛奈第一章下水道", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough.html"}]}},
-      {"kind": "stairs", "pts": [[48, 43], [48, 52]], "label": "从主通道向南下短阶", "smooth": false, "route": {"from": "西行主通道岔口", "to": "治愈葡萄支路的桥头", "steps": ["在西行主通道的岔口朝南下短阶，接下方桥道。"], "sources": [{"label": "实机 · 幻幻 第1集 10:53–11:02", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=1&t=653"}, {"label": "实机 · DY-Sunflower 第3集 11:13–11:26", "url": "https://www.bilibili.com/video/BV1XM4y1d7Pr/?p=3&t=673"}]}},
+      {"kind": "stairs", "pts": [[48, 43], [48, 49]], "label": "从主通道向南下短阶", "smooth": false, "route": {"from": "西行主通道岔口", "to": "治愈葡萄支路的桥头", "steps": ["在西行主通道的岔口朝南下短阶，接下方桥道。"], "sources": [{"label": "实机 · 幻幻 第1集 10:53–11:02", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=1&t=653"}, {"label": "实机 · DY-Sunflower 第3集 11:13–11:26", "url": "https://www.bilibili.com/video/BV1XM4y1d7Pr/?p=3&t=673"}]}},
       {"kind": "main", "pts": [[48, 43], [42, 43], [42, 38], [38, 38]], "label": "西行至两名同伴之间的梯口", "smooth": false, "route": {"from": "治愈葡萄岔口", "to": "皮尔洛与斯基拉奇之间的梯口", "steps": ["沿靠墙的下层石道继续往西，找到站在梯子两边的同伴。"], "sources": [{"label": "实机 · 幻幻 第1集 10:58–11:10", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=1&t=658"}, {"label": "实机 · DY-Sunflower 第3集 12:28–12:44", "url": "https://www.bilibili.com/video/BV1XM4y1d7Pr/?p=3&t=748"}]}},
       {"kind": "ladder", "pts": [[38, 38], [38, 21]], "label": "爬第一架梯到上层横廊", "smooth": false, "route": {"from": "皮尔洛与斯基拉奇之间的梯口", "to": "上层横廊东端", "steps": ["从两名同伴之间爬直梯上去，转进上层横廊。"], "sources": [{"label": "实机 · DY-Sunflower 第3集 12:28–12:44", "url": "https://www.bilibili.com/video/BV1XM4y1d7Pr/?p=3&t=748"}, {"label": "ArrPeeGeeZ · 索洛奈第一章下水道", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough.html"}]}},
       {"kind": "main", "pts": [[20, 38], [20, 31], [20, 9]], "label": "通过看守把守的铁门回新德尔斯塔", "smooth": false, "route": {"from": "看守把守的铁门", "to": "新德尔斯塔出口", "steps": ["索洛奈从背面偷袭看守后，穿过铁门并沿两侧有火把的通道向北走。"], "sources": [{"label": "实机 · 幻幻 第1集 12:32–12:44", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=1&t=752"}, {"label": "实机 · 水子哥 08:18–08:27", "url": "https://www.bilibili.com/video/BV1KJ4m14794/?t=498"}]}},
@@ -142,7 +144,7 @@ OT2.addDetail("brightlands", {
       {"kind": "main", "pts": [[38, 21], [8, 21]], "label": "沿上层横廊绕过看守", "smooth": false, "route": {"from": "第一架梯顶", "to": "看守另一侧的梯顶", "steps": ["沿横廊跨过铁门所在位置，走到另一端的梯子。"], "sources": [{"label": "实机 · DY-Sunflower 第3集 12:28–12:44", "url": "https://www.bilibili.com/video/BV1XM4y1d7Pr/?p=3&t=748"}]}},
       {"kind": "ladder", "pts": [[8, 21], [8, 38]], "label": "从第二架梯下到铁门西侧", "smooth": false, "route": {"from": "上层横廊西端", "to": "看守身后", "steps": ["顺第二架梯下到铁门另一侧，转向门前并对看守使用「偷袭」。"], "sources": [{"label": "实机 · DY-Sunflower 第3集 12:28–12:44", "url": "https://www.bilibili.com/video/BV1XM4y1d7Pr/?p=3&t=748"}]}},
       {"kind": "ladder", "pts": [[84, 20], [84, 27]], "label": "红门后下梯去废弃街道", "smooth": false, "route": {"from": "开场红门后的梯口", "to": "废弃街道", "steps": ["沿红门后尽头的梯子向下，到底后朝通道的亮处走，切换到废弃街道。"], "sources": [{"label": "实机 · 水子哥 09:04–09:15", "url": "https://www.bilibili.com/video/BV1KJ4m14794/?t=544"}]}},
-      {"kind": "bridge", "pts": [[48, 52], [48, 59], [34, 59]], "label": "走下层桥道取治愈葡萄", "smooth": false, "route": {"from": "南岔口台阶下", "to": "治愈葡萄宝箱", "steps": ["沿桥道越过水沟到下层平台，向左到平台边开箱。", "取箱后从原来的桥道和短阶回到主通道。"], "sources": [{"label": "实机 · 幻幻 第1集 10:53–11:02", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=1&t=653"}, {"label": "实机 · DY-Sunflower 第3集 11:13–11:26", "url": "https://www.bilibili.com/video/BV1XM4y1d7Pr/?p=3&t=673"}, {"label": "ArrPeeGeeZ · 索洛奈第一章下水道", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough.html"}]}},
+      {"kind": "bridge", "pts": [[48, 49], [48, 59], [34, 59]], "label": "走下层桥道取治愈葡萄", "smooth": false, "route": {"from": "南岔口台阶下的桥头", "to": "治愈葡萄宝箱", "steps": ["沿桥道越过水沟到下层平台，向左到平台边开箱。", "取箱后从原来的桥道和短阶回到主通道。"], "sources": [{"label": "实机 · 幻幻 第1集 10:53–11:02", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=1&t=653"}, {"label": "实机 · DY-Sunflower 第3集 11:13–11:26", "url": "https://www.bilibili.com/video/BV1XM4y1d7Pr/?p=3&t=673"}, {"label": "ArrPeeGeeZ · 索洛奈第一章下水道", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough.html"}]}},
       {"kind": "main", "pts": [[8, 38], [20, 38]], "label": "沿墙走到看守背后", "smooth": false},
       {"kind": "main", "pts": [[84, 27], [96, 27]], "label": "红门后从梯底去废弃街道", "smooth": false},
       {"kind": "stairs", "pts": [[64, 36], [57, 43], [48, 43]], "label": "从红门一侧下短阶到南岔口", "smooth": false}
@@ -153,7 +155,7 @@ OT2.addDetail("brightlands", {
       {"kind": "chest", "at": [34, 59], "tr": [1], "lp": "b"},
       {"kind": "stairs", "at": [38, 21], "label": "第一架梯顶", "lp": "r"},
       {"kind": "danger", "at": [20, 38], "label": "看守（偷袭教学）", "lp": "b"},
-      {"kind": "danger", "at": [20, 15], "label": "出口埋伏", "lp": "l"},
+      {"kind": "danger", "at": [20, 15], "label": "出口埋伏（第1章）", "lp": "l", "note": "第1章过铁门后触发伏击战，战后剧情接新德尔斯塔。第4章从该端折回时沿石道进铁门。"},
       {"kind": "exit", "at": [20, 9], "label": "往新德尔斯塔", "lp": "r", "to": "new_delsta"},
       {"kind": "gate", "at": [74, 20], "label": "开场红门（第4章）", "lp": "t", "note": "和第1章开场是同一扇门。第4章用蛇父与蛇母的钥匙打开。"},
       {"kind": "exit", "at": [96, 27], "label": "往废弃街道", "lp": "l", "to": "deserted_highroad"}
@@ -164,6 +166,7 @@ OT2.addDetail("brightlands", {
     "sources": [
       {"label": "ArrPeeGeeZ · 索洛奈第一章下水道", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough.html"},
       {"label": "实机 · 幻幻 第1集 10:53–11:02", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=1&t=653"},
+      {"label": "实机 · 幻幻 第1集 12:39–16:27（出口伏击至回城）", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=1&t=759"},
       {"label": "实机 · DY-Sunflower 第3集 12:28–12:44", "url": "https://www.bilibili.com/video/BV1XM4y1d7Pr/?p=3&t=748"},
       {"label": "实机 · 水子哥 08:18–09:15", "url": "https://www.bilibili.com/video/BV1KJ4m14794/?t=498"}
     ]
@@ -181,14 +184,21 @@ OT2.addDetail("brightlands", {
     ],
     "paths": [
       {"kind": "main", "pts": [[51, 67], [51, 55], [51, 49]], "smooth": false},
-      {"kind": "minor", "pts": [[51, 55], [24, 55], [24, 48]], "label": "大厅主楼梯左侧", "smooth": false},
+      {"kind": "minor", "pts": [[51, 55], [24, 55], [24, 48]], "label": "大厅主楼梯左侧", "smooth": false,
+        "route": {
+          "from": "红毯大厅的楼梯脚",
+          "to": "1200叶宝箱",
+          "steps": ["沿一楼横廊先到大厅。", "在红毯楼梯脚向西，沿墙走到西侧小间开箱，再返回楼梯。"],
+          "sources": [{"label": "水子哥 · 45:45–46:04 大厅西侧宝箱及上楼", "url": "https://www.bilibili.com/video/BV19w411J7ZG/?t=2745"}]
+        }
+      },
       {"kind": "stairs", "pts": [[51, 49], [41, 43], [41, 35]], "label": "大厅西侧楼梯", "smooth": false},
       {"kind": "minor", "pts": [[51, 35], [51, 29], [43, 29]], "label": "二楼亮灯房间", "smooth": false,
         "route": {
           "from": "大厅主楼梯上层",
           "to": "亮灯房间的暗之精灵石",
           "steps": ["从大厅登上主楼梯，在上层走廊寻找亮灯的房间。", "进屋取暗之精灵石，再回到走廊继续探索。"],
-          "sources": [{"label": "桀呐 · 达蒙特宅邸（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "ArrPeeGeeZ · 第一章达蒙特宅邸", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough.html"}]
+          "sources": [{"label": "水子哥 · 45:57–46:17 二楼支路与回到主楼梯", "url": "https://www.bilibili.com/video/BV19w411J7ZG/?t=2757"}, {"label": "桀呐 · 达蒙特宅邸（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}]
         }
       },
       {"kind": "main", "pts": [[41, 35], [20, 35], [16, 35], [16, 21], [29, 21]], "smooth": false, "label": "从二楼西端绕到北侧"},
@@ -402,20 +412,28 @@ OT2.addDetail("brightlands", {
   "nd_harbor": {
     "theme": "port",
     "size": [100, 70],
-    "note": "东侧接新德尔斯塔平原，从入口向西下台阶，到存档点后再往广场与栈桥，码头渡船付费出航分隔之海；存档点上方的树前有安眠草，广场向西南走到港口左下角有毒瓶。",
+    "note": "从新德尔斯塔平原向西下石阶，经存档点到港口广场。向北走到海边草坡的大树下取安眠草。广场向西走上方的石码头，可向船夫购票去克拉克雷吉港或兽人之滨。去毒瓶时，从广场向南沿水边下阶，在下方码头左端的木箱旁开箱。",
     "zones": [
-      { "kind": "water", "poly": [[0, 0], [50, 0], [40, 14], [26, 22], [14, 40], [0, 46]] },
-      { "kind": "deck", "rect": [16, 18, 12, 6], "label": "栈桥" },
-      { "kind": "forest", "rect": [54, 20, 12, 8] },
-      { "kind": "house", "rect": [70, 47, 12, 7] },
-      { "kind": "grass", "rect": [78, 10, 18, 14] },
+      { "kind": "water", "poly": [[0, 0], [100, 0], [100, 12], [90, 14], [74, 18], [66, 22], [57, 22], [46, 26], [39, 32], [37, 50], [35, 65], [36, 70], [0, 70]] },
+      { "kind": "deck", "rect": [12, 25, 26, 7] },
+      { "kind": "deck", "rect": [12, 60, 23, 7] },
+      { "kind": "forest", "rect": [59, 23, 12, 7] },
+      { "kind": "house", "rect": [47, 49, 12, 8] },
+      { "kind": "grass", "rect": [78, 20, 18, 8] },
       { "kind": "plaza", "circle": [40, 38, 5] }
     ],
     "paths": [
-      { "kind": "main", "pts": [[98, 40], [78, 40], [60, 40], [40, 38], [28, 30]] },
-      { "kind": "bridge", "pts": [[28, 30], [18, 20]], "label": "栈桥" },
-      { "kind": "boat", "pts": [[18, 20], [8, 8], [2, 2]], "label": "出航（分隔之海）" },
-      { "kind": "minor", "pts": [[60, 40], [60, 29]], "label": "存档点上方",
+      { "kind": "main", "pts": [[98, 40], [80, 40], [65, 40], [60, 40], [40, 38], [39, 29], [34, 29]], "smooth": false },
+      { "kind": "main", "pts": [[34, 29], [24, 29], [18, 29]], "label": "上方石码头", "smooth": false },
+      { "kind": "boat", "pts": [[18, 29], [10, 23], [2, 12]], "label": "班轮及自有船的出航方向", "smooth": false,
+        "route": {
+          "from": "上方石码头的船夫",
+          "to": "克拉克雷吉港或兽人之滨",
+          "steps": ["走到上方石码头，与大船前的船夫交谈。", "选往克拉克雷吉港的班轮，票价为 2500 叶币。选往兽人之滨的班轮，票价为 1500 叶币。", "买船后从港口登上自己的船可自由出海。"],
+          "sources": [{ "label": "水子哥 · P4 上方码头、两个班轮选项与票价 9:32–9:39", "url": "https://www.bilibili.com/video/BV19w411J7ZG/?t=572" }]
+        }
+      },
+      { "kind": "minor", "pts": [[60, 40], [60, 32], [64, 28]], "label": "北侧海边草坡",
         "route": {
           "from": "港口存档点",
           "to": "树旁的安眠草",
@@ -425,29 +443,43 @@ OT2.addDetail("brightlands", {
           ],
           "sources": [
             {
-              "label": "Neoseeker · 新德尔斯塔港的存档点与宝箱",
-              "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/WE_Throne"
+              "label": "水子哥 · P4 下阶到港口、走到海边大树 9:17–9:30",
+              "url": "https://www.bilibili.com/video/BV19w411J7ZG/?t=557"
             }
           ]
         }
       },
-      { "kind": "minor", "pts": [[40, 38], [30, 52], [14, 62]], "label": "往港口左下角" },
-      { "kind": "minor", "pts": [[78, 40], [76, 47]] }
+      { "kind": "minor", "pts": [[35, 63], [24, 63], [14, 63]], "label": "下方石码头向西取毒瓶", "smooth": false,
+        "route": {
+          "from": "港口广场",
+          "to": "下方石码头左端的毒瓶",
+          "steps": ["从广场沿水边的石阶下到南侧，转向画面左边的短码头。", "沿石码头走到尽头，在木箱与小艇旁开启红金箱。"],
+          "sources": [{ "label": "水子哥 · P4 沿水边下阶走到毒瓶箱 9:42–9:49", "url": "https://www.bilibili.com/video/BV19w411J7ZG/?t=582" }]
+        }
+      },
+      { "kind": "minor", "pts": [[40, 50], [47, 50]], "label": "码头木棚旁", "smooth": false },
+      { "kind": "stairs", "pts": [[40, 38], [40, 50], [40, 57], [35, 63]], "label": "沿水边下阶到下方石码头", "smooth": false }
     ],
     "pois": [
       { "kind": "exit", "at": [98, 40], "to": "nd_flats", "label": "往新德尔斯塔平原", "lp": "l" },
-      { "kind": "ship", "at": [18, 20], "to": "sundering_sea/anchorage_new_delsta", "label": "渡船（付费出航）", "lp": "r" },
+      { "kind": "ship", "at": [18, 29], "to": "sundering_sea/anchorage_new_delsta", "label": "班轮（付费出航）", "lp": "t", "note": "向船夫购票。去克拉克雷吉港 2500 叶币，去兽人之滨 1500 叶币。" },
       { "kind": "save", "at": [60, 40], "label": "存档点", "lp": "b" },
-      { "kind": "chest", "at": [60, 29], "tr": [0], "lp": "r", "note": "存档点上方的树前。" },
-      { "kind": "chest", "at": [14, 62], "tr": [1], "lp": "r" },
+      { "kind": "chest", "at": [64, 28], "tr": [0], "lp": "r", "note": "由存档点向北到海边草坡，宝箱在大树下。" },
+      { "kind": "chest_red", "at": [14, 63], "tr": [1], "lp": "t", "note": "广场沿水边下阶，走到下方石码头的左端。" },
       { "kind": "landmark", "at": [40, 38], "label": "港口广场", "lp": "b" },
-      { "kind": "house", "at": [76, 47], "label": "民宅", "lp": "r" }
+      { "kind": "landmark", "at": [47, 50], "label": "码头木棚", "lp": "r" },
+      { "kind": "npc", "at": [88, 37], "label": "吉赛尔的剧团", "lp": "t", "note": "白天可见。完成爱格妮娅第5章后，可在东侧港口入口一带见到团长吉赛尔和两位团员。" }
+    ],
+    "sources": [
+      { "label": "水子哥 · P4 进港、两处宝箱和班轮选项 9:17–9:53", "url": "https://www.bilibili.com/video/BV19w411J7ZG/?t=557" },
+      { "label": "Shy夏夏 · 港口左下侧宝箱实景", "url": "https://www.gamersky.com/handbook/202302/1570550_16.shtml" },
+      { "label": "新德尔斯塔港角色资料 · 舞娘终章后的剧团", "url": "https://hyperwiki.jp/octra2/map4/area39/" }
     ]
   },
   "abandoned_waterway": {
     "theme": "ruins",
     "size": [120, 70],
-    "note": "东口上石阶，先取阶顶右侧火把旁的蠕动之根，再向西上到高架水道。沿高架水道向西，朝南的短支路取万病治疗药草，西端踏下阶梯还有一箱蠕动之根。由上层分岔下到火把平台，贴左墙绕到拱门上方取 8000 叶。主路绕到东侧，经两段石阶到东码头。乘舟向西可到西岸取箱、上阶存档，再折向西上阶到蠢动的大花与冰霜之斧。取剧毒耐性石时，在西岸码头前转入北侧缺口，到第三码头上岸，从右边穿过遗迹下方至第一道瀑布后。",
+    "note": "东口上石阶，在阶顶右侧火把旁取蠕动之根，再向西上到高架水道。水道南支有万病治疗药草，西端下阶再取一箱蠕动之根。由上层分岔下到火把平台，沿左墙暗道到石拱上方开 8000 叶币红金箱。主路绕到东侧，沿格栅右侧的石阶下到东码头，从闸门前水面向西划。西岸上岸可取箱、上阶存档，再折向西上阶到蠢动的大花与冰霜之斧。去瀑布宝箱时，在抵达西岸前从两座台基之间北转，到第三码头上岸，向右穿过遗迹下方。",
     "zones": [
       {"kind": "room", "rect": [14, 4, 66, 17], "label": "上层遗迹"},
       {"kind": "room", "rect": [6, 26, 18, 13], "label": "花妖高台", "labelAt": [14, 28]},
@@ -480,7 +512,7 @@ OT2.addDetail("brightlands", {
         "route": {
           "from": "东码头",
           "to": "西岸码头",
-          "steps": ["沿火把下两段石阶，从东码头下水后向西划。", "沿主池向西到西岸码头。去瀑布宝箱时，在抵达西岸前从两座遗迹台基之间的缺口往北划。"],
+          "steps": ["从格栅拱门右侧下石阶，再折向西下到东码头。", "上舟后沿格栅前水面向西，到西岸码头靠泊。去瀑布宝箱时，在抵达西岸前从两座遗迹台基之间的缺口往北划。"],
           "sources": [{"label": "哔哩哔哩 · 东码头与水道分岔 07:22–07:44", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=30&t=442"}],
           "mode": "乘独木舟"
         }
@@ -509,22 +541,23 @@ OT2.addDetail("brightlands", {
       {"kind": "chest", "at": [65, 22], "tr": [1], "lp": "l"},
       {"kind": "chest", "at": [32, 20], "tr": [0], "label": "蠕动之根（高架水道西端）", "lp": "l"},
       {"kind": "stairs", "at": [74, 15], "label": "下到火把平台", "lp": "r"},
-      {"kind": "chest", "at": [55, 27], "tr": [2], "lp": "l"},
+      {"kind": "chest_red", "at": [55, 27], "tr": [2], "lp": "l"},
       {"kind": "stairs", "at": [88, 54], "label": "折向西下到东码头", "lp": "b"},
       {"kind": "ship", "at": [32, 57], "label": "西侧上岸点", "lp": "r"},
       {"kind": "chest", "at": [20, 57], "tr": [0], "label": "蠕动之根（西码头附近）", "lp": "l"},
       {"kind": "ship", "at": [46, 42], "label": "第三码头", "lp": "r"},
       {"kind": "chest", "at": [85, 35], "tr": [3], "lp": "t"},
       {"kind": "save", "at": [37, 38], "label": "存档点", "lp": "t"},
-      {"kind": "chest", "at": [9, 33], "tr": [4], "lp": "b", "note": "击败 Boss 后才能打开。"},
+      {"kind": "chest_red", "at": [9, 33], "tr": [4], "lp": "b", "note": "击败蠢动的大花后，走到高台西端开红金箱。"},
       {"kind": "boss", "at": [16, 33], "label": "蠢动的大花", "lp": "t"},
       {"kind": "ship", "at": [63, 60], "label": "东侧上船点", "lp": "b"},
-      {"kind": "gate", "at": [80, 49], "label": "格栅拱门", "lp": "l"}
+      {"kind": "landmark", "at": [86, 50], "label": "水面上方的格栅拱门", "lp": "t", "note": "这是沿水墙的地标。往东码头从格栅右侧走石阶。上舟后沿格栅前的水面向西，去瀑布时再从靠西的两座台基间北转。"}
     ],
     "crossings": [
       {"at": [74, 35], "over": 7, "under": 12, "drawBelow": true, "note": "瀑布暗道与火把通道分层", "labelAt": [89, 29]}
     ],
     "sources": [
+      {"label": "哔哩哔哩 · 格栅旁下阶、东码头与西向水路 07:23–07:40", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=30&t=443"},
       {"label": "哔哩哔哩 · 西岸取箱、存档及向西上阶 09:52–10:05", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=30&t=592"},
       {"label": "哔哩哔哩 · 战后在高台西侧取冰霜之斧 13:12–13:20", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=30&t=792"}
     ]
@@ -547,7 +580,9 @@ OT2.addDetail("brightlands", {
     ],
     "paths": [
       { "kind": "main", "pts": [[2, 44], [12, 44], [16, 44], [28, 43], [36, 42], [40, 42], [44, 41], [50, 40]] },
-      { "kind": "main", "pts": [[50, 40], [52, 40], [56, 40], [66, 40], [80, 30], [88, 18], [96, 4]], "label": "往利菲亚山" },
+      { "kind": "main", "pts": [[50, 40], [52, 40], [56, 40], [66, 40], [80, 30], [88, 18], [96, 4]], "label": "往利菲亚山",
+        "route": {"from": "无人村广场", "to": "东侧山道出口", "steps": ["从广场向右，经过东侧民房。", "沿最东的上坡走向村外，换区进入通往利菲亚山的路。"], "sources": [{"label": "实机 · 25:30–25:38 从村广场往东进入山道", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1530"}]}
+      },
       { "kind": "minor", "pts": [[12, 44], [10, 30], [9, 27]], "label": "往最左侧民宅",
         "route": {
           "from": "村西入口",
@@ -588,7 +623,7 @@ OT2.addDetail("brightlands", {
   "path_to_liphia": {
     "theme": "mountain",
     "size": [100, 70],
-    "note": "无人村东北的一条上山小路，没有宝箱；一路上坡向东，尽头山洞门口有存档点，进洞即利菲亚山。",
+    "note": "从无人村东侧进山道，经过石块和枯树之间的弯道，再沿山坡向东走到崖边。存档点在洞口前木栅栏旁，进洞后到利菲亚山。山道沿途无宝箱。",
     "zones": [
       { "kind": "cliff", "poly": [[0, 0], [100, 0], [100, 20], [70, 24], [40, 30], [0, 34]] },
       { "kind": "cliff", "poly": [[40, 70], [60, 56], [100, 50], [100, 70]] },
@@ -596,10 +631,14 @@ OT2.addDetail("brightlands", {
       { "kind": "grass", "rect": [6, 46, 18, 12] }
     ],
     "paths": [
-      { "kind": "main", "pts": [[2, 66], [14, 58], [26, 54], [34, 46]] },
+      { "kind": "main", "pts": [[2, 66], [14, 58], [26, 54], [34, 46]],
+        "route": {"from": "无人村东侧出口", "to": "山道第一个弯道", "steps": ["进山道沿石块旁的土路往东，到枯树和倒木附近转弯。"], "sources": [{"label": "实机 · 25:32–25:42 出村，经过山道第一个弯道", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1532"}]}
+      },
       { "kind": "main", "pts": [[34, 46], [42, 40], [50, 40]], "label": "上坡" },
       { "kind": "main", "pts": [[50, 40], [62, 38], [72, 34]] },
-      { "kind": "main", "pts": [[72, 34], [84, 32], [90, 30]] },
+      { "kind": "main", "pts": [[72, 34], [84, 32], [90, 30]],
+        "route": {"from": "山道上坡", "to": "崖边洞口和存档点", "steps": ["沿上坡向东，走到岩壁下的空地。", "存档点在洞口前、临崖木栅栏旁。"], "sources": [{"label": "实机 · 25:46–25:55 东侧上坡和山洞外空地", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1546"}, {"label": "幻幻0v0 · 37:03–37:08 木栅栏旁存档", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=69&t=2223"}]}
+      },
       { "kind": "main", "pts": [[90, 30], [98, 30]], "label": "进入山洞",
         "route": {
           "from": "无人村往东的山道",
@@ -609,6 +648,7 @@ OT2.addDetail("brightlands", {
             "这段山道沿途没有宝箱，走到尽头进入洞窟，宝箱从洞内开始。"
           ],
           "sources": [
+            {"label": "幻幻0v0 · 37:03–37:13 洞外存档及进入利菲亚山", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=69&t=2223"},
             {
               "label": "ArrPeeGeeZ · 卡丝蒂第三章上山路线",
               "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_63.html"
@@ -618,8 +658,8 @@ OT2.addDetail("brightlands", {
       }
     ],
     "pois": [
-      { "kind": "exit", "at": [2, 66], "to": "abandoned_village", "label": "往无人村", "lp": "t" },
-      { "kind": "exit", "at": [98, 30], "to": "mount_liphia", "label": "利菲亚山", "lp": "l" },
+      { "kind": "exit", "at": [2, 66], "to": "abandoned_village", "label": "往无人村", "dir": "西", "lp": "t" },
+      { "kind": "exit", "at": [98, 30], "to": "mount_liphia", "label": "利菲亚山", "dir": "东", "lp": "l" },
       { "kind": "save", "at": [90, 30], "label": "山洞门口存档点", "lp": "b" },
       { "kind": "landmark", "at": [34, 46], "label": "坡下", "lp": "l" },
       { "kind": "landmark", "at": [50, 40], "label": "坡顶", "lp": "t" },
@@ -629,45 +669,70 @@ OT2.addDetail("brightlands", {
   "mount_liphia": {
     "theme": "mountain",
     "size": [100, 70],
-    "note": "从西侧入口进洞，不远的台阶上有扩散剂；继续往东过木桥后，南侧梯子下到码头。水路向西上岸取还魂橄榄，向北则从另一架梯子上岸取石榴，向东回到较高的主路。桥东口向北的部分路段可经下行台阶转进桥下短路拿元素守护者。继续往东从发光洞口出去取 12500 叶；最后向北，左侧拿全体醒神李子后走出洞口。",
+    "note": "从西口进洞后，上左侧短石阶取扩散剂。回正路向东过木吊桥，在东侧向右下短石阶，再沿梯子下到码头。乘船向西靠岸取还魂橄榄，回船后从木吊桥下往北，在北端码头上岸爬梯，取石榴后沿高处岩道向东回主路。往回下石阶转入岩拱下方的北向步道，取元素守护者。东侧受光的洞口通向 12500 叶所在露台，北侧石阶走到顶后，从出口左边取全体醒神李子，再出洞去山顶。",
     "zones": [
       {"kind": "rock", "rect": [2, 49, 19, 14]},
-      {"kind": "water", "poly": [[39, 39], [49, 39], [54, 48], [53, 56], [58, 61], [55, 66], [38, 66], [35, 61], [43, 56], [43, 49]], "label": "桥下水域", "labelAt": [44, 66]},
-      {"kind": "snow", "rect": [64, 3, 19, 8], "label": "山顶"}
+      {"kind": "water", "poly": [[40, 39], [45, 40], [49, 38], [52, 43], [54, 49], [53, 56], [55, 59], [57, 62], [57, 67], [37, 67], [37, 64], [40, 62], [40, 58], [44, 54], [43, 48]], "label": "桥下水域", "labelAt": [44, 66]},
+      {"kind": "snow", "rect": [55, 3, 18, 8], "label": "山顶", "labelAt": [70, 6]},
+      {"kind": "cliff", "poly": [[82, 31], [95, 30], [97, 35], [96, 40], [84, 41]], "label": "洞外露台", "labelAt": [89, 40]}
     ],
     "paths": [
       {"kind": "main", "pts": [[2, 57], [20, 57], [32, 57], [32, 48], [41, 48]], "smooth": false},
-      {"kind": "stairs", "pts": [[20, 57], [20, 51], [28, 51]], "label": "进洞不远的台阶支路", "smooth": false},
-      {"kind": "bridge", "pts": [[41, 48], [51, 48], [57, 48]], "label": "木桥", "smooth": false},
-      {"kind": "ladder", "pts": [[57, 48], [57, 51], [52, 51], [52, 58], [57, 58], [57, 62]], "label": "桥东南侧下梯到码头", "smooth": false},
-      {"kind": "boat", "pts": [[57, 62], [49, 62], [40, 62]], "label": "乘船向西到对岸", "smooth": false},
-      {"kind": "minor", "pts": [[40, 62], [36, 62], [36, 58]], "label": "西侧上岸取还魂橄榄", "smooth": false},
+      {"kind": "stairs", "pts": [[20, 57], [20, 51], [28, 51]], "label": "进洞不远的台阶支路", "smooth": false,
+        "route": {"from": "进洞后第一组火把", "to": "短石阶顶的扩散剂", "steps": ["沿洞口主路往右走，在火把旁上左侧的短石阶。", "到小平台开箱，再退回原路。"], "sources": [{"label": "实机 · 26:34–26:41 入口短阶和扩散剂开箱", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1594"}]}
+      },
+      {"kind": "bridge", "pts": [[41, 48], [51, 48], [57, 48]], "label": "木桥", "smooth": false,
+        "route": {"from": "吊桥西端", "to": "吊桥东端", "steps": ["从扩散剂支路回主路继续向东，沿木吊桥过到东侧。"], "sources": [{"label": "实机 · 26:43–26:49 由西向东过木吊桥", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1603"}]}
+      },
+      {"kind": "ladder", "pts": [[57, 48], [61, 50], [60, 54], [56, 54], [56, 60], [57, 62]], "label": "桥东下短阶及梯子至码头", "smooth": false,
+        "route": {"from": "吊桥东端", "to": "东岸码头", "steps": ["过桥后下靠南的短石阶到崖边。", "从火把旁沿长梯下降，走下方平台几步到木码头。"], "sources": [{"label": "实机 · 26:49–26:53 过桥后下石阶、长梯到木码头", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1609"}]}
+      },
+      {"kind": "boat", "pts": [[57, 62], [49, 62], [40, 62]], "label": "乘船向西到对岸", "smooth": false,
+        "route": {"from": "东岸梯下木码头", "to": "西岸木码头", "steps": ["下梯后登船向西，靠到木吊桥另一侧岩台前的短木码头。"], "sources": [{"label": "实机 · 26:52–26:56 划至西岸码头并开箱", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1612"}], "mode": "乘独木舟"}
+      },
+      {"kind": "minor", "pts": [[40, 62], [36, 62], [36, 58]], "label": "西侧上岸取还魂橄榄", "smooth": false,
+        "route": {"from": "西岸码头", "to": "还魂橄榄（特大）", "steps": ["靠木码头上岸，走到码头后的小岩台开箱。"], "sources": [{"label": "实机 · 26:54–26:56 西岸上岸开橄榄箱", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1614"}]}
+      },
       {"kind": "main", "pts": [[57, 48], [57, 35], [68, 35]], "smooth": false},
-      {"kind": "ladder", "pts": [[45, 40], [40, 40], [40, 32], [40, 27]], "label": "北侧码头爬梯子上崖", "smooth": false},
-      {"kind": "stairs", "pts": [[57, 35], [57, 32], [57, 26], [57, 22]], "label": "桥东侧下台阶，向北走桥下支路", "smooth": false},
-      {"kind": "minor", "pts": [[68, 35], [92, 35]], "label": "发光小路通洞外", "smooth": false},
-      {"kind": "main", "pts": [[68, 35], [68, 29], [68, 22], [59, 15], [58, 7]], "label": "往山顶", "smooth": false},
+      {"kind": "ladder", "pts": [[45, 40], [40, 40], [40, 32], [40, 27]], "label": "北侧码头爬梯子上崖", "smooth": false,
+        "route": {"from": "北端木码头", "to": "长梯上端的岩阶", "steps": ["靠北端码头上岸，沿火把旁的长梯上到岩台。", "往右上短石阶通石榴箱和上层岩道。"], "sources": [{"label": "实机 · 27:11–27:17 北端上岸爬梯和短阶", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1631"}]}
+      },
+      {"kind": "minor", "pts": [[57, 35], [53, 35], [53, 31], [57, 29], [57, 22]], "label": "东岸下阶后向北穿岩拱", "smooth": false,
+        "route": {"from": "东岸通往木吊桥的石阶", "to": "岩拱下的元素守护者", "steps": ["从上层主路沿弯石阶往回下到火把旁。", "朝北穿进上层岩道下的天然岩拱，在尽头开箱。"], "sources": [{"label": "水子哥 · 24:39–24:46 下弯石阶穿岩拱开箱", "url": "https://www.bilibili.com/video/BV1A541117Et/?t=1479"}, {"label": "实机 · 27:26–27:35 岩拱与箱子所在下层", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1646"}]}
+      },
+      {"kind": "minor", "pts": [[68, 35], [92, 35]], "label": "发光小路通洞外", "smooth": false,
+        "route": {"from": "东侧宽石阶脚", "to": "洞外露台的 12500 叶", "steps": ["在宽石阶脚转向右，穿过光照很强的侧洞口。", "沿洞外崖边走到露台尽头开箱。"], "sources": [{"label": "实机 · 27:45–27:54 侧洞口和露台钱箱", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1665"}]}
+      },
+      {"kind": "main", "pts": [[68, 35], [68, 29], [68, 22], [59, 15], [58, 7]], "label": "往山顶", "smooth": false,
+        "route": {"from": "东侧宽石阶脚", "to": "北侧洞口外的山顶", "steps": ["从宽石阶向北上行，沿火把之间的洞道推进。", "最后一处洞口左侧可开李子箱，回主路直行出洞到山顶。"], "sources": [{"label": "实机 · 27:57–28:14 最后石阶、出洞和山顶", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1677"}]}
+      },
       {"kind": "boat", "pts": [[49, 62], [49, 48], [49, 40], [45, 40]], "label": "从西侧码头乘船向北到梯子", "smooth": false,
         "route": {
           "from": "木桥下方水域的西侧码头",
           "to": "北侧梯子与活力石榴",
-          "steps": ["过木桥后从桥南侧下梯，乘船向西靠岸取还魂橄榄。", "从西侧码头重新登船，向北靠到另一架梯子下方。上岸爬梯取石榴，向东回主路。"],
+          "steps": ["过木桥后从桥南侧下梯，乘船向西靠岸取还魂橄榄。", "从西侧码头重新登船，向北从木吊桥下划过，在水道尽头的木码头上岸。沿梯子和短石阶上去取石榴，继续沿高处向东回主路。"],
           "mode": "乘独木舟",
-          "sources": [{"label": "桀呐 · 利菲亚山（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "ArrPeeGeeZ · 利菲亚山桥下航线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_63.html"}]
+          "sources": [{"label": "实机 · 27:07–27:20 从木吊桥下划过，上岸开石榴箱", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1627"}, {"label": "桀呐 · 利菲亚山（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "ArrPeeGeeZ · 利菲亚山桥下航线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_63.html"}]
         }
       },
-      {"kind": "minor", "pts": [[40, 27], [48, 27], [55, 27], [55, 29], [68, 29]], "label": "崖上通道向东接回主路", "smooth": false},
-      {"kind": "minor", "pts": [[48, 27], [48, 31]], "label": "梯子上方石榴宝箱", "smooth": false},
-      {"kind": "minor", "pts": [[59, 15], [53, 15]], "label": "出洞前向左取全体醒神李子", "smooth": false}
+      {"kind": "minor", "pts": [[40, 27], [48, 27], [55, 27], [55, 29], [68, 29]], "label": "崖上通道向东接回主路", "smooth": false,
+        "route": {"from": "北端长梯顶", "to": "东侧主路石阶", "steps": ["从石榴所在的崖道继续往右，沿岩拱上方横过低路。", "在东头接回靠近光亮侧洞口的主路。"], "sources": [{"label": "实机 · 27:20–27:27 石榴岔道回到东岸石阶", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1640"}]}
+      },
+      {"kind": "minor", "pts": [[48, 27], [48, 31]], "label": "梯子上方石榴宝箱", "smooth": false,
+        "route": {"from": "北端长梯上方的短石阶", "to": "活力石榴宝箱", "steps": ["上短石阶后往右，转到崖边的小支台开箱。"], "sources": [{"label": "实机 · 27:15–27:20 崖上石榴箱", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1635"}]}
+      },
+      {"kind": "minor", "pts": [[59, 15], [53, 15]], "label": "出洞前向左取全体醒神李子", "smooth": false,
+        "route": {"from": "山顶洞口内的最后岔路", "to": "恢复全体 SP 的李子", "steps": ["到最后一处透光的北洞口，向左走到火把旁的小平台。", "开箱后退回洞口，向北出洞。"], "sources": [{"label": "实机 · 28:04–28:11 开李子箱后上山顶", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=40&t=1684"}]}
+      }
     ],
     "pois": [
-      {"kind": "exit", "at": [2, 57], "to": "path_to_liphia", "label": "洞口", "lp": "t"},
+      {"kind": "exit", "at": [2, 57], "to": "path_to_liphia", "label": "洞口", "dir": "西", "lp": "t"},
       {"kind": "chest", "at": [28, 51], "tr": [0], "lp": "r"},
-      {"kind": "ship", "at": [57, 62], "label": "小船", "lp": "l"},
-      {"kind": "landmark", "at": [46, 48], "label": "木桥", "lp": "t"},
+      {"kind": "ship", "at": [57, 62], "label": "东岸梯下码头", "lp": "r"},
+      {"kind": "landmark", "at": [46, 48], "label": "木吊桥", "lp": "t"},
       {"kind": "chest", "at": [36, 58], "tr": [1], "lp": "t"},
       {"kind": "chest", "at": [48, 31], "tr": [2], "lp": "r"},
-      {"kind": "chest", "at": [57, 22], "tr": [3], "lp": "l", "note": "元素守护者：过木桥后从楼梯下去，再向北走到尽头。"},
+      {"kind": "chest", "at": [57, 22], "tr": [3], "lp": "l", "note": "从东岸弯石阶脚向北穿天然岩拱，走到下层尽头。"},
       {"kind": "chest", "at": [92, 35], "tr": [4], "lp": "l"},
       {"kind": "chest", "at": [53, 15], "tr": [5], "lp": "l"},
       {"kind": "landmark", "at": [58, 7], "label": "山顶（紫色之雨源头）", "lp": "r"},
@@ -675,8 +740,8 @@ OT2.addDetail("brightlands", {
       {"kind": "ship", "at": [45, 40], "label": "北侧梯子下的上岸点", "lp": "r"}
     ],
     "crossings": [
-      {"at": [49, 48], "over": 2, "under": 11, "labelAt": [42, 43], "note": "桥面与水域分层"},
-      {"at": [57, 29], "over": 12, "under": 8, "labelAt": [61, 25], "note": "上层栈道与下层分开"}
+      {"at": [49, 48], "over": 2, "under": 11, "labelAt": [33, 42], "drawBelow": true, "note": "乘船从木吊桥下方通过。"},
+      {"at": [57, 29], "over": 12, "under": 8, "labelAt": [71, 24], "drawBelow": true, "note": "元素守护者在岩拱下方步道。"}
     ]
   }
 });
@@ -1047,7 +1112,7 @@ OT2.addDetail("brightlands", {
   "clockbank": {
     "theme": "city",
     "size": [120, 80],
-    "note": "南侧过入口大桥到喷泉广场，左侧小屋可取睡眠瓶。喷泉左右各有一段弧形台阶，左边通酒馆，右边可沿房屋绕到断桥西岸找钟楼技师；主街向北通工厂街。由酒馆前路灯旁下到码头，乘船向南后折东穿过入口大桥。东侧小桥南面、往东依次是尖帽子岛和李子岛，两处都要分别靠泊。取完绕回小桥前，往北穿桥洞，在断桥东岸靠泊。上石阶右转可进旧钟楼；沿门右侧外梯上阳台，向左取饰章大盾。",
+    "note": "南侧过入口大桥到喷泉广场，左侧小屋可取睡眠瓶。喷泉左右各有一段弧形台阶，左边通酒馆，右边可沿房屋绕到断桥西岸找钟楼技师。要住宿，沿主街往北到工厂街，登入口石阶找绿篷旅店。由酒馆前路灯旁下到码头，乘船向南后折东穿过入口大桥。东侧小桥南面、往东依次是尖帽子岛和李子岛，两处都要分别靠泊。取完绕回小桥前，往北穿桥洞，在断桥东岸靠泊。上石阶右转可进旧钟楼；沿门右侧外梯上阳台，向左取饰章大盾。",
     "zones": [
       { "kind": "water", "rect": [92, 14, 8, 54] },
       { "kind": "water", "poly": [[28, 60], [90, 60], [93, 57], [98, 56], [107, 57], [114, 61], [115, 72], [108, 78], [98, 77], [92, 77], [82, 74], [76, 68], [28, 68]] },
@@ -1123,7 +1188,14 @@ OT2.addDetail("brightlands", {
       },
       { "kind": "boat", "pts": [[95, 63], [100, 65], [101.5, 72], [104, 75], [107, 75], [107, 73]], "label": "向东绕到第二座小岛的南码头", "smooth": false },
       { "kind": "stairs", "pts": [[63, 21], [74, 17], [86, 12]], "label": "北侧台阶（往工厂街）" },
-      { "kind": "bridge", "pts": [[86, 12], [88, 2]] },
+      { "kind": "bridge", "pts": [[86, 12], [88, 2]], "label": "北口步行往工厂街旅店",
+        "route": {
+          "from": "轮敦市街北端",
+          "to": "工厂街南口的绿篷旅店",
+          "steps": ["从喷泉广场沿主街往北，登右侧的宽石阶，沿北口道路换景。", "在工厂街南口登阶，到入口平台正面的绿篷建筑。"],
+          "sources": [{ "label": "水子哥 · 从市街到工厂街绿篷旅店（04:00–04:15）", "url": "https://www.bilibili.com/video/BV19V411Q7kf/?t=240" }, { "label": "游民星空 · 轮敦工厂街旅店实机资料", "url": "https://www.gamersky.com/handbook/202302/1570550_78.shtml" }]
+        }
+      },
       { "kind": "minor", "pts": [[67, 35], [73, 32], [73, 24], [63, 21], [78, 20], [86, 19]], "label": "绕过右侧楼房往断桥西岸" },
       { "kind": "bridge", "pts": [[86, 19], [91, 19]], "label": "断桥西端（到此折返）" },
       { "kind": "stairs", "pts": [[100, 25], [101, 17]], "label": "登岸上石阶", "smooth": false },
@@ -1162,7 +1234,7 @@ OT2.addDetail("brightlands", {
     ],
     "pois": [
       { "kind": "exit", "at": [54, 78], "to": "southern_cb_highroad", "label": "入口", "lp": "r" },
-      { "kind": "exit", "at": [88, 2], "to": "clockbank_industrial", "label": "往工厂街", "lp": "l", "dir": "东北" },
+      { "kind": "exit", "at": [88, 2], "to": "clockbank_industrial", "label": "往工厂街（旅店）", "lp": "l", "dir": "东北", "note": "换景后登上入口石阶，旅店是南口平台正面的绿篷建筑。" },
       { "kind": "exit", "at": [107, 16], "to": "old_clocktower", "label": "旧钟楼入口", "lp": "b", "dir": "东北" },
       { "kind": "chest", "at": [107, 6], "tr": [3], "lp": "l", "note": "从旧钟楼门右侧的外梯登上阳台，再沿阳台往左开箱。" },
       { "kind": "npc", "at": [51, 56], "label": "入口的镇民", "npc": [0, 1, 7], "lp": "l", "note": "秃头老人（盗贼的宝石）、女孩、憔悴的男性（支线「可爱的凯瑟琳」）。" },

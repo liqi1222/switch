@@ -53,8 +53,8 @@ OT2.addDetail("harborlands", {
         }
       },
       { "kind": "boat", "pts": [[52, 5], [57, 11], [57, 12]], "label": "划到武器店门口" },
-      { "kind": "stairs", "pts": [[62, 6], [70, 3]], "label": "登上灯塔" },
-      { "kind": "boat", "pts": [[19, 28], [16, 40], [16, 46], [16, 56], [16, 60], [13, 60]], "label": "独木舟南线" },
+      { "kind": "stairs", "pts": [[62, 6], [64, 6], [66, 5]], "label": "从灯塔码头上阶到塔门", "smooth": false },
+      { "kind": "boat", "pts": [[19, 28], [16, 40], [16, 46], [16, 56], [16, 60], [13, 60]], "label": "独木舟南线到独立小屋", "route": {"from": "道具店旁码头", "to": "西侧独立小屋外的宝箱", "steps": ["乘独木舟沿西侧水渠到独立小屋的木码头。", "上岸后在小屋外绕到墙边开箱。"], "sources": [{"label": "水子哥 · 西侧独立小屋的木码头 48:54–49:06", "url": "https://www.bilibili.com/video/BV1Ve41117AZ/?t=2934"}, {"label": "游民星空 · 独立小屋宝箱实机图", "url": "https://www.gamersky.com/handbook/202302/1570550_28.shtml"}], "mode": "乘独木舟"} },
       { "kind": "minor", "pts": [[13, 60], [7, 63]] },
       { "kind": "minor", "pts": [[36, 40], [37, 34]] },
       { "kind": "minor", "pts": [[42, 40], [44, 32]], "label": "旅店东侧" },
@@ -68,7 +68,8 @@ OT2.addDetail("harborlands", {
       {"kind": "boat", "pts": [[16, 46], [26, 46], [37, 46], [48, 44], [55, 44]], "label": "镇内水路从西渠到东岸", "smooth": false, "route": {"from": "西侧水渠", "to": "中央桥东南岸", "steps": ["沿西侧水渠向南，在南段转入镇内水道，经过主街下方到东岸的码头。"], "sources": [{"label": "桀呐 · 卡纳尔布莱恩港镇", "url": "https://www.bilibili.com/opus/788598902476505095"}], "mode": "乘独木舟"}},
       {"kind": "minor", "pts": [[55, 44], [56, 43], [57, 40]], "label": "东岸码头接主街", "smooth": false},
       {"kind": "boat", "pts": [[16, 60], [20, 60], [20, 63], [25, 63]], "label": "水渠下游去南口西岸", "smooth": false},
-      {"kind": "minor", "pts": [[25, 63], [31, 63], [39.375, 63]], "label": "从南口街道下到西侧水边", "smooth": false}
+      {"kind": "minor", "pts": [[25, 63], [31, 63], [39.375, 63]], "label": "从南口街道下到西侧水边", "smooth": false},
+      {"kind": "ladder", "pts": [[66, 5], [69, 5], [70, 3]], "label": "进塔爬梯到顶层红金箱", "smooth": false, "route": {"from": "灯塔入口", "to": "塔顶砍柴大斧", "steps": ["在塔门口使灯塔守昏倒。", "进塔爬右侧梯子，到圆顶下的走廊开红金箱。"], "sources": [{"label": "水子哥 · 灯塔靠岸、进塔与开箱 49:32–50:07", "url": "https://www.bilibili.com/video/BV1Ve41117AZ/?t=2972"}]}}
     ],
     "pois": [
       { "kind": "exit", "at": [2, 40], "to": "western_canalbrine_coast", "label": "西口", "lp": "t" },
@@ -81,15 +82,15 @@ OT2.addDetail("harborlands", {
       { "kind": "landmark", "at": [19, 28], "label": "码头", "lp": "r" },
       { "kind": "hidden", "at": [14, 18], "label": "隐藏安眠草", "note": "道具店女性的情报：店外划船可拿到。", "lp": "l" },
       { "kind": "weapon", "at": [57, 12], "label": "武器防具店（需划船）", "lp": "r" },
-      { "kind": "npc", "at": [62, 6], "label": "灯塔守", "npc": [11], "lp": "b" },
-      { "kind": "chest", "at": [70, 3], "tr": [2], "lp": "r", "note": "让灯塔守昏睡/击倒后登顶。" },
+      { "kind": "npc", "at": [66, 5], "label": "灯塔守", "npc": [11], "lp": "b", "note": "在码头上方的灯塔门口。要开塔顶箱，先让灯塔守昏倒。" },
+      { "kind": "chest_red", "at": [70, 3], "tr": [2], "lp": "r", "note": "让灯塔守昏倒后进塔，爬右侧梯子到顶层走廊。" },
       { "kind": "chest", "at": [7, 63], "tr": [0], "lp": "r" },
       { "kind": "inn", "at": [37, 33], "label": "旅店", "npc": [0], "lp": "l" },
-      { "kind": "hidden", "at": [44, 31], "label": "隐藏铁斧（木桶上）", "lp": "r" },
+      { "kind": "hidden", "at": [44, 31], "label": "隐藏钢斧（木桶上）", "lp": "r" },
       { "kind": "save", "at": [36, 40], "label": "存档点", "lp": "b" },
       { "kind": "npc", "at": [29, 43], "label": "塞斯克", "npc": [3], "lp": "l" },
       { "kind": "npc", "at": [42, 43], "label": "年轻旅人/作家(夜)", "npc": [2, 12], "lp": "b" },
-      { "kind": "npc", "at": [56, 43], "label": "老人与商人", "npc": [4], "lp": "b" },
+      { "kind": "npc", "at": [54, 39], "label": "老人与商人", "npc": [4], "lp": "t", "note": "白天在中央桥东端的街面。" },
       { "kind": "tavern", "at": [62, 33], "label": "酒馆", "npc": [7, 8, 13, 14, 15], "lp": "t" },
       { "kind": "npc", "at": [57, 36], "label": "等待的青年（昼夜不同）", "npc": [16, 17], "lp": "l", "note": "酒馆西侧户外桌旁，座位为相对位置示意。带走一位青年后切换昼夜，与另一位对话；任务完成后两人移到酒馆前。" },
       { "kind": "hidden", "at": [66, 22], "label": "隐藏薄暮之花（马车）", "lp": "l" },
@@ -98,9 +99,12 @@ OT2.addDetail("harborlands", {
       { "kind": "chest", "at": [84, 14], "tr": [1], "lp": "r", "note": "泰米诺斯第2章开始后才能进入教堂。" },
       { "kind": "npc", "at": [64, 31], "label": "小提琴手（酒馆入口附近）", "lp": "l", "note": "支线「商机的气息：温特布鲁姆篇」所需乐手；相对位置示意。" },
       {"kind": "ship", "at": [55, 44], "label": "中央桥东南岸码头", "lp": "b"},
-      {"kind": "ship", "at": [25, 63], "label": "南口西岸码头", "lp": "b"}
+      {"kind": "ship", "at": [25, 63], "label": "南口西岸码头", "lp": "b"},
+      {"kind": "ship", "at": [62, 6], "label": "灯塔木码头", "lp": "l"}
     ],
     "sources": [
+      { "label": "水子哥 · 镇内码头、教堂与灯塔顶开箱 48:54–50:07", "url": "https://www.bilibili.com/video/BV1Ve41117AZ/?t=2934" },
+      { "label": "游民星空 · 卡纳尔布来因宝箱与隐藏物实机图", "url": "https://www.gamersky.com/handbook/202302/1570550_28.shtml" },
       { "label": "等待青年 · Game8 地图与昼夜NPC表", "url": "https://game8.jp/octopathtraveler2/515151" },
       { "label": "等待青年 · NightlyGamingBinge 位置与任务", "url": "https://nightlygamingbinge.com/octopath-traveler-ii-harborlands-side-stories/" },
       {"label": "桀呐 · 卡纳尔布莱恩港镇", "url": "https://www.bilibili.com/opus/788598902476505095"}
@@ -158,7 +162,7 @@ OT2.addDetail("harborlands", {
   "path_to_water_source": {
     "theme": "field",
     "size": [100, 70],
-    "note": "出镇先到三岔路，东侧取薄暮之花，西行再折向南上坡，沿右边暗道取体力戒指。南端路口右侧通李子叶，左侧到城墙梯子；梯底南面短路还有葡萄叶。登梯后向北取卫兵头盔，向南沿城墙折至存档点和上船点。水上分岔向西抵对岸取解毒草，向东驶入水源。",
+    "note": "出镇先到三岔路，东侧取薄暮之花，西行再折向南上坡，沿右边暗道取体力戒指。南端路口右侧通李子叶，左侧到城墙梯子，梯底南面短路还有葡萄叶。登梯后向北取卫兵头盔，向南沿城墙到存档点，再从石阶下到带灯的木码头。向西划到墙边小木码头后上岸取解毒草，向东穿过石拱门进入水源。",
     "zones": [
       {"kind": "cliff", "rect": [45, 12, 24, 32]},
       {"kind": "wall", "rect": [10, 17, 6, 43], "label": "城墙"},
@@ -183,18 +187,18 @@ OT2.addDetail("harborlands", {
         "route": {
           "from": "城墙南端存档点旁码头",
           "to": "卡纳尔布莱恩水源（水上入口）",
-          "steps": ["沿城墙南下，经过存档点来到码头", "乘独木舟向东驶入水源，在洞内入口码头上岸"],
+          "steps": ["沿城墙南下，经过存档点，再下墙边石阶到带灯的木码头。", "在码头换乘独木舟，沿外墙向东穿进石拱门，在洞内入口码头上岸。"],
           "mode": "乘独木舟",
-          "sources": [{"label": "桀呐 · 水源之路（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 水源之路实图", "url": "https://game8.jp/octopathtraveler2/516995"}, {"label": "ArrPeeGeeZ · 水源之路", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_27.html"}]
+          "sources": [{"label": "水子哥 · 城墙南下、穿石拱门进水源 29:53–30:35", "url": "https://www.bilibili.com/video/BV1Ve41117AZ/?t=1793"}, {"label": "Game8 · 水源之路实图", "url": "https://game8.jp/octopathtraveler2/516995"}, {"label": "ArrPeeGeeZ · 水源之路", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_27.html"}]
         }
       },
       {"kind": "boat", "pts": [[37, 65], [24, 66], [13, 66], [11, 62]], "label": "乘独木舟向西至对岸", "smooth": false,
         "route": {
           "from": "城墙南端码头",
           "to": "西侧对岸",
-          "steps": ["从城墙南下经过存档点，在码头乘独木舟。", "向西划到对岸，上岸取解毒草。回到码头附近再向东划才是水源入口。"],
+          "steps": ["从城墙南下经过存档点，经石阶到木码头乘独木舟。", "先往西划到墙边的另一处木码头，上岸取解毒草。要进水源则沿墙向东穿石拱门。"],
           "mode": "乘独木舟",
-          "sources": [{"label": "桀呐 · 水源之路（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 水源之路实图", "url": "https://game8.jp/octopathtraveler2/516995"}, {"label": "ArrPeeGeeZ · 水源之路", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_27.html"}]
+          "sources": [{"label": "水子哥 · 西侧上岸取箱 30:01–30:10", "url": "https://www.bilibili.com/video/BV1Ve41117AZ/?t=1801"}, {"label": "Game8 · 水源之路实图", "url": "https://game8.jp/octopathtraveler2/516995"}, {"label": "ArrPeeGeeZ · 水源之路", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_27.html"}]
         }
       },
       {"kind": "minor", "pts": [[11, 62], [7, 61], [6, 55]], "label": "靠岸后取解毒草", "smooth": false}
@@ -220,11 +224,11 @@ OT2.addDetail("harborlands", {
   "water_source": {
     "theme": "cave",
     "size": [100, 70],
-    "note": "西口乘独木舟进洞，沿入口湾在码头上岸。向东走到主路折北处，沿东侧暗路取扩散剂；火把小桥西端分出上坡支路，往东北拿免疫之叶。过桥后南下到第二个码头和存档点，划船绕到对岸，再走岸边拿老旧盔甲。行商与存档点以东分路，右侧取解毒草，北侧前往 Boss。",
+    "note": "乘独木舟穿过入口石拱门，到洞内带灯的木码头上岸。主路折北前可贴右墙绕到扩散剂红金箱。第一座小桥桥头向北的支路有免疫之叶。走过第二座石桥后，先往南下到水池木码头，搭独木舟到对岸，上岸沿岩边走到老旧盔甲的红金箱。回到主路往东经行商与存档点，再分往解毒草和维隆与多隆。",
     "zones": [
       {"kind": "water", "poly": [[1, 26], [8, 22], [15, 23], [18, 25], [17, 32], [11, 34], [4, 33], [1, 31]]},
       {"kind": "deck", "rect": [8, 24, 4, 4]},
-      {"kind": "water", "poly": [[53, 50], [59, 47], [65, 51], [68, 58], [66, 64], [57, 68], [50, 64], [49, 58]], "label": "洞中水池", "labelAt": [57, 57]},
+      {"kind": "water", "poly": [[53, 50], [59, 47], [65, 51], [68, 58], [66, 61], [61, 62], [55, 62], [51, 61], [49, 58]], "label": "洞中水池", "labelAt": [57, 57]},
       {"kind": "deck", "rect": [56, 48, 4, 5]},
       {"kind": "deck", "rect": [64, 58, 5, 4]},
       {"kind": "room", "rect": [87, 2, 12, 13], "label": "Boss 房"}
@@ -233,33 +237,35 @@ OT2.addDetail("harborlands", {
       {"kind": "main", "pts": [[11, 27], [20, 26], [26, 33], [32, 33], [36, 30], [38, 26]]},
       {"kind": "main", "pts": [[38, 26], [37, 20], [40, 17], [45, 17]], "label": "向北转弯"},
       {"kind": "hidden", "pts": [[38, 26], [42, 31], [51, 31]], "label": "贴右走隐蔽小路取扩散剂"},
-      {"kind": "bridge", "pts": [[45, 17], [54, 17]], "label": "火把小桥"},
+      {"kind": "bridge", "pts": [[45, 17], [54, 17]], "label": "第一座桥（火把小桥）"},
       {"kind": "minor", "pts": [[45, 17], [50, 10], [57, 7], [65, 7]], "label": "桥西端旁小路"},
-      {"kind": "main", "pts": [[54, 17], [60, 19], [63, 25], [63, 36], [64, 44], [72, 44], [79, 44]]},
+      {"kind": "main", "pts": [[54, 17], [60, 19], [63, 25], [63, 27]], "label": "两座小桥之间的洞道"},
       {"kind": "boat", "pts": [[58, 50], [58, 54], [61, 59], [66, 60]], "label": "乘独木舟渡过存档点旁水池",
         "route": {
           "from": "行商与存档点附近的水池码头",
           "to": "老旧盔甲所在的岸边",
-          "steps": ["从行商附近的路口沿岸边短路下到码头，换独木舟。", "沿洞内水池到对岸码头，靠岸后沿岸边道路取老旧盔甲，再由原路返回。"],
+          "steps": ["过第二座石桥后，先从分岔往南，走到带灯的木码头。", "乘独木舟过水池，在对岸木码头上岸，再沿岸边短路去开老旧盔甲红金箱。"],
           "mode": "乘独木舟",
-          "sources": [{"label": "桀呐 · 卡纳尔布莱恩水源（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 卡纳尔布莱恩水源实图", "url": "https://game8.jp/octopathtraveler2/516995"}, {"label": "ArrPeeGeeZ · 卡纳尔布莱恩水源", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_27.html"}]
+          "sources": [{"label": "水子哥 · 第二座石桥、划船及盔甲红金箱 30:54–31:07", "url": "https://www.bilibili.com/video/BV1Ve41117AZ/?t=1854"}, {"label": "Game8 · 卡纳尔布莱恩水源实图", "url": "https://game8.jp/octopathtraveler2/516995"}, {"label": "ArrPeeGeeZ · 卡纳尔布莱恩水源", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_27.html"}]
         }
       },
       {"kind": "minor", "pts": [[81, 45], [90, 47], [96, 46]], "label": "存档点东侧"},
       {"kind": "main", "pts": [[79, 44], [81, 45], [88, 41], [93, 32], [97, 22], [92, 11]], "label": "向北进入最深处"},
       {"kind": "boat", "pts": [[2, 29], [6, 29], [11, 27]], "label": "水上入口→上岸"},
       {"kind": "minor", "pts": [[64, 44], [60, 46], [58, 50]], "label": "下到水池码头"},
-      {"kind": "minor", "pts": [[66, 60], [64, 64], [57, 66], [52, 64]], "label": "对岸码头上岸取老旧盔甲"}
+      {"kind": "minor", "pts": [[66, 60], [64, 64], [57, 66], [52, 64]], "label": "对岸码头上岸取老旧盔甲"},
+      {"kind": "bridge", "pts": [[63, 27], [63, 36]], "label": "第二座桥（石桥）", "smooth": false},
+      {"kind": "main", "pts": [[63, 36], [64, 44], [72, 44], [79, 44]], "label": "石桥后分往木码头和行商"}
     ],
     "pois": [
       {"kind": "exit", "at": [2, 29], "to": "path_to_water_source", "label": "水上入口", "lp": "t"},
-      {"kind": "chest", "at": [51, 31], "tr": [0], "lp": "b", "note": "主路向北转弯时继续往右，沿隐蔽小路走到尽头。"},
+      {"kind": "chest_red", "at": [51, 31], "tr": [0], "lp": "b", "note": "主路向北转弯时继续往右，沿隐蔽小路走到尽头。"},
       {"kind": "landmark", "at": [49, 17], "label": "火把", "lp": "b"},
       {"kind": "ship", "at": [58, 50], "label": "行商附近码头", "lp": "l"},
       {"kind": "chest", "at": [65, 7], "tr": [1], "lp": "r"},
       {"kind": "save", "at": [79, 44], "label": "存档点", "lp": "b"},
       {"kind": "peddler", "at": [72, 44], "label": "行商", "npc": [0], "lp": "t"},
-      {"kind": "chest", "at": [52, 64], "tr": [2], "lp": "l"},
+      {"kind": "chest_red", "at": [52, 64], "tr": [2], "lp": "l"},
       {"kind": "chest", "at": [96, 46], "tr": [3], "lp": "l"},
       {"kind": "boss", "at": [92, 11], "label": "维隆与多隆", "lp": "l"},
       {"kind": "ship", "at": [11, 27], "label": "入口码头", "lp": "r"},
@@ -304,7 +310,7 @@ OT2.addDetail("harborlands", {
           "from": "岔路 A",
           "to": "海岸码头",
           "steps": ["在出城后的第一处岔路转向北", "穿过小洞窟", "从另一侧走到码头"],
-          "sources": [{"label": "桀呐 · 西卡纳尔布莱恩海道（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "ArrPeeGeeZ · 西卡纳尔布莱恩海道", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_99.html"}, {"label": "Game8 · 海道地图", "url": "https://game8.jp/octopathtraveler2/515151"}],
+          "sources": [{"label": "水子哥 · 穿洞、走到木码头 01:24–01:36", "url": "https://www.bilibili.com/video/BV1Fg4y1U7bo/?t=84"}, {"label": "桀呐 · 西卡纳尔布莱恩海道（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 海道地图", "url": "https://game8.jp/octopathtraveler2/515151"}],
           "caution": "码头后续路线需要独木舟"
         }
       },
@@ -313,7 +319,7 @@ OT2.addDetail("harborlands", {
           "from": "海岸码头",
           "to": "熟睡草小岛",
           "steps": ["从海岸码头乘独木舟，贴着海湾西侧向北。", "水路岔口继续向北，到岛的右侧上岸，沿短路取熟睡草。"],
-          "sources": [{"label": "桀呐 · 西卡纳尔布莱恩海道（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "ArrPeeGeeZ · 西卡纳尔布莱恩海道", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_99.html"}, {"label": "Game8 · 海道地图", "url": "https://game8.jp/octopathtraveler2/515151"}],
+          "sources": [{"label": "水子哥 · 北岛东侧靠岸与开箱 01:34–01:43", "url": "https://www.bilibili.com/video/BV1Fg4y1U7bo/?t=94"}, {"label": "桀呐 · 西卡纳尔布莱恩海道（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 海道地图", "url": "https://game8.jp/octopathtraveler2/515151"}],
           "mode": "乘独木舟"
         }
       },
@@ -322,7 +328,7 @@ OT2.addDetail("harborlands", {
           "from": "熟睡草小岛",
           "to": "旅人之弓小岛",
           "steps": ["从熟睡草小岛返回下方水路分岔。", "继续向东划，再转南到第二座小岛。靠岸后走右侧小路取旅人之弓。"],
-          "sources": [{"label": "桀呐 · 西卡纳尔布莱恩海道（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "ArrPeeGeeZ · 西卡纳尔布莱恩海道", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_99.html"}, {"label": "Game8 · 海道地图", "url": "https://game8.jp/octopathtraveler2/515151"}],
+          "sources": [{"label": "水子哥 · 东岛西侧靠岸与开箱 01:43–01:55", "url": "https://www.bilibili.com/video/BV1Fg4y1U7bo/?t=103"}, {"label": "桀呐 · 西卡纳尔布莱恩海道（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 海道地图", "url": "https://game8.jp/octopathtraveler2/515151"}],
           "mode": "乘独木舟"
         }
       },
@@ -368,8 +374,8 @@ OT2.addDetail("harborlands", {
       {"kind": "exit", "at": [2, 36], "to": "canalbrine_bridge", "label": "往大桥", "lp": "b"},
       {"kind": "chest", "at": [84, 50], "tr": [0], "lp": "r"},
       {"kind": "ship", "at": [50, 19], "label": "码头", "lp": "r"},
-      {"kind": "chest", "at": [52, 5], "tr": [1], "lp": "l"},
-      {"kind": "chest", "at": [90, 15], "tr": [2], "lp": "l"},
+      {"kind": "chest_red", "at": [52, 5], "tr": [1], "lp": "l", "note": "从岛东侧带灯木码头上岸，向左开红金箱。"},
+      {"kind": "chest_red", "at": [90, 15], "tr": [2], "lp": "l", "note": "从岛西侧带灯木码头上岸，向右开红金箱。"},
       {"kind": "chest", "at": [38, 35], "tr": [3], "lp": "l"},
       {"kind": "chest", "at": [12, 60], "tr": [4], "lp": "r"},
       {"kind": "chest", "at": [26, 26], "tr": [5], "lp": "r", "note": "西端岔路向北，往大桥方向的右侧。"},
@@ -394,14 +400,15 @@ OT2.addDetail("harborlands", {
   "canalbrine_bridge": {
     "theme": "field",
     "size": [100, 70],
-    "note": "东西向跨海大桥。由东口沿桥去北琉砂道陆口，东侧桥头的小路往南通北康宁湾海道。另有西端北琉砂道的水路边界。西侧桥下码头可下水，向西北岸平台及南部小岛各有宝箱；从桥墩之间向北到两座塔，废塔爬梯取银制剑、半截塔下梯进篡夺者潜窟。",
+    "note": "东口沿桥向西通北琉砂道，东侧桥头沿岸南下通北康宁湾海道。西侧桥面的梯子下到木作业台，冰之精灵石在平台右端。从西桥头岸边或东南木码头下水。南侧小岛有果酱，西面靠红岩的岸边有骑枪。穿桥拱向北在小岛靠岸，登石阶进入残塔。塔底下梯进潜窟，沿塔内右侧梯上楼取银制剑。",
     "zones": [
       {"kind": "water", "poly": [[0, 16], [18, 16], [29, 13], [47, 15], [54, 11], [70, 13], [73, 28], [71, 48], [77, 59], [73, 67], [19, 67], [10, 62], [6, 48], [0, 44]]},
       {"kind": "sand", "poly": [[43, 20], [48, 15], [48, 8], [52, 3], [58, 1], [59, 13], [55, 20], [54, 28], [47, 28]], "label": "北侧小岛"},
-      {"kind": "rock", "rect": [51, 1, 11, 9], "label": "废灯塔"},
-      {"kind": "rock", "rect": [46, 10, 9, 8], "label": "半截塔"},
+      {"kind": "rock", "rect": [49, 1, 13, 18], "label": "北岛残塔", "labelAt": [66, 6]},
+      {"kind": "sand", "poly": [[19, 44], [25, 44], [29, 46], [29, 48], [25, 51], [17, 52]]},
       {"kind": "sand", "circle": [62, 62, 4], "label": "南侧小岛"},
-      {"kind": "deck", "rect": [17, 29, 8, 6], "label": "西侧平台"}
+      {"kind": "deck", "rect": [17, 29, 8, 6], "label": "西侧靠岸处"},
+      {"kind": "deck", "rect": [42, 40, 8, 6], "label": "桥下作业台", "labelAt": [51, 43]}
     ],
     "paths": [
       {"kind": "main", "pts": [[98, 27], [91, 27], [88, 34], [86, 33]], "label": "东端存档点至桥头", "smooth": false,
@@ -438,13 +445,12 @@ OT2.addDetail("harborlands", {
           "caution": "这条陆路不需要乘船，不要误走桥底航线"
         }
       },
-      {"kind": "ladder", "pts": [[46, 36], [46, 43], [45, 43], [43, 44]], "label": "下梯至桥底码头", "smooth": false,
+      {"kind": "ladder", "pts": [[46, 36], [46, 41], [45, 43]], "label": "从桥面下梯到木作业台", "smooth": false,
         "route": {
           "from": "桥面西侧梯子",
-          "to": "桥底码头 B",
-          "steps": ["找到桥西侧梯子并下到桥底", "梯子脚下附近可取冰之精灵石", "在码头换乘独木舟"],
-          "sources": [{"label": "Neoseeker · 港湾之地路线", "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/WE_Castti"}, {"label": "Game8 · 大桥地图", "url": "https://game8.jp/octopathtraveler2/515151"}, {"label": "AppMedia · 桥下北行至潜窟", "url": "https://appmedia.jp/octopathtraveler2/76519139"}],
-          "caution": "从桥面到水面的换层点是梯子"
+          "to": "桥下木台的冰之精灵石",
+          "steps": ["从桥面木栈段的梯子下到有脚手架的作业台，往右开银箱。", "取完沿梯回桥面。要下水，从桥头沿岸路走到西岸或东南码头。"],
+          "sources": [{"label": "水子哥 · 从桥面下梯、作业台开箱 04:24–04:34", "url": "https://www.bilibili.com/video/BV1Fg4y1U7bo/?t=264"}, {"label": "游民星空 · 冰之精灵石宝箱实机图", "url": "https://www.gamersky.com/handbook/202302/1570550_32.shtml"}]
         }
       },
       {"kind": "boat", "pts": [[37, 32], [29, 32], [25, 32], [22, 32]], "label": "沿水道向西到平台", "smooth": false,
@@ -465,31 +471,30 @@ OT2.addDetail("harborlands", {
           "mode": "乘独木舟"
         }
       },
-      {"kind": "boat", "pts": [[43, 44], [39, 47], [37, 47], [37, 36], [37, 32], [37, 27], [49, 27], [50, 25], [50, 21]], "label": "西侧桥墩下北行到岛岸", "smooth": false,
+      {"kind": "boat", "pts": [[29, 47], [37, 47], [37, 36], [37, 32], [37, 27], [49, 27], [50, 25], [50, 21]], "label": "西侧桥墩下北行到岛岸", "smooth": false,
         "route": {
           "from": "桥底码头 B",
           "to": "北侧小岛上岸处 C",
-          "steps": ["在码头乘独木舟向北", "从桥墩缺口穿过桥下", "继续北上，在废灯塔所在小岛靠岸"],
-          "sources": [{"label": "桀呐 · 卡纳尔布莱恩大桥（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Neoseeker · 港湾之地路线", "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/WE_Castti"}, {"label": "Game8 · 大桥地图", "url": "https://game8.jp/octopathtraveler2/515151"}, {"label": "AppMedia · 桥下北行至潜窟", "url": "https://appmedia.jp/octopathtraveler2/76519139"}],
+          "steps": ["沿西桥头的岸边小路到码头，换独木舟。", "从桥墩的石拱之间往北划，在残塔所在小岛的木码头上岸。"],
+          "sources": [{"label": "幻幻 · 桥头步行下到水边、从桥下划往残塔 02:56–03:19", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=29&t=176"}, {"label": "桀呐 · 卡纳尔布莱恩大桥（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "AppMedia · 桥下北行至潜窟", "url": "https://appmedia.jp/octopathtraveler2/76519139"}],
           "mode": "乘独木舟",
           "caution": "经过的是桥下水路；不能在桥墩缺口直接登上桥面"
         }
       },
-      {"kind": "ladder", "pts": [[53, 18], [57, 12], [57, 4]], "label": "上梯取灯塔顶宝箱", "smooth": false,
+      {"kind": "ladder", "pts": [[53, 15], [57, 12], [57, 4]], "label": "残塔右梯上楼取银制剑", "smooth": false,
         "route": {
-          "from": "北岛小路分岔",
-          "to": "废灯塔顶部",
-          "steps": ["上岸后寻找废灯塔的梯子", "爬到顶部取银制剑", "取完回到岛上分岔处"],
-          "sources": [{"label": "Neoseeker · 港湾之地路线", "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/WE_Castti"}, {"label": "Game8 · 大桥地图", "url": "https://game8.jp/octopathtraveler2/515151"}, {"label": "AppMedia · 桥下北行至潜窟", "url": "https://appmedia.jp/octopathtraveler2/76519139"}]
+          "from": "北岛残塔底层",
+          "to": "塔上层的银制剑",
+          "steps": ["从北岛木码头上岸，登石阶进残塔。", "爬塔内右侧的梯子，在上层开红金箱。"],
+          "sources": [{"label": "水子哥 · 同一座残塔由底层梯上楼开箱 03:43–03:50", "url": "https://www.bilibili.com/video/BV1Fg4y1U7bo/?t=223"}, {"label": "游民星空 · 塔内两层和红金箱实机图", "url": "https://www.gamersky.com/handbook/202302/1570550_32.shtml"}]
         }
       },
-      {"kind": "minor", "pts": [[50, 21], [49, 18], [53, 18], [50, 12], [48, 12]], "label": "半截塔与潜窟入口", "smooth": false,
+      {"kind": "stairs", "pts": [[50, 21], [50, 19], [53, 15]], "label": "北岛码头到残塔底层", "smooth": false,
         "route": {
           "from": "北侧小岛上岸处 C",
           "to": "篡夺者潜窟入口",
-          "steps": ["在北岛码头上岸，沿北向小路到半截塔。", "从塔内梯子下到篡夺者潜窟。"],
-          "sources": [{"label": "Neoseeker · 港湾之地路线", "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/WE_Castti"}, {"label": "Game8 · 大桥地图", "url": "https://game8.jp/octopathtraveler2/515151"}, {"label": "AppMedia · 桥下北行至潜窟", "url": "https://appmedia.jp/octopathtraveler2/76519139"}],
-          "caution": "不要把取银制剑的灯塔顶当成潜窟入口"
+          "steps": ["在北岛码头上岸，沿石阶进塔。", "塔底地板的梯口向下进入篡夺者潜窟。"],
+          "sources": [{"label": "水子哥 · 岛上石阶与残塔底层换景 03:19–03:32", "url": "https://www.bilibili.com/video/BV1Fg4y1U7bo/?t=199"}, {"label": "AppMedia · 桥下北行至潜窟", "url": "https://appmedia.jp/octopathtraveler2/76519139"}]
         }
       },
       {"kind": "minor", "pts": [[22, 32], [18, 32]], "label": "西侧平台上岸取骑枪", "smooth": false, "route": {"from": "西侧平台靠岸处", "to": "骑枪宝箱", "steps": ["乘船靠在桥下的西侧平台，登岸后沿平台向西到宝箱。"], "sources": [{"label": "桀呐 · 赫巴兰多手绘地图", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Neoseeker · 港湾之地路线", "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/WE_Castti"}, {"label": "Game8 · 大桥地图", "url": "https://game8.jp/octopathtraveler2/515151"}, {"label": "AppMedia · 桥下北行至潜窟", "url": "https://appmedia.jp/octopathtraveler2/76519139"}]}},
@@ -498,13 +503,15 @@ OT2.addDetail("harborlands", {
       {"kind": "boat", "pts": [[49, 27], [61, 27], [61, 36], [61, 48], [54, 53]], "label": "北侧航道从东桥墩下接南水域", "smooth": false, "route": {"from": "北侧桥墩间航道", "to": "南水域分岔", "steps": ["从北岛南侧向东绕到第二座桥墩旁，向南穿过桥底，再到南岛外的分岔。"], "sources": [{"label": "桀呐 · 赫巴兰多手绘地图", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Neoseeker · 港湾之地路线", "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/WE_Castti"}, {"label": "Game8 · 大桥地图", "url": "https://game8.jp/octopathtraveler2/515151"}, {"label": "AppMedia · 桥下北行至潜窟", "url": "https://appmedia.jp/octopathtraveler2/76519139"}], "mode": "乘独木舟"}},
       {"kind": "minor", "pts": [[76, 49], [71, 49], [69, 52]], "label": "东南岔路接南侧码头", "smooth": false, "route": {"from": "东桥头往南的陆路", "to": "南侧码头", "steps": ["从海岸路中段转向西南，沿岸步行到可下水的码头。"], "sources": [{"label": "桀呐 · 赫巴兰多手绘地图", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Neoseeker · 港湾之地路线", "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/WE_Castti"}, {"label": "Game8 · 大桥地图", "url": "https://game8.jp/octopathtraveler2/515151"}, {"label": "AppMedia · 桥下北行至潜窟", "url": "https://appmedia.jp/octopathtraveler2/76519139"}]}},
       {"kind": "boat", "pts": [[69, 52], [61, 53], [54, 53]], "label": "南侧码头下水去小岛", "smooth": false, "route": {"from": "南侧码头", "to": "南水域分岔", "steps": ["由东岸的南侧码头下水向西划，在分岔转向南侧小岛。"], "sources": [{"label": "桀呐 · 赫巴兰多手绘地图", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Neoseeker · 港湾之地路线", "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/WE_Castti"}, {"label": "Game8 · 大桥地图", "url": "https://game8.jp/octopathtraveler2/515151"}, {"label": "AppMedia · 桥下北行至潜窟", "url": "https://appmedia.jp/octopathtraveler2/76519139"}], "mode": "乘独木舟"}},
-      {"kind": "minor", "pts": [[83, 55], [87, 58], [92, 55], [90, 54]], "label": "海滨环路取治愈葡萄串", "smooth": false, "route": {"from": "东南海岸路", "to": "治愈葡萄串宝箱", "steps": ["从南侧出口以北的陆路拐入东侧路环，沿回折短路到宝箱。"], "sources": [{"label": "桀呐 · 赫巴兰多手绘地图", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Neoseeker · 港湾之地路线", "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/WE_Castti"}, {"label": "Game8 · 大桥地图", "url": "https://game8.jp/octopathtraveler2/515151"}, {"label": "AppMedia · 桥下北行至潜窟", "url": "https://appmedia.jp/octopathtraveler2/76519139"}]}}
+      {"kind": "minor", "pts": [[83, 55], [87, 58], [92, 55], [90, 54]], "label": "海滨环路取治愈葡萄串", "smooth": false, "route": {"from": "东南海岸路", "to": "治愈葡萄串宝箱", "steps": ["从南侧出口以北的陆路拐入东侧路环，沿回折短路到宝箱。"], "sources": [{"label": "桀呐 · 赫巴兰多手绘地图", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 大桥地图", "url": "https://game8.jp/octopathtraveler2/515151"}]}},
+      {"kind": "minor", "pts": [[25, 46], [27, 46], [29, 47]], "label": "西桥头沿岸步行到木码头", "smooth": false, "route": {"from": "大桥西侧的岸路", "to": "西桥头岸边码头", "steps": ["由西侧岸路转到桥拱旁的木码头，在水边换独木舟。"], "sources": [{"label": "水子哥 · 穿桥拱后靠西岸、步行返回桥面 04:16–04:24", "url": "https://www.bilibili.com/video/BV1Fg4y1U7bo/?t=256"}]}},
+      {"kind": "ladder", "pts": [[53, 15], [50, 17]], "label": "同一座残塔的塔底下行梯", "smooth": false, "route": {"from": "岛上残塔底层", "to": "篡夺者潜窟", "steps": ["进塔后找底层地板的梯口，沿梯向下切换到洞窟。"], "sources": [{"label": "水子哥 · 塔底下梯切换地图 03:24–03:32", "url": "https://www.bilibili.com/video/BV1Fg4y1U7bo/?t=204"}]}}
     ],
     "pois": [
       {"kind": "exit", "at": [98, 27], "to": "western_canalbrine_coast", "label": "往西卡纳尔布莱恩海道", "lp": "b"},
       {"kind": "exit", "at": [4, 55], "to": "hinoeuma/northern_ryu_sands", "label": "往北琉砂道（陆路）", "lp": "r"},
       {"kind": "exit", "at": [84, 68], "to": "northern_conning_creek_coast", "label": "往北康宁湾海道", "lp": "r"},
-      {"kind": "exit", "at": [48, 12], "to": "lair_of_the_usurper", "label": "篡夺者潜窟（半截塔内）", "lp": "l"},
+      {"kind": "exit", "at": [50, 17], "to": "lair_of_the_usurper", "label": "篡夺者潜窟（残塔底层）", "lp": "l", "note": "塔底的梯口向下通洞窟，同塔右侧的梯子向上通银制剑。"},
       {"kind": "chest", "at": [88, 34], "tr": [3], "lp": "t", "note": "大桥右端。"},
       {"kind": "chest", "at": [45, 43], "tr": [4], "lp": "l"},
       {"kind": "chest", "at": [18, 32], "tr": [2], "lp": "b"},
@@ -517,19 +524,20 @@ OT2.addDetail("harborlands", {
       {"kind": "npc", "at": [54, 35], "label": "工头", "npc": [2], "lp": "t"},
       {"kind": "npc", "at": [66, 35], "label": "新手造桥工", "npc": [0], "lp": "t"},
       {"kind": "exit", "at": [4, 43], "to": "hinoeuma/northern_ryu_sands", "dir": "西", "lp": "b", "label": "往北琉砂道（水路）"},
-      {"kind": "ship", "at": [43, 44], "lp": "b", "label": "桥底码头"},
+      {"kind": "ship", "at": [29, 47], "lp": "b", "label": "西桥头岸边码头"},
       {"kind": "ship", "at": [50, 21], "lp": "r", "label": "北岛码头"},
       {"kind": "ship", "at": [69, 52], "lp": "b", "label": "南侧码头"}
     ],
     "sources": [
+      {"label": "水子哥 · 东南下水、北岛残塔、骑枪与冰之精灵石 02:47–04:34", "url": "https://www.bilibili.com/video/BV1Fg4y1U7bo/?t=167"},
       {"label": "Neoseeker · 港湾之地路线", "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/WE_Castti"},
       {"label": "Game8 · 大桥地图", "url": "https://game8.jp/octopathtraveler2/515151"},
       {"label": "AppMedia · 桥下北行至潜窟", "url": "https://appmedia.jp/octopathtraveler2/76519139"}
     ],
     "junctions": [
       {"label": "A", "at": [82, 36], "roads": [1, 3], "note": "在东桥头沿岸南下通北康宁湾海道；继续过桥往北琉砂道。", "labelAt": [86, 40]},
-      {"label": "B", "at": [43, 44], "roads": [4, 7], "note": "下到桥底后，在码头处换独木舟。", "labelAt": [45, 50]},
-      {"label": "C", "at": [53, 18], "roads": [8, 9], "note": "北岛小路上分出废灯塔梯子与半截塔入口。", "labelAt": [58, 17]}
+      {"label": "B", "at": [29, 47], "roads": [7, 17], "note": "从桥头沿岸路到码头，在此换独木舟。", "labelAt": [30, 52]},
+      {"label": "C", "at": [53, 15], "roads": [8, 9, 18], "note": "同一座残塔内，右侧爬梯取银制剑，底层下梯进潜窟。", "labelAt": [57, 18]}
     ],
     "crossings": [
       {"at": [37, 36], "labelAt": [30, 40], "over": 1, "under": 7, "note": "西侧桥墩，桥面与桥下不相通"},
@@ -539,7 +547,7 @@ OT2.addDetail("harborlands", {
   "lair_of_the_usurper": {
     "theme": "ruins",
     "size": [100, 70],
-    "note": "从半截塔的梯子下到入口，南行后东转到存档点。继续向东的右侧小路折回到存档点上方平台。主路向南下两段楼梯：第二段下的火把左侧有西向暗道，下一个火把处有西侧下楼岔路。东侧空地往东南有三连宝箱，往东北到码头，乘船向西北到对岸后上岸取箱。",
+    "note": "从大桥北岛残塔底层的梯口下到洞窟，南行后东转到存档点。向东的右侧小路折回存档点上方平台。沿主路南下两段楼梯，第二段下的火把左侧有西向暗道，下一个火把处有西侧楼梯。东南空地摆着三只红金箱，靠左是再生之杯，后侧是 6500 叶币，右前侧是风化宝盾。由空地往东北到码头，向西北划到对岸木码头后上岸取荔枝。",
     "zones": [
       {"kind": "room", "rect": [18, 2, 23, 21], "label": "入口层"},
       {"kind": "room", "rect": [10, 16, 14, 13]},
@@ -566,14 +574,14 @@ OT2.addDetail("harborlands", {
       {"kind": "main", "pts": [[41, 41], [52, 45], [61, 49]]},
       {"kind": "stairs", "pts": [[61, 49], [58, 51], [44, 51], [40, 54], [40, 66], [49, 66], [49, 62]], "label": "火把处西侧楼梯（易忽略）", "smooth": false},
       {"kind": "main", "pts": [[61, 49], [61, 53], [66, 56], [73, 56]]},
-      {"kind": "minor", "pts": [[73, 56], [73, 62], [89, 62], [96, 62], [94, 66]], "label": "东南角三连宝箱", "smooth": false},
+      {"kind": "minor", "pts": [[73, 56], [73, 62], [86, 62], [92, 62], [96, 66]], "label": "东南空地三只红金箱", "smooth": false, "route": {"from": "第二段楼梯后的东侧空地", "to": "再生之杯、6500 叶币与风化宝盾", "steps": ["沿空地往东南，走到三只红金箱前。", "左箱是再生之杯，后箱是 6500 叶币，右前箱是风化宝盾。"], "sources": [{"label": "幻幻 · 三箱位置及逐箱开启 10:40–11:02", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=29&t=640"}]}},
       {"kind": "minor", "pts": [[73, 56], [90, 56], [90, 43], [86, 43]], "label": "沿空地东侧向北到码头", "smooth": false},
       {"kind": "boat", "pts": [[86, 43], [74, 43], [74, 33], [65, 33]], "label": "向西北划到第二个码头", "smooth": false,
         "route": {
           "from": "东侧空地码头",
           "to": "西北岸码头",
           "steps": ["从东侧空地向东北走到码头。", "向西北划船，沿岩岸折向西靠岸，走完西北岸短支路取箱。"],
-          "sources": [{"label": "桀呐 · 篡夺者潜窟（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "ArrPeeGeeZ · 篡夺者潜窟", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_64.html"}],
+          "sources": [{"label": "幻幻 · 两处洞内码头及对岸荔枝 11:23–11:36", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=29&t=683"}, {"label": "桀呐 · 篡夺者潜窟（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}],
           "mode": "乘独木舟"
         }
       },
@@ -588,9 +596,9 @@ OT2.addDetail("harborlands", {
       {"kind": "chest", "at": [16, 20], "tr": [1], "lp": "t"},
       {"kind": "landmark", "at": [61, 49], "label": "火把", "lp": "r"},
       {"kind": "chest", "at": [49, 62], "tr": [2], "lp": "l"},
-      {"kind": "chest", "at": [89, 62], "tr": [3], "lp": "b"},
-      {"kind": "chest", "at": [96, 62], "tr": [4], "lp": "t"},
-      {"kind": "chest", "at": [94, 66], "tr": [5], "lp": "r"},
+      {"kind": "chest_red", "at": [86, 62], "tr": [3], "lp": "l", "note": "三连箱靠左的一只。"},
+      {"kind": "chest_red", "at": [92, 62], "tr": [4], "lp": "t", "note": "三连箱后侧的一只。"},
+      {"kind": "chest_red", "at": [96, 66], "tr": [5], "lp": "b", "note": "三连箱最右前侧的一只。"},
       {"kind": "ship", "at": [86, 43], "label": "码头", "lp": "r"},
       {"kind": "ship", "at": [65, 33], "label": "第二个码头", "lp": "l"},
       {"kind": "chest", "at": [64, 28], "tr": [6], "lp": "l"}
@@ -615,8 +623,8 @@ OT2.addDetail("harborlands", {
         "route": {
           "from": "北口（来自大桥）",
           "to": "西康宁湾海道出口",
-          "steps": ["从大桥南下进入", "沿主路走到岔路 A", "不去祭坛时继续向西南走到西康宁湾海道"],
-          "sources": [{"label": "桀呐 · 北康宁湾海道（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "ArrPeeGeeZ · 北康宁湾海道", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_31.html"}, {"label": "Game8 · 康宁湾周边地图", "url": "https://game8.jp/octopathtraveler2/515156"}]
+          "steps": ["从大桥南下，沿窄木阶下到沙地。", "沿沙地步行过火把旁的岔路 A，往西南走到西康宁湾海道。"],
+          "sources": [{"label": "庸人自扰的阿扰 · 3:36–4:18 从大桥下阶进入浅滩", "url": "https://www.bilibili.com/video/BV1cb411R7f6/?p=51&t=216"}, {"label": "桀呐 · 北康宁湾海道（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "ArrPeeGeeZ · 北康宁湾海道", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_31.html"}]
         }
       },
       {"kind": "minor", "pts": [[27, 14], [23, 12], [16, 9]], "label": "北段往西北的宝箱支路",
@@ -687,64 +695,65 @@ OT2.addDetail("harborlands", {
   "altar_of_the_charitable": {
     "theme": "shrine",
     "size": [100, 70],
-    "note": "从北康宁湾海道的沙洲尽头进入祭坛。室内短廊向东直通八角形祭坛室，带卡丝蒂调查以习得 EX 技能。",
+    "note": "从北康宁湾海道的沙洲尽头进石门，沿岩壁边的长石阶下到八角形平台。卡丝蒂在队时，在平台中央调查神像可习得 EX 技能「粗暴治疗」。",
     "zones": [
       {"kind": "room", "poly": [[2, 27], [23, 27], [44, 31], [49, 26], [59, 13], [78, 13], [93, 27], [93, 47], [81, 59], [59, 59], [47, 47], [45, 43], [2, 41]]},
       {"kind": "plaza", "circle": [72, 36, 12], "label": "祭坛室"}
     ],
     "paths": [
-      { "kind": "main", "pts": [[2, 35], [16, 35], [29, 35]] },
-      { "kind": "main", "pts": [[29, 35], [44, 36], [52, 36]] },
-      { "kind": "stairs", "pts": [[52, 36], [58, 36]], "label": "祭坛阶梯",
+      { "kind": "main", "pts": [[2, 35], [16, 35], [29, 35]], "label": "入口到长石阶起点" },
+      { "kind": "stairs", "pts": [[29, 35], [44, 36], [52, 36]], "label": "沿岩壁下长石阶" },
+      { "kind": "stairs", "pts": [[52, 36], [58, 36]], "label": "石阶接八角形平台",
         "route": {
           "from": "祭坛前的石阶",
           "to": "灵药公祭坛",
-          "steps": ["沿祠堂短廊向东走进祭坛室。", "带卡丝蒂到房间中央调查祭坛。"],
-          "sources": [{"label": "ArrPeeGeeZ · 祭坛位置", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-ex.html"}]
+          "steps": ["从石门下岩壁边的长石阶，到立柱围成的平台。", "卡丝蒂在队时，调查平台中央的神像，习得「粗暴治疗」。"],
+          "sources": [{"label": "伊汐清尘 · 0:12–0:38 下长阶、调查神像及技能画面", "url": "https://www.bilibili.com/video/BV1L54y1c7xA/?p=7&t=12"}]
         }
       },
       { "kind": "main", "pts": [[58, 36], [72, 36]] }
     ],
     "pois": [
       { "kind": "exit", "at": [2, 35], "to": "northern_conning_creek_coast", "label": "往北康宁湾海道", "lp": "b" },
-      { "kind": "landmark", "at": [29, 35], "label": "内部短廊", "lp": "t" },
-      { "kind": "landmark", "at": [44, 36], "label": "祭坛室前", "lp": "b" },
-      { "kind": "gate", "at": [52, 36], "label": "祭坛室入口", "lp": "t" },
-      { "kind": "stairs", "at": [58, 36], "label": "阶梯", "lp": "b" },
+      { "kind": "landmark", "at": [29, 35], "label": "长石阶起点", "lp": "t" },
+      { "kind": "landmark", "at": [44, 36], "label": "岩壁旁的长阶", "lp": "b" },
+      { "kind": "landmark", "at": [52, 36], "label": "长石阶下段", "lp": "t" },
+      { "kind": "stairs", "at": [58, 36], "label": "八角形平台入口", "lp": "b" },
       { "kind": "shrine", "at": [72, 36], "label": "灵药公祭坛", "lp": "t", "note": "卡丝蒂习得EX技能「Drastic Measures」。" }
     ]
   },
   "western_conning_creek_coast": {
     "theme": "field",
     "size": [100, 70],
-    "note": "康宁湾西口向西到海道存档点；入口靠南的阶梯下是葡萄园，从最低一排可绕向西南出口。北上到海滩后分路：东北去北康宁湾海道，北口南面的上方海滩有宝箱，沿此海滩向西走隐路通月与太阳洞窟；下方海滩的码头要乘独木舟向东，到对岸上岸拿狙击手环。",
+    "note": "镇西口出城后沿上层土路向西。先下入口南侧第一段石阶可见葡萄农，再沿葡萄园层层往下，从西南沙地进入东赛砂道。存档点以北分两层海滩：从上方海滩下短阶、沿左侧崖脚绕进月与太阳洞窟；从下方海滩的长石阶走到木码头，乘独木舟向东到小岛，上岸取狙击手环。",
     "zones": [
-      {"kind": "water", "poly": [[70, 24], [84, 24], [92, 21], [92, 33], [88, 39], [72, 38], [61, 37], [61, 32]], "label": "海湾", "labelAt": [73, 36]},
+      {"kind": "water", "poly": [[70, 25], [84, 25], [92, 21], [94, 30], [89, 33], [88, 35], [90, 39], [72, 39], [61, 37], [62, 33], [68, 32]], "label": "海湾", "labelAt": [73, 36]},
       {"kind": "sand", "rect": [72, 16, 14, 10], "label": "上方海滩"},
       {"kind": "sand", "rect": [56, 22, 13, 10], "label": "下方海滩"},
+      {"kind": "sand", "poly": [[88, 35], [91, 32], [98, 32], [99, 37], [96, 41], [91, 40]], "label": "小岛", "labelAt": [96, 39]},
       {"kind": "farm", "rect": [36, 48, 45, 11], "label": "葡萄园"},
       {"kind": "house", "rect": [82, 40, 8, 5]}
     ],
     "paths": [
-      {"kind": "main", "pts": [[96, 44], [76, 44], [55, 44], [49, 44], [49, 50], [61, 50], [61, 58], [41, 58], [34, 61], [25, 65], [18, 65], [4, 65]], "smooth": false},
+      {"kind": "main", "pts": [[96, 44], [76, 44], [55, 44], [49, 44], [49, 50], [61, 50], [61, 58], [41, 58], [34, 61], [25, 65], [18, 65], [4, 65]], "smooth": false, "route": {"from": "康宁湾西口", "to": "西南东赛砂道出口", "steps": ["向西离开城镇，沿入口土路走到葡萄园上方。", "经石阶逐层下行，沿最下面的山坡小路绕到西南沙地。", "从沙地向左离开，进入东赛砂道。"], "sources": [{"label": "实机 · 00:02–00:19 出城、葡萄园阶梯和东赛砂道", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=24&t=2"}]}},
       {"kind": "stairs", "pts": [[76, 44], [76, 50]], "label": "葡萄园阶梯",
         "route": {
           "from": "康宁湾西口／海道入口",
           "to": "阶梯下的葡萄园",
           "steps": ["从康宁湾西口进入西康宁湾海道", "在入口附近的民房西侧找到下行阶梯", "下阶梯即达葡萄园，葡萄农就在园中"],
-          "sources": [{"label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html"}, {"label": "ArrPeeGeeZ · 康宁湾", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_28.html"}]
+          "sources": [{"label": "实机 · 00:08–00:12 入口土路下石阶", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=24&t=8"}, {"label": "幻幻0v0 · 26:11–26:16 经过入口木屋下葡萄园", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=118&t=1571"}, {"label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html"}, {"label": "ArrPeeGeeZ · 康宁湾", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_28.html"}]
         }
       },
       {"kind": "minor", "pts": [[61, 58], [71, 58], [81, 58]], "label": "葡萄园最下一排向东", "smooth": false},
       {"kind": "minor", "pts": [[18, 65], [18, 61], [18, 57]]},
       {"kind": "main", "pts": [[55, 44], [54, 31], [54, 24], [60, 22], [69, 24], [70, 18], [83, 18], [83, 10], [83, 5]]},
       {"kind": "minor", "pts": [[83, 10], [83, 22], [89, 22]], "label": "北口南侧的上方海滩"},
-      {"kind": "minor", "pts": [[69, 24], [62, 29], [68, 32]], "label": "下方海滩通码头"},
-      {"kind": "boat", "pts": [[68, 32], [76, 32], [82, 32], [88, 35]], "label": "划船向东到小岛码头",
+      {"kind": "stairs", "pts": [[69, 24], [62, 29], [68, 32]], "label": "下长石阶到木码头", "smooth": false, "route": {"from": "上层崖边岔路", "to": "下方海滩木码头", "steps": ["沿崖边到长石阶顶端。", "下石阶后沿沙地右行，找到有立灯的木码头。"], "sources": [{"label": "实机 · 17:08–17:15 下长石阶到海滩木码头", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=21&t=1028"}]}},
+      {"kind": "boat", "pts": [[68, 32], [71, 34], [79, 36], [85, 36], [88, 35]], "label": "划船向东到小岛码头", "smooth": false,
         "route": {
           "to": "海湾东岸小岛码头",
           "steps": ["从通往北口的海滩岔路去下方的码头。", "乘独木舟向东，在另一端的小岛码头上岸；沿岸边短路取狙击手环。"],
-          "sources": [{"label": "桀呐 · 西康宁湾海道（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 西康宁湾海道实图", "url": "https://game8.jp/octopathtraveler2/515156"}],
+          "sources": [{"label": "实机 · 17:12–17:28 从下方木码头划船、上岛开狙击手环箱", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=21&t=1032"}, {"label": "桀呐 · 西康宁湾海道（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 西康宁湾海道实图", "url": "https://game8.jp/octopathtraveler2/515156"}],
           "from": "下方海滩码头",
           "mode": "乘独木舟"
         }
@@ -753,20 +762,20 @@ OT2.addDetail("harborlands", {
       {"kind": "hidden", "pts": [[75, 22], [60, 22], [25, 22], [25, 16]], "label": "海滩左侧隐路通月与太阳洞窟", "smooth": false,
         "route": {
           "to": "月与太阳洞窟入口",
-          "steps": ["从海道北口向南到海滩。", "沿海滩左侧的隐藏通路一路向西，再转向北进入洞窟。"],
-          "sources": [{"label": "桀呐 · 西康宁湾海道（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 西康宁湾海道实图", "url": "https://game8.jp/octopathtraveler2/515156"}, {"label": "ArrPeeGeeZ · 西康宁湾海道", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-cleric.html"}],
+          "steps": ["从北口南侧的上层岔路下短石阶来到沙滩。", "沿沙滩向左走，贴着岩壁穿过被近景挡住的陆路。", "走到两盏灯照亮的洞门，向北进洞。"],
+          "sources": [{"label": "幻幻0v0 · 29:18–29:36 下短石阶向西沿沙滩进洞", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=118&t=1758"}, {"label": "桀呐 · 西康宁湾海道（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 西康宁湾海道实图", "url": "https://game8.jp/octopathtraveler2/515156"}, {"label": "ArrPeeGeeZ · 西康宁湾海道", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-cleric.html"}],
           "from": "北口南侧上方海滩"
         }
       },
-      {"kind": "minor", "pts": [[88, 35], [95, 36]], "label": "小岛上岸取狙击手环", "smooth": false},
+      {"kind": "minor", "pts": [[88, 35], [95, 36]], "label": "小岛上岸取狙击手环", "smooth": false, "route": {"from": "小岛西侧木码头", "to": "狙击手环宝箱", "steps": ["靠近小岛西侧的带灯木码头并上岸。", "沿沙地向右走到岛上宝箱。"], "sources": [{"label": "实机 · 17:23–17:30 上岛开箱", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=21&t=1043"}]}},
       {"kind": "minor", "pts": [[49, 50], [38, 50]], "smooth": false, "label": "葡萄园上方横路向西的尽头"},
       {"kind": "minor", "pts": [[76, 50], [61, 50]], "smooth": false, "label": "葡萄农旁横路接回西侧岔路"}
     ],
     "pois": [
-      {"kind": "exit", "at": [96, 44], "to": "conning_creek", "label": "往康宁湾", "lp": "b"},
-      {"kind": "exit", "at": [4, 65], "to": "hinoeuma/eastern_sai_sands", "label": "往东赛砂道", "lp": "t"},
-      {"kind": "exit", "at": [83, 5], "to": "northern_conning_creek_coast", "label": "往北康宁湾海道", "lp": "t"},
-      {"kind": "exit", "at": [25, 16], "to": "cavern_of_the_moon_and_sun", "label": "月与太阳洞窟", "lp": "t"},
+      {"kind": "exit", "at": [96, 44], "to": "conning_creek", "label": "往康宁湾", "dir": "东", "lp": "b"},
+      {"kind": "exit", "at": [4, 65], "to": "hinoeuma/eastern_sai_sands", "label": "往东赛砂道", "dir": "西南", "lp": "t"},
+      {"kind": "exit", "at": [83, 5], "to": "northern_conning_creek_coast", "label": "往北康宁湾海道", "dir": "北", "lp": "t"},
+      {"kind": "exit", "at": [25, 16], "to": "cavern_of_the_moon_and_sun", "label": "月与太阳洞窟", "dir": "北", "lp": "t"},
       {"kind": "npc", "at": [83, 46], "label": "商人", "npc": [1], "lp": "t"},
       {"kind": "npc", "at": [76, 50], "label": "葡萄农", "npc": [0], "lp": "l"},
       {"kind": "chest", "at": [81, 58], "tr": [0], "lp": "l", "note": "葡萄园最下一排的右端。"},
@@ -778,7 +787,7 @@ OT2.addDetail("harborlands", {
       {"kind": "save", "at": [55, 44], "label": "存档点", "lp": "b"}
     ],
     "crossings": [
-      {"at": [60, 22], "over": 4, "under": 9, "labelAt": [50, 17], "note": "高低道路交叉"}
+      {"at": [60, 22], "over": 4, "under": 9, "labelAt": [51, 17], "drawBelow": true, "note": "洞窟小径从上层崖道下方经过。"}
     ]
   },
   "cavern_of_the_moon_and_sun": {
@@ -967,8 +976,8 @@ OT2.addDetail("harborlands", {
         "route": {
           "from": "顶层存档点",
           "to": "暗道尽头宝箱",
-          "steps": ["爬楼到顶层的存档点，朝右找东墙暗道。", "穿过墙内通道，折向南再回到室内取 7200 叶。"],
-          "sources": [{"label": "桀呐 · 卫兵队基地（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "ArrPeeGeeZ · 卫兵队基地", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_9.html"}, {"label": "Game8 · 卫兵队基地实图", "url": "https://game8.jp/octopathtraveler2/515156"}]
+          "steps": ["沿铺蓝毯的楼梯上到存档点，从上层走廊往右进入东墙暗道。", "沿暗道下到有三座拱门和地毯的小室，从中间的拱门内开红箱，取得 7200 叶。"],
+          "sources": [{"label": "水子哥 · 20:41–21:09 楼梯两层走法与暗道红箱", "url": "https://www.bilibili.com/video/BV16k4y1U7yc/?t=1241"}, {"label": "桀呐 · 卫兵队基地（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}]
         }
       },
       {"kind": "main", "pts": [[59, 14], [59, 6]], "smooth": false},
@@ -985,7 +994,7 @@ OT2.addDetail("harborlands", {
       {"kind": "stairs", "at": [58, 36], "label": "楼梯", "lp": "l"},
       {"kind": "stairs", "at": [48, 14], "label": "顶层", "lp": "r"},
       {"kind": "save", "at": [55, 14], "label": "存档点", "lp": "t"},
-      {"kind": "chest", "at": [73, 22], "tr": [4], "lp": "l"},
+      {"kind": "chest_red", "at": [73, 22], "tr": [4], "lp": "l", "note": "从上层东墙暗道进入，红箱在中间拱门内。"},
       {"kind": "boss", "at": [59, 6], "label": "斯坦瓦队长", "lp": "r"}
     ],
     "crossings": [
@@ -995,21 +1004,21 @@ OT2.addDetail("harborlands", {
   "cavern_of_the_sea_god": {
     "theme": "cave",
     "size": [100, 70],
-    "note": "从康宁湾港口渡水到岛岸，沿小径进入石拱洞口，进洞后全程步行。存档前右侧支路有荔枝宝箱。存档后右转上宽石阶，到吊桥前先从大岩柱右侧沿隐路绕到有天光的岩台取野兔之盾。回岔路，沿横向吊桥向西。绕石柱的北侧岔路通高台宝箱。南下楼梯后向西取 6000 叶，向东沿洞底岸边到阿尔皮奥妮的营火，再向北找卵。",
+    "note": "从康宁湾港口渡水到岛岸，沿小径进入石拱洞口，进洞后全程步行。存档前右侧支路有荔枝宝箱。存档后右转上宽石阶，到吊桥前先从大岩柱右侧沿隐路绕到有天光的岩台取野兔之盾。回岔路，沿横向吊桥向西。绕石柱的北侧岔路通高台宝箱。南下长石阶后向西取 6000 叶，向东沿洞底岸边到阿尔皮奥妮的营火，再从营火向北步行穿过浅滩到吊桥下方的岩台找卵。",
     "zones": [
       {"kind": "room", "rect": [59, 50, 39, 18], "label": "洞内入口"},
-      {"kind": "pit", "rect": [63, 27, 16, 11]},
+      {"kind": "water", "poly": [[54, 19], [64, 20], [75, 23], [78, 29], [77, 37], [72, 46], [74, 53], [67, 58], [55, 56], [49, 50], [49, 42], [51, 35], [51, 27]]},
       {"kind": "rock", "poly": [[77, 19], [81, 18], [83, 23], [83, 30], [77, 31], [74, 27]], "label": "大岩柱", "labelAt": [72, 22]},
       {"kind": "room", "poly": [[56, 6], [62, 5], [67, 8], [66, 13], [58, 13], [54, 10]], "label": "透入天光的岩台", "labelAt": [58, 3]},
       {"kind": "water", "poly": [[1, 62], [12, 60], [24, 60], [37, 57], [45, 58], [50, 61], [53, 67], [48, 70], [1, 70]]},
       {"kind": "rock", "rect": [25, 14, 8, 9], "label": "石柱"},
       {"kind": "room", "rect": [49, 53, 10, 8]},
-      {"kind": "room", "rect": [45, 39, 22, 10], "label": "卵所在平台"}
+      {"kind": "room", "poly": [[57, 42], [61, 40], [68, 40], [71, 42], [70, 47], [65, 49], [58, 48], [56, 46]], "label": "卵所在岩台", "labelAt": [63, 43]}
     ],
     "paths": [
-      {"kind": "main", "pts": [[73, 68], [73, 60]]},
+      {"kind": "main", "pts": [[73, 68], [73, 60]], "route": {"from": "康宁湾渔港对岸的石拱洞口", "to": "洞内第一道岔路", "steps": ["在渔港对岸的石拱门进洞。", "沿入口陆路向北到火把旁的岔路，右边是荔枝支路。"], "sources": [{"label": "锁屏怪Channel · 10:42–10:50 进入洞口后沿岸步行", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=642"}]}},
       {"kind": "minor", "pts": [[73, 60], [78, 55], [83, 52], [92, 52]], "label": "存档前沿火把右侧到宝箱", "route": {"from": "洞口内第一处岔路", "to": "荔枝宝箱", "steps": ["入洞走到第一处岔路，向右沿火把照亮的路绕过岩角，在路尽头开箱。", "沿原路回岔口，再向北去存档点。"], "sources": [{"label": "锁屏怪Channel · 进洞右转开荔枝宝箱（10:48–10:52）", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=648"}]}},
-      {"kind": "main", "pts": [[73, 60], [73, 47]]},
+      {"kind": "main", "pts": [[73, 60], [73, 47]], "route": {"from": "洞口第一个岔路", "to": "存档点", "steps": ["从岔路沿右岸主路继续向北。", "走到宽石阶左下方，在火把旁存档。"], "sources": [{"label": "锁屏怪Channel · 10:53 返回岔路及 11:33 抵达存档点", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=653"}]}},
       {"kind": "stairs", "pts": [[80, 47], [80, 42], [80, 34]], "label": "存档后上石阶到吊桥前", "route": { "from": "存档点右侧石阶下", "to": "吊桥前的岔路", "steps": ["在存档点右侧找到火把旁的宽石阶。", "上楼沿洞内陆路到大岩柱前，左侧通横向吊桥；右侧绕岩柱可取野兔之盾。"], "sources": [{"label": "锁屏怪Channel · 存档点右侧上石阶（11:36–11:40）", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=696"}] } },
       {"kind": "hidden", "pts": [[80, 34], [85, 34], [85, 14], [81, 10], [67, 10], [61, 9]], "label": "桥前从大岩柱右侧绕到岩台",
         "route": {
@@ -1019,16 +1028,16 @@ OT2.addDetail("harborlands", {
           "sources": [{"label": "锁屏怪Channel · 石柱右侧暗道到岩台（11:39–11:47）", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=699"}, {"label": "桀呐 · 海神洞窟（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 海神洞窟实图", "url": "https://game8.jp/octopathtraveler2/515156"}]
         }
       },
-      {"kind": "bridge", "pts": [[80, 34], [62, 34]], "badgeAt": [70, 30.5], "label": "沿吊桥横向过至西侧", "smooth": false},
+      {"kind": "bridge", "pts": [[80, 34], [62, 34]], "badgeAt": [70, 30.5], "label": "沿吊桥横向过至西侧", "smooth": false, "route": {"from": "大岩柱前岔路", "to": "吊桥西端火把", "steps": ["从岔路朝左到木吊桥上。", "向西跨过下方水面，到桥头的火把后接石路。"], "sources": [{"label": "锁屏怪Channel · 12:57–13:03 向西过吊桥", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=777"}]}},
       {"kind": "hidden", "pts": [[30, 30], [18, 30], [18, 13], [32, 13], [36, 17]], "label": "火把路向北绕石柱到岩台", "route": {"from": "横吊桥以西的火把路", "to": "治愈葡萄串宝箱", "steps": ["在火把旁朝北进入石柱左侧窄道，转向右，从岩柱遮挡处穿到小岩台开箱。", "沿原路返回火把路，继续向南下楼。"], "sources": [{"label": "锁屏怪Channel · 石柱后宝箱（14:22–14:29）", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=862"}]}},
-      {"kind": "main", "pts": [[62, 34], [59, 29], [55, 26], [45, 23], [30, 30]]},
-      {"kind": "stairs", "pts": [[30, 30], [30, 43], [30, 52]], "label": "南下楼梯"},
+      {"kind": "main", "pts": [[62, 34], [59, 29], [55, 26], [45, 23], [30, 30]], "route": {"from": "桥西头的火把", "to": "岩柱岔路", "steps": ["下桥向西沿岩壁走，经过照明火把。", "到可向北绕石柱的岔口。主路在此继续向南下楼。"], "sources": [{"label": "锁屏怪Channel · 13:01 离开吊桥至火把路，14:22 石柱岔口", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=781"}, {"label": "锁屏怪Channel · 14:22 岔路向北绕石柱", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=862"}]}},
+      {"kind": "stairs", "pts": [[30, 30], [30, 43], [30, 52]], "label": "南下楼梯", "route": {"from": "横吊桥以西的岩柱岔路", "to": "下层岸边岔路", "steps": ["沿宽石阶向南下到洞底。", "阶梯底向左是 6000 叶，向右沿岸到营火。"], "sources": [{"label": "锁屏怪Channel · 15:24–15:26 长石阶底的岔路", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=924"}]}},
       {"kind": "minor", "pts": [[30, 52], [23, 55], [9, 55]], "label": "楼梯底部沿水边向西", "route": {"from": "南下楼梯底部", "to": "6000 叶宝箱", "steps": ["下楼向左，沿洞底水边的湿沙走到亮着灯的岩壁下开箱，再沿原路返回。"], "sources": [{"label": "锁屏怪Channel · 楼梯底左转开 6000 叶宝箱（15:27–15:33）", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=927"}]}},
-      {"kind": "main", "pts": [[30, 52], [44, 52], [54, 52], [54, 44]],
+      {"kind": "main", "pts": [[30, 52], [44, 52], [54, 52], [60, 50], [63, 46]],
         "route": {
           "to": "阿尔皮奥妮与卵",
-          "steps": ["下楼后向东到营火，听阿尔皮奥妮说明卡塔拉克塔的遭遇。", "营火后朝北走到单独的平台，靠近卵推进剧情。"],
-          "sources": [{"label": "锁屏怪Channel · 洞底沿岸分支及营火（15:24–15:38）", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=924"}, {"label": "桀呐 · 海神洞窟（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 海神洞窟实图", "url": "https://game8.jp/octopathtraveler2/515156"}],
+          "steps": ["下楼后向东到营火，听阿尔皮奥妮说明卡塔拉克塔的遭遇。", "从营火向北，沿露出水面的低石道走到吊桥下方的浅滩岩台，靠近卵推进剧情。"],
+          "sources": [{"label": "锁屏怪Channel · 19:37–19:46 从营火步行到卵所在岩台", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=1177"}, {"label": "锁屏怪Channel · 洞底沿岸分支及营火（15:24–15:38）", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=27&t=924"}, {"label": "桀呐 · 海神洞窟（2023-04-26）", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "Game8 · 海神洞窟实图", "url": "https://game8.jp/octopathtraveler2/515156"}],
           "from": "南下楼梯底部"
         }
       },
@@ -1044,7 +1053,7 @@ OT2.addDetail("harborlands", {
       {"kind": "landmark", "at": [45, 23], "label": "火把路", "lp": "t"},
       {"kind": "stairs", "at": [30, 44], "label": "南下楼梯", "lp": "l"},
       {"kind": "chest", "at": [9, 55], "tr": [3], "lp": "b"},
-      {"kind": "landmark", "at": [54, 44], "label": "卵（最深处）", "lp": "l"},
+      {"kind": "landmark", "at": [63, 46], "label": "卵（最深处）", "lp": "l"},
       {"kind": "landmark", "at": [54, 52], "lp": "b", "label": "阿尔皮奥妮的营火"}
     ],
     "junctions": [

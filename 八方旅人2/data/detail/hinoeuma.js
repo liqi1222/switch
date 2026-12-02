@@ -7,7 +7,7 @@ OT2.addDetail("hinoeuma", {
       {"kind": "cliff", "poly": [[20, 0], [32, 0], [30, 12], [24, 18], [0, 20], [0, 8]]},
       {"kind": "water", "poly": [[0, 32], [30, 31], [50, 34], [75, 35], [100, 36], [100, 46], [75, 46], [50, 42], [30, 40], [0, 40]]},
       {"kind": "water", "poly": [[47, 1], [72, 1], [75, 8], [68, 15], [56, 17], [46, 12]], "label": "瀑布绿洲"},
-      {"kind": "sand", "circle": [84, 41, 4]},
+      {"kind": "sand", "circle": [84, 41, 5]},
       {"kind": "cliff", "poly": [[0, 52], [20, 50], [36, 58], [40, 70], [0, 70]]},
       {"kind": "rock", "rect": [62, 6, 12, 8]}
     ],
@@ -20,8 +20,8 @@ OT2.addDetail("hinoeuma", {
       {"kind": "minor", "pts": [[62, 22], [66, 18]], "label": "桥北偏东的篝火"},
       {"kind": "minor", "pts": [[60, 50], [66, 45]], "label": "存档点旁码头"},
       {"kind": "boat", "pts": [[66, 45], [76, 42], [81, 43]], "label": "独木舟向东到小岛"},
-      {"kind": "boat", "pts": [[66, 45], [56, 40], [50, 38], [30, 36], [6, 35], [7, 33]], "label": "独木舟从桥下一直往西", "route": {"to": "骨枪宝箱", "steps": ["从南北向小桥边下水，往西穿过桥下，到尽头开箱。"], "sources": [{"label": "ArrPeeGeeZ · 骨枪宝箱", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_51.html"}], "from": "桥边码头"}},
-      {"kind": "boat", "pts": [[56, 17], [57, 10], [62, 3], [63, 3]], "label": "在绿洲另乘独木舟到瀑布对岸", "route": {"from": "瀑布绿洲近岸码头", "to": "绿洲对岸的扩散血清宝箱", "steps": ["过桥后沿陆路前往东北的瀑布绿洲", "在绿洲岸边另乘独木舟，渡到对岸后开宝箱"], "sources": [{"label": "ArrPeeGeeZ · 北琉砂道实走", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_51.html"}]}},
+      {"kind": "boat", "pts": [[66, 45], [56, 40], [50, 38], [30, 36], [6, 35], [7, 33]], "label": "独木舟从桥下一直往西", "route": {"to": "骸骨长枪宝箱", "steps": ["从南北向小桥边下水，往西穿过桥下。", "在水道尽头北岸带灯的木码头下船，上岸走到岩壁下开箱。"], "sources": [{"label": "水子哥 · P7 桥下向西与靠岸取箱 5:16–5:35", "url": "https://www.bilibili.com/video/BV1Fg4y1U7bo/?t=316"}], "from": "桥边码头"}},
+      {"kind": "boat", "pts": [[56, 17], [57, 10], [62, 3], [63, 3]], "label": "在绿洲另乘独木舟到瀑布对岸", "route": {"from": "瀑布绿洲近岸码头", "to": "绿洲对岸的扩散剂宝箱", "steps": ["过桥后沿陆路前往东北的瀑布绿洲。", "在绿洲岸边另乘独木舟，渡到对岸上岸，在瀑布旁的岩台开箱。"], "sources": [{"label": "水子哥 · P7 绿洲码头、瀑布与扩散剂 4:55–5:12", "url": "https://www.bilibili.com/video/BV1Fg4y1U7bo/?t=295"}]}},
       {"kind": "main", "pts": [[60, 50], [76, 50], [89, 50], [98, 50]], "label": "卡纳尔布莱恩大桥陆路出口", "smooth": false},
       {"kind": "boat", "pts": [[76, 42], [90, 41], [97, 41]], "label": "卡纳尔布莱恩大桥水路出口", "smooth": false},
       {"kind": "minor", "pts": [[81, 43], [84, 41]], "label": "东侧靠岸取混乱粉末瓶", "smooth": false},
@@ -35,7 +35,7 @@ OT2.addDetail("hinoeuma", {
       {"kind": "npc", "at": [86, 58], "label": "冒险者 艾尔", "npc": [0], "lp": "l", "note": "仅光为初始角色时出现，支线「旅人的行囊」"},
       {"kind": "save", "at": [60, 50], "label": "存档点", "lp": "b"},
       {"kind": "ship", "at": [66, 45], "label": "独木舟码头", "lp": "r"},
-      {"kind": "chest", "at": [84, 41], "tr": [0], "lp": "b"},
+      {"kind": "chest", "at": [84, 41], "tr": [0], "lp": "l", "note": "从桥边码头向东乘船，在小岛靠岸再取箱"},
       {"kind": "chest", "at": [6, 29], "tr": [1], "lp": "r", "note": "水域最西端北岸"},
       {"kind": "chest", "at": [64, 1], "tr": [2], "lp": "r", "note": "瀑布绿洲对岸；从绿洲边另乘独木舟"},
       {"kind": "camp", "at": [66, 18], "label": "盗贼的篝火（夜）", "lp": "r", "note": "夜间盗贼出现在此，夺回艾尔的行囊"},
@@ -49,31 +49,34 @@ OT2.addDetail("hinoeuma", {
       {"at": [50, 38], "labelAt": [43, 47], "over": 1, "under": 8, "note": "大桥桥面与桥下独木舟路线分层，不在此换乘。"}
     ],
     "sources": [
+      {"label": "水子哥 · P7 瀑布绿洲、桥下水路与西岸宝箱 4:46–5:36", "url": "https://www.bilibili.com/video/BV1Fg4y1U7bo/?t=286"},
+      {"label": "Shy夏夏 · 三个宝箱简中名与实景", "url": "https://www.gamersky.com/handbook/202302/1570550_33.shtml"},
       {"label": "桀呐 · 北沙粒大道", "url": "https://www.bilibili.com/opus/788598902476505095"}
     ]
   },
   "ryu": {
     "theme": "village",
     "size": [100, 70],
-    "note": "从西北口进入沿营地道走向篝火，酒馆在篝火西面，旅店在酒馆北边，武器店与道具店在东边。赏月山丘从池塘码头向南渡水，靠近的南岸码头上岸后登坡。池塘里能遇见男孩，东岸坡顶可调查隐藏道具。",
+    "note": "从西北口进入沿营地道走向篝火，酒馆在篝火西面，旅店在酒馆北边，武器店与道具店在东边。向旅行商人问到情报后，在北岸码头旁找稀奇的石头。从北岸乘船经过池塘里的少年，到南岸码头上岸后沿石阶登上赏月山丘，也可在坡顶找到少年告知的坚果。",
     "zones": [
       {"kind": "cliff", "poly": [[22, 0], [100, 0], [100, 8], [70, 10], [44, 9], [26, 6]]},
-      {"kind": "building", "rect": [20, 22, 9, 7], "label": "酒馆"},
-      {"kind": "building", "rect": [22, 8, 10, 6], "label": "旅店"},
-      {"kind": "building", "rect": [62, 27, 9, 6], "label": "武器店"},
-      {"kind": "building", "rect": [73, 27, 9, 6], "label": "道具店"},
-      {"kind": "house", "rect": [86, 40, 9, 6], "label": "马车"},
+      {"kind": "building", "rect": [20, 22, 9, 7]},
+      {"kind": "building", "rect": [22, 8, 10, 6]},
+      {"kind": "building", "rect": [62, 27, 9, 6]},
+      {"kind": "building", "rect": [73, 27, 9, 6]},
+      {"kind": "house", "rect": [86, 22, 9, 6], "label": "马车"},
       {"kind": "house", "rect": [4, 30, 10, 7], "label": "长老帐篷"},
       {"kind": "plaza", "circle": [50, 34, 6]},
-      {"kind": "water", "poly": [[38, 50], [47, 49], [56, 50], [56, 58], [53, 63], [46, 65], [39, 64], [38, 58]], "label": "南侧池塘"}
+      {"kind": "water", "poly": [[38, 50], [47, 49], [56, 50], [56, 58], [53, 63], [46, 65], [39, 64], [38, 58]], "label": "南侧池塘"},
+      {"kind": "cliff", "poly": [[53, 65], [57, 56], [74, 52], [83, 56], [84, 70], [53, 70]], "label": "南岸山坡"}
     ],
     "paths": [
       {"kind": "main", "pts": [[3, 5], [16, 16], [30, 26], [44, 32], [50, 34], [58, 36], [68, 37], [70, 38], [80, 38], [88, 36]]},
       {"kind": "minor", "pts": [[30, 26], [30, 29], [25, 30]], "label": "往酒馆"},
-      {"kind": "minor", "pts": [[30, 26], [32, 24]]},
+      {"kind": "minor", "pts": [[50, 46], [44, 46], [43, 48]], "label": "北岸码头旁的稀奇的石头"},
       {"kind": "minor", "pts": [[30, 26], [31, 21], [28, 15]], "label": "酒馆北侧往旅店"},
       {"kind": "minor", "pts": [[30, 26], [22, 34], [15, 38]], "label": "营地西侧"},
-      {"kind": "hidden", "pts": [[58, 36], [60, 26], [70, 23]], "label": "武器店摊位后方"},
+      {"kind": "minor", "pts": [[80, 38], [81, 33]], "label": "摊位和马车之间的阔剑"},
       {"kind": "minor", "pts": [[88, 36], [88, 31]], "label": "帐篷东侧马车旁"},
       {"kind": "minor", "pts": [[58, 36], [62, 42]]},
       {"kind": "minor", "pts": [[50, 34], [44, 38]]},
@@ -81,14 +84,16 @@ OT2.addDetail("hinoeuma", {
       {"kind": "minor", "pts": [[70, 38], [74, 45]]},
       {"kind": "minor", "pts": [[80, 38], [84, 44]]},
       {"kind": "minor", "pts": [[50, 34], [50, 46], [50, 50]], "label": "从篝火南下到池塘码头"},
-      {"kind": "stairs", "pts": [[50, 46], [62, 46], [70, 52]], "label": "池塘东侧坡道"},
-      {"kind": "boat", "pts": [[50, 50], [48, 55], [44, 58], [45, 62], [46, 65]], "label": "乘舟到南岸码头", "route": {"from": "琉驿南池塘的北岸码头", "to": "赏月山丘下的南岸码头", "steps": ["从篝火南下到池塘，乘独木舟向南。", "靠上最近的南岸码头，走岸上坡道去赏月山丘。"], "mode": "乘独木舟", "sources": [{"label": "ArrPeeGeeZ · 光与阿格妮娅交汇篇", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_44.html"}]}},
-      {"kind": "stairs", "pts": [[46, 65], [52, 67], [58, 68]], "label": "码头上岸后登赏月山丘"}
+      {"kind": "minor", "pts": [[67, 58], [72, 57], [74, 58]], "label": "山丘顶靠岩壁的坚果"},
+      {"kind": "boat", "pts": [[50, 50], [48, 55], [44, 58], [45, 62], [46, 65]], "label": "乘舟到南岸码头", "route": {"from": "琉驿南池塘的北岸码头", "to": "赏月山丘下的南岸码头", "steps": ["从篝火南下到池塘，乘独木舟向南。", "靠上最近的南岸码头，沿绕坡的石阶上赏月山丘。"], "mode": "乘独木舟", "sources": [{"label": "水子哥 · 乘舟、靠岸与登坡 6:53–7:03", "url": "https://www.bilibili.com/video/BV11c411e7TG/?t=413"}]}},
+      {"kind": "stairs", "pts": [[46, 65], [54, 67], [65, 67], [68, 64], [60, 62], [67, 58]], "label": "码头上岸后沿石阶登赏月山丘"},
+      {"kind": "minor", "pts": [[88, 36], [93, 36], [96, 34]], "label": "马车以东的树下"},
+      {"kind": "minor", "pts": [[28, 15], [23, 16], [18, 16]], "label": "旅店西侧的荔枝"}
     ],
     "pois": [
       {"kind": "exit", "at": [3, 5], "to": "northern_ryu_sands", "label": "往北琉砂道（西北口）", "lp": "r"},
       {"kind": "tavern", "at": [25, 30], "label": "酒馆", "lp": "b"},
-      {"kind": "hidden", "at": [32, 24], "tr": [1], "lp": "l", "note": "向骆驼旁的商人打听后出现在酒馆附近"},
+      {"kind": "hidden", "at": [43, 48], "tr": [1], "lp": "l", "note": "打听旅行商人的情报后出现在北岸码头旁的灯柱边"},
       {"kind": "inn", "at": [28, 15], "label": "旅店", "lp": "r"},
       {"kind": "npc", "at": [15, 38], "label": "长老", "npc": [0], "lp": "b"},
       {"kind": "landmark", "at": [50, 34], "label": "篝火", "lp": "r"},
@@ -97,21 +102,23 @@ OT2.addDetail("hinoeuma", {
       {"kind": "npc", "at": [54, 40], "label": "佣兵（篝火右）", "npc": [5], "lp": "b"},
       {"kind": "weapon", "at": [68, 37], "label": "武器店", "lp": "b"},
       {"kind": "item", "at": [80, 38], "label": "道具店", "lp": "t"},
-      {"kind": "hidden", "at": [70, 23], "tr": [3], "lp": "r", "note": "夜间收买或调查篝火右侧佣兵后出现在武器店摊位后方"},
+      {"kind": "hidden", "at": [81, 33], "tr": [3], "lp": "l", "note": "向佣兵打听后出现在营地东北角、摊位和马车之间"},
       {"kind": "peddler", "at": [62, 42], "label": "行商（夜）", "npc": [6], "lp": "b"},
       {"kind": "npc", "at": [74, 45], "label": "女性商人", "npc": [2], "lp": "b"},
       {"kind": "npc", "at": [84, 44], "label": "男性商人（骆驼旁）", "npc": [1], "lp": "b"},
       {"kind": "chest", "at": [88, 31], "tr": [0], "lp": "t"},
       {"kind": "ship", "at": [50, 50], "label": "独木舟码头", "lp": "l"},
       {"kind": "npc", "at": [44, 58], "label": "池塘里的男孩", "npc": [3], "lp": "l"},
-      {"kind": "hidden", "at": [70, 52], "tr": [2], "lp": "r", "note": "向池塘里的男孩打听后出现在他右侧坡顶"},
+      {"kind": "hidden", "at": [74, 58], "tr": [2], "lp": "r", "note": "乘船向池塘里的少年打听后，到最近的南岸码头上岸，登顶沿岩壁拾取"},
       {"kind": "ship", "at": [46, 65], "label": "南岸码头", "lp": "l"},
-      {"kind": "landmark", "at": [58, 68], "label": "赏月山丘", "lp": "r"}
+      {"kind": "landmark", "at": [67, 58], "label": "赏月山丘", "lp": "t"},
+      {"kind": "hidden", "at": [96, 34], "tr": [4], "lp": "t", "note": "向女性商人打听后出现在马车以东的树下"},
+      {"kind": "hidden", "at": [18, 16], "tr": [5], "lp": "t", "note": "向男性商人打听后出现在西北侧旅店的左手边"}
     ],
     "sources": [
-      {"label": "Game8 · ryu", "url": "https://game8.jp/octopathtraveler2/515335"},
-      {"label": "ArrPeeGeeZ · 琉驿", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough-area_15.html"},
-      {"label": "ArrPeeGeeZ · 光与阿格妮娅交汇篇", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_44.html"}
+      {"label": "水子哥 · P7 驿站载入地名与入口 5:43", "url": "https://www.bilibili.com/video/BV1Fg4y1U7bo/?t=343"},
+      {"label": "水子哥 · 篝火、南池塘与赏月山丘 6:53–7:03", "url": "https://www.bilibili.com/video/BV11c411e7TG/?t=413"},
+      {"label": "Shy夏夏 · 驿站五处隐藏道具及马车旁宝箱", "url": "https://www.gamersky.com/handbook/202302/1570590_8.shtml"}
     ]
   },
   "sai": {
@@ -293,43 +300,50 @@ OT2.addDetail("hinoeuma", {
   "sandflow_pass": {
     "theme": "desert",
     "size": [100, 70],
-    "note": "从塞伊西口向西进砂流之道，入口右手侧的屋子由士兵守着。过存档点，转北之前可取荔枝；沿弧形台阶上行，旁边岩石背后有精神手环。救起士兵后继续西走，转向南处从大岩石背后的隐路拿强化血清，再沿正路转北到野营地遗迹。",
+    "note": "从赛之街西口进来，入口边的红瓦屋有士兵守门，屋内三箱沿后墙和左墙摆放。向西经存档点到木栏石门，荔枝箱在门前平台西端。穿门上阶，沿弧阶右侧穿过岩隙取手镯。救起伤兵后向西下弧阶，绕到大岩柱后面的高台取强化血清，再回低处主路向北前往野营地遗迹。",
     "zones": [
-      {"kind": "building", "rect": [78, 29, 18, 11], "label": "士兵把守的房屋"},
-      {"kind": "rock", "rect": [48, 23, 8, 8], "label": "岩石"},
-      {"kind": "rock", "rect": [17, 34, 9, 8], "label": "大岩石"},
+      {"kind": "building", "rect": [72, 23, 23, 17], "label": "守卫的红瓦屋", "labelAt": [89, 25]},
+      {"kind": "rock", "poly": [[49, 23], [57, 23], [59, 29], [55, 33], [48, 31]], "label": "弧阶右侧岩石"},
+      {"kind": "rock", "poly": [[10, 28], [16, 23], [22, 26], [24, 32], [20, 37], [13, 36]], "label": "大岩柱"},
       {"kind": "sand", "poly": [[52, 58], [80, 58], [86, 66], [56, 68]], "label": "流沙"},
       {"kind": "sand", "poly": [[28, 30], [36, 30], [36, 40], [26, 42]]},
       {"kind": "cliff", "poly": [[34, 0], [100, 0], [100, 20], [76, 24], [60, 18], [46, 16], [34, 10]]},
       {"kind": "cliff", "poly": [[0, 0], [18, 0], [16, 14], [6, 20], [0, 20]]}
     ],
     "paths": [
-      {"kind": "main", "pts": [[98, 50], [90, 50], [74, 52], [64, 50], [50, 52], [40, 50], [40, 40]]},
-      {"kind": "minor", "pts": [[90, 50], [87, 45], [86, 40], [86, 36]], "label": "入口右手边的房屋"},
-      {"kind": "minor", "pts": [[81, 36], [86, 36], [93, 36]], "label": "屋内"},
-      {"kind": "minor", "pts": [[86, 36], [87, 33]]},
-      {"kind": "minor", "pts": [[40, 50], [34, 54]], "label": "道路转北处"},
-      {"kind": "stairs", "pts": [[40, 40], [40, 36], [43, 32], [46, 30], [46, 23]], "label": "弧形台阶", "smooth": false},
-      {"kind": "hidden", "pts": [[43, 32], [49, 31], [54, 27], [58, 26]], "label": "台阶右侧岩石的隐藏路", "route": {"to": "岩石后的隐藏宝箱", "steps": ["从存档点向西，随道路转北上台阶。", "到台阶弯曲处检查右手岩石，从缺口穿入。"], "sources": [{"label": "ArrPeeGeeZ · 岩石后的隐藏宝箱", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_25.html"}], "from": "弧形台阶"}, "smooth": false},
-      {"kind": "main", "pts": [[46, 23], [38, 25], [34, 31], [26, 30], [16, 35], [8, 35]], "label": "剧情后继续西行", "smooth": false},
-      {"kind": "hidden", "pts": [[16, 35], [20, 26], [18, 18], [24, 16]], "label": "大岩石背后的隐藏路", "smooth": false},
-      {"kind": "main", "pts": [[8, 35], [8, 25], [9, 14], [9, 4]], "label": "沿西侧道路北上往营地", "smooth": false}
+      {"kind": "main", "pts": [[98, 50], [89, 50], [76, 52], [63, 51], [51, 51], [40, 50], [40, 46]], "smooth": false},
+      {"kind": "minor", "pts": [[89, 50], [86, 44], [87, 39], [87, 35]], "label": "由红瓦屋正门进入", "route": {"from": "赛之街一侧入口", "to": "红瓦屋的三个红金箱", "steps": ["到入口边北侧的红瓦屋，先让挡门士兵离开。", "进屋后上右侧木地板，先开后墙右箱取石英之刃。再向左开长桌后面的箱子取钢铁骑枪，最后开左前角的箱子取骸骨锁子甲。"], "sources": [{"label": "幻幻OvO · P46 绕开守门士兵及屋内三箱 25:58–26:23", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=46&t=1558"}]}, "smooth": false},
+      {"kind": "minor", "pts": [[76, 35], [81, 35], [87, 35], [90, 35], [90, 30]], "label": "屋内木地板通后墙右箱与左前箱", "smooth": false},
+      {"kind": "minor", "pts": [[81, 35], [81, 29]], "label": "贴后墙到长桌旁的箱子", "smooth": false},
+      {"kind": "minor", "pts": [[40, 50], [34, 50], [30, 49]], "label": "木栏石门前往西取荔枝", "route": {"from": "木栏石门前平台", "to": "底力荔枝宝箱", "steps": ["经存档点向西，走到北侧木栏石门。", "上阶前沿平台继续向左，在树和岩壁之间取箱。"], "sources": [{"label": "123注销 · P25 门前平台开荔枝箱 10:32–10:43", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=25&t=632"}]}, "smooth": false},
+      {"kind": "stairs", "pts": [[40, 46], [40, 42], [42, 38], [43, 34], [46, 30], [46, 23]], "label": "穿木栏石门后上弧形石阶", "smooth": false},
+      {"kind": "hidden", "pts": [[43, 34], [48, 34], [55, 35], [60, 32]], "label": "从弧阶右侧岩隙绕到精神手环红金箱", "route": {"from": "弧形台阶转弯处", "to": "精神手环红金箱", "steps": ["穿过木栏石门，登上弯曲的石阶。", "走到弧阶中段，折向右侧岩隙，绕过遮住去路的大岩石，在岩壁根开红金箱。"], "sources": [{"label": "游民星空 · 实机标出弧阶右侧入口和红金箱", "url": "https://www.gamersky.com/handbook/202302/1570550_95.shtml"}, {"label": "ArrPeeGeeZ · 岩石后的隐藏宝箱", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_25.html"}]}, "smooth": false},
+      {"kind": "main", "pts": [[46, 23], [38, 23], [34, 27], [29, 35]], "label": "从伤兵处往西到下一组石阶", "smooth": false},
+      {"kind": "hidden", "pts": [[21, 40], [20, 34], [20, 27], [23, 22], [24, 19]], "label": "从岩柱后的小道折上高台", "route": {"from": "西侧弧阶脚下", "to": "强化血清宝箱", "steps": ["救起伤兵后朝西走，下弧形石阶到大岩柱前。", "从柱旁隐蔽小路绕到岩柱背后的高台，取箱后返回。"], "sources": [{"label": "123注销 · P25 下弧阶绕岩柱取强化血清 15:40–16:03", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=25&t=940"}]}, "smooth": false},
+      {"kind": "main", "pts": [[21, 40], [13, 40], [8, 34], [8, 24], [9, 14], [9, 4]], "label": "低处主路转北往营地", "smooth": false},
+      {"kind": "stairs", "pts": [[29, 35], [26, 39], [21, 40]], "label": "伤兵西侧下弧形石阶", "smooth": false}
     ],
     "pois": [
       {"kind": "exit", "at": [98, 50], "to": "sai", "label": "往赛之街", "lp": "l"},
-      {"kind": "exit", "at": [9, 4], "to": "old_campsite", "label": "往野营地遗迹", "dir": "西", "lp": "r"},
-      {"kind": "npc", "at": [87, 45], "label": "守门士兵", "npc": [0], "lp": "l", "note": "引导/诱惑/偷袭使其离开后可进屋"},
-      {"kind": "chest", "at": [81, 36], "tr": [0], "label": "石英之刃", "lp": "l"},
-      {"kind": "chest", "at": [87, 33], "tr": [0], "label": "钢枪", "lp": "t"},
-      {"kind": "chest", "at": [93, 36], "tr": [0], "label": "骨铠", "lp": "b"},
-      {"kind": "save", "at": [64, 50], "label": "存档点", "lp": "b"},
-      {"kind": "chest", "at": [34, 54], "tr": [1], "lp": "l"},
-      {"kind": "chest", "at": [58, 26], "tr": [2], "lp": "r"},
-      {"kind": "danger", "at": [46, 23], "label": "救出被流沙掩埋的士兵（剧情）", "lp": "t"},
-      {"kind": "chest", "at": [24, 16], "tr": [3], "lp": "r"},
-      {"kind": "danger", "at": [8, 35], "label": "前线通路", "lp": "r"}
+      {"kind": "exit", "at": [9, 4], "to": "old_campsite", "label": "往野营地遗迹", "dir": "西北", "lp": "r"},
+      {"kind": "npc", "at": [86, 44], "label": "守门士兵", "npc": [0], "lp": "l", "note": "引导/诱惑/偷袭使其离开后可进屋。"},
+      {"kind": "chest_red", "at": [90, 30], "tr": [0], "label": "石英之刃", "lp": "r"},
+      {"kind": "chest_red", "at": [81, 29], "tr": [0], "label": "钢铁骑枪", "lp": "t"},
+      {"kind": "chest_red", "at": [76, 35], "tr": [0], "label": "骸骨锁子甲", "lp": "l"},
+      {"kind": "save", "at": [63, 51], "label": "存档点", "lp": "b"},
+      {"kind": "chest", "at": [30, 49], "tr": [1], "lp": "l"},
+      {"kind": "chest_red", "at": [60, 32], "tr": [2], "label": "精神手环", "lp": "r", "note": "弧阶中段右侧的岩隙可步行通过，红金箱在前景大岩石后面。"},
+      {"kind": "danger", "at": [46, 23], "label": "救助伤兵", "lp": "t", "note": "卡丝蒂第二章，救助被流沙掩埋的士兵。"},
+      {"kind": "chest", "at": [24, 19], "tr": [3], "lp": "r"},
+      {"kind": "danger", "at": [8, 34], "label": "前线通路", "lp": "l"},
+      {"kind": "landmark", "at": [40, 46], "label": "木栏石门", "lp": "r"}
     ],
     "sources": [
+      {"label": "123注销 · P25 石门前取荔枝、上弧阶 10:32–11:04", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=25&t=632"},
+      {"label": "DY-Sunflower · P26 入口红瓦屋一带存档并向西走 41:50–42:03", "url": "https://www.bilibili.com/video/BV1XM4y1d7Pr/?p=26&t=2510"},
+      {"label": "123注销 · P25 从伤兵处继续往西、支路取强化血清 15:36–16:05", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=25&t=936"},
+      {"label": "游民星空 · 木屋、岩隙和宝箱实机图", "url": "https://www.gamersky.com/handbook/202302/1570550_95.shtml"},
+      {"label": "幻幻OvO · P46 进流沙之路与弧阶 27:50–28:13", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=46&t=1670"},
       {"label": "桀呐 · 砂流之道", "url": "https://www.bilibili.com/opus/788598902476505095"},
       {"label": "Game8 · 砂流之道", "url": "https://game8.jp/octopathtraveler2/513555"},
       {"label": "ArrPeeGeeZ · 卡丝蒂第 2 章·塞伊线", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_25.html"}
@@ -338,31 +352,36 @@ OT2.addDetail("hinoeuma", {
   "old_campsite": {
     "theme": "desert",
     "size": [100, 70],
-    "note": "南口进旧营地，向北沿直路到存档点和沙狮巢穴。营地中段右侧从坡道上到破损地板取双面花，再回主路存档，向北进洞。",
+    "note": "从砂流之道进入后，沿营地残骸间的沙路到营地中央。要取双生花，先朝南退回岔口，再沿右边绕上堆着残骸的平台。营地北侧、岩缝入口坡脚的右侧有存档点。存档后沿岩壁收窄的沙路进沙狮巢穴。",
     "zones": [
       {"kind": "cliff", "poly": [[40, 0], [100, 0], [100, 14], [92, 10], [84, 4], [70, 10], [56, 12], [44, 8]]},
-      {"kind": "deck", "rect": [63, 36, 14, 10], "label": "破损的地板"},
-      {"kind": "house", "rect": [20, 36, 10, 6], "label": "倒塌的帐篷"},
+      {"kind": "deck", "rect": [58, 23, 22, 11], "label": "营地残台"},
+      {"kind": "house", "rect": [20, 36, 10, 6]},
       {"kind": "house", "rect": [38, 26, 8, 5]},
       {"kind": "sand", "poly": [[58, 52], [80, 50], [88, 62], [62, 66]], "label": "流沙"},
       {"kind": "sand", "poly": [[4, 50], [26, 52], [30, 66], [6, 68]]}
     ],
     "paths": [
-      {"kind": "main", "pts": [[45, 68], [45, 59], [45, 50], [45, 38], [45, 22], [45, 5]], "smooth": false},
-      {"kind": "minor", "pts": [[45, 50], [57, 46], [66, 43], [66, 34], [74, 34], [74, 23], [66, 23]], "label": "沿坡道到营地破损地板", "route": {"to": "塌陷地板处的宝箱", "steps": ["搜查营地右手边的破地板取素材。", "回存档点准备好，再往北进沙狮巢穴。"], "sources": [{"label": "ArrPeeGeeZ · 塌陷地板处的宝箱", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_25.html"}], "from": "营地"}, "smooth": false},
+      {"kind": "main", "pts": [[52, 68], [45, 59], [45, 50], [43, 38], [37, 30], [39, 22], [43, 13], [45, 5]], "route": {"from": "砂流之道", "to": "沙狮巢穴洞口", "steps": ["沿营地残骸间的沙路到营地中央。", "朝北走到岩缝坡脚，右侧有存档点。返回沙路，沿逐渐收窄的岩壁走进洞。"], "sources": [{"label": "幻幻OvO · P46 进入营地到洞口 34:50–35:48", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=46&t=2090"}, {"label": "阿扰 · P56 岩缝坡脚回身、到右侧存档 28:32–28:44", "url": "https://www.bilibili.com/video/BV1cb411R7f6/?p=56&t=1712"}]}, "smooth": false},
+      {"kind": "minor", "pts": [[45, 50], [54, 55], [72, 51], [77, 41]], "label": "从中央南面绕向东侧坡脚", "route": {"from": "营地中央南面的岔口", "to": "双生花宝箱", "steps": ["剧情后从营地中央向下走，沿残骸外侧向右绕行。", "上右侧斜坡，沿残台到宝箱，再由原路返回。"], "sources": [{"label": "阿扰 · P56 沿东侧上坡取双生花 29:34–29:42", "url": "https://www.bilibili.com/video/BV1cb411R7f6/?p=56&t=1774"}, {"label": "游民星空 · 营地东侧平台与宝箱实机图", "url": "https://www.gamersky.com/handbook/202302/1570550_95.shtml"}]}, "smooth": false},
       {"kind": "minor", "pts": [[45, 59], [35, 56], [27, 55]], "label": "倒塌的帐篷", "smooth": false},
-      {"kind": "minor", "pts": [[45, 50], [37, 47], [32, 43]], "label": "流沙边缘", "smooth": false}
+      {"kind": "minor", "pts": [[45, 50], [37, 47], [32, 43]], "label": "流沙边缘", "smooth": false},
+      {"kind": "stairs", "pts": [[77, 41], [73, 33], [67, 28]], "label": "沿东侧坡道上残台取箱", "smooth": false},
+      {"kind": "minor", "pts": [[37, 30], [41, 29], [48, 29]], "label": "岩缝坡脚往右侧存档点", "smooth": false}
     ],
     "pois": [
-      {"kind": "exit", "at": [45, 68], "to": "sandflow_pass", "label": "往砂流之道", "lp": "r"},
+      {"kind": "exit", "at": [52, 68], "to": "sandflow_pass", "label": "往砂流之道", "lp": "r"},
       {"kind": "exit", "at": [45, 5], "to": "sand_lions_den", "label": "沙狮巢穴洞口", "lp": "l"},
-      {"kind": "camp", "at": [45, 38], "label": "营地废墟", "lp": "l"},
-      {"kind": "save", "at": [45, 22], "label": "存档点", "lp": "r", "note": "进入北侧洞窟前在这里存档"},
-      {"kind": "chest", "at": [66, 23], "tr": [0], "lp": "b", "note": "营地右侧破损的地板上"},
+      {"kind": "camp", "at": [43, 38], "label": "营地废墟", "lp": "r"},
+      {"kind": "save", "at": [48, 29], "label": "岩缝坡脚存档点", "lp": "t"},
+      {"kind": "chest", "at": [67, 28], "tr": [0], "lp": "t", "note": "从营地中央折向南侧岔口，再向右绕上残台。"},
       {"kind": "landmark", "at": [27, 55], "label": "倒塌的帐篷", "lp": "b"},
       {"kind": "danger", "at": [32, 43], "label": "流沙", "lp": "r"}
     ],
     "sources": [
+      {"label": "123注销 · P25 营地北侧洞口与入洞 17:08–17:18", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=25&t=1028"},
+      {"label": "阿扰 · P56 岩缝坡脚存档及双生花开箱", "url": "https://www.bilibili.com/video/BV1cb411R7f6/?p=56&t=1712"},
+      {"label": "游民星空 · 双生花所在平台实机图", "url": "https://www.gamersky.com/handbook/202302/1570550_95.shtml"},
       {"label": "桀呐 · 野营地遗迹", "url": "https://www.bilibili.com/opus/788598902476505095"},
       {"label": "Game8 · 野营地遗迹", "url": "https://game8.jp/octopathtraveler2/513555"},
       {"label": "ArrPeeGeeZ · 卡丝蒂第 2 章·塞伊线", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_25.html"}
@@ -371,41 +390,46 @@ OT2.addDetail("hinoeuma", {
   "sand_lions_den": {
     "theme": "cave",
     "size": [100, 70],
-    "note": "从营地进入后向北，第一次向左转时从火把旁的暗路取橄榄。上方土桥隔沟可看到葡萄箱，要走桥下绕过去。南边岔路中，东支到宽通道尽头，再从小洞折返取毒斧；西支经过埃德蒙、扩散剂短路与存档点，最后进入沙狮的洞室。",
+    "note": "进洞向北，再沿火把夹着的上层通道走。弯道左侧绕岩背可先取橄榄。过石桥后从东端下坡，再折向桥下的低处窄路取葡萄。到宽石阶顶的火把岔口，向东沿宽路到底再从岩缝折回取毒斧。下宽阶去埃德蒙所在的低处空地，先向西绕到岩壁后的扩散剂箱，回空地后经石拱和存档点进入沙狮洞室。",
     "zones": [
-      {"kind": "room", "rect": [3, 49, 25, 18], "label": "入口洞道"},
-      {"kind": "pit", "rect": [42, 19, 20, 22], "label": "土桥下方沟谷", "labelAt": [53, 27]},
+      {"kind": "room", "rect": [3, 49, 17, 18], "label": "入口洞道"},
+      {"kind": "pit", "poly": [[45, 18], [65, 17], [67, 25], [64, 31], [60, 36], [52, 37], [46, 31]], "label": "石桥下方沟谷", "labelAt": [51, 19]},
       {"kind": "room", "rect": [37, 3, 10, 13], "label": "沙狮洞室"}
     ],
     "paths": [
-      {"kind": "main", "pts": [[4, 66], [4, 55], [22, 55], [30, 49], [30, 36], [22, 36]], "label": "北行", "smooth": false},
-      {"kind": "hidden", "pts": [[22, 36], [10, 36], [10, 25]], "label": "左转处火把旁的隐藏路", "smooth": false},
-      {"kind": "main", "pts": [[22, 36], [22, 24], [42, 24], [55, 24]], "label": "沿上方通道向东往土桥", "smooth": false},
-      {"kind": "bridge", "pts": [[55, 24], [56, 24], [68, 24], [64, 30], [60, 36], [56, 36]], "label": "东侧土桥（隔沟可见宝箱）", "smooth": false},
-      {"kind": "minor", "pts": [[60, 36], [56, 36], [56, 24], [56, 15], [60, 15]], "label": "走土桥下方的通道绕去宝箱", "route": {"to": "治愈葡萄串宝箱", "steps": ["从上层土桥看到箱子后，绕进脚下的通道。", "走下层通道到箱子旁开启。"], "sources": [{"label": "ArrPeeGeeZ · 治愈葡萄串宝箱", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_25.html"}], "from": "东侧土桥"}, "smooth": false},
-      {"kind": "minor", "pts": [[62, 46], [76, 46], [91, 46], [91, 35]], "label": "南行岔路右边的宽通道", "smooth": false},
-      {"kind": "hidden", "pts": [[91, 35], [78, 35], [78, 38], [78, 41]], "label": "尽头钻进小路折返", "smooth": false},
-      {"kind": "main", "pts": [[62, 46], [57, 54], [45, 54], [45, 43], [40, 43], [40, 29], [40, 24], [40, 12], [40, 5]], "label": "岔路左边（往 Boss）", "smooth": false},
-      {"kind": "minor", "pts": [[45, 54], [35, 51], [24, 45]], "label": "埃德蒙处向西的岔路（扩散剂）", "smooth": false},
-      {"kind": "main", "pts": [[56, 36], [59, 46], [62, 46]], "label": "沿火把下行到南侧分岔", "smooth": false}
+      {"kind": "main", "pts": [[4, 66], [4, 55], [17, 55], [17, 47], [28, 43], [30, 41], [26, 36], [22, 36]], "label": "由洞口沿火把北行再折向上层", "smooth": false},
+      {"kind": "hidden", "pts": [[22, 36], [18, 33], [10, 33], [10, 25]], "label": "左侧绕火把后的岩壁", "route": {"from": "入口上层的火把弯道", "to": "还魂橄榄宝箱", "steps": ["沿火把走到上层转弯处，取左侧窄道绕过突出岩壁。", "在岩壁末端取箱，原路返回。"], "sources": [{"label": "123注销 · P25 沿火把绕岩壁开箱 17:22–17:38", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=25&t=1042"}]}, "smooth": false},
+      {"kind": "main", "pts": [[22, 36], [22, 24], [40, 24], [54, 24]], "label": "沿上层通道向东往石桥", "smooth": false},
+      {"kind": "bridge", "pts": [[54, 24], [56, 24], [68, 24]], "label": "横跨沟谷的石桥", "smooth": false},
+      {"kind": "minor", "pts": [[62, 40], [56, 36], [56, 24], [56, 19], [61, 15]], "label": "过桥下坡，从低处折回取葡萄", "route": {"from": "石桥东端下坡后的岔口", "to": "治愈葡萄串宝箱", "steps": ["过上层石桥，从东端转下斜坡。", "到低处随岩壁折回，穿过桥下窄路，取下层尽头的葡萄箱。"], "sources": [{"label": "幻幻OvO · P46 过桥后折入下层窄路取箱 36:35–36:53", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=46&t=2195"}, {"label": "游民星空 · 下坡折回宝箱的实机路线图", "url": "https://www.gamersky.com/handbook/202302/1570550_95.shtml"}]}, "smooth": false},
+      {"kind": "minor", "pts": [[62, 46], [76, 46], [91, 46], [91, 38]], "label": "宽石阶顶的右侧横路", "smooth": false},
+      {"kind": "hidden", "pts": [[91, 38], [88, 35], [79, 35], [78, 39], [78, 41]], "label": "右侧横路尽头从岩缝折返", "route": {"from": "下宽阶前的火把岔路", "to": "毒斧宝箱", "steps": ["在岔口向东，沿下方宽通道一直走到右端。", "从尽头绕进岩缝，折向左走，到火把旁的箱台。"], "sources": [{"label": "123注销 · P25 沿右侧岩缝折回开毒斧箱 20:12–20:25", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=25&t=1212"}, {"label": "游民星空 · 折返路线实机图", "url": "https://www.gamersky.com/handbook/202302/1570550_95.shtml"}]}, "smooth": false},
+      {"kind": "main", "pts": [[62, 55], [56, 59], [45, 59], [44, 48], [40, 39], [40, 34], [40, 24], [38, 16], [40, 5]], "label": "经过埃德蒙、石拱和存档点去洞室", "route": {"from": "南侧宽阶脚下", "to": "沙狮洞室", "steps": ["下宽阶后往西进入埃德蒙所在的低处空地。", "从空地北侧绕过石拱，在火把和存档点旁经过。", "沿两侧岩壁之间的砂路进最深处的沙狮洞室。"], "sources": [{"label": "123注销 · P25 宽阶、低处空地和存档至沙狮洞室 20:43–21:12", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=25&t=1243"}]}, "smooth": false},
+      {"kind": "hidden", "pts": [[45, 59], [37, 59], [31, 56], [27, 54]], "label": "埃德蒙处向西穿近景岩壁后取扩散剂", "route": {"from": "埃德蒙所在的低处空地", "to": "扩散剂宝箱", "steps": ["从埃德蒙身边向西，沿地面绕过近景岩壁，从被遮挡的通道进入火把旁低台。", "开箱后返回空地。"], "sources": [{"label": "123注销 · P25 埃德蒙处向西开扩散剂箱 19:48–19:59", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=25&t=1188"}]}, "smooth": false},
+      {"kind": "main", "pts": [[62, 40], [62, 46]], "label": "下坡后到南侧火把分岔", "smooth": false},
+      {"kind": "stairs", "pts": [[68, 24], [68, 29], [65, 35], [62, 40]], "label": "石桥东端沿右坡下到低层", "smooth": false},
+      {"kind": "stairs", "pts": [[62, 46], [62, 55]], "label": "下宽石阶去埃德蒙", "smooth": false}
     ],
     "pois": [
       {"kind": "exit", "at": [4, 66], "to": "old_campsite", "label": "洞口（往野营地遗迹）", "lp": "r"},
       {"kind": "landmark", "at": [22, 36], "label": "火把", "lp": "l"},
       {"kind": "chest", "at": [10, 25], "tr": [0], "lp": "r"},
-      {"kind": "chest", "at": [60, 15], "tr": [1], "lp": "l", "note": "从土桥旁看见后，回下层通道绕过去，不能从桥面直达"},
-      {"kind": "landmark", "at": [59, 46], "label": "沿火把南行", "lp": "l"},
+      {"kind": "chest", "at": [61, 15], "tr": [1], "lp": "r", "note": "越过石桥，再从桥东下坡，绕到桥下取箱。"},
+      {"kind": "landmark", "at": [62, 46], "label": "宽阶前火把", "lp": "b"},
       {"kind": "chest", "at": [78, 41], "tr": [2], "lp": "l"},
-      {"kind": "landmark", "at": [49, 54], "label": "埃德蒙", "lp": "r"},
-      {"kind": "chest", "at": [24, 45], "tr": [3], "lp": "l", "note": "在遇到埃德蒙的位置向西走；具体位置为示意。"},
-      {"kind": "save", "at": [40, 29], "label": "存档点", "lp": "b"},
+      {"kind": "landmark", "at": [45, 59], "label": "埃德蒙", "lp": "b"},
+      {"kind": "chest", "at": [27, 54], "tr": [3], "lp": "b", "note": "从埃德蒙所在空地穿过西侧挡住视线的岩壁。"},
+      {"kind": "save", "at": [40, 34], "label": "石拱旁存档点", "lp": "r"},
       {"kind": "boss", "at": [40, 5], "label": "沙狮（Boss 房）", "lp": "b"}
     ],
     "crossings": [
-      {"at": [56, 24], "over": 3, "under": 4, "labelAt": [63, 18], "note": "土桥上可看到对岸葡萄箱，从下层通道绕去。"},
-      {"at": [40, 24], "over": 2, "under": 7, "labelAt": [35, 17], "note": "上层通道和去沙狮洞室的下层通道在此投影交叉。"}
+      {"at": [56, 24], "over": 3, "under": 4, "labelAt": [73, 20], "drawBelow": true, "note": "过桥后下坡再走桥底。"},
+      {"at": [40, 24], "over": 2, "under": 7, "labelAt": [27, 15], "drawBelow": true, "note": "高处往石桥，低处往洞室。"}
     ],
     "sources": [
+      {"label": "123注销 · P25 洞口、橄榄及南侧地形 17:13–18:00", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=25&t=1033"},
+      {"label": "幻幻OvO · P46 石桥与下层葡萄 36:35–36:53", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=46&t=2195"},
+      {"label": "123注销 · P25 扩散剂、毒斧及沙狮洞室 19:48–21:12", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=25&t=1188"},
       {"label": "桀呐 · 沙狮巢穴", "url": "https://www.bilibili.com/opus/788598902476505095"},
       {"label": "Game8 · 沙狮巢穴", "url": "https://game8.jp/octopathtraveler2/513555"},
       {"label": "ArrPeeGeeZ · 卡丝蒂第 2 章·塞伊线", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_25.html"}
@@ -1012,7 +1036,7 @@ OT2.addDetail("hinoeuma", {
   "five_tiered_tower": {
     "theme": "tower",
     "size": [120, 70],
-    "note": "五个楼层沿图从左下排到右上。每层先到守关者房间，获胜后开放通往上一层的楼梯。可在两场战斗之间回城补给。顶层战胜丙午神乐后获得咒术师之证、祭服及 20000 叶。",
+    "note": "图上从左下到右上依次表示五层。每层击败守关者后，从其身后的通道上楼。可在两场战斗之间回城补给。顶层战胜祭司丙午神乐后，与塔上的祈祷师交谈，取得咒术师之证、咒术师的祭服和 20000 叶。",
     "zones": [
       {"kind": "room", "rect": [2, 46, 22, 22], "label": "1层"},
       {"kind": "room", "rect": [26, 36, 22, 22], "label": "2层"},
@@ -1030,7 +1054,7 @@ OT2.addDetail("hinoeuma", {
       {"kind": "main", "pts": [[76, 36], [84, 30], [86, 20]], "label": "四层到守关者"},
       {"kind": "stairs", "pts": [[86, 20], [94, 22], [100, 24]], "label": "四层通顶层", "smooth": false},
       {"kind": "main", "pts": [[100, 24], [106, 18], [109, 9]], "label": "顶层到丙午神乐"},
-      {"kind": "minor", "pts": [[109, 9], [114, 16]], "label": "顶层挑战奖励", "route": {"from": "顶层守关者", "to": "完成试炼之塔", "steps": ["击败顶层的丙午神乐。", "领取咒术师之证、咒术师的祭服和 20000 叶。"], "sources": [{"label": "ArrPeeGeeZ · 试炼之塔", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_39.html"}]}}
+      {"kind": "minor", "pts": [[109, 9], [114, 16]], "label": "顶层挑战奖励", "route": {"from": "顶层守关者", "to": "完成试炼之塔", "steps": ["击败顶层的丙午神乐。", "和塔上的祈祷师对话，领取咒术师之证、咒术师的祭服和 20000 叶。"], "sources": [{"label": "实录 · 0:33–0:55 顶层授证及奖励", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=120&t=33"}, {"label": "首层实录 · 3:20–3:35 获胜后开放上层", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=67&t=200"}]}}
     ],
     "pois": [
       {"kind": "exit", "at": [3, 67], "to": "castle_ku", "label": "往库城入口", "lp": "r"},

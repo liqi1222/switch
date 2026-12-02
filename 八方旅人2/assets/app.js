@@ -919,7 +919,7 @@
       ["sidequests", "支线", r.sidequests.length],
       ["items", "道具", r.items.length]
     ];
-    let html = `<div class="p-head">${returnProgressButton()}<h2>${esc(r.name)}<small>${esc(r.en)}</small></h2><div class="p-meta">` +
+    let html = `<div class="p-head">${returnProgressButton()}<h2>${esc(r.name)}<small>${esc(r.en)}</small>${window.OTCorrections.button("region/" + r.id)}</h2><div class="p-meta">` +
       chips([[CONTINENT_NAME[r.continent] || "", ""], r.levelRange && ["敌人 Lv " + esc(r.levelRange), "red"], r.starter && ["★ " + esc(r.starter), "blue"]]) +
       `</div>${progressBar(p)}<div class="tabs" role="tablist">` +
       tabs.map(([k, t, n]) => `<button role="tab" aria-selected="${state.tab === k}" class="tab ${state.tab === k ? "active" : ""}" data-tab="${k}">${t}${n !== "" ? `<span class="count">${n}</span>` : ""}</button>`).join("") +
@@ -988,7 +988,8 @@
 
   function storyCard(r, s) {
     const key = window.OTProgress.storyKey(r.id, s);
-    return `<div class="card ${progress[key] ? "done" : ""}" data-anchor="story-${esc(s.title)}"><div class="card-title">${checkbox(key)}<span class="ttl">${esc(s.title)}</span></div>` +
+    const original = window.OTCorrectionModel.original(s, s.title);
+    return `<div class="card ${progress[key] ? "done" : ""}" data-anchor="story-${esc(original)}"><div class="card-title">${checkbox(key)}<span class="ttl">${esc(s.title)}</span>${window.OTCorrections.button(s)}</div>` +
       `<div class="row">${chips([s.character && ["👤 " + esc(s.character), "blue"], s.level && ["推荐 Lv " + esc(s.level), "red"]])} ${locLink(r, s.location)}</div>` +
       row("概要：", s.summary) + (arr(s.steps).length ? `<div class="row"><b>流程：</b></div>${olist(s.steps)}` : "") +
       (s.boss ? bossBox(s.boss) : "") + row("要点：", s.tips) + `</div>`;
@@ -999,12 +1000,13 @@
   }
 
   function sqCard(r, q) {
-    const key = pkey(r.id, "sq", q.name);
+    const key = window.OTProgress.sidequestKey(r.id, q);
+    const original = window.OTCorrectionModel.original(q, q.name);
     const diffCls = { 易: "green", 中: "blue", 难: "red" }[q.difficulty] || "";
     const giver = window.OTQuest.targetOf(q.giver, r.id);
     const giverHtml = giver ? `<button type="button" class="quest-target" data-quest-target="${esc(giver.rid)}/${esc(giver.lid)}"${giver.path === undefined ? "" : ` data-quest-path="${giver.path}"`}${giver.poi === undefined ? "" : ` data-quest-poi="${giver.poi}"`}>${esc(q.giver.label || "查看委托人地图位置")}</button>` : "";
     const steps = arr(q.steps).map((s) => window.OTQuest.stepHtml(s, r.id)).join("");
-    return `<div class="card ${progress[key] ? "done" : ""}" data-anchor="sq-${esc(q.name)}" data-quest-name="${esc(q.name)}"><div class="card-title">${checkbox(key)}<span class="ttl">${esc(q.name)}</span><span class="en">${esc(q.en || "")}</span><span class="spacer"></span>` +
+    return `<div class="card ${progress[key] ? "done" : ""}" data-anchor="sq-${esc(original)}" data-quest-name="${esc(original)}"><div class="card-title">${checkbox(key)}<span class="ttl">${esc(q.name)}</span><span class="en">${esc(q.en || "")}</span>${window.OTCorrections.button(q)}<span class="spacer"></span>` +
       (q.difficulty ? `<span class="chip ${diffCls}">${esc(q.difficulty)}</span>` : "") + `</div>` +
       `<div class="row">${locLink(r, q.location)}</div>` +
       row("触发：", q.trigger) + row("前置：", arr(q.prerequisites).join("；")) + row("时段：", q.time) + row("委托人：", giverHtml, true) +
@@ -1024,8 +1026,9 @@
   }
 
   function itemCard(r, it) {
-    const key = pkey(r.id, "item", it.name + "@" + (it.location || ""));
-    return `<div class="card ${progress[key] ? "done" : ""}" data-anchor="item-${esc(it.name)}"><div class="card-title">${checkbox(key)}<span class="ttl">${esc(it.name)}</span><span class="en">${esc(it.en || "")}</span><span class="spacer"></span>` +
+    const key = window.OTProgress.itemKey(r.id, it);
+    const original = window.OTCorrectionModel.original(it, it.name);
+    return `<div class="card ${progress[key] ? "done" : ""}" data-anchor="item-${esc(original)}"><div class="card-title">${checkbox(key)}<span class="ttl">${esc(it.name)}</span><span class="en">${esc(it.en || "")}</span><span class="spacer"></span>` +
       (it.type ? `<span class="chip purple">${esc(it.type)}</span>` : "") + `</div>` +
       `<div class="row">${locLink(r, it.location)}</div>` + row("获取：", it.how) + row("效果：", it.effect) + `</div>`;
   }
@@ -1047,7 +1050,7 @@
     const relItems = r.items.filter((it) => it.location === l.id);
     const relJobs = r.jobs.filter((j) => j.location === l.id);
     let html = `<div class="p-head">${returnProgressButton()}<span class="back-link" data-open-region="${r.id}">← 返回 ${esc(r.name)}</span>` +
-      `<h2>${esc(l.name)}<small>${esc(l.en || "")}</small></h2><div class="p-meta">` +
+      `<h2>${esc(l.name)}<small>${esc(l.en || "")}</small>${window.OTCorrections.button(l)}</h2><div class="p-meta">` +
       chips([[`<span class="type-dot" style="background:${TYPE_META[l.type].color}"></span>${TYPE_META[l.type].label}`, ""], l.level && ["推荐 Lv " + esc(l.level), "red"], [esc(r.name), "blue"]]) +
       `</div></div><div class="p-body">`;
     if (l.desc) html += `<p>${esc(l.desc)}</p>`;
@@ -1133,7 +1136,8 @@
   function gCrossed() {
     return arr(G.crossedPaths).map((c) => {
       const key = window.OTProgress.crossedKey(c);
-      return `<div class="card ${progress[key] ? "done" : ""}" data-progress-key="${esc(key)}" data-anchor="crossed-${esc(c.name)}"><div class="card-title">${checkbox(key, c.name)}<span class="ttl">${esc(c.name)}</span><span class="spacer"></span><span class="chip blue">${esc(c.characters || "")}</span></div>` +
+      const original = window.OTCorrectionModel.original(c, c.name);
+      return `<div class="card ${progress[key] ? "done" : ""}" data-progress-key="${esc(key)}" data-anchor="crossed-${esc(original)}"><div class="card-title">${checkbox(key, c.name)}<span class="ttl">${esc(c.name)}</span>${window.OTCorrections.button(c)}<span class="spacer"></span><span class="chip blue">${esc(c.characters || "")}</span></div>` +
         (arr(c.parts).length ? `<table class="kv"><tr><th>部</th><th>地点</th><th>Lv</th></tr>` + c.parts.map((p) => `<tr><td>${esc(p.part)}</td><td>${regionLink(p.region, p.location)}</td><td>${esc(p.level || "")}</td></tr>`).join("") + `</table>` : "") +
         row("奖励：", c.reward) + `</div>`;
     }).join("") || `<p class="empty">暂无</p>`;
@@ -1143,7 +1147,7 @@
     const f = G.finale;
     if (f) {
       const key = window.OTProgress.finaleKey(f);
-      h += `<div class="card ${progress[key] ? "done" : ""}" data-progress-key="${esc(key)}" data-anchor="finale-main"><div class="card-title">${checkbox(key, f.title || "最终章")}<span class="ttl">${esc(f.title || "最终章")}</span></div>` +
+      h += `<div class="card ${progress[key] ? "done" : ""}" data-progress-key="${esc(key)}" data-anchor="finale-main"><div class="card-title">${checkbox(key, f.title || "最终章")}<span class="ttl">${esc(f.title || "最终章")}</span>${window.OTCorrections.button(f)}</div>` +
         row("解锁条件：", f.unlock) + (arr(f.steps).length ? `<div class="row"><b>流程：</b></div>${olist(f.steps)}` : "") +
         arr(f.bosses).map(bossBox).join("") + row("奖励：", f.rewards) + `</div>`;
     }
@@ -1324,25 +1328,38 @@
 
   // ---------------- 全局搜索 ----------------
   const searchIndex = [];
-  function addIdx(title, meta, text, action) { searchIndex.push({ title, meta, text: (title + " " + text).toLowerCase(), t: title.toLowerCase(), action }); }
+  const quoteSearchTerm = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const searchTerms = new Map(Object.entries(window.OT2_ZH_CN_TERMS || {}).map(
+    ([previous, revised]) => [previous.toLowerCase(), revised.toLowerCase()]
+  ));
+  const previousTerms = [...searchTerms.keys()].sort((a, b) => b.length - a.length);
+  const previousTermPattern = previousTerms.length ? new RegExp(previousTerms.map(quoteSearchTerm).join("|"), "g") : null;
+  function addIdx(title, meta, text, action, previousName) {
+    searchIndex.push({ title, meta, text: [title, text, previousName].join(" ").toLowerCase(), t: title.toLowerCase(), action });
+  }
+  const originalSearchName = window.OTCorrectionModel.original;
+  const originalSearchItem = window.OTCorrectionModel.originalItem;
   REGION_ORDER.forEach((id) => {
     const r = regions[id];
-    addIdx(r.name, "地区 · " + r.en, [r.en, r.intro, r.starter].join(" "), { region: id });
+    addIdx(r.name, "地区 · " + r.en, [r.en, r.intro, r.starter].join(" "), { region: id }, originalSearchName(DATA.regions[id], r.geo.name));
     r.locations.forEach((l) => {
-      addIdx(l.name, `${TYPE_META[l.type].label} · ${r.name}`, [l.en, l.desc].join(" "), { region: id, loc: l.id });
+      addIdx(l.name, `${TYPE_META[l.type].label} · ${r.name}`, [l.en, l.desc].join(" "), { region: id, loc: l.id }, originalSearchName(l));
       l.boss.forEach((b) => addIdx(typeof b === "string" ? b : b.name, `Boss · ${l.name}（${r.name}）`, typeof b === "string" ? "" : [b.en, b.tips].join(" "), { region: id, loc: l.id }));
-      l.treasures.forEach((t) => addIdx(t.item, `宝箱 · ${l.name}（${r.name}）`, t.how || "", { region: id, loc: l.id }));
-      l.npcs.forEach((n) => addIdx(n.name, `NPC · ${l.name}（${r.name}）`, [n.item, n.method, n.note].join(" "), { region: id, loc: l.id }));
-      l.npcs.forEach((n) => n.item && addIdx(n.item, `NPC ${n.name}（${n.method || ""}）· ${l.name}`, [n.name, n.note].join(" "), { region: id, loc: l.id }));
+      l.treasures.forEach((t) => addIdx(t.item, `宝箱 · ${l.name}（${r.name}）`, t.how || "", { region: id, loc: l.id }, originalSearchItem(t)));
+      l.npcs.forEach((n) => addIdx(n.name, `NPC · ${l.name}（${r.name}）`, [n.item, n.method, n.note].join(" "), { region: id, loc: l.id }, originalSearchName(n)));
+      l.npcs.forEach((n) => n.item && addIdx(n.item, `NPC ${n.name}（${n.method || ""}）· ${l.name}`, [n.name, n.note].join(" "), { region: id, loc: l.id }, originalSearchItem(n)));
       if (window.OTAtlas) (window.OTAtlas.area(id, l.id)?.enemies || []).forEach((e) => addIdx(e.name, `区域怪物 · ${l.name}`, [e.weakness.join(" "), e.condition].join(" "), { region: id, loc: l.id }));
     });
-    r.story.forEach((s) => addIdx(s.title, `主线 · ${r.name}`, [s.character, s.summary, typeof s.boss === "string" ? s.boss : ""].join(" "), { region: id, tab: "story" }));
-    r.sidequests.forEach((q) => addIdx(q.name, `支线 · ${r.name}`, window.OTQuest.searchText(q), { region: id, tab: "sidequests", anchor: "sq-" + q.name }));
-    r.items.forEach((it) => addIdx(it.name, `${it.type || "道具"} · ${r.name}`, [it.en, it.how, it.effect].join(" "), { region: id, tab: "items", anchor: "item-" + it.name }));
+    r.story.forEach((s) => addIdx(s.title, `主线 · ${r.name}`, [s.character, s.summary, typeof s.boss === "string" ? s.boss : ""].join(" "),
+      { region: id, tab: "story", anchor: "story-" + originalSearchName(s, s.title) }, originalSearchName(s)));
+    r.sidequests.forEach((q) => addIdx(q.name, `支线 · ${r.name}`, window.OTQuest.searchText(q),
+      { region: id, tab: "sidequests", anchor: "sq-" + originalSearchName(q, q.name) }, originalSearchName(q)));
+    r.items.forEach((it) => addIdx(it.name, `${it.type || "道具"} · ${r.name}`, [it.en, it.how, it.effect].join(" "),
+      { region: id, tab: "items", anchor: "item-" + originalSearchName(it, it.name) }, originalSearchName(it)));
     r.jobs.forEach((j) => addIdx(j.name, `职业证 · ${r.name}`, [j.en, j.how].join(" "), j.location && r.locById[j.location] ? { region: id, loc: j.location } : { region: id }));
   });
   if (G) {
-    arr(G.characters).forEach((c) => addIdx(c.name, "角色 · " + (c.job || ""), [c.en, c.talent].join(" "), { global: "characters" }));
+    arr(G.characters).forEach((c) => addIdx(c.name, "角色 · " + (c.job || ""), [c.en, c.talent].join(" "), { global: "characters" }, originalSearchName(c)));
     arr(G.jobs).forEach((j) => addIdx(j.name, "职业 · " + (j.kind || ""), [j.en, j.how, j.where].join(" "), { global: "jobs" }));
     arr(G.crossedPaths).forEach((c) => addIdx(c.name, "交汇篇 · " + (c.characters || ""), "", { global: "crossed" }));
     arr(G.exBosses).forEach((b) => addIdx(b.name, "EX Boss · " + (b.location || ""), b.how || "", { global: "finale" }));
@@ -1372,12 +1389,21 @@
     } else sInput.removeAttribute("aria-activedescendant");
   }
   function runSearch() {
-    const q = sInput.value.trim().toLowerCase();
+    let q = sInput.value.trim().toLowerCase();
     if (!q) { sResults = []; sBox.innerHTML = ""; setSearchOpen(false); return; }
-    sResults = searchIndex.filter((e) => e.text.includes(q))
+    let matches = searchIndex.filter((e) => e.text.includes(q));
+    if (!matches.length && previousTermPattern) {
+      const revisedQuery = q.replace(previousTermPattern, (term) => searchTerms.get(term));
+      if (revisedQuery !== q) {
+        q = revisedQuery;
+        matches = searchIndex.filter((e) => e.text.includes(q));
+      }
+    }
+    sResults = matches
       .sort((a, b) => (b.t.startsWith(q) - a.t.startsWith(q)) || (b.t.includes(q) - a.t.includes(q)) || a.title.length - b.title.length)
       .slice(0, 60);
-    const hl = (s) => esc(s).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), (m) => `<mark>${m}</mark>`);
+    const highlight = new RegExp(quoteSearchTerm(q), "gi");
+    const hl = (s) => esc(s).replace(highlight, (m) => `<mark>${m}</mark>`);
     sBox.innerHTML = sResults.length ? sResults.map((r, i) => `<div id="search-option-${i}" class="sr-item" role="option" aria-selected="false" data-i="${i}"><div class="sr-title">${hl(r.title)}</div><div class="sr-meta">${esc(r.meta)}</div></div>`).join("") : `<div class="sr-empty">没有找到“${esc(sInput.value)}”</div>`;
     setSearchOpen(true);
     setSearchActive(-1);
@@ -1419,6 +1445,7 @@
   sBox.addEventListener("mousedown", (e) => { const it = e.target.closest(".sr-item"); if (it) { e.preventDefault(); pickResult(+it.dataset.i); } });
   document.addEventListener("click", (e) => { if (!e.target.closest(".search-wrap")) setSearchOpen(false); });
   document.addEventListener("keydown", (e) => {
+    if (window.OTCorrections.isOpen()) return;
     if (e.key === "Escape" && document.activeElement !== sInput) {
       if (window.OTDetail && window.OTDetail.handleEscape()) return;
       if (state.globalTab) { state.globalTab = null; refresh(); }

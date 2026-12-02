@@ -3,17 +3,19 @@
 
   const arr = (value) => Array.isArray(value) ? value : (value == null ? [] : [value]);
   const key = (rid, kind, id) => `${rid}|${kind}|${id}`;
-  const storyKey = (rid, story) => key(rid, 'story', story.title);
-  const sidequestKey = (rid, quest) => key(rid, 'sq', quest.name);
-  const itemKey = (rid, item) => key(rid, 'item', `${item.name}@${item.location || ''}`);
-  const treasureKey = (rid, lid, index, treasure) => key(rid, 'tr', `${lid}#${index}:${treasure.item}`);
-  const npcKey = (rid, lid, index, npc) => key(rid, 'npc', `${lid}#${index}:${npc.name}:${npc.item || ''}`);
+  const original = (record, name) => window.OTCorrectionModel?.original(record, name) || name;
+  const originalItem = (record) => window.OTCorrectionModel?.originalItem(record, record.item) ?? record.item;
+  const storyKey = (rid, story) => key(rid, 'story', original(story, story.title));
+  const sidequestKey = (rid, quest) => key(rid, 'sq', original(quest, quest.name));
+  const itemKey = (rid, item) => key(rid, 'item', `${original(item, item.name)}@${item.location || ''}`);
+  const treasureKey = (rid, lid, index, treasure) => key(rid, 'tr', `${lid}#${index}:${originalItem(treasure)}`);
+  const npcKey = (rid, lid, index, npc) => key(rid, 'npc', `${lid}#${index}:${original(npc, npc.name)}:${originalItem(npc) || ''}`);
   const jobName = (job) => String(job && job.name || '').replace(/\s*[（(].*$/, '');
   // 职业在各地区追加证、素材与全局页之间共享状态；地区归属由条目 rid 表示。
-  const jobKey = (rid, job) => key('global', 'job', jobName(job));
-  const crossedKey = (crossed) => key('global', 'crossed', crossed.name);
-  const finaleKey = (finale) => key('global', 'finale', finale.title || '最终章');
-  const exBossKey = (boss) => key(boss.region || 'global', 'exboss', boss.name);
+  const jobKey = (rid, job) => key('global', 'job', original(job, jobName(job)).replace(/\s*[（(].*$/, ''));
+  const crossedKey = (crossed) => key('global', 'crossed', original(crossed, crossed.name));
+  const finaleKey = (finale) => key('global', 'finale', original(finale, finale.title || '最终章'));
+  const exBossKey = (boss) => key(boss.region || 'global', 'exboss', original(boss, boss.name));
   const labels = { story: '主线', sidequest: '支线', crossed: '交汇篇', finale: '最终章', exboss: 'EX Boss', item: '重点道具', treasure: '宝箱', npc: 'NPC', job: '职业证' };
 
   function normalizeItemName(value) {
@@ -56,16 +58,16 @@
       const rid = region.id;
       arr(region.story).forEach((story) => add({
         key: storyKey(rid, story), kind: 'story', label: story.title, rid,
-        source: { view: 'region', rid, tab: 'story', anchor: `story-${story.title}` }
+        source: { view: 'region', rid, tab: 'story', anchor: `story-${original(story, story.title)}` }
       }));
       arr(region.sidequests).forEach((quest) => add({
-        key: sidequestKey(rid, quest), kind: 'sidequest', label: quest.name, rid, lid: quest.location,
-        source: { view: 'region', rid, tab: 'sidequests', anchor: `sq-${quest.name}` }
+        key: sidequestKey(rid, quest), kind: 'sidequest', label: quest.name, originalLabel: original(quest, quest.name), rid, lid: quest.location,
+        source: { view: 'region', rid, tab: 'sidequests', anchor: `sq-${original(quest, quest.name)}` }
       }));
       arr(region.items).forEach((item) => add({
         key: itemKey(rid, item), kind: 'item', label: item.name, rid, lid: item.location,
         itemNames: [normalizeItemName(item.name)], rewardQuest: rewardQuestName(item.how),
-        source: { view: 'region', rid, tab: 'items', anchor: `item-${item.name}` }
+        source: { view: 'region', rid, tab: 'items', anchor: `item-${original(item, item.name)}` }
       }));
       arr(region.jobs).forEach((job) => {
         const globalJob = globalJobs.find((candidate) => jobName(candidate) === jobName(job));
@@ -98,7 +100,7 @@
     }));
     arr(global && global.crossedPaths).forEach((crossed) => add({
       key: crossedKey(crossed), kind: 'crossed', label: crossed.name, rid: 'global', global: true,
-      source: { view: 'global', tab: 'crossed', anchor: `crossed-${crossed.name}` }
+      source: { view: 'global', tab: 'crossed', anchor: `crossed-${original(crossed, crossed.name)}` }
     }));
     if (global && global.finale) add({
       key: finaleKey(global.finale), kind: 'finale', label: global.finale.title || '最终章', rid: 'global', global: true,
@@ -121,8 +123,10 @@
     arr(entries).forEach((entry) => {
       kinds[entry.key] = entry.kind;
       if (entry.kind === 'sidequest') {
-        if (!questsByName.has(entry.label)) questsByName.set(entry.label, []);
-        questsByName.get(entry.label).push(entry.key);
+        new Set([entry.label, entry.originalLabel].filter(Boolean)).forEach((name) => {
+          if (!questsByName.has(name)) questsByName.set(name, []);
+          questsByName.get(name).push(entry.key);
+        });
       }
       if (!['item', 'treasure', 'npc'].includes(entry.kind) || !entry.rid || !entry.lid) return;
       arr(entry.itemNames).map(normalizeItemName).filter(Boolean).forEach((name) => {

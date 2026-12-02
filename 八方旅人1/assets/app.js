@@ -86,9 +86,6 @@
     catch (e) { storagePersistent = false; }
     return storagePersistent;
   }
-  // 细节地图沿用此兼容入口；主线、支线、重点道具与宝箱键格式不变。
-  const pkey = (rid, kind, name) => rid + "|" + kind + "|" + name;
-
   function regionTrackables(r) {
     return trackables.filter((entry) => !entry.global && entry.rid === r.id).map((entry) => entry.key);
   }
@@ -943,7 +940,7 @@
       ["items", "道具", r.items.length]
     ];
     let html = `<div class="p-head">${returnProgressButton()}<h2>${esc(r.name)}<small>${esc(r.en)}</small></h2><div class="p-meta">` +
-      chips([[CONTINENT_NAME[r.continent] || "", ""], r.official && ["官方名：" + esc(r.official), ""], r.levelRange && ["敌人 Lv " + esc(r.levelRange), "red"], r.starter && ["★ " + esc(r.starter), "blue"]]) +
+      chips([[CONTINENT_NAME[r.continent] || "", ""], r.alias && [esc(r.alias), ""], r.levelRange && ["敌人 Lv " + esc(r.levelRange), "red"], r.starter && ["★ " + esc(r.starter), "blue"]]) +
       `</div>${progressBar(p)}<div class="tabs" role="tablist">` +
       tabs.map(([k, t, n]) => `<button role="tab" aria-selected="${state.tab === k}" class="tab ${state.tab === k ? "active" : ""}" data-tab="${k}">${t}${n !== "" ? `<span class="count">${n}</span>` : ""}</button>`).join("") +
       `</div></div><div class="p-body">`;
@@ -1339,10 +1336,12 @@
 
   // ---------------- 全局搜索 ----------------
   const searchIndex = [];
-  function addIdx(title, meta, text, action) { searchIndex.push({ title, meta, text: (title + " " + text).toLowerCase(), t: title.toLowerCase(), action }); }
+  function addIdx(title, meta, text, action, alias = "") {
+    searchIndex.push({ title, meta, text: `${title} ${alias} ${text}`.toLowerCase(), t: title.toLowerCase(), alias: alias.toLowerCase(), action });
+  }
   REGION_ORDER.forEach((id) => {
     const r = regions[id];
-    addIdx(r.name, "地区 · " + r.en, [r.en, r.intro, r.starter].join(" "), { region: id });
+    addIdx(r.name, "地区 · " + r.en, [r.en, r.intro, r.starter].join(" "), { region: id }, r.alias);
     r.locations.forEach((l) => {
       addIdx(l.name, `${TYPE_META[l.type].label} · ${r.name}`, [l.en, l.desc].join(" "), { region: id, loc: l.id });
       l.boss.forEach((b) => addIdx(typeof b === "string" ? b : b.name, `Boss · ${l.name}（${r.name}）`, typeof b === "string" ? "" : [b.en, b.tips].join(" "), { region: id, loc: l.id }));
@@ -1388,8 +1387,14 @@
   function runSearch() {
     const q = sInput.value.trim().toLowerCase();
     if (!q) { sResults = []; sBox.innerHTML = ""; setSearchOpen(false); return; }
+    const rank = (entry) => {
+      if (entry.t === q || entry.alias === q) return 4;
+      if (entry.alias.startsWith(q)) return 3;
+      if (entry.t.startsWith(q)) return 2;
+      return Number(entry.t.includes(q) || entry.alias.includes(q));
+    };
     sResults = searchIndex.filter((e) => e.text.includes(q))
-      .sort((a, b) => (b.t.startsWith(q) - a.t.startsWith(q)) || (b.t.includes(q) - a.t.includes(q)) || a.title.length - b.title.length)
+      .sort((a, b) => rank(b) - rank(a) || a.title.length - b.title.length)
       .slice(0, 60);
     const hl = (s) => esc(s).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), (m) => `<mark>${m}</mark>`);
     sBox.innerHTML = sResults.length ? sResults.map((r, i) => `<div id="search-option-${i}" class="sr-item" role="option" aria-selected="false" data-i="${i}"><div class="sr-title">${hl(r.title)}</div><div class="sr-meta">${esc(r.meta)}</div></div>`).join("") : `<div class="sr-empty">没有找到“${esc(sInput.value)}”</div>`;
@@ -1446,7 +1451,7 @@
   buildMap();
   if (window.OTDetail) {
     window.OTDetail.init({
-      regions, state, markerEls, pkey, openLocation, focusRegion, openQuest, returnToProgress,
+      regions, state, markerEls, openLocation, focusRegion, openQuest, returnToProgress,
       getProgress: (k) => !!progress[k],
       setProgress
     });

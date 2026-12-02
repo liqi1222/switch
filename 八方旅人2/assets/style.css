@@ -75,6 +75,29 @@ button { font-family: inherit; }
 .sr-empty { padding: 12px; color: var(--ink-soft); }
 
 .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.correction-edit, #correctionDownload[hidden], #correctionNotice:empty { display: none; }
+.correction-mode .correction-edit { display: inline-block; }
+#correctionToggle[aria-pressed="true"] { background: #f4d79d; color: #362410; border-color: #f4d79d; }
+#correctionNotice {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 20;
+  background: #352a1d; color: #fff5df; padding: .6rem .9rem; border-radius: .4rem;
+  pointer-events: none;
+}
+#correctionDialog {
+  width: min(34rem, calc(100vw - 2rem)); max-height: 90vh; padding: 1.2rem;
+  border: 1px solid #bca57c; border-radius: .55rem; background: #fcf5e5; color: #33271c;
+}
+#correctionDialog::backdrop { background: rgb(24 18 12 / 60%); }
+#correctionDialog h2 { margin: 0 0 .75rem; }
+.correction-fields { display: grid; gap: .75rem; }
+.correction-fields label { display: grid; gap: .25rem; font-weight: 600; }
+.correction-fields :is(input, textarea) {
+  width: 100%; padding: .55rem; border: 1px solid #9a835c; border-radius: .3rem;
+  background: #fffdf6; color: inherit; font: inherit; font-weight: 400;
+}
+.correction-fields textarea { resize: vertical; }
+#correctionDialog [role="alert"] { color: #932d24; margin: .5rem 0; }
+.correction-actions { display: flex; justify-content: flex-end; gap: .5rem; }
 
 .btn {
   cursor: pointer; border: 1px solid rgba(201, 162, 74, 0.6); background: rgba(201, 162, 74, 0.12);

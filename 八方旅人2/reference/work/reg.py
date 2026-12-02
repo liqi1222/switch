@@ -1,10 +1,10 @@
 import sys
+from reference_paths import input_image
 import numpy as np
 from PIL import Image, ImageFilter
 
 # usage: reg.py ref.webp rx0 ry0 rx1 ry1 wx0 wy0 wx1 wy1 smin smax
 # ref patch (ref pixels) matched inside world window (world units); world.png px = wu*2+320 / wu*2+180
-D = r"C:\Users\36301\AppData\Local\Temp\ot2ref\\"
 ref = sys.argv[1]
 rx0, ry0, rx1, ry1 = map(int, sys.argv[2:6])
 wx0, wy0, wx1, wy1 = map(int, sys.argv[6:10])
@@ -19,12 +19,12 @@ def prep(im):
     m = g if MODE == "i" else np.hypot(gx, gy)
     return m
 
-world = Image.open(D + "world.png").convert("RGB")
+world = Image.open(input_image("world.png")).convert("RGB")
 W = world.crop((wx0 * 2 + 320, wy0 * 2 + 180, wx1 * 2 + 320, wy1 * 2 + 180))
 # work at half resolution of world.png => 1 px = 1 world unit
 W = W.resize((W.width // 2, W.height // 2), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.8))
 Wm = prep(W)
-refim = Image.open(D + ref).convert("RGB").crop((rx0, ry0, rx1, ry1))
+refim = Image.open(input_image(ref)).convert("RGB").crop((rx0, ry0, rx1, ry1))
 best = None
 for s in np.arange(smin, smax + 1e-9, 0.05):
     # s = ref px per world unit

@@ -509,7 +509,7 @@
     pane = document.createElement("div");
     pane.className = "detail-pane";
     pane.hidden = true;
-    pane.innerHTML = `<div class="dp-head"><div class="dp-titles"><b class="dp-title"></b><span class="dp-sub"></span></div>
+    pane.innerHTML = `<div class="dp-head"><div class="dp-titles"><b class="dp-title"></b><span class="dp-correction"></span><span class="dp-sub"></span></div>
       <div class="dp-tools"><button type="button" class="btn" data-dp="catalog" aria-expanded="false" aria-controls="dpBrowser">目录</button><button class="btn" data-dp="source-return" hidden>← 返回</button><button class="btn icon" data-dp="in" title="放大">＋</button><button class="btn icon" data-dp="out" title="缩小">－</button>
       <button class="btn icon" data-dp="reset" title="复位">⟲</button><button class="btn" data-dp="expand" aria-pressed="false">展开</button><button class="btn" data-dp="roads">道路：编号</button><button class="btn" data-dp="legend">图例</button><button type="button" class="btn" data-dp="more" aria-expanded="false">更多</button></div><button class="btn dp-close" data-dp="close" title="收起细节图（Esc）">收起 ✕</button></div>
       <div class="dp-access" hidden></div>
@@ -694,6 +694,7 @@
     pane.setAttribute("aria-label", `${loc ? loc.name : "地点"}细节地图`);
   }
   function handleModalTab(e) {
+    if (e.target?.closest?.("#correctionDialog")) return;
     if (e.key !== "Tab" || !pane || pane.hidden || pane.getAttribute("aria-modal") !== "true") return;
     const controls = Array.from(pane.querySelectorAll('button,input,select,textarea,a[href],[tabindex]')).filter((control) =>
       !control.hidden && !control.disabled && control.tabIndex >= 0 && control.getClientRects().length
@@ -729,6 +730,7 @@
     cur.ctx = buildDetailSvg(rid, loc, d);
     applyVb();syncRoadLabels();
     titleEl.textContent = loc.name;
+    pane.querySelector(".dp-correction").innerHTML = window.OTCorrections?.button(loc, "编辑地名") || "";
     const nPaths = arr(d.paths).length, nPoi = arr(d.pois).length;
     subEl.textContent = `${r.name} · 细节示意图 · ${nPaths} 段道路 · ${nPoi} 处要点`;
     buildLegend(cur.ctx);

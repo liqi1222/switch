@@ -29,6 +29,8 @@
       <button class="btn ghost" data-global-tab="crossed">交汇篇</button>
       <button class="btn ghost" data-global-tab="finale">终章 / EX</button>
       <button class="btn ghost" data-global-tab="routes">路线 / 技巧</button>
+      <button type="button" class="btn ghost" id="correctionToggle" aria-pressed="false">编辑攻略</button>
+      <button type="button" class="btn ghost" id="correctionDownload" hidden>导出更正</button>
     </nav>
   </header>
 
@@ -82,6 +84,18 @@
     </aside>
   </main>
   <div id="progressStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="correctionNotice" role="status"></div>
+  <dialog id="correctionDialog" aria-labelledby="correctionTitle">
+    <form>
+      <h2 id="correctionTitle">编辑攻略</h2>
+      <div class="correction-fields"></div>
+      <p role="alert"></p>
+      <div class="correction-actions">
+        <button type="button" class="btn" data-correction-cancel>取消</button>
+        <button type="submit" class="btn">保存更正</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="data/core.js"></script>
   <script src="data/global.js" onerror="void 0"></script>
@@ -106,6 +120,10 @@
   <script src="data/access.js" onerror="void 0"></script>
   <script src="assets/geo.js"></script>
   <script src="data/encounters.js"></script>
+  <script src="data/zh-cn-terms.js"></script>
+  <script src="data/name-corrections.js"></script>
+  <script src="assets/corrections-model.js"></script>
+  <script src="assets/corrections.js"></script>
   <script src="assets/atlas.js"></script>
   <script src="assets/progress.js"></script>
   <script src="assets/detail.js"></script>

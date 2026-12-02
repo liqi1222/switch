@@ -2,7 +2,7 @@ OT2.addDetail("sundering_sea", {
   "anchorage_crackridge": {
     "theme": "port",
     "size": [100, 70],
-    "note": "港口东侧沿岸步道接栈桥，在桥端乘船。买船前可乘定期船往新德尔斯塔；买船后驾驶大特莉号出航，向东找女帝的船骸，沿岸向北找漂浮宝箱。海上航线为示意。",
+    "note": "沿港口东侧岸边步道走上栈桥。与船夫交谈可花2,500叶币乘定期船直达新德尔斯塔港-停泊处。买下大特莉号后可自行出航，向东找女帝的船骸，沿岸向北找漂浮宝箱。海上航线为示意。",
     "zones": [
       {"kind": "water", "rect": [0, 0, 100, 70]},
       {"kind": "sand", "poly": [[0, 0], [47, 0], [44, 19], [42, 31], [42, 47], [35, 61], [32, 70], [0, 70]], "label": "荒野之地海岸"},
@@ -15,7 +15,7 @@ OT2.addDetail("sundering_sea", {
       {"kind": "minor", "pts": [[43, 37], [38, 44], [38, 49]], "label": "港边步道"},
       {"kind": "boat", "pts": [[62, 37], [76, 24], [98, 10]], "label": "自己的船出航：海上"},
       {"kind": "boat", "pts": [[76, 24], [88, 27], [98, 30]], "label": "东行：女帝的船骸", "route": {"from": "克拉克雷吉港外海", "to": "女帝的船骸", "steps": ["买下大特莉号后从港口出航。", "向东寻找停在浅滩上的船骸，靠船进入迷宫。"], "mode": "驾驶自己的船", "sources": [{"label": "ArrPeeGeeZ · 分隔之海", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"}]}},
-      {"kind": "boat", "pts": [[62, 37], [83, 47], [98, 56]], "label": "定期船：往新德尔斯塔港（2,500叶）"}
+      {"kind": "boat", "pts": [[56, 37], [69, 42], [83, 47], [98, 56]], "label": "定期船：往新德尔斯塔港（2,500叶币）"}
     ],
     "pois": [
       {"kind": "exit", "at": [4, 37], "to": "wildlands/crackridge_anchorage", "label": "往克拉克雷吉港停泊所", "lp": "r", "dir": "西"},
@@ -24,17 +24,19 @@ OT2.addDetail("sundering_sea", {
       {"kind": "exit", "at": [98, 56], "to": "anchorage_new_delsta", "label": "定期船→新德尔斯塔港", "lp": "l"},
       {"kind": "ship", "at": [62, 37], "label": "大特莉号（买船后）", "lp": "l"},
       {"kind": "ship", "at": [56, 37], "label": "定期船", "lp": "r", "note": "定期船往返新德尔斯塔港-停泊处，船费2,500叶币。"},
-      {"kind": "npc", "at": [43, 37], "label": "船夫", "lp": "t", "note": "买船前在此搭乘定期船。"}
+      {"kind": "npc", "at": [43, 37], "label": "船夫", "lp": "t", "note": "交谈后选择新德尔斯塔港-停泊处，支付2,500叶币乘船。"}
     ],
     "sources": [
       {"label": "ArrPeeGeeZ · 分隔之海航线与海面宝箱", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"},
-      {"label": "哔哩哔哩 · 克拉克雷吉港停泊所", "url": "https://www.bilibili.com/opus/788598902476505095"}
+      {"label": "哔哩哔哩 · 克拉克雷吉港停泊所", "url": "https://www.bilibili.com/opus/788598902476505095"},
+      {"label": "神ゲー攻略 · 克拉克雷吉港的船费与目的地", "url": "https://kamigame.jp/octopathtraveler2/page/251391137275763691.html"},
+      {"label": "实机 · 新德尔斯塔港去克拉克雷吉港的船票选项", "url": "https://www.youtube.com/watch?v=fD3giJQafw0&t=54s"}
     ]
   },
   "anchorage_new_delsta": {
     "theme": "port",
     "size": [100, 70],
-    "note": "从港口广场向西到栈桥，定期船和自有船均从这里出航。出港后向北到灯塔守卫之岛，东北方向是弗利吉特岛；向南可取20,000叶浮箱。",
+    "note": "从港口广场向西走到栈桥。定期船可去克拉克雷吉港-停泊处（2,500叶币）或兽人之滨-停泊处（1,500叶币）。驾驶自己的船向北可到灯塔守卫之岛，东北方向是弗利吉特岛，向南可取20,000叶币浮箱。",
     "zones": [
       {"kind": "water", "rect": [0, 0, 100, 70]},
       {"kind": "grass", "poly": [[100, 20], [82, 29], [71, 40], [63, 54], [59, 70], [100, 70]], "label": "明之地"},
@@ -48,8 +50,8 @@ OT2.addDetail("sundering_sea", {
       {"kind": "boat", "pts": [[47, 29], [30, 24], [2, 24]], "label": "自己的船出航：海上"},
       {"kind": "boat", "pts": [[30, 24], [30, 12], [30, 2]], "label": "北上：灯塔守卫之岛", "route": {"from": "新德尔斯塔港停泊所（自己的船）", "to": "灯塔守卫之岛", "steps": ["完成「商机的气息：特洛甫霍普篇」后，在停泊所登上自己的船", "出航后保持向北航行", "抵达停泊所正北方的灯塔守卫之岛，从南侧栈桥登岛"], "mode": "驾驶自己的船", "sources": [{"label": "ArrPeeGeeZ · 港湾之地支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html"}]}},
       {"kind": "boat", "pts": [[30, 12], [50, 8], [62, 2]], "label": "往弗利吉特岛（监狱岛）"},
-      {"kind": "boat", "pts": [[47, 29], [31, 37], [24, 44], [2, 44]], "label": "定期船：往克拉克雷吉港（2,500叶）"},
-      {"kind": "boat", "pts": [[24, 44], [14, 56], [2, 66]], "label": "定期船：往兽人之滨（1,500叶）"},
+      {"kind": "boat", "pts": [[52, 32], [43, 35], [24, 44], [2, 44]], "label": "定期船：往克拉克雷吉港（2,500叶币）"},
+      {"kind": "boat", "pts": [[52, 32], [43, 44], [30, 54], [14, 61], [2, 66]], "label": "定期船：往兽人之滨（1,500叶币）"},
       {"kind": "boat", "pts": [[47, 29], [30, 24], [29, 39], [34, 53], [45, 58]], "label": "驾驶自己的船绕向正南方海面"}
     ],
     "pois": [
@@ -60,19 +62,21 @@ OT2.addDetail("sundering_sea", {
       {"kind": "exit", "at": [2, 24], "to": "on_the_water", "label": "出航（海上）", "lp": "b"},
       {"kind": "exit", "at": [2, 44], "to": "anchorage_crackridge", "label": "定期船→克拉克雷吉港", "lp": "b"},
       {"kind": "ship", "at": [47, 29], "label": "大特莉号（买船后）", "lp": "r"},
-      {"kind": "ship", "at": [52, 32], "label": "定期船", "lp": "r", "note": "买船前往返克拉克雷吉港-停泊处（2,500叶币）、兽人之滨-停泊处（1,500叶币）。"},
-      {"kind": "npc", "at": [72, 44], "label": "船夫", "lp": "t"},
+      {"kind": "ship", "at": [52, 32], "label": "定期船", "lp": "r", "note": "向船夫选目的地。克拉克雷吉港-停泊处单程2,500叶币，兽人之滨-停泊处单程1,500叶币。"},
+      {"kind": "npc", "at": [72, 44], "label": "船夫", "lp": "t", "note": "交谈后选择克拉克雷吉港-停泊处或兽人之滨-停泊处。"},
       {"kind": "landmark", "at": [45, 58], "label": "海上宝箱：20,000叶币", "lp": "b", "note": "驾驶自己的船离开停泊处，绕到正南方海面取漂浮宝箱。该箱收录在「海上」地图。"}
     ],
     "sources": [
       {"label": "ArrPeeGeeZ · 分隔之海航线与海面宝箱", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"},
-      {"label": "哔哩哔哩 · 新德尔斯塔港停泊所", "url": "https://www.bilibili.com/opus/788598902476505095"}
+      {"label": "哔哩哔哩 · 新德尔斯塔港停泊所", "url": "https://www.bilibili.com/opus/788598902476505095"},
+      {"label": "神ゲー攻略 · 新德尔斯塔港的船费与目的地", "url": "https://kamigame.jp/octopathtraveler2/page/251391137275763691.html"},
+      {"label": "实机 · 新德尔斯塔港船票选项 0:54", "url": "https://www.youtube.com/watch?v=fD3giJQafw0&t=54s"}
     ]
   },
   "anchorage_canalbrine": {
     "theme": "port",
     "size": [100, 70],
-    "note": "城内主街向东南到渡船码头，定期船和大特莉号均由这里出航。要到镇里的灯塔，从主街往西北，到道具店旁改乘独木舟，再在北岸上台阶。去洛克岛与历战狂鲨海湾则驾驶大船从渡船码头南下。",
+    "note": "城内主街向东南到渡船码头。向船夫支付1,000叶币可乘定期船直达兽人之滨-停泊处。要到镇里的灯塔，从主街往西北，到道具店旁改乘独木舟，再在北岸上台阶。去洛克岛与历战狂鲨海湾则驾驶大特莉号从渡船码头南下。",
     "zones": [
       {"kind": "water", "rect": [0, 0, 100, 70]},
       {"kind": "sand", "poly": [[0, 0], [62, 0], [64, 11], [58, 21], [53, 28], [50, 38], [44, 43], [39, 54], [32, 63], [0, 66]], "label": "港湾之地城镇"},
@@ -91,7 +95,7 @@ OT2.addDetail("sundering_sea", {
       {"kind": "boat", "pts": [[60, 48], [69, 32], [75, 16], [82, 2]], "label": "北上：女帝的船骸"},
       {"kind": "boat", "pts": [[69, 32], [84, 20], [98, 14]], "label": "东北：维达尼亚岛（最终章）"},
       {"kind": "boat", "pts": [[69, 32], [98, 30]], "label": "出航：海上"},
-      {"kind": "boat", "pts": [[60, 48], [76, 56], [96, 66]], "label": "定期船：往兽人之滨（1,000叶）"},
+      {"kind": "boat", "pts": [[56, 46], [65, 49], [76, 56], [96, 66]], "label": "定期船：往兽人之滨（1,000叶币）"},
       {"kind": "boat", "pts": [[60, 48], [62, 56], [53, 59], [46, 68]], "label": "南下：洛克岛", "route": {"from": "卡纳尔布莱恩自有船泊位", "to": "洛克岛停泊所", "steps": ["从大特莉号的泊位出航，沿西大陆岸外向南。", "接近洛克岛后靠岸进入停泊所；定期船只去兽人之滨。"], "mode": "驾驶自己的船", "sources": [{"label": "ArrPeeGeeZ · 分隔之海", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"}]}},
       {"kind": "boat", "pts": [[53, 59], [35, 66], [17, 68], [4, 68]], "label": "西南：海湾入口（历战狂鲨）"},
       {"kind": "stairs", "pts": [[52, 11], [55, 8]], "label": "靠岸登上灯塔"}
@@ -105,18 +109,20 @@ OT2.addDetail("sundering_sea", {
       {"kind": "exit", "at": [46, 68], "to": "harborlands/roque_island_anchorage", "label": "往洛克岛停泊所", "lp": "r", "dir": "南", "note": "帕尔提提欧第4章需自己的船从这里南下。"},
       {"kind": "exit", "at": [4, 68], "to": "shark_bay", "label": "海湾入口的鲨鱼鳍", "lp": "t"},
       {"kind": "ship", "at": [60, 48], "label": "大特莉号（买船后）", "lp": "r"},
-      {"kind": "ship", "at": [56, 46], "label": "定期船", "lp": "r", "note": "买船前往返兽人之滨-停泊处，船费1,000叶币。"},
+      {"kind": "ship", "at": [56, 46], "label": "定期船", "lp": "r", "note": "与码头船夫交谈，选择兽人之滨-停泊处，支付1,000叶币。"},
       {"kind": "landmark", "at": [55, 8], "label": "北侧灯塔（修复灯塔）", "lp": "b", "note": "支线「修复灯塔」的委托人「镇里的灯塔守卫」在此。"}
     ],
     "sources": [
       {"label": "ArrPeeGeeZ · 分隔之海航线与海面宝箱", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"},
-      {"label": "哔哩哔哩 · 卡纳尔布来因市街和灯塔", "url": "https://www.bilibili.com/opus/788598902476505095"}
+      {"label": "哔哩哔哩 · 卡纳尔布来因市街和灯塔", "url": "https://www.bilibili.com/opus/788598902476505095"},
+      {"label": "神ゲー攻略 · 卡纳尔布来因的船费与目的地", "url": "https://kamigame.jp/octopathtraveler2/page/251391137275763691.html"},
+      {"label": "实机 · 从兽人之滨搭船抵达卡纳尔布来因", "url": "https://www.youtube.com/watch?v=fD3giJQafw0&t=81s"}
     ]
   },
   "anchorage_beasting_bay": {
     "theme": "port",
     "size": [100, 70],
-    "note": "托托哈哈北岸的海滩，西侧栈桥既可乘轮渡，也可驾驶自己的船出海。栈桥外向正北去无名孤岛，沿北岸向东通大漩涡；造船所须上岸后沿海滩向东，经西特洛甫霍普道前往。",
+    "note": "沿托托哈哈北岸的海滩走到西侧栈桥。定期船可去卡纳尔布来因（1,000叶币）或新德尔斯塔港-停泊处（1,500叶币）。驾驶自己的船向北去无名孤岛，沿北岸向东通大漩涡。上岸后沿海滩往东，经西特洛甫霍普古道前往造船所。",
     "zones": [
       {"kind": "water", "rect": [0, 0, 100, 70]},
       {"kind": "sand", "poly": [[0, 51], [23, 43], [45, 48], [64, 50], [84, 51], [100, 48], [100, 70], [0, 70]], "label": "托托哈哈岛北岸"},
@@ -127,10 +133,10 @@ OT2.addDetail("sundering_sea", {
       {"kind": "main", "pts": [[52, 64], [52, 54], [45, 50], [23, 46]], "label": "往兽人之滨停泊所"},
       {"kind": "main", "pts": [[23, 46], [23, 28], [16, 28], [11, 28]], "label": "西侧栈桥"},
       {"kind": "minor", "pts": [[23, 46], [53, 50], [69, 52], [92, 52]], "label": "向东沿岸去特洛甫霍普方向"},
-      {"kind": "boat", "pts": [[11, 28], [7, 18], [2, 4]], "label": "定期船：往卡纳尔布来因（1,000叶）"},
-      {"kind": "boat", "pts": [[11, 28], [29, 19], [56, 12], [98, 4]], "label": "定期船：往新德尔斯塔港（1,500叶）"},
-      {"kind": "boat", "pts": [[11, 28], [23, 17], [46, 2]], "label": "正北：无名孤岛", "route": {"from": "兽人之滨外海", "to": "无名孤岛南岸", "steps": ["从停泊所驾驶自己的船向北出海。", "在无名孤岛南岸靠泊，上岸后改走沙滩去内湖。"], "mode": "驾驶自己的船", "sources": [{"label": "ArrPeeGeeZ · 分隔之海", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"}]}},
-      {"kind": "boat", "pts": [[11, 28], [32, 31], [67, 34], [98, 37]], "label": "东行：大漩涡（海坊主；击败后可再南下「？？？」岛）"}
+      {"kind": "boat", "pts": [[11, 28], [7, 18], [2, 4]], "label": "定期船：往卡纳尔布来因（1,000叶币）"},
+      {"kind": "boat", "pts": [[11, 28], [13, 19], [28, 16], [56, 12], [98, 4]], "label": "定期船：往新德尔斯塔港（1,500叶币）"},
+      {"kind": "boat", "pts": [[16, 28], [23, 17], [46, 2]], "label": "正北：无名孤岛", "route": {"from": "兽人之滨外海", "to": "无名孤岛南岸", "steps": ["从停泊所驾驶自己的船向北出海。", "在无名孤岛南岸靠泊，上岸后改走沙滩去内湖。"], "mode": "驾驶自己的船", "sources": [{"label": "ArrPeeGeeZ · 分隔之海", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"}]}},
+      {"kind": "boat", "pts": [[16, 28], [32, 31], [67, 34], [98, 37]], "label": "东行：大漩涡（海坊主；击败后可再南下「？？？」岛）"}
     ],
     "pois": [
       {"kind": "exit", "at": [52, 64], "to": "totohaha/beasting_bay_anchorage", "label": "往兽人之滨停泊所（托托哈哈岛）", "lp": "l", "dir": "南"},
@@ -138,7 +144,7 @@ OT2.addDetail("sundering_sea", {
       {"kind": "exit", "at": [98, 4], "to": "anchorage_new_delsta", "label": "定期船→新德尔斯塔港", "lp": "l", "dir": "东北"},
       {"kind": "exit", "at": [46, 2], "to": "nameless_isle", "label": "无名孤岛（正北）", "lp": "r"},
       {"kind": "exit", "at": [98, 37], "to": "whirlpool", "label": "大漩涡（海坊主）", "lp": "l"},
-      {"kind": "ship", "at": [11, 28], "label": "定期船", "lp": "l", "note": "买船前往返卡纳尔布来因（1,000叶币）、新德尔斯塔港-停泊处（1,500叶币）。"},
+      {"kind": "ship", "at": [11, 28], "label": "定期船", "lp": "l", "note": "向船夫选目的地。卡纳尔布来因单程1,000叶币，新德尔斯塔港-停泊处单程1,500叶币。"},
       {"kind": "ship", "at": [16, 28], "label": "大特莉号（买船后）", "lp": "b"},
       {"kind": "npc", "at": [23, 42], "label": "船夫", "lp": "r"},
       {"kind": "landmark", "at": [92, 52], "label": "东去特洛甫霍普-造船所", "lp": "b", "note": "买船所在的造船所位于特洛甫霍普城镇东侧，经西特洛甫霍普道可达。"},
@@ -146,7 +152,9 @@ OT2.addDetail("sundering_sea", {
     ],
     "sources": [
       {"label": "ArrPeeGeeZ · 分隔之海航线与海面宝箱", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"},
-      {"label": "哔哩哔哩 · 兽人之滨停泊所", "url": "https://www.bilibili.com/opus/788598902476505095"}
+      {"label": "哔哩哔哩 · 兽人之滨停泊所", "url": "https://www.bilibili.com/opus/788598902476505095"},
+      {"label": "神ゲー攻略 · 兽人之滨的船费与目的地", "url": "https://kamigame.jp/octopathtraveler2/page/251391137275763691.html"},
+      {"label": "实机 · 兽人之滨船票选项 1:21", "url": "https://www.youtube.com/watch?v=fD3giJQafw0&t=81s"}
     ]
   }
 });
@@ -155,7 +163,7 @@ OT2.addDetail("sundering_sea", {
   "on_the_water": {
     "theme": "sea",
     "size": [120, 80],
-    "note": "海图上北下南。三条定期船航线连接四处港口，买船后可驾驶大特莉号走图上其它航线、拾取浮箱。西南湾口由历战狂鲨把守，东南海峡由海坊主把守。按攻略标注相对方位，航线与岸线为示意。",
+    "note": "海图上北下南。三条班轮航线连接四处港口。买船后可从港口登上自己的船，自由航行和拾取浮箱。靠近西南湾口的鲨鱼鳍或东南海峡的大漩涡后，选择「是」才会开始首领战。图上按实机地标标注相对航向。",
     "zones": [
       {"kind": "water", "rect": [0, 0, 120, 80]},
       {"kind": "grass", "poly": [[0, 0], [50, 0], [50, 2], [41, 4], [30, 5], [20, 7], [12, 11], [7, 17], [6, 25], [6, 31], [11, 34], [17, 38], [24, 41], [30, 44], [27, 47], [16, 48], [7, 46], [0, 48]], "label": "荒野之地·港湾之地"},
@@ -165,7 +173,7 @@ OT2.addDetail("sundering_sea", {
       {"kind": "snow", "poly": [[74, 3], [82, 2], [85, 6], [81, 10], [75, 9]], "label": "弗利吉特岛"},
       {"kind": "snow", "poly": [[61, 6], [66, 5], [68, 9], [64, 11], [60, 10]]},
       {"kind": "rock", "poly": [[69, 13], [72, 13], [72, 16], [69, 16]]},
-      {"kind": "rock", "poly": [[22, 15], [31, 14], [33, 19], [29, 22], [22, 21]]},
+      {"kind": "deck", "rect": [23, 20, 7, 3]},
       {"kind": "rock", "poly": [[40, 28], [47, 28], [49, 32], [45, 35], [40, 34]]},
       {"kind": "forest", "poly": [[44, 49], [52, 48], [54, 53], [51, 57], [45, 56]]},
       {"kind": "sand", "poly": [[26, 66], [33, 65], [35, 70], [30, 73], [26, 71]]},
@@ -175,42 +183,42 @@ OT2.addDetail("sundering_sea", {
       {"kind": "sand", "poly": [[90, 72], [99, 71], [101, 77], [94, 79], [89, 77]]}
     ],
     "paths": [
-      {"kind": "boat", "pts": [[8, 26], [18, 26], [27, 26], [36, 25], [50, 22], [62, 20], [72, 22]], "label": "定期船：克拉克雷吉⇄新德尔斯塔"},
-      {"kind": "boat", "pts": [[72, 22], [71, 30], [70, 36], [62, 48], [58, 54], [54, 60], [50, 67]], "label": "定期船：新德尔斯塔⇄兽人之滨"},
+      {"kind": "boat", "pts": [[8, 26], [18, 26], [27, 26], [36, 25], [50, 22], [62, 20], [72, 22]], "label": "班轮：克拉克雷吉⇄新德尔斯塔", "route": {"from": "克拉克雷吉港或新德尔斯塔港", "to": "对岸停泊处", "steps": ["在码头向船夫买单程船票，票价为 2500 叶币。", "班轮直接到达对岸停泊处。"], "mode": "乘坐班轮", "sources": [{"label": "水子哥 · 新德尔斯塔港的班轮票价 9:36", "url": "https://www.bilibili.com/video/BV19w411J7ZG/?t=576"}]}},
+      {"kind": "boat", "pts": [[72, 22], [71, 30], [70, 36], [62, 48], [58, 54], [54, 60], [50, 67]], "label": "班轮：新德尔斯塔⇄兽人之滨", "route": {"from": "新德尔斯塔港或兽人之滨", "to": "对岸停泊处", "steps": ["在码头向船夫买单程船票，票价为 1500 叶币。", "班轮直接到达对岸停泊处。"], "mode": "乘坐班轮", "sources": [{"label": "水子哥 · 新德尔斯塔港的船票选项 9:38", "url": "https://www.bilibili.com/video/BV19w411J7ZG/?t=578"}]}},
       {"kind": "boat", "pts": [[50, 67], [42, 58], [36, 50], [31, 44]], "label": "定期船：兽人之滨⇄卡纳尔布来因", "smooth": false},
       {"kind": "boat", "pts": [[8, 26], [10, 20], [16, 13], [27, 10], [40, 7], [56, 4], [59, 11], [62, 13], [64, 11], [67, 18], [72, 22]], "label": "自有船：沿荒野之地海岸北上"},
-      {"kind": "boat", "pts": [[27, 26], [27, 23]], "label": "自有船：女帝的船骸"},
+      {"kind": "boat", "pts": [[27, 26], [27, 23]], "label": "自有船：女帝的船骸", "route": {"from": "克拉克雷吉港以东海面", "to": "女帝的船骸前的木码头", "steps": ["驶近断裂的帆船。", "在带灯木码头旁选择「登陆」，进入船骸。"], "mode": "驾驶自己的船", "sources": [{"label": "水子哥 · 木码头登陆与船骸入口 17:49–17:57", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=1069"}]}},
       {"kind": "boat", "pts": [[36, 25], [36, 20]], "label": "自有船：船骸东侧"},
       {"kind": "boat", "pts": [[31, 44], [24, 36], [22, 32], [20, 28], [18, 26]], "label": "卡纳尔布来因北上"},
       {"kind": "boat", "pts": [[24, 36], [17, 34], [14, 34]], "label": "自有船：断桥旁"},
       {"kind": "boat", "pts": [[31, 44], [38, 40], [43, 36]], "label": "自有船：维达尼亚岛（最终章）"},
-      {"kind": "boat", "pts": [[31, 44], [28, 52], [21, 59], [14, 55], [11, 53]], "label": "南下海湾（狂鲨→恶食之巢）", "route": {"from": "卡纳尔布莱恩以南海面", "to": "历战狂鲨把守的海湾", "steps": ["沿西大陆海岸南下，找到卡纳尔布莱恩和康宁湾之间的海湾。", "驶向湾口的鲨鱼鳍，胜利后可继续深入海湾。"], "mode": "驾驶自己的船", "sources": [{"label": "ArrPeeGeeZ · 分隔之海", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"}]}},
+      {"kind": "boat", "pts": [[31, 44], [28, 52], [21, 59], [14, 55], [11, 53]], "label": "南下海湾，经鲨鱼鳍到恶食之巢", "route": {"from": "卡纳尔布来因以南海面", "to": "历战之鲛把守的海湾", "steps": ["沿西大陆海岸南下，找到卡纳尔布来因和康宁湾之间的海湾。", "靠近湾口的鲨鱼鳍并选择「是」。击败历战之鲛后驶入湾内。", "贴着西岸绕进内湾取魔术眼镜。去恶食之巢时，到湾内北侧的小岛旁选择进入。"], "mode": "驾驶自己的船", "sources": [{"label": "水子哥 · 鲨鱼鳍前的开战确认 0:45–0:55", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=45"}, {"label": "锁屏怪 · 进入恶食之巢 28:28–28:41", "url": "https://www.bilibili.com/video/BV13N411m7ud/?p=79&t=1708"}]}},
       {"kind": "boat", "pts": [[28, 52], [31, 58], [30, 64]], "label": "自有船：洛克岛"},
       {"kind": "boat", "pts": [[30, 64], [39, 66], [45, 61], [48, 58]], "label": "自有船：洛克岛与无名孤岛之间"},
       {"kind": "boat", "pts": [[30, 64], [24, 66], [22, 70], [24, 75], [16, 78], [10, 77]], "label": "自有船：洛克岛西南至日之野外海"},
       {"kind": "boat", "pts": [[50, 67], [48, 58]], "label": "自有船正北航线：无名孤岛", "route": {"from": "兽人之滨停泊处（自己的船）", "to": "无名孤岛登岛处", "steps": ["从兽人之滨停泊处驾驶自己的船驶入海上", "向正北航行，靠近无名孤岛南侧登岛处上岸"], "mode": "驾驶自己的船", "sources": [{"label": "ArrPeeGeeZ · 海上地点与航向", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"}]}},
-      {"kind": "boat", "pts": [[72, 22], [74, 17], [78, 12], [89, 9]], "label": "往弗利吉特岛"},
-      {"kind": "boat", "pts": [[50, 67], [60, 65], [70, 66], [80, 64]], "label": "自有船：往大漩涡"},
+      {"kind": "boat", "pts": [[72, 22], [74, 17], [78, 12], [89, 9]], "label": "弗利吉特岛与近岸浮箱", "route": {"from": "新德尔斯塔港出海后的北侧水面", "to": "弗里吉特监狱岛东侧的 EXP 增幅器", "steps": ["向东北驶往雪岛，在灯塔守卫之岛以东找带木码头的监狱岛。", "绕到监狱岛的东侧，在雪崖外的水面靠近并开启宝箱。"], "mode": "驾驶自己的船", "sources": [{"label": "水子哥 · 雪岸、绕监狱岛及取箱 17:11–17:20", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=1031"}]}},
+      {"kind": "boat", "pts": [[50, 67], [60, 65], [70, 66], [80, 64]], "label": "自有船：往大漩涡", "route": {"from": "兽人之滨-停泊处", "to": "托托哈哈岛和东大陆之间的狭窄海峡", "steps": ["驾自己的船向东，沿托托哈哈岸线走到半岛和对面的岩壁之间。", "靠近大漩涡后，在确认窗口选择「是」。"], "mode": "驾驶自己的船", "sources": [{"label": "水子哥 · 海峡入口与开战确认 6:11–6:24", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=371"}]}},
       {"kind": "boat", "pts": [[80, 64], [88, 70], [92, 71]], "label": "自有船：击败海坊主后南下"},
       {"kind": "boat", "pts": [[80, 64], [94, 61], [104, 62]], "label": "自有船：击败海坊主后东行"},
-      {"kind": "boat", "pts": [[72, 22], [71, 27], [71, 30]], "label": "港口正南的漂浮宝箱", "route": {"from": "新德尔斯塔港", "to": "港口正南的漂浮宝箱", "steps": ["驾驶自己的船从新德尔斯塔港出航，沿明之地海岸向南。", "在港口正南边的水面拾取20,000叶浮箱。"], "mode": "驾驶自己的船", "sources": [{"label": "ArrPeeGeeZ · 分隔之海", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"}]}},
-      {"kind": "boat", "pts": [[48, 58], [54, 57], [58, 54]], "label": "无名孤岛东面的浮箱", "route": {"from": "无名孤岛", "to": "无名孤岛东面的浮箱", "steps": ["从无名孤岛南侧登船，在岛南绕向东面。", "沿岛东水面航行，拾取强化果酱。"], "mode": "驾驶自己的船", "sources": [{"label": "ArrPeeGeeZ · 分隔之海", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"}]}}
+      {"kind": "boat", "pts": [[72, 22], [71, 27], [71, 30]], "label": "港口正南的漂浮宝箱", "route": {"from": "新德尔斯塔港", "to": "港口正南的漂浮宝箱", "steps": ["驾驶自己的船从新德尔斯塔港出航，沿港口海岸向南。", "在港口南面的尖礁旁拾取 20000 叶币浮箱。"], "mode": "驾驶自己的船", "sources": [{"label": "水子哥 · 港口南边的水面和 20000 叶币浮箱 16:37–16:50", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=997"}]}},
+      {"kind": "boat", "pts": [[48, 58], [54, 57], [58, 54]], "label": "无名孤岛东面的浮箱", "route": {"from": "无名孤岛", "to": "无名孤岛东面的浮箱", "steps": ["从无名孤岛南侧登船，在岛南绕向东面。", "沿岛东水面航行，拾取恢复BP/潜力的果酱。"], "mode": "驾驶自己的船", "sources": [{"label": "水子哥 · 岛旁果酱及洛克岛方向 14:02–14:13", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=842"}]}}
     ],
     "pois": [
-      {"kind": "exit", "at": [8, 26], "to": "anchorage_crackridge", "label": "克拉克雷吉港停泊处", "lp": "b"},
-      {"kind": "exit", "at": [31, 44], "to": "anchorage_canalbrine", "label": "卡纳尔布来因", "lp": "r"},
-      {"kind": "exit", "at": [72, 22], "to": "anchorage_new_delsta", "label": "新德尔斯塔港停泊处", "lp": "r"},
-      {"kind": "exit", "at": [50, 67], "to": "anchorage_beasting_bay", "label": "兽人之滨停泊处", "lp": "b"},
+      {"kind": "exit", "at": [8, 26], "to": "anchorage_crackridge", "label": "往克拉克雷吉港-停泊处", "lp": "b"},
+      {"kind": "exit", "at": [31, 44], "to": "anchorage_canalbrine", "label": "往卡纳尔布来因", "lp": "r"},
+      {"kind": "exit", "at": [72, 22], "to": "anchorage_new_delsta", "label": "往新德尔斯塔港-停泊处", "lp": "r"},
+      {"kind": "exit", "at": [50, 67], "to": "anchorage_beasting_bay", "label": "往兽人之滨-停泊处", "lp": "b"},
       {"kind": "exit", "at": [27, 23], "to": "shipwreck_empress", "label": "女帝的船骸", "lp": "t"},
       {"kind": "exit", "at": [64, 11], "to": "lighthouse_island", "label": "灯塔守卫之岛", "lp": "t"},
-      {"kind": "exit", "at": [78, 12], "to": "winterlands/frigit_isle_anchorage", "label": "弗利吉特岛", "lp": "r"},
+      {"kind": "exit", "at": [78, 12], "to": "winterlands/frigit_isle_anchorage", "label": "往弗里吉特监狱岛-停泊处", "lp": "r"},
       {"kind": "exit", "at": [43, 36], "to": "vidania", "label": "维达尼亚岛（最终章）", "lp": "t"},
       {"kind": "exit", "at": [48, 58], "to": "nameless_isle", "label": "无名孤岛", "lp": "l"},
       {"kind": "exit", "at": [30, 64], "label": "洛克岛停泊所", "lp": "b", "note": "帕尔提提欧第4章目的地；从卡纳尔布来因驾驶自己的船南下。", "to": "harborlands/roque_island_anchorage"},
       {"kind": "exit", "at": [21, 59], "to": "shark_bay", "label": "鲨鱼鳍（历战狂鲨）", "lp": "r"},
       {"kind": "exit", "at": [11, 53], "to": "curious_nest", "label": "恶食之巢", "lp": "t"},
       {"kind": "exit", "at": [80, 64], "to": "whirlpool", "label": "大漩涡（海坊主）", "lp": "b"},
-      {"kind": "exit", "at": [92, 71], "to": "gate_of_finis", "label": "？？？岛", "lp": "r"},
+      {"kind": "exit", "at": [92, 71], "to": "gate_of_finis", "label": "往？？？岛", "lp": "r"},
       {"kind": "exit", "at": [104, 62], "to": "lost_isle", "label": "魔途之岛", "lp": "t"},
       {"kind": "chest", "at": [27, 10], "tr": [0], "lp": "t"},
       {"kind": "chest", "at": [16, 13], "tr": [1], "lp": "r"},
@@ -229,13 +237,17 @@ OT2.addDetail("sundering_sea", {
       {"kind": "landmark", "at": [66, 68], "label": "特洛甫霍普（造船所）", "lp": "b", "note": "托托哈哈岛东北部，帕尔提提欧在此花10万叶币买船。"}
     ],
     "sources": [
-      {"label": "ArrPeeGeeZ · 航线与海面宝箱", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"}
+      {"label": "水子哥 · 自有船出海、鲨鱼鳍与大漩涡 0:15–6:24", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=15"},
+      {"label": "水子哥 · 无名孤岛、洛克岛与西南外海浮箱 14:02–14:54", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=842"},
+      {"label": "水子哥 · 东岸、雪岛和荒野海岸浮箱 16:37–17:55", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=997"},
+      {"label": "123注销 · P27 买船后在港口登船的游戏教学 12:44", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=27&t=764"},
+      {"label": "ArrPeeGeeZ · 其余浮箱与近岸地标", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"}
     ]
   },
   "lighthouse_island": {
     "theme": "snow",
     "size": [100, 70],
-    "note": "在岛西南的栈桥下大船后向东上岸，沿石道北上，在半途存档。到高处的横向路口 A，往西走到底可取 12,000 叶。去灯塔时在西边的岔口向北，经过塔外的守卫妻子，从塔梯去找守卫。章鱼罐在另一边，走 A 的东路，经过空地后折向南，在崖边开箱。",
+    "note": "从西南栈桥下船上岸，过存档点登石阶。路口 A 向西，经过灯塔门口后继续到枯树旁取 12,000 叶。向东折南到崖边可取章鱼罐。灯塔守卫的妻子站在塔右侧，夜间可在塔门前找岛上的灯塔守卫。",
     "zones": [
       {"kind": "water", "poly": [[0, 59], [22, 59], [33, 62], [38, 68], [0, 70]]},
       {"kind": "snow", "poly": [[10, 22], [22, 10], [36, 5], [68, 9], [79, 19], [83, 50], [71, 60], [54, 66], [41, 65], [31, 61], [11, 56], [6, 43]]},
@@ -248,7 +260,7 @@ OT2.addDetail("sundering_sea", {
           "from": "西南栈桥",
           "to": "存档点",
           "steps": ["从西南登岛处沿栈桥向东。", "在岸上转北，走到坡道边的存档点。"],
-          "sources": [{"label": "桀呐 · 灯塔守卫之岛手绘路网", "url": "https://www.bilibili.com/opus/788598902476505095"}]
+          "sources": [{"label": "庸人自扰的阿扰 · 1:50–2:11 靠栈桥、上阶、走东侧岔路", "url": "https://www.bilibili.com/video/BV1cb411R7f6/?p=144&t=110"}, {"label": "桀呐 · 灯塔守卫之岛手绘路网", "url": "https://www.bilibili.com/opus/788598902476505095"}]
         }
       },
       { "kind": "minor", "pts": [[20, 64], [20, 67]], "label": "大船泊位", "smooth": false,
@@ -270,8 +282,8 @@ OT2.addDetail("sundering_sea", {
       { "kind": "main", "pts": [[42, 24], [31, 24], [31, 18], [38, 18]], "label": "去灯塔所在支路", "smooth": false,
         "route": {
           "from": "高处岔路 A",
-          "to": "塔梯脚下",
-          "steps": ["在 A 向左，见到北侧支路就向右转入。", "可在塔外和守卫妻子对话，往前接上灯塔的梯子。"],
+          "to": "灯塔门前",
+          "steps": ["在 A 向西，走北向支路到灯塔门前。", "夜间在塔门前可找守卫。妻子在塔右侧空地。"],
           "sources": [{"label": "桀呐 · 灯塔守卫之岛手绘路网", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "ArrPeeGeeZ · 灯塔支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html"}]
         }
       },
@@ -279,8 +291,8 @@ OT2.addDetail("sundering_sea", {
         "route": {
           "from": "灯塔支路口",
           "to": "12,000 叶宝箱",
-          "steps": ["走过灯塔的支路口，继续往西到崖边开箱。", "原路折返至 A。"],
-          "sources": [{"label": "桀呐 · 灯塔守卫之岛手绘路网", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "3DM · 两处宝箱实景", "url": "https://www.3dmgame.com/gl/3874204_105.html"}]
+          "steps": ["从灯塔门口向西，沿雪地到枯树旁开箱。", "原路折返至 A。"],
+          "sources": [{"label": "庸人自扰的阿扰 · 2:53–3:05 西侧钱箱到塔门", "url": "https://www.bilibili.com/video/BV1cb411R7f6/?p=144&t=173"}, {"label": "3DM · 两处宝箱实景", "url": "https://www.3dmgame.com/gl/3874204_105.html"}]
         }
       },
       { "kind": "minor", "pts": [[42, 24], [70, 24], [70, 43]], "label": "东路折南取章鱼罐", "smooth": false,
@@ -293,12 +305,13 @@ OT2.addDetail("sundering_sea", {
       },
       { "kind": "ladder", "pts": [[38, 18], [38, 8]], "label": "灯塔梯子", "smooth": false,
         "route": {
-          "from": "塔外梯脚",
-          "to": "岛上的灯塔守卫",
-          "steps": ["经过塔外的守卫妻子，沿梯进灯塔找守卫。"],
-          "sources": [{"label": "桀呐 · 灯塔守卫之岛手绘路网", "url": "https://www.bilibili.com/opus/788598902476505095"}, {"label": "ArrPeeGeeZ · 灯塔支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_50.html"}]
+          "from": "灯塔门前",
+          "to": "灯塔上层",
+          "steps": ["夜间可在塔门前对岛上的守卫用「恳求」拿反射板。"],
+          "sources": [{"label": "庸人自扰的阿扰 · 3:03–3:43 塔门前夜间地图指令", "url": "https://www.bilibili.com/video/BV1cb411R7f6/?p=144&t=183"}]
         }
-      }
+      },
+      { "kind": "minor", "pts": [[42, 24], [48, 22], [48, 18]], "label": "去塔右侧的守卫妻子", "smooth": false }
     ],
     "pois": [
       {"kind": "exit", "at": [11, 64], "to": "on_the_water", "label": "栈桥（返回海上）", "lp": "t", "note": "从新德尔斯塔港-停泊处出航一路向北即达。"},
@@ -306,11 +319,11 @@ OT2.addDetail("sundering_sea", {
       {"kind": "save", "at": [42, 48], "label": "存档点", "lp": "r"},
       {"kind": "chest", "at": [70, 43], "tr": [0], "lp": "r"},
       {"kind": "chest", "at": [20, 24], "tr": [1], "lp": "l"},
-      {"kind": "npc", "at": [38, 8], "label": "岛上的灯塔守卫", "npc": [0], "lp": "r"},
-      {"kind": "npc", "at": [31, 18], "label": "灯塔守卫的妻子", "npc": [1], "lp": "b"}
+      {"kind": "npc", "at": [38, 18], "label": "岛上的灯塔守卫", "npc": [0], "lp": "l", "note": "夜间在灯塔门前。" },
+      {"kind": "npc", "at": [48, 18], "label": "灯塔守卫的妻子", "npc": [1], "lp": "r"}
     ],
     "junctions": [
-      {"label": "A", "at": [42, 24], "labelAt": [45, 28], "roads": [2, 3, 5], "note": "向西到灯塔支路和钱箱，向东再折南到章鱼罐。"}
+      {"label": "A", "at": [42, 24], "labelAt": [45, 28], "roads": [2, 3, 5, 7], "note": "向西到灯塔门前和钱箱，向东再折南到章鱼罐，也可从岔口直接去塔右侧。"}
     ]
   },
   "shipwreck_empress": {
@@ -777,7 +790,7 @@ OT2.addDetail("sundering_sea", {
     ],
     "pois": [
       {"kind": "exit", "at": [98, 16], "to": "anchorage_canalbrine", "label": "往卡纳尔布来因（出航点）", "lp": "l"},
-      {"kind": "boss", "at": [54, 34], "label": "历战狂鲨（鲨鱼鳍）", "lp": "t", "note": "撞上鲨鱼鳍即开战。击败后白天海上以3%概率再遇，可捕获。"},
+      {"kind": "boss", "at": [54, 34], "label": "历战狂鲨（鲨鱼鳍）", "lp": "t", "note": "驶近鲨鱼鳍后选择「是」开战。击败后白天出海时有机会再遇并捕获。"},
       {"kind": "danger", "at": [48, 37], "label": "鲨鱼鳍巡游区", "lp": "b"},
       {"kind": "exit", "at": [20, 34], "to": "curious_nest", "label": "恶食之巢洞口", "lp": "t", "note": "从大特莉号确认进入后，切换到洞内独木舟。"},
       {"kind": "chest", "at": [6, 36], "tr": [0], "lp": "t", "note": "击败历战狂鲨后驶入海湾，在海湾西侧海面。"},
@@ -912,40 +925,42 @@ OT2.addDetail("sundering_sea", {
   "whirlpool": {
     "theme": "sea",
     "size": [120, 80],
-    "note": "从兽人之滨沿托托哈哈北岸向东，在海峡大漩涡迎战海坊主。击败后驶到漩涡东南侧，先取海兽大弓。此处向东去魔途之岛、向南去「？？？」岛，也可沿明之地西岸向北取一篮SP恢复梅子。",
+    "note": "从兽人之滨沿托托哈哈北岸向东，到半岛与高岩岸夹成的海峡。靠近大漩涡后选择「是」，迎战海坊主。胜利后穿过海峡，在出口附近取海兽大弓。此处向东去魔途之岛，向南去「？？？」岛，驶近各岛木码头后选择「登陆」。",
     "zones": [
       {"kind": "water", "rect": [0, 0, 120, 80]},
       {"kind": "forest", "poly": [[0, 50], [14, 46], [30, 48], [40, 54], [44, 62], [40, 72], [34, 80], [0, 80]], "label": "托托哈哈岛（东北岸为特洛甫霍普）"},
       {"kind": "grass", "poly": [[44, 0], [120, 0], [120, 34], [104, 36], [88, 32], [74, 30], [64, 26], [60, 18], [56, 8]], "label": "明之地"},
       {"kind": "water", "circle": [50, 40, 5], "label": "大漩涡"},
       {"kind": "rock", "poly": [[96, 46], [108, 45], [112, 52], [104, 58], [96, 56]], "label": "魔途之岛"},
-      {"kind": "sand", "poly": [[62, 67], [65, 65], [76, 62], [80, 70], [72, 76], [62, 72]], "label": "？？？岛"}
+      {"kind": "sand", "poly": [[62, 67], [65, 65], [76, 62], [80, 70], [72, 76], [62, 72]]}
     ],
     "paths": [
       {"kind": "boat", "pts": [[2, 40], [20, 40], [36, 40], [50, 40]], "label": "从兽人之滨沿托托哈哈北岸东行"},
-      {"kind": "boat", "pts": [[50, 40], [60, 44]], "label": "穿过漩涡", "route": {"from": "海峡大漩涡", "to": "漩涡后的东南海域", "steps": ["从托托哈哈岛北岸向东进入海峡，驾船接近漩涡迎战海坊主。", "胜利后穿过原先的漩涡，东边去魔途之岛，南边去「？？？」岛。"], "mode": "驾驶自己的船", "sources": [{"label": "ArrPeeGeeZ · 分隔之海", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"}]}},
-      {"kind": "boat", "pts": [[60, 44], [56, 33], [54, 26], [52, 18], [50, 12], [46, 7], [45, 2]], "label": "穿过漩涡后沿明之地西岸北上"},
-      {"kind": "boat", "pts": [[60, 44], [80, 44], [96, 50]], "label": "东行：魔途之岛"},
+      {"kind": "boat", "pts": [[50, 40], [60, 44]], "label": "击败海坊主后穿过海峡", "route": {"from": "海峡大漩涡", "to": "海峡出口附近的海兽大弓", "steps": ["在确认窗口选择「是」，开始海坊主战斗。", "胜利后继续航行，经过海峡两侧的岩岬。", "在海峡出口附近直接从船上开启漂浮的红金箱。"], "mode": "驾驶自己的船", "sources": [{"label": "水子哥 · 开战确认 6:20", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=380"}, {"label": "水子哥 · 海坊主战利品、驶出海峡与开箱 11:10–11:42", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=670"}]}},
+      {"kind": "boat", "pts": [[60, 44], [56, 33], [54, 26], [52, 18], [50, 12], [46, 7], [45, 2]], "label": "穿过漩涡后沿明之地海岸北上", "route": {"from": "海峡外侧的海兽大弓浮箱附近", "to": "新德尔斯塔一带水湾中的恢复全体SP的李子", "steps": ["驶出海峡后，沿东大陆海岸北上。", "在新德尔斯塔一带找红顶房屋南侧的狭长水湾，驾船进湾开箱。"], "mode": "驾驶自己的船", "sources": [{"label": "水子哥 · 沿东岸入湾取李子 13:09–13:22", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=789"}]}},
+      {"kind": "boat", "pts": [[60, 44], [80, 44], [96, 50]], "label": "东行：驶至魔途之岛木码头", "route": {"from": "大漩涡外侧海面", "to": "魔途之岛西侧木码头", "steps": ["从海峡外继续向东，找木码头前有古老石建筑的小岛。", "让自己的船靠近木码头，在提示处选择「登陆」。"], "mode": "驾驶自己的船", "sources": [{"label": "水子哥 · 魔途之岛岸外与登岛 12:34–12:42", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=754"}]}},
       {"kind": "boat", "pts": [[80, 44], [92, 40], [102, 40]], "label": "岛北取至高装饰甲胄"},
       {"kind": "boat", "pts": [[96, 50], [92, 57], [100, 64], [114, 76]], "label": "绕岛西岸南下至东南角"},
-      {"kind": "boat", "pts": [[60, 44], [62, 56], [65, 65]], "label": "南下：？？？岛"},
+      {"kind": "boat", "pts": [[60, 44], [62, 56], [65, 65]], "label": "南下：？？？岛", "route": {"from": "击败海坊主后的东侧水域", "to": "「？？？」岛的木码头", "steps": ["穿过漩涡后转向南边，驶往小岛。", "靠近带灯的木码头后选择「登陆」，到异界之门外围。"], "mode": "驾驶自己的船", "sources": [{"label": "水子哥 · 驶近「？？？」岛和登陆提示 11:56–12:11", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=716"}]}},
       {"kind": "boat", "pts": [[62, 56], [54, 60], [50, 64]], "label": "特洛甫霍普南方浮箱"}
     ],
     "pois": [
       {"kind": "exit", "at": [2, 40], "to": "anchorage_beasting_bay", "label": "往兽人之滨-停泊处", "lp": "b"},
       {"kind": "exit", "at": [20, 40], "to": "on_the_water", "label": "返回海上总图", "lp": "t"},
-      {"kind": "boss", "at": [50, 40], "label": "海坊主（大漩涡）", "lp": "b", "note": "驶入漩涡即开战；掉落「海怪的胡须」（猎人第3张执照）。击败后夜间海上以3%概率再遇。"},
-      {"kind": "chest", "at": [60, 44], "tr": [0], "lp": "t", "note": "紧邻漩涡外侧的漂浮宝箱。"},
+      {"kind": "boss", "at": [50, 40], "label": "海坊主（大漩涡）", "lp": "b", "note": "驶近漩涡后选择「是」开战。掉落「大海魔物的触须」，用于领取额外的猎人许可证。"},
+      {"kind": "chest_red", "at": [60, 44], "tr": [0], "lp": "t", "note": "海峡出口附近的漂浮红金箱，直接从船上开启。"},
       {"kind": "chest", "at": [50, 12], "tr": [1], "lp": "l"},
-      {"kind": "exit", "at": [45, 2], "to": "anchorage_new_delsta", "label": "新德尔斯塔港-停泊处方向", "lp": "r"},
+      {"kind": "exit", "at": [45, 2], "to": "anchorage_new_delsta", "label": "往新德尔斯塔港-停泊处", "lp": "r"},
       {"kind": "exit", "at": [96, 50], "to": "lost_isle", "label": "魔途之岛", "lp": "b"},
       {"kind": "chest", "at": [102, 40], "tr": [2], "lp": "t"},
       {"kind": "chest", "at": [114, 76], "tr": [3], "lp": "l"},
-      {"kind": "exit", "at": [65, 65], "to": "gate_of_finis", "label": "？？？岛（异界之门）", "lp": "r", "note": "需先击败海坊主；从兽人之滨-停泊处出航经此南下最近。"},
+      {"kind": "exit", "at": [65, 65], "to": "gate_of_finis", "label": "往？？？岛", "lp": "r", "note": "靠近小岛木码头后选择「登陆」。岛上另有通往异界之门的剧情条件。"},
       {"kind": "chest", "at": [50, 64], "tr": [4], "lp": "l"}
     ],
     "sources": [
-      {"label": "ArrPeeGeeZ · 航线与海面宝箱", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_4.html"}
+      {"label": "水子哥 · 海峡开战确认 6:20", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=380"},
+      {"label": "水子哥 · 胜利报酬、海峡出口、东南两座岛与浮箱 11:10–13:22", "url": "https://www.bilibili.com/video/BV1Hy421a7rw/?t=670"},
+      {"label": "123注销 · 魔途之岛领取传承之证【魔导士】0:32–0:40", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=73&t=32"}
     ]
   },
   "lost_isle": {
@@ -1120,7 +1135,7 @@ OT2.addDetail("sundering_sea", {
       { "kind": "ship", "at": [23, 126], "label": "大特莉号", "lp": "r" },
       { "kind": "save", "at": [46, 100], "label": "岛上存档点", "lp": "b" },
       { "kind": "chest", "at": [28, 93], "tr": [0], "lp": "l" },
-      { "kind": "chest", "at": [55, 97], "tr": [1], "lp": "t" },
+      { "kind": "chest_red", "at": [55, 97], "tr": [1], "lp": "t" },
       { "kind": "chest", "at": [87, 79], "tr": [2], "label": "复苏草之芽①", "lp": "b" },
       { "kind": "chest", "at": [99, 79], "tr": [2], "label": "复苏草之芽③", "lp": "r" },
       { "kind": "chest", "at": [93, 73], "tr": [2], "label": "复苏草之芽②", "lp": "t" },

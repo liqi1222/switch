@@ -9,7 +9,7 @@ OT2.addAccess("winterlands", {
 });
 
 OT2.addAccess("wildlands", {
-  "altar_of_trader": { "via": "hidden", "from": ["south_crackridge_wilds"], "how": "南克拉克里奇荒道通往西克拉克里奇荒道的入口以南有一条矿道，矿道里的隐藏通道（内有宝箱）通往祭坛。" },
+  "altar_of_trader": { "via": "hidden", "from": ["south_crackridge_wilds"], "unlock": "帕特提欧在队时可调查神像学习交涉行程", "how": "南克拉克雷吉荒道的轨道桥东端向南下石阶，进右侧第二座矿洞。在暗之精灵石宝箱右边沿岩壁进入暗道，换图后下长石阶到祭坛圆台。" },
   "ivory_ravine": { "via": "road", "from": ["west_gravell_wilds"], "how": "从格拉维尔西口往西过两座吊桥。由第二座桥西端下宽阶，向东过南侧小桥。到小桥东端后绕过岩壁，折向西到桥下木梯。连续下第一段梯、木台短阶和第二段长梯，进入白色幽谷。" }
 });
 
@@ -22,7 +22,7 @@ OT2.addAccess("leaflands", {
 
 OT2.addAccess("harborlands", {
   "water_source": { "via": "boat", "from": ["path_to_water_source"], "how": "沿水源之路城墙走到南端，去存档点旁的码头乘独木舟，向东划进水源；过场换图后沿水路到洞口内的码头上岸。" },
-  "lair_of_the_usurper": { "via": "boat", "from": ["canalbrine_bridge"], "how": "入口在大桥北侧小岛的半截塔内：从桥西端下桥，乘独木舟穿过桥墩缺口驶向小岛。" },
+  "lair_of_the_usurper": { "via": "boat", "from": ["canalbrine_bridge"], "how": "从大桥岸边的木码头乘独木舟，穿过桥拱向北，在小岛木码头上岸。登石阶进入残塔，走塔底的下行梯。" },
   "cavern_of_the_moon_and_sun": { "via": "hidden", "from": ["western_conning_creek_coast"], "unlock": "泰米诺斯与索洛奈交汇篇第2部；Lv45", "how": "西康宁湾海道北部出口南侧海滩，左边有隐藏通路通往洞窟。" },
   "cavern_of_the_sea_god": { "via": "boat", "from": ["conning_creek"], "unlock": "奥修特第2章卡塔拉克塔篇", "how": "从康宁湾港口码头乘独木舟去对岸小岛；到对岸码头下船后，沿短路走到海神洞窟入口。" },
   "altar_of_the_charitable": { "via": "hidden", "from": ["northern_conning_creek_coast"], "unlock": "卡丝蒂在队时调查神像可得 EX 技能", "how": "从康宁湾向西进入北康宁湾海道，沿路向北到岔路后转向东侧海滩，走上伸入海中的长沙洲；祭坛入口就在沙洲最东端的石造建筑内，不需要乘船。" },
@@ -61,9 +61,10 @@ OT2.addAccess("totohaha", {
   "altar_of_the_huntress": { "via": "hidden", "from": ["western_tropuhopu_traverse"], "unlock": "奥修特在队时调查神像可得 EX 技能", "how": "从特洛甫霍普西口进入西特洛甫霍普古道，沿沙地走到宝箱高台北侧。从两簇红花之间贴着岩脚往里走，即可进入祭坛。" },
   "southern_nameless_traverse": { "via": "boat", "from": ["western_tropuhopu_traverse"], "how": "从特洛甫霍普向西进入西特洛甫霍普古道，到存档点后的四岔路先向西再转北；在道路尽头乘独木舟，沿水道向北进入南无名古道，南口进图时仍在船上。中央存档岛和东南宝箱平台须分别靠岸；继续沿水路走北端码头可到无名村，西侧码头上岸通往沉没遗迹。" },
   "sinking_ruins": { "via": "boat", "from": ["southern_nameless_traverse"], "how": "从南无名古道的中央存档岛码头乘独木舟，绕到岛西，再划向西岸码头。上岸绕岩壁到岔路，走先向南折回的陆路，再上阶进入沉没遗迹。岔口向东的上层支路通安宁草宝箱。" },
-  "summit_of_strife": { "via": "story", "from": ["path_to_the_tombs"], "unlock": "奥修特最终章", "how": "入口在通往主兽墓所之路西侧。" },
-  "verdant_wood": { "via": "story", "from": ["summit_of_strife"], "unlock": "奥修特最终章", "how": "决战之丘三场强制战后向西进入。" },
-  "moonview_cliff": { "via": "story", "from": ["stormy_cape"], "unlock": "奥修特最终章", "how": "怒涛之岬西南阶梯之上。" },
+  "summit_of_strife": { "via": "story", "from": ["path_to_the_tombs"], "unlock": "欧修缇第3章「绯月之夜」", "how": "到通往主兽墓所之路第一个存档点南侧的岔路，向西穿过木栅进入。" },
+  "verdant_wood": { "via": "story", "from": ["summit_of_strife"], "unlock": "欧修缇第3章三轮防守结束", "how": "离开决战之丘的防守空地向西，经过大树旁的存档点后继续西行。" },
+  "stormy_cape": { "via": "story", "from": ["verdant_wood"], "unlock": "欧修缇第3章「绯月之夜」", "how": "沿深绿之森林道向西，从石榴银箱左侧登石阶，再沿上层林道走到换景口。" },
+  "moonview_cliff": { "via": "story", "from": ["stormy_cape"], "unlock": "欧修缇第3章「绯月之夜」", "how": "在惊涛之岬走到西南阶梯换景。入口石阶上方可存档，随后沿崖顶向西触发决战。" },
   "wandering_wood": { "via": "story", "from": ["nameless_village"], "unlock": "泰米诺斯第4章需先在无名村东侧梯子下找到希尔卢托并引导他同行", "how": "无名村北方的循环迷宫，没有希尔卢托同行无法走出。" }
 });
 
@@ -73,9 +74,9 @@ OT2.addAccess("sundering_sea", {
   "shipwreck_empress": { "via": "sea", "from": ["anchorage_crackridge", "anchorage_canalbrine"], "unlock": "拥有自有船只", "how": "从克拉克雷吉港-停泊处向东、或从卡纳尔布来因向北航行即达。" },
   "vidania": { "via": "final", "from": ["anchorage_canalbrine"], "unlock": "最终章重新点燃四处圣火后才会浮现；击败维德后消失", "how": "在海域正中央浮现，从卡纳尔布来因出航最近。" },
   "nameless_isle": { "via": "sea", "from": ["anchorage_beasting_bay"], "unlock": "拥有自有船只", "how": "从兽人之滨-停泊处出航正北即达。" },
-  "shark_bay": { "via": "sea", "from": ["anchorage_canalbrine"], "unlock": "拥有自有船只", "how": "卡纳尔布来因正南、通往海湾的入口处有巡游的鲨鱼鳍，撞上即与历战狂鲨开战，击败后海湾开放。" },
+  "shark_bay": { "via": "sea", "from": ["anchorage_canalbrine"], "unlock": "拥有自有船只", "how": "从卡纳尔布来因南下，驶近海湾入口巡游的鲨鱼鳍并选择「是」。击败历战之鲛后可驶入湾内。" },
   "curious_nest": { "via": "sea", "from": ["shark_bay"], "unlock": "拥有自有船只（完成帕尔提提欧「商机的气息：特洛甫霍普篇」）并击败海湾入口的历战狂鲨", "how": "驶入卡纳尔布来因与康宁湾之间的海湾，北侧小岛即是入口。" },
-  "whirlpool": { "via": "sea", "from": ["anchorage_beasting_bay", "anchorage_new_delsta"], "unlock": "拥有自有船只", "how": "从兽人之滨沿托托哈哈北岸向东，驶入海峡漩涡挑战海坊主。击败后可驶入东南海域，也可从漩涡东南侧沿明之地西岸驶向新德尔斯塔港口。" },
+  "whirlpool": { "via": "sea", "from": ["anchorage_beasting_bay", "anchorage_new_delsta"], "unlock": "拥有自有船只", "how": "从兽人之滨沿托托哈哈北岸向东，靠近两片岩岸之间的漩涡后选择「是」挑战海坊主。击败后可驶入东南海域。" },
   "lost_isle": { "via": "sea", "from": ["whirlpool"], "unlock": "拥有自有船只并击败大漩涡的海坊主", "how": "击败海坊主后，从漩涡向东航行即达（克劳克班克东南方海域）。" },
   "gate_of_finis": { "via": "sea", "from": ["whirlpool"], "unlock": "击败海坊主才能驶入；巨门需完成「边狱之书」才开启（门外宝箱可先拿）", "how": "从兽人之滨-停泊处出航，经大漩涡南下最近（特洛甫霍普以东的岛屿）。" }
 });

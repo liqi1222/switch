@@ -56,7 +56,7 @@ OT2.addDetail("coastlands", {
       },
       { "kind": "minor", "pts": [[56, 40], [57, 44], [59, 47], [56, 50]], "smooth": false, "label": "旅店门前木箱",
         "route": { "from": "中央路口", "to": "旅店外木箱",
-          "steps": ["从中央路口往南，在旅店门外两只木箱旁取得醒神李子。"],
+          "steps": ["从中央路口往南，在旅店门外两只木箱旁取得SP恢复的李子。"],
           "sources": [{ "label": "Hrs-Game · 利布尔泰德港町", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0800.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -127,8 +127,8 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "minor", "pts": [[54, 26], [55, 27]], "smooth": false, "label": "酒馆门外右侧",
-        "route": { "from": "酒馆门口", "to": "治愈葡萄",
-          "steps": ["留在酒馆外，检查被门边杂物半遮住的右侧。"],
+        "route": { "from": "酒馆门口", "to": "HP恢复的葡萄",
+          "steps": ["留在酒馆外，检查被门边装了破烂儿的小袋子半遮住的右侧。"],
           "sources": [{ "label": "Hrs-Game · 利布尔泰德港町", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0800.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       }
@@ -153,7 +153,7 @@ OT2.addDetail("coastlands", {
       { "kind": "npc", "at": [25, 9], "label": "船长雷欧", "npc": [0], "lp": "l" },
       { "kind": "npc", "at": [30, 3], "label": "商队成员", "npc": [11], "lp": "r" },
       { "kind": "ship", "at": [16, 6], "label": "雷欧的商船", "lp": "t" },
-      { "kind": "npc", "at": [33, 14], "label": "维克托里诺", "npc": [2], "lp": "r", "note": "欧贝利克第4章后出现，位置为示意。" },
+      { "kind": "npc", "at": [33, 14], "label": "维克托里诺", "npc": [2], "lp": "r", "note": "欧尔贝克第4章后出现，位置为示意。" },
       { "kind": "npc", "at": [62, 13], "label": "老婆婆", "npc": [1], "lp": "r" },
       { "kind": "npc", "at": [40, 29], "label": "汤尼", "npc": [5], "lp": "l" },
       { "kind": "npc", "at": [36, 24], "label": "玛莉公主", "npc": [12], "lp": "l" },
@@ -199,7 +199,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "stairs", "pts": [[84, 30], [82, 40], [80, 48]], "smooth": false, "label": "第一道斜坡（下）",
-        "route": { "from": "入口附近第一处分支", "to": "治愈葡萄",
+        "route": { "from": "入口附近第一处分支", "to": "HP恢复的葡萄",
           "steps": ["走第一道下坡到沙滩取箱，再从原坡返回。"],
           "sources": [{ "label": "Hrs-Game · 麦亚洞窟外段", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0801.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -211,13 +211,13 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "minor", "pts": [[62, 45], [53, 48], [42, 54]], "smooth": false, "label": "低处小路尽头",
-        "route": { "from": "第二下坡底端", "to": "醒神李子",
+        "route": { "from": "第二下坡底端", "to": "SP恢复的李子",
           "steps": ["沿坡底窄路走到底取箱。"],
           "sources": [{ "label": "Hrs-Game · 麦亚洞窟外段", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0801.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[20, 18], [26, 10], [30, 6]], "smooth": false, "label": "阶梯旁向上小路",
-        "route": { "from": "洞口阶梯上端", "to": "清醒药草",
+        "route": { "from": "洞口阶梯上端", "to": "混乱治疗药草",
           "steps": ["在下行阶梯旁走向上的小路，进岩壁凹处取箱。"],
           "sources": [{ "label": "Hrs-Game · 麦亚洞窟外段", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0801.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -347,7 +347,7 @@ OT2.addDetail("coastlands", {
   "north_rippletide_coast": {
     "theme": "field",
     "size": [100, 70],
-    "note": "主路连接东阿特拉斯达姆平原与东利布尔泰德海道。存档点正南的小斜坡下到沙滩取葡萄；下层沙滩折返处有还魂橄榄，沿同一沙滩向北绕到岩石背后可进入波隐岩窟。岔路 A 是攻略导航参照，非实体路牌。",
+    "note": "主路连接东阿特拉斯达姆平原与东利布尔泰德海道。存档点正南的小斜坡下到沙滩取葡萄；下层沙滩折返处有复活的橄榄，沿同一沙滩向北绕到岩石背后可进入波隐岩窟。岔路 A 是攻略导航参照，非实体路牌。",
     "zones": [
       { "kind": "sand", "poly": [[30, 56], [38, 48], [56, 50], [76, 54], [90, 58], [100, 60], [100, 70], [60, 70], [40, 64]], "label": "沙滩" },
       { "kind": "grass", "rect": [44, 6, 18, 16], "label": "草地" },
@@ -364,13 +364,13 @@ OT2.addDetail("coastlands", {
       },
       { "kind": "stairs", "pts": [[52, 34], [48, 44], [46, 54]], "smooth": false, "label": "存档点下坡取葡萄",
         "route": { "from": "存档点", "to": "低处沙滩葡萄箱",
-          "steps": ["由存档点南侧的小坡下到沙滩，坡脚取治愈葡萄。"],
+          "steps": ["由存档点南侧的小坡下到沙滩，坡脚取HP恢复的葡萄。"],
           "sources": [{ "label": "Hrs-Game · 北利布尔泰德海道", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0802.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[46, 54], [60, 58], [76, 60], [88, 58], [86, 50]], "smooth": false, "label": "沙滩折返取橄榄",
         "route": { "from": "沙滩坡脚", "to": "低路回接处",
-          "steps": ["沿沙滩向东，在折返角取还魂橄榄，再沿弯处接回主路。"],
+          "steps": ["沿沙滩向东，在折返角取复活的橄榄，再沿弯处接回主路。"],
           "sources": [{ "label": "Hrs-Game · 北利布尔泰德海道", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0802.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -415,7 +415,7 @@ OT2.addDetail("coastlands", {
   "undertow_cove": {
     "theme": "cave",
     "size": [100, 70],
-    "note": "洞口在北侧。进门后向左沿上方岩台找发光斜坡与破公者暗径；从右入洞到中央存档点，向左下取醒神李子篮，向右下走大回环到20,000叶空地。",
+    "note": "洞口在北侧。进门后向左沿上方岩台找发光斜坡与正义破坏者暗径；从右入洞到中央存档点，向左下取SP全体恢复的李子，向右下走大回环到20,000叶空地。",
     "zones": [],
     "paths": [
       { "kind": "main", "pts": [[59, 3], [59, 11], [53, 16]], "smooth": false, "label": "北口入洞",
@@ -437,13 +437,13 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "hidden", "pts": [[35, 21], [37, 27], [42, 32]], "smooth": false, "label": "火盆左侧石拱下",
-        "route": { "from": "第一阶梯底火盆", "to": "治愈葡萄串",
+        "route": { "from": "第一阶梯底火盆", "to": "HP全体恢复的葡萄",
           "steps": ["在火盆旁找左侧石拱下的隐藏斜坡，到红箱。"],
           "sources": [{ "label": "Hrs-Game · 波隐岩窟", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0808.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[14, 40], [9, 44], [7, 51]], "smooth": false, "label": "左墙向下红箱",
-        "route": { "from": "左墙岔口", "to": "回春果酱",
+        "route": { "from": "左墙岔口", "to": "HP/SP恢复的果酱",
           "steps": ["碰到左墙后向下走到底，开红箱。"],
           "sources": [{ "label": "Hrs-Game · 波隐岩窟", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0808.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -454,10 +454,10 @@ OT2.addDetail("coastlands", {
           "sources": [{ "label": "Hrs-Game · 波隐岩窟", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0808.html" }]
         }
       },
-      { "kind": "hidden", "pts": [[26, 12], [36, 10], [45, 10]], "smooth": false, "label": "斜坡右侧的破公者",
-        "route": { "from": "发光斜坡顶部", "to": "破公者",
+      { "kind": "hidden", "pts": [[26, 12], [36, 10], [45, 10]], "smooth": false, "label": "斜坡右侧的正义破坏者",
+        "route": { "from": "发光斜坡顶部", "to": "正义破坏者",
           "steps": ["从右手岩缝进隐藏通道，打开紫箱。"],
-          "caution": "需带提里昂。",
+          "caution": "需带泰里翁。",
           "sources": [{ "label": "Hrs-Game · 波隐岩窟", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0808.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -468,7 +468,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "stairs", "pts": [[72, 27], [73, 35], [70, 38]], "smooth": false, "label": "过阶梯后下坡",
-        "route": { "from": "右侧岩石外缘", "to": "醒神李子（大）",
+        "route": { "from": "右侧岩石外缘", "to": "SP恢复的李子（大）",
           "steps": ["过楼梯后接着走下坡，到右端岩边的普通箱。"],
           "sources": [{ "label": "Hrs-Game · 波隐岩窟", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0808.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -480,7 +480,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "minor", "pts": [[48, 47], [46, 53], [35, 57], [29, 56]], "smooth": false, "label": "存档点下方左岔",
-        "route": { "from": "中央存档点", "to": "醒神李子篮",
+        "route": { "from": "中央存档点", "to": "SP全体恢复的李子",
           "steps": ["从存档点先向下，再向左走到红箱。"],
           "sources": [{ "label": "Hrs-Game · 波隐岩窟", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0808.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -492,7 +492,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "minor", "pts": [[27, 38], [34, 36], [43, 39], [46, 37]], "smooth": false, "label": "右绕去橄榄",
-        "route": { "from": "左侧分岔", "to": "还魂橄榄（大）",
+        "route": { "from": "左侧分岔", "to": "复活的橄榄（大）",
           "steps": ["从左侧分岔右转后绕行，在小路尽头拾取。"],
           "sources": [{ "label": "Hrs-Game · 波隐岩窟", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0808.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -526,14 +526,14 @@ OT2.addDetail("coastlands", {
       { "kind": "exit", "at": [59, 3], "to": "north_rippletide_coast", "label": "洞口", "lp": "r", "dir": "西南" },
       { "kind": "chest_purple", "at": [45, 10], "tr": [0], "lp": "r" },
       { "kind": "chest", "at": [70, 38], "tr": [1], "lp": "r" },
-      { "kind": "chest_red", "at": [7, 51], "tr": [2], "label": "回春果酱", "lp": "r" },
-      { "kind": "chest_red", "at": [42, 32], "tr": [3], "label": "治愈葡萄串", "lp": "r" },
+      { "kind": "chest_red", "at": [7, 51], "tr": [2], "label": "HP/SP恢复的果酱", "lp": "r" },
+      { "kind": "chest_red", "at": [42, 32], "tr": [3], "label": "HP全体恢复的葡萄", "lp": "r" },
       { "kind": "landmark", "at": [37, 20], "label": "火盆", "lp": "r" },
       { "kind": "chest_red", "at": [29, 56], "tr": [4], "lp": "b" },
       { "kind": "chest", "at": [46, 37], "tr": [5], "lp": "r" },
       { "kind": "chest_red", "at": [87, 43], "tr": [6], "label": "20,000叶", "lp": "b" },
       { "kind": "save", "at": [48, 47], "label": "存档点", "lp": "t" },
-      { "kind": "npc", "at": [92, 48], "label": "凡妮莎", "npc": [0], "lp": "t", "note": "阿芬第4章后住在最深处。" },
+      { "kind": "npc", "at": [92, 48], "label": "凡妮莎", "npc": [0], "lp": "t", "note": "亚芬第4章后住在最深处。" },
       { "kind": "npc", "at": [21, 52], "label": "学者保罗", "npc": [1], "lp": "b", "note": "支线「玛莉公主，在那之后」期间出现在西南侧，位置为示意。" },
       { "kind": "danger", "at": [52, 54], "label": "危险度45强敌", "lp": "t" }
     ],
@@ -597,7 +597,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "stairs", "pts": [[62, 32], [66, 42], [62, 52]], "smooth": false, "label": "桥右长石坡取李子",
-        "route": { "from": "桥东端", "to": "桥右沙滩的醒神李子",
+        "route": { "from": "桥东端", "to": "桥右沙滩的SP恢复的李子",
           "steps": ["不走南下主路，沿桥右的长石坡下行到沙地。"],
           "sources": [{ "label": "Hrs-Game · 东利布尔泰德海道", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0802.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -655,13 +655,13 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "minor", "pts": [[48, 64], [43, 58], [35, 59]], "smooth": false, "label": "入口草坡葡萄箱",
-        "route": { "from": "北斯托冈德山道入口内侧", "to": "高草中的治愈葡萄（大）",
+        "route": { "from": "北斯托冈德山道入口内侧", "to": "高草中的HP恢复的葡萄（大）",
           "steps": ["从山道入口进入后向左看高草间，打开半遮住的普通箱。"],
           "sources": [{ "label": "Hrs-Game · 月隐海道", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0803.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[57, 42], [66, 42], [76, 40], [80, 42]], "smooth": false, "label": "告示牌东侧沙滩",
-        "route": { "from": "告示牌岔口", "to": "沙滩铜币袋",
+        "route": { "from": "告示牌岔口", "to": "沙滩放了铜块的麻袋",
           "steps": ["沿岔口向东南下到沙滩，查看半埋在沙中的红箱。"],
           "sources": [{ "label": "Hrs-Game · 月隐海道", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0803.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -673,7 +673,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "minor", "pts": [[13, 31], [13, 37], [11, 40]], "smooth": false, "label": "祠堂南侧水线",
-        "route": { "from": "祠堂入口下方", "to": "岩后的醒神李子",
+        "route": { "from": "祠堂入口下方", "to": "岩后的SP恢复的李子",
           "steps": ["沿石拱南侧下到近岸沙地，在岩石后、靠水线处取箱。"],
           "sources": [{ "label": "Hrs-Game · 月隐海道", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0803.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -681,7 +681,7 @@ OT2.addDetail("coastlands", {
       { "kind": "stairs", "pts": [[62, 26], [65, 30], [70, 30]], "smooth": false, "label": "存档点旁的石坡",
         "route": { "from": "海道存档点", "to": "石坡紫箱",
           "steps": ["从存档点往旁边石坡绕上去，开沉默耐性石紫箱。"],
-          "caution": "需带提里昂。",
+          "caution": "需带泰里翁。",
           "sources": [{ "label": "Hrs-Game · 月隐海道", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0803.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -822,7 +822,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "minor", "pts": [[76, 40], [72, 48], [64, 50]], "smooth": false, "label": "岩台",
-        "route": { "from": "第一座吊桥西端", "to": "勇气草药",
+        "route": { "from": "第一座吊桥西端", "to": "恐怖治疗药草",
           "steps": ["沿岩台侧枝下行，在熟门熟路的旅行者西侧取箱。"],
           "sources": [{ "label": "Hrs-Game · 西葛鲁德修亚海道", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0803.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -846,7 +846,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "stairs", "pts": [[90, 20], [93, 28]], "smooth": false, "label": "两段小斜坡",
-        "route": { "from": "第一段下坡脚", "to": "大雷之精灵石",
+        "route": { "from": "第一段下坡脚", "to": "雷之精灵石（大）",
           "steps": ["继续走第二段小斜坡，在海湾外沿的岩地开箱。"],
           "sources": [{ "label": "Hrs-Game · 西葛鲁德修亚海道", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0803.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -871,7 +871,7 @@ OT2.addDetail("coastlands", {
       },
       { "kind": "minor", "pts": [[18, 40], [19, 45], [16, 50]], "smooth": false, "label": "洞口对面的沙地",
         "route": { "from": "海穴外岔路", "to": "对岸视角下的沙滩宝箱",
-          "steps": ["从海穴入口绕回南侧日常通行的沙滩，取暗黑之瓶。"],
+          "steps": ["从海穴入口绕回南侧日常通行的沙滩，取暗黑瓶。"],
           "sources": [{ "label": "Hrs-Game · 西葛鲁德修亚海道", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0803.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -881,8 +881,8 @@ OT2.addDetail("coastlands", {
           "sources": [{ "label": "Hrs-Game · 西葛鲁德修亚海道", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0803.html" }]
         }
       },
-      { "kind": "minor", "pts": [[15, 61], [16, 67]], "smooth": false, "label": "海滩活力石榴",
-        "route": { "from": "月隐海道出口内侧", "to": "海滩活力石榴",
+      { "kind": "minor", "pts": [[15, 61], [16, 67]], "smooth": false, "label": "海滩BP恢复的石榴",
+        "route": { "from": "月隐海道出口内侧", "to": "海滩BP恢复的石榴",
           "steps": ["从可疑男子附近沿岸往南，到沙滩取箱。"],
           "sources": [{ "label": "Hrs-Game · 西葛鲁德修亚海道", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0803.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -945,26 +945,26 @@ OT2.addDetail("coastlands", {
           "sources": [{ "label": "Hrs-Game · 噬船海穴", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0813.html" }]
         }
       },
-      { "kind": "minor", "pts": [[86, 47], [87, 40], [84, 37]], "smooth": false, "label": "北枝治愈葡萄串",
-        "route": { "from": "东侧交岔", "to": "治愈葡萄串",
+      { "kind": "minor", "pts": [[86, 47], [87, 40], [84, 37]], "smooth": false, "label": "北枝HP全体恢复的葡萄",
+        "route": { "from": "东侧交岔", "to": "HP全体恢复的葡萄",
           "steps": ["走较靠北的一支，到岩壁旁的红箱。"],
           "sources": [{ "label": "Hrs-Game · 噬船海穴", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0813.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
-      { "kind": "minor", "pts": [[86, 47], [88, 52], [94, 53]], "smooth": false, "label": "南枝还魂橄榄",
-        "route": { "from": "东侧交岔", "to": "还魂橄榄（大）",
+      { "kind": "minor", "pts": [[86, 47], [88, 52], [94, 53]], "smooth": false, "label": "南枝复活的橄榄",
+        "route": { "from": "东侧交岔", "to": "复活的橄榄（大）",
           "steps": ["往下沿洞路走到东端的普通箱。"],
           "sources": [{ "label": "Hrs-Game · 噬船海穴", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0813.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "hidden", "pts": [[44, 43], [40, 46], [37, 52]], "smooth": false, "label": "第三支火把西南暗径",
-        "route": { "from": "第三支火把", "to": "活力石榴（特大）",
+        "route": { "from": "第三支火把", "to": "BP恢复的石榴（特大）",
           "steps": ["从西南侧穿过石壁隐藏通路，沿下方斜坡到底取箱。"],
           "sources": [{ "label": "Hrs-Game · 噬船海穴", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0813.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "hidden", "pts": [[69, 26], [74, 21], [83, 19]], "smooth": false, "label": "第五支火把后右墙暗路",
-        "route": { "from": "第五支火把", "to": "回春果酱",
+        "route": { "from": "第五支火把", "to": "HP/SP恢复的果酱",
           "steps": ["过火把后进右侧岩壁隐路，箱在雾气中的右上端。"],
           "sources": [{ "label": "Hrs-Game · 噬船海穴", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0813.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -983,7 +983,7 @@ OT2.addDetail("coastlands", {
       },
       { "kind": "minor", "pts": [[19, 48], [15, 52], [12, 57], [11, 63]], "smooth": false, "label": "末存档点南侧刺矛",
         "route": { "from": "最终存档点", "to": "刺矛",
-          "steps": ["从存档点往南走死路，尽头紫箱需带提里昂。"],
+          "steps": ["从存档点往南走死路，尽头紫箱需带泰里翁。"],
           "sources": [{ "label": "Hrs-Game · 噬船海穴", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0813.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       }
@@ -1059,7 +1059,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "bridge", "pts": [[50, 20], [50, 2]], "smooth": false, "label": "石桥（往贵族街）",
-        "route": { "from": "石桥南端", "to": "葛鲁德修亚贵族街",
+        "route": { "from": "石桥南端", "to": "葛鲁德修亚 -贵族街-",
           "steps": ["走过石桥去对岸，再换区进入贵族街。"],
           "sources": [{ "label": "Hrs-Game · 葛鲁德修亚沿岸城镇", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0804.html" }]
         }
@@ -1199,109 +1199,109 @@ OT2.addDetail("coastlands", {
       { "kind": "bridge", "pts": [[50, 68], [50, 58]], "smooth": false, "label": "石桥",
         "route": { "from": "葛鲁德修亚", "to": "贵族街岸上",
           "steps": ["走过石桥上岛，在桥头接贵族街主路。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
         }
       },
       { "kind": "main", "pts": [[50, 58], [50, 50]], "smooth": false, "label": "贵族街存档点",
         "route": { "from": "石桥北端", "to": "贵族街存档点",
           "steps": ["上岸后继续走存档点所在的低处广场。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
         }
       },
       { "kind": "stairs", "pts": [[50, 50], [50, 39], [50, 30]], "smooth": false, "label": "贵族街上层台阶",
         "route": { "from": "存档点广场", "to": "贵族街上层",
           "steps": ["沿主阶梯向北；台阶与被守住的房子间有4,500叶红箱。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "main", "pts": [[50, 30], [50, 27], [50, 24]], "smooth": false, "label": "大圣堂入口",
         "route": { "from": "上层阶梯出口", "to": "大圣堂入口",
           "steps": ["走上街经门前路口，到进入圣堂的换区口。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
         }
       },
       { "kind": "minor", "pts": [[50, 24], [50, 16], [50, 14], [50, 8]], "smooth": false, "label": "大圣堂正厅",
         "route": { "from": "大圣堂入口", "to": "圣火",
           "steps": ["进堂沿正厅中央向北，柱间有普通箱。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
         }
       },
       { "kind": "minor", "pts": [[50, 14], [38, 10]], "smooth": false, "label": "左侧房间",
         "route": { "from": "正厅中段", "to": "左侧寝室",
           "steps": ["往西走进左侧寝室，通向床后的红箱。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
         }
       },
       { "kind": "minor", "pts": [[50, 8], [57, 6]], "smooth": false, "label": "圣火右边",
         "route": { "from": "圣火平台", "to": "圣火右侧的宝箱",
-          "steps": ["从平台转右，到圣火旁取还魂橄榄。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "steps": ["从平台转右，到圣火旁取复活的橄榄。"],
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[50, 27], [37, 28], [28, 26], [24, 6]], "smooth": false, "label": "绕大圣堂西外墙",
         "route": { "from": "大圣堂外岔路", "to": "西北角普通箱",
           "steps": ["不要进圣堂，沿外墙绕到西北，在树后搜箱。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[50, 27], [72, 26], [78, 22]], "smooth": false, "label": "大圣堂右侧房屋",
         "route": { "from": "大圣堂外岔路", "to": "右侧民居",
           "steps": ["在门外向右走，到圣堂侧面的房屋。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
         }
       },
       { "kind": "minor", "pts": [[50, 50], [36, 50], [32, 48]], "smooth": false, "label": "武器防具店",
         "route": { "from": "存档点广场", "to": "武器防具店",
           "steps": ["在广场靠西沿店门前的小路。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
         }
       },
       { "kind": "stairs", "pts": [[50, 50], [64, 48], [74, 43], [76, 42]], "smooth": false, "label": "东北上层平台",
         "route": { "from": "存档点广场", "to": "商会主人所在平台",
           "steps": ["由广场向东北走上层台阶，到商会主人站处；可在贵族街的相关人物处取得海兽之蛋。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
         }
       },
       { "kind": "minor", "pts": [[50, 50], [58, 54]], "smooth": false, "label": "菜鸟渔夫",
         "route": { "from": "存档点广场", "to": "菜鸟渔夫",
           "steps": ["从低层广场向东看渔夫；支线需对话或路途指令。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
         }
       },
       { "kind": "minor", "pts": [[50, 30], [59, 34]], "smooth": false, "label": "被把守的民宅",
         "route": { "from": "上层阶梯出口", "to": "被把守的民宅",
           "steps": ["走到台阶旁的民宅门口，找到老人。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
         }
       },
       { "kind": "minor", "pts": [[36, 50], [40, 54]], "smooth": false, "label": "石材商",
         "route": { "from": "武具店街口", "to": "石材商",
           "steps": ["在武器店附近往广场下侧走，与石材商交互。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
         }
       },
       { "kind": "minor", "pts": [[38, 10], [34, 7]], "smooth": false, "label": "左床后红箱",
         "route": { "from": "左侧寝室", "to": "左床后红箱",
           "steps": ["进左侧寝室后绕到左床背后靠墙，打开红箱。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[72, 26], [72, 21]], "smooth": false, "label": "房屋左墙树后",
         "route": { "from": "大圣堂右侧民居前", "to": "房屋左墙树后",
           "steps": ["沿屋前到左墙边，在树后取普通箱。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[50, 14], [44, 17]], "smooth": false, "label": "丽莎",
         "route": { "from": "圣堂正厅", "to": "丽莎",
           "steps": ["从正厅向侧边走，按剧情进度与丽莎交谈。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }]
         }
       },
       { "kind": "minor", "pts": [[50, 39], [52, 38]], "smooth": false, "label": "房屋和楼梯间红箱",
         "route": { "from": "贵族街阶梯中段", "to": "4,500叶",
           "steps": ["从存档点北走，沿楼梯与被看守房屋之间的空隙取箱。"],
-          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
+          "sources": [{ "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       }
     ],
@@ -1327,7 +1327,7 @@ OT2.addDetail("coastlands", {
       { "kind": "npc", "at": [69, 27], "label": "贵族德雷文", "npc": [6], "lp": "b" }
     ],
     "sources": [
-      { "label": "Hrs-Game · 葛鲁德修亚贵族街与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" },
+      { "label": "Hrs-Game · 葛鲁德修亚 -贵族街-与大圣堂", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0805.html" },
       { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }
     ],
     "reviewNote": "按贵族街及大圣堂的分图核对室内外；海兽之蛋的购买或偷取仍在贵族街。道路和图点坐标为相对示意。",
@@ -1370,7 +1370,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "minor", "pts": [[30, 34], [40, 46], [52, 50]], "smooth": false, "label": "下方宽路",
-        "route": { "from": "高低岔口", "to": "下路活力石榴",
+        "route": { "from": "高低岔口", "to": "下路BP恢复的石榴",
           "steps": ["选较低的宽路，沿之到底后返回岔口。"],
           "sources": [{ "label": "Hrs-Game · 青碧洞窟外段", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0806.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1414,7 +1414,7 @@ OT2.addDetail("coastlands", {
   "caves_of_azure": {
     "theme": "cave",
     "size": [100, 70],
-    "note": "西口进洞遇第一个存档点。北支有两只隐藏紫箱，向下回绕取净化粉末；东边高、低两座桥各有桥头，高桥走主路去凡妮莎所在处，低桥通右下角宝箱。",
+    "note": "西口进洞遇第一个存档点。北支有两只隐藏紫箱，向下回绕取秘药的素材（扩散）；东边高、低两座桥各有桥头，高桥走主路去凡妮莎所在处，低桥通右下角宝箱。",
     "zones": [
       { "kind": "room", "rect": [0, 30, 30, 20], "label": "入口" },
       { "kind": "garden", "rect": [6, 2, 14, 10], "label": "蓝色花丛" },
@@ -1432,19 +1432,19 @@ OT2.addDetail("coastlands", {
       { "kind": "minor", "pts": [[24, 40], [30, 32], [24, 24], [32, 16], [42, 12]], "smooth": false, "label": "北侧蜿蜒路",
         "route": { "from": "第一个存档点", "to": "北路紫箱和绿色蕨类",
           "steps": ["沿北面的曲路上去，先在转弯处开第一个紫箱，再接近蕨类。"],
-          "caution": "需带提里昂。",
+          "caution": "需带泰里翁。",
           "sources": [{ "label": "Hrs-Game · 青碧洞窟内段", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0806.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "hidden", "pts": [[42, 12], [44, 4]], "smooth": false, "label": "蕨类北面隐藏路",
         "route": { "from": "绿色蕨类", "to": "第二个北路紫箱",
           "steps": ["蕨类北边有岩缝，沿隐藏路进去打开紫箱。"],
-          "caution": "需带提里昂。",
+          "caution": "需带泰里翁。",
           "sources": [{ "label": "Hrs-Game · 青碧洞窟内段", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0806.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "minor", "pts": [[24, 40], [24, 52], [16, 58], [10, 62]], "smooth": false, "label": "存档点往下→蜿蜒向左",
-        "route": { "from": "第一个存档点", "to": "净化粉末",
+        "route": { "from": "第一个存档点", "to": "秘药的素材（扩散）",
           "steps": ["从存档点走下行路，再按小路折向左到普通箱。"],
           "sources": [{ "label": "Hrs-Game · 青碧洞窟内段", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0806.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1527,7 +1527,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "stairs", "pts": [[72, 22], [66, 10], [64, 6]], "smooth": false, "label": "存档点向上斜坡",
-        "route": { "from": "第一个存档点", "to": "冰之护符",
+        "route": { "from": "第一个存档点", "to": "冰之避邪符",
           "steps": ["在存档点旁朝上攀小斜坡，取路顶红箱。"],
           "sources": [{ "label": "Hrs-Game · 海边洞窟外段", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0807.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -1674,7 +1674,7 @@ OT2.addDetail("coastlands", {
       { "kind": "hidden", "pts": [[34, 54], [42, 60], [46, 64]], "smooth": false, "label": "右墙隐藏路",
         "route": { "from": "下坡暗墙一侧", "to": "右墙内紫箱",
           "steps": ["在坡脚找右侧岩壁暗口，沿单向支路开紫箱。"],
-          "caution": "需带提里昂。",
+          "caution": "需带泰里翁。",
           "sources": [{ "label": "Hrs-Game · 海边洞窟内段", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0807.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -1898,7 +1898,7 @@ OT2.addDetail("coastlands", {
       },
       { "kind": "stairs", "pts": [[78, 60], [72, 64], [70, 66]], "smooth": false, "label": "存档点左侧斜坡",
         "route": { "from": "入口存档点", "to": "左坡紫箱",
-          "steps": ["在存档点左侧走短坡，尽头紫箱需带提里昂。"],
+          "steps": ["在存档点左侧走短坡，尽头紫箱需带泰里翁。"],
           "sources": [{ "label": "Hrs-Game · 腐王入江口", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0814.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -2405,9 +2405,9 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "minor", "pts": [[104, 26], [114, 30], [116, 38]], "smooth": false, "label": "阶梯底部向东",
-        "route": { "from": "入口楼梯底", "to": "军团短剑",
+        "route": { "from": "入口楼梯底", "to": "万速匕首",
           "steps": ["第四支火把沿楼梯一路下到底，再往右靠墙取紫箱。"],
-          "caution": "需带提里昂。",
+          "caution": "需带泰里翁。",
           "sources": [{ "label": "Hrs-Game · 格兰波特地下水道前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0812.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -2424,7 +2424,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "stairs", "pts": [[86, 26], [83, 32], [82, 38], [86, 39], [90, 36], [90, 26], [90, 22]], "smooth": false, "label": "下阶梯回到第一座桥底",
-        "route": { "from": "第一座桥西端", "to": "桥底下的活力石榴（特大）",
+        "route": { "from": "第一座桥西端", "to": "桥底下的BP恢复的石榴（特大）",
           "steps": ["过桥后的第一处分岔向右，下阶梯折返到刚才走过的桥底。"],
           "sources": [{ "label": "Hrs-Game · 格兰波特地下水道前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0812.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -2467,7 +2467,7 @@ OT2.addDetail("coastlands", {
       },
       { "kind": "minor", "pts": [[70, 36], [62, 48], [56, 52]], "smooth": false, "label": "后半段（下方入口）",
         "route": { "from": "第二个存档点", "to": "后半下方入口",
-          "steps": ["循下面的通道进入后半段，可以先去下层取力场之盾。"],
+          "steps": ["循下面的通道进入后半段，可以先去下层取力之盾。"],
           "sources": [{ "label": "Hrs-Game · 格兰波特地下水道前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0812.html" }]
         }
       },
@@ -2478,7 +2478,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "minor", "pts": [[50, 58], [42, 62]], "smooth": false, "label": "下阶梯向左",
-        "route": { "from": "下区阶梯底", "to": "力场之盾",
+        "route": { "from": "下区阶梯底", "to": "力之盾",
           "steps": ["到阶梯底朝左走，在低台尽头打开红箱。"],
           "sources": [{ "label": "Hrs-Game · 格兰波特地下水道前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0812.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -2490,7 +2490,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "minor", "pts": [[50, 22], [44, 20]], "smooth": false, "label": "下短阶梯向左",
-        "route": { "from": "上区短阶梯底", "to": "大雷之精灵石",
+        "route": { "from": "上区短阶梯底", "to": "雷之精灵石（大）",
           "steps": ["在刚下楼梯处转左，到靠墙的普通箱。"],
           "sources": [{ "label": "Hrs-Game · 格兰波特地下水道前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0812.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -2508,14 +2508,14 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "stairs", "pts": [[38, 38], [30, 30], [26, 24]], "smooth": false, "label": "第二支火把左侧上阶梯",
-        "route": { "from": "后半第二支火把", "to": "拱门后回春果酱",
+        "route": { "from": "后半第二支火把", "to": "拱门后HP/SP恢复的果酱",
           "steps": ["朝火把左侧上阶梯，到了高处向左绕到拱门背后。"],
           "sources": [{ "label": "Hrs-Game · 格兰波特地下水道前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0812.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
       { "kind": "hidden", "pts": [[26, 24], [18, 22]], "smooth": false, "label": "左墙隐藏斜坡",
-        "route": { "from": "拱门后红箱", "to": "灾厄长枪",
-          "steps": ["在回春果酱箱旁的左墙找隐藏斜坡，上去再开红箱。"],
+        "route": { "from": "拱门后红箱", "to": "灾厄骑枪",
+          "steps": ["在HP/SP恢复的果酱箱旁的左墙找隐藏斜坡，上去再开红箱。"],
           "sources": [{ "label": "Hrs-Game · 格兰波特地下水道前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0812.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
       },
@@ -2538,7 +2538,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "hidden", "pts": [[26, 52], [34, 56], [36, 58]], "smooth": false, "label": "穿过右墙",
-        "route": { "from": "第三段阶梯前路口", "to": "龙公主长袍",
+        "route": { "from": "第三段阶梯前路口", "to": "龙姬之衣",
           "steps": ["在下过两段阶梯后穿右墙，沿背后的通路开红箱。"],
           "sources": [{ "label": "Hrs-Game · 格兰波特地下水道前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0812.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -2550,7 +2550,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "stairs", "pts": [[18, 44], [10, 40], [8, 34]], "smooth": false, "label": "大路前向左上阶梯",
-        "route": { "from": "第四支火把的瀑布岔口", "to": "阶梯顶治愈葡萄（大）",
+        "route": { "from": "第四支火把的瀑布岔口", "to": "阶梯顶HP恢复的葡萄（大）",
           "steps": ["到瀑布大路前先向左，翻上阶梯，在高处取普通箱。"],
           "sources": [{ "label": "Hrs-Game · 格兰波特地下水道前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0812.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }
@@ -2568,7 +2568,7 @@ OT2.addDetail("coastlands", {
         }
       },
       { "kind": "minor", "pts": [[18, 44], [15, 45], [12, 48]], "smooth": false, "label": "第四支火把左边货物堆",
-        "route": { "from": "第四支火把", "to": "货物堆还魂橄榄（特大）",
+        "route": { "from": "第四支火把", "to": "货物堆复活的橄榄（特大）",
           "steps": ["看火把偏左的补给品堆，在里面找普通箱。"],
           "sources": [{ "label": "Hrs-Game · 格兰波特地下水道前后半", "url": "https://main-hrs-game.ssl-lolipop.jp/octopathtraveler/map-0812.html" }, { "label": "SteamAH · 一代宝箱位置", "url": "https://steamah.com/octopath-traveler-all-treasure-chest-locations/" }]
         }

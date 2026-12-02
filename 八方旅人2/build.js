@@ -89,7 +89,9 @@ function inline() {
     const file = path.join(ROOT, src);
     if (!fs.existsSync(file)) return `<!-- 缺失 ${src} -->`;
     const js = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "").replace(/<\/script/gi, "<\\/script");
-    return `<script>/* ${src} */\n${js}\n</script>`;
+    const embedded = `<script>/* ${src} */\n${js}\n</script>`;
+    // A repository copy can use the latest checked-in edits, while a standalone copy has this snapshot.
+    return src === "data/name-corrections.js" ? embedded + m : embedded;
   });
   fs.writeFileSync(OUT, html, "utf8");
   console.log(`已生成 ${path.basename(OUT)}（${(fs.statSync(OUT).size / 1024).toFixed(1)} KB）`);

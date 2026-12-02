@@ -2,7 +2,7 @@ OT2.addDetail("winterlands", {
   "frigit_isle": {
     "theme": "castle",
     "size": [100, 70],
-    "note": "广场北面是大监狱，右上并列示意二楼和三楼。广场向东去食堂，艾美拉德在食堂东北角。先观察门外的囚犯，才能找广场中央的贝尔取得防寒衣。图书室在食堂旁，劳动报告在室内北侧第一个书架。第四天在食堂后面的仓库会合，夜里从广场西端建筑进入地下道。图中的各楼层和建筑位置为相对示意。",
+    "note": "从南面沿长阶上到入口，穿过铁门才到广场。大监狱在广场北面，右上并列示意二楼和三楼。广场向东去食堂，艾美拉德在食堂东北角。先观察门外的囚犯，再找广场中央的贝尔取防寒衣。图书室在食堂旁，劳动报告在室内北侧第一个书架。第四天在食堂后面的仓库会合，夜里从广场西端建筑进地下道。",
     "zones": [
       { "kind": "water", "poly": [[0, 56], [30, 60], [45, 62], [45, 70], [0, 70]] },
       { "kind": "water", "poly": [[55, 62], [70, 60], [100, 56], [100, 70], [55, 70]] },
@@ -18,7 +18,7 @@ OT2.addDetail("winterlands", {
       { "kind": "snow", "rect": [60, 44, 12, 10] }
     ],
     "paths": [
-      { "kind": "bridge", "pts": [[50, 68], [50, 58]], "label": "监狱桥" },
+      { "kind": "stairs", "pts": [[50, 68], [50, 58]], "label": "南面上行到监狱铁门", "route": { "from": "弗里吉特监狱岛入口一侧", "to": "监狱广场", "steps": ["过港区后沿长阶向上，来到铁门外。", "过正门，沿雪地进入广场。"], "sources": [{ "label": "庸人自扰的阿扰 · 1:03–1:22 南侧长阶、铁门及广场", "url": "https://www.bilibili.com/video/BV1cb411R7f6/?p=143&t=63" }] } },
       { "kind": "main", "pts": [[50, 58], [50, 45], [50, 38], [50, 26], [48, 18]], "label": "广场—大监狱正路" },
       { "kind": "main", "pts": [[50, 38], [34, 38], [16, 38], [6, 38]], "label": "广场往西端越狱入口", "smooth": false, "route": { "to": "西端建筑的地下道入口", "steps": ["办完三件事后去食堂后方的仓库会合。", "夜间与艾美拉德同行，向西进入广场尽头的建筑，发现地下道。"], "sources": [{ "label": "ArrPeeGeeZ · 奥斯瓦尔德第1章逐步流程", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_23.html" }, { "label": "AppMedia · 监狱设施与地下道入口实拍", "url": "https://appmedia.jp/octopathtraveler2/76513352" }, { "label": "Game8 · 监狱岛宝箱清单", "url": "https://game8.jp/octopathtraveler2/515213" }], "from": "大监狱广场" } },
       { "kind": "minor", "pts": [[64, 38], [62, 34]], "label": "食堂旁往图书室", "route": { "from": "食堂旁的东侧路段", "to": "图书室的劳动报告", "steps": ["先调查大监狱二楼楼梯口的囚犯，拿到劳动报告所在位置的情报。", "到食堂旁的图书室，查北侧第一个书架。"], "sources": [{ "label": "ArrPeeGeeZ · 奥斯瓦尔德第1章逐步流程", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_23.html" }, { "label": "AppMedia · 监狱设施与地下道入口实拍", "url": "https://appmedia.jp/octopathtraveler2/76513352" }, { "label": "Game8 · 监狱岛宝箱清单", "url": "https://game8.jp/octopathtraveler2/515213" }] } },
@@ -46,6 +46,7 @@ OT2.addDetail("winterlands", {
       { "kind": "chest", "at": [95, 14], "tr": [1], "label": "醒神李子", "lp": "l" }
     ],
     "sources": [
+      { "label": "庸人自扰的阿扰 · 3:46–5:34 监狱正门、楼梯与牢房", "url": "https://www.bilibili.com/video/BV1cb411R7f6/?p=143&t=226" },
       { "label": "ArrPeeGeeZ · 奥斯瓦尔德第1章逐步流程", "url": "https://www.arrpeegeez.com/2023/02/octopath-traveler-ii-walkthrough_23.html" },
       { "label": "AppMedia · 监狱设施与地下道入口实拍", "url": "https://appmedia.jp/octopathtraveler2/76513352" },
       { "label": "Game8 · 监狱岛宝箱清单", "url": "https://game8.jp/octopathtraveler2/515213" }
@@ -167,7 +168,7 @@ OT2.addDetail("winterlands", {
       {"kind": "ship", "at": [22, 51], "to": "sundering_sea/anchorage_new_delsta", "label": "大船码头（通关后）", "lp": "l", "dir": "西", "note": "自己的大船在主岸西侧靠岸。"},
       {"kind": "ship", "at": [37, 70], "label": "上方岛东埠", "lp": "r"},
       {"kind": "ship", "at": [53, 63], "label": "冰舟下水处", "lp": "b"},
-      {"kind": "exit", "at": [4, 79], "to": "cape_cold", "label": "往科尔德凯普", "lp": "b"},
+      {"kind": "landmark", "at": [4, 79], "label": "离岛剧情（第2章）", "lp": "b", "note": "在西埠触发离岛剧情，之后奥兹巴尔多在寒岬村醒来。重返监狱岛须通关他的全部章节，再驾驶自己的船从海上靠泊。"},
       {"kind": "save", "at": [76, 22], "label": "正门外存档", "lp": "r"},
       {"kind": "landmark", "at": [49, 58], "label": "临水小屋", "lp": "l"},
       {"kind": "ship", "at": [12, 77], "label": "下方岛西埠", "lp": "t"},
@@ -544,11 +545,15 @@ OT2.addDetail("winterlands", {
       { "kind": "minor", "pts": [[50, 37], [37, 37], [32, 37], [32, 19], [20, 19]], "label": "向西北去罗莎宅邸", "route": { "from": "北侧台阶上方", "to": "罗莎宅邸", "steps": ["台阶上方转西，沿路到西北大宅。", "在宅邸二楼左侧找增强剂；药草园紧靠宅邸右侧。"], "sources": [{ "label": "手绘地图 · 温特布鲁姆", "url": "https://www.bilibili.com/opus/788598902476505095" }, { "label": "ArrPeeGeeZ · 温特布鲁姆", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_31.html" }, { "label": "Game8 · 温特布鲁姆宝箱清单", "url": "https://game8.jp/octopathtraveler2/515197" }, { "label": "ArrPeeGeeZ · 温特布鲁姆支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html" }] } },
       { "kind": "stairs", "pts": [[20, 19], [20, 12], [14, 12]], "label": "罗莎宅邸二楼左侧取增强剂" },
       { "kind": "minor", "pts": [[17, 59], [16, 53], [13, 53]], "label": "西口附近的酒馆" },
-      { "kind": "minor", "pts": [[57, 37], [62, 39], [69, 39], [69, 37]], "label": "盗贼区北口东侧的父亲家", "route": { "from": "北口前的街口", "to": "父亲家的正门", "steps": ["从主街走道路02上台阶，接道路03到北口前的街口。", "向东到旁边的小屋，从门前短台阶上去，门口站着「给儿子的礼物」的委托人。", "让父亲暂时失去行动能力，再从正门进屋。壁炉旁、屋内右后侧、进门右侧各有一只宝箱，合计可拿150叶、老旧的盔甲和治愈葡萄。"], "sources": [{ "label": "B站 · 给儿子的礼物路线 00:41–00:48", "url": "https://www.bilibili.com/video/BV1Rx4y1V7Fb?p=23&t=41" }, { "label": "游民星空 · 凛芬镇屋内三宝箱截图", "url": "https://www.gamersky.com/handbook/202302/1570550_70.shtml" }, { "label": "Game8 · 温特布鲁姆宝箱清单", "url": "https://game8.jp/octopathtraveler2/515197" }] } },
+      { "kind": "minor", "pts": [[57, 37], [62, 39], [69, 39], [69, 37]], "label": "盗贼区北口东侧的父亲家", "route": { "from": "北口前的街口", "to": "父亲家的正门", "steps": ["从主街走道路02上台阶，接道路03到北口前的街口。", "向东到旁边的小屋，从门前短台阶上去，门口站着「给儿子的礼物」的委托人。", "让父亲暂时失去行动能力，再从正门进屋。壁炉旁银箱有150叶币，进门右手红金箱有老旧盔甲，右后侧箱有恢复HP的葡萄。"], "sources": [{ "label": "B站 · 给儿子的礼物路线 00:41–00:48", "url": "https://www.bilibili.com/video/BV1Rx4y1V7Fb?p=23&t=41" }, { "label": "幻幻OvO · 凛芬镇实机开箱 10:29–10:33", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=34&t=628" }, { "label": "游民星空 · 凛芬镇屋内三宝箱截图", "url": "https://www.gamersky.com/handbook/202302/1570550_70.shtml" }] } },
       { "kind": "minor", "pts": [[78, 49], [78, 33], [84, 33]], "label": "东侧道具店与田地", "route": { "from": "镇东侧主街", "to": "道具店旁插剑田地", "steps": ["从主街东段向南进入道具店一带", "在店旁田地与困扰的女子交谈"], "sources": [{ "label": "ArrPeeGeeZ · 剑与石位置", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html" }] } },
       { "kind": "minor", "pts": [[50, 59], [58, 59], [58, 65], [79, 65]], "label": "主街偏南的奥德利家", "route": { "from": "主街最东段", "to": "奥德利家", "steps": ["沿主街走到镇东侧", "帕尔提提欧在队时进入民房，调查留声机发出的求救录音"], "sources": [{ "label": "ArrPeeGeeZ · 奥德利与留声机", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-scent.html" }, { "label": "Neoseeker · 温特布鲁姆乐手路线", "url": "https://www.neoseeker.com/octopath-traveler-ii/walkthrough/Scent_of_Commerce_Winterbloom_Route" }] } },
       { "kind": "minor", "pts": [[79, 65], [84, 65], [84, 59]], "label": "沿小路绕到奥德利家后方", "route": { "from": "奥德利家", "to": "冰之精灵石宝箱", "steps": ["到奥德利家后沿外侧小路绕到房子背后取箱。"], "sources": [{ "label": "手绘地图 · 温特布鲁姆", "url": "https://www.bilibili.com/opus/788598902476505095" }, { "label": "ArrPeeGeeZ · 温特布鲁姆", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_31.html" }, { "label": "Game8 · 温特布鲁姆宝箱清单", "url": "https://game8.jp/octopathtraveler2/515197" }, { "label": "ArrPeeGeeZ · 温特布鲁姆支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html" }] } },
-      { "kind": "minor", "pts": [[32, 19], [36, 19], [40, 17]], "label": "罗莎宅邸右侧的药草园" }
+      { "kind": "minor", "pts": [[32, 19], [36, 19], [40, 17]], "label": "罗莎宅邸右侧的药草园" },
+      { "kind": "minor", "pts": [[69, 37], [69, 32], [69, 28], [65, 28]], "badgeAt": [67.5, 31.5], "label": "沿屋内走到后墙，向左到壁炉边银箱", "smooth": false,
+        "route": { "from": "父亲家的正门", "to": "壁炉旁银箱（150叶币）", "steps": ["先让挡在正门的父亲暂时失去行动能力，再进屋。", "走到屋内后侧，开左边壁炉旁的银箱。"], "sources": [{ "label": "幻幻OvO · 银箱开出150叶币", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=34&t=628" }] } },
+      { "kind": "minor", "pts": [[69, 28], [72, 28]], "badgeAt": [70, 24], "label": "屋内右后侧宝箱（恢复HP的葡萄）", "smooth": false },
+      { "kind": "minor", "pts": [[69, 37], [72, 34]], "badgeAt": [73, 39.5], "label": "进门右手红金箱（老旧盔甲）", "smooth": false }
     ],
     "pois": [
       { "kind": "exit", "at": [3, 59], "to": "western_winterbloom_snows", "label": "西口", "lp": "r", "dir": "西" },
@@ -564,9 +569,9 @@ OT2.addDetail("winterlands", {
       { "kind": "npc", "at": [56, 50], "label": "岔路口的男子（夜）", "npc": [2], "lp": "t" },
       { "kind": "hidden", "at": [60, 48], "label": "银剑（隐藏）", "lp": "r", "note": "探听/收买岔路口的士兵（夜）可知，在其右侧。" },
       { "kind": "npc", "at": [69, 37], "label": "父亲（正门）", "npc": [7], "lp": "b", "note": "「给儿子的礼物」委托人。取三只宝箱需让父亲暂时失去行动能力，由身后的正门入屋。可使用夜间地图指令，也可令他在日间战斗中气绝。" },
-      { "kind": "chest", "at": [66, 28], "tr": [1], "label": "150叶", "lp": "l", "note": "沿道路07经父亲守着的正门入屋。已核实三个宝箱的室内布局，单箱与道具的对应暂用示意。" },
-      { "kind": "chest", "at": [71, 28], "tr": [2], "label": "老旧的盔甲", "lp": "r", "note": "沿道路07经父亲守着的正门入屋。已核实三个宝箱的室内布局，单箱与道具的对应暂用示意。" },
-      { "kind": "chest", "at": [71, 34], "tr": [3], "label": "治愈葡萄", "lp": "l", "note": "沿道路07经父亲守着的正门入屋。已核实三个宝箱的室内布局，单箱与道具的对应暂用示意。" },
+      { "kind": "chest", "at": [65, 28], "tr": [1], "label": "150叶币", "lp": "l", "note": "沿道路07经父亲守着的正门入屋，银箱在左后侧壁炉旁。" },
+      { "kind": "chest_red", "at": [72, 34], "tr": [2], "label": "老旧盔甲", "lp": "l", "note": "沿道路07进屋，右手边桌子下方的红金箱。" },
+      { "kind": "chest", "at": [72, 28], "tr": [3], "label": "恢复HP的葡萄", "lp": "r", "note": "沿道路07进屋，到右后侧桌旁取箱。箱中道具由三箱清单及另外两箱的开箱录像交叉确定。" },
       { "kind": "item", "at": [78, 36], "label": "道具店", "npc": [5], "lp": "b" },
       { "kind": "landmark", "at": [84, 33], "label": "剑与石（田里的剑）", "lp": "b", "note": "道具店旁困扰的女子，支线「剑与石」。" },
       { "kind": "house", "at": [79, 65], "label": "奥德利家（留声机）", "lp": "l", "note": "帕尔提提欧带队来镇东侧触发「商机的气息：温特布鲁姆篇」。" },
@@ -584,7 +589,8 @@ OT2.addDetail("winterlands", {
       { "label": "ArrPeeGeeZ · 温特布鲁姆", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_31.html" },
       { "label": "Game8 · 温特布鲁姆宝箱清单", "url": "https://game8.jp/octopathtraveler2/515197" },
       { "label": "ArrPeeGeeZ · 温特布鲁姆支线", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-side_14.html" },
-      { "label": "游民星空 · 凛芬镇宝箱与镇口实机截图", "url": "https://www.gamersky.com/handbook/202302/1570550_70.shtml" }
+      { "label": "游民星空 · 凛芬镇宝箱与镇口实机截图", "url": "https://www.gamersky.com/handbook/202302/1570550_70.shtml" },
+      { "label": "幻幻OvO · 凛芬镇父亲家开箱 10:29–10:33", "url": "https://www.bilibili.com/video/BV1sX4y1Q7pL/?p=34&t=628" }
     ]
   },
   "winterbloom_thieves_quarter": {
@@ -859,7 +865,7 @@ OT2.addDetail("winterlands", {
       { "kind": "exit", "at": [64, 3], "to": "beneath_the_wall", "label": "沿断桥绳梯返巨壁地下洞", "lp": "r", "dir": "北", "note": "可由同一截垂下的断桥再次下到本层。" },
       { "kind": "landmark", "at": [64, 17], "label": "金柱前的坠落点", "lp": "b", "note": "出洞的断桥绳梯在两根金柱的北侧。" },
       { "kind": "chest", "at": [48, 20], "tr": [0], "label": "醒神李子篮", "lp": "b" },
-      { "kind": "chest", "at": [91, 36], "tr": [1], "label": "冰冻避邪符", "lp": "l" },
+      { "kind": "chest_red", "at": [91, 36], "tr": [1], "label": "冰冻避邪符", "lp": "l" },
       { "kind": "chest", "at": [44, 43], "tr": [3], "label": "落幕种族之杖", "lp": "t", "note": "从长石阶脚向左，经窄路折入半隐小室。" },
       { "kind": "chest", "at": [62, 43], "tr": [2], "label": "活力石榴（大）", "lp": "r", "note": "从长石阶脚向右，沿着石墙转进凹廊。" },
       { "kind": "landmark", "at": [21, 59], "label": "十字路口", "lp": "b" },
@@ -970,7 +976,7 @@ OT2.addDetail("winterlands", {
   "stormhail_sacred_guard_hq": {
     "theme": "castle",
     "size": [100, 76],
-    "note": "从南门进一层大厅，向西打倒守门骑士后可进入有剥皮斧·戒的房间。二层东侧房间有活力石榴，西翼是书库。沿梯上横梁到东端取光之精灵石；泰米诺斯剧情中先调查书库和彩绘玻璃旁的支架，再下到大厅进入新开的通路。",
+    "note": "从南门进一层大厅，西侧守门骑士身后是剥皮斧·戒的房间。二层东侧房间有活力石榴，西翼是书库。沿梯上横梁，到东端取光之精灵石。泰米诺斯第3章先跟随人影去书库，调查后回到中央彩窗，检查窗前支架，走新打开的通道进入禁忌圣堂。",
     "zones": [
       { "kind": "room", "rect": [9, 51, 83, 17], "label": "1F" },
       { "kind": "room", "rect": [14, 25, 75, 13], "label": "2F" },
@@ -980,13 +986,14 @@ OT2.addDetail("winterlands", {
       { "kind": "main", "pts": [[50, 73], [50, 63], [36, 63], [22, 63], [10, 63]], "label": "南门向北进大厅，向西走廊" },
       { "kind": "minor", "pts": [[22, 63], [22, 60]], "label": "一层西翼守门骑士" },
       { "kind": "minor", "pts": [[22, 60], [22, 54], [19, 54]], "label": "一层西侧房间取剥皮斧", "route": { "from": "一层西走廊", "to": "剥皮斧·戒宝箱", "steps": ["从大厅沿一层西走廊前进，用地图指令打倒守门骑士，进房后开箱。"], "sources": [{ "label": "手绘地图 · 斯托姆黑尔圣堂机关总部", "url": "https://www.bilibili.com/opus/788598902476505095" }, { "label": "ArrPeeGeeZ · 斯托姆黑尔圣堂机关总部", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_82.html" }, { "label": "ArrPeeGeeZ · 泰米诺斯 · 斯托姆黑尔篇", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_5.html" }] } },
-      { "kind": "hidden", "pts": [[50, 54], [56, 54], [56, 49]], "label": "调查横梁支架后开启的下层通道", "route": { "from": "一层大厅内的新通道", "to": "禁忌圣堂", "steps": ["泰米诺斯剧情中调查二层西翼书库和彩绘玻璃旁的横梁支架，返回一层后进入新出现的通道。"], "sources": [{ "label": "手绘地图 · 斯托姆黑尔圣堂机关总部", "url": "https://www.bilibili.com/opus/788598902476505095" }, { "label": "ArrPeeGeeZ · 斯托姆黑尔圣堂机关总部", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_82.html" }, { "label": "ArrPeeGeeZ · 泰米诺斯 · 斯托姆黑尔篇", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_5.html" }] } },
+      { "kind": "hidden", "pts": [[45, 16], [45, 10]], "label": "中央彩窗旁开启的下层通道", "route": { "from": "中央彩窗前的支架", "to": "禁忌圣堂", "steps": ["在西翼书库调查后，回中央彩窗。", "调查支架并沿打开的通道下行，换景进入禁忌圣堂。"], "sources": [{ "label": "实录 · 29:50–30:09 查窗前支架并换景", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=48&t=1790" }] } },
       { "kind": "stairs", "pts": [[50, 63], [50, 54], [50, 42], [50, 35]], "label": "由一层大厅上二层" },
-      { "kind": "main", "pts": [[17, 35], [33, 35], [41, 31], [50, 31], [62, 31], [70, 35], [87, 35]], "label": "二层左右翼之间的通廊" },
-      { "kind": "minor", "pts": [[75, 35], [75, 27], [82, 27]], "label": "二层东翼房间取活力石榴" },
+      { "kind": "main", "pts": [[17, 35], [33, 35], [41, 31], [50, 31], [62, 31], [70, 35], [75, 35], [87, 35]], "label": "二层左右翼之间的通廊" },
+      { "kind": "minor", "pts": [[75, 35], [75, 27], [82, 27]], "label": "二层东翼房间取活力石榴", "smooth": false,
+        "route": { "from": "二层东西翼通廊", "to": "二层右侧房间的宝箱", "steps": ["从一楼大厅沿中间台阶上二楼，到横廊后往东侧走。", "从右侧房门进入，开箱取得恢复BP的石榴。", "打听商人掌握的情报后，可在同一房间另行取得隐藏的古币。"], "sources": [{ "label": "游民星空 · 圣堂机构总部宝箱与隐藏道具", "url": "https://www.gamersky.com/handbook/202302/1570550_128.shtml" }, { "label": "爱生活 · 总部二楼实景", "url": "https://jis520.com/article-1209-1.html" }] } },
       { "kind": "ladder", "pts": [[50, 31], [50, 21], [54, 21], [54, 12]], "label": "沿梯上到横梁" },
       { "kind": "main", "pts": [[54, 12], [64, 12], [64, 5]], "label": "横梁东端取光之精灵石", "route": { "from": "最高处横梁", "to": "光之精灵石宝箱", "steps": ["爬梯到横梁后沿梁向东走，取东端的宝箱。"], "sources": [{ "label": "手绘地图 · 斯托姆黑尔圣堂机关总部", "url": "https://www.bilibili.com/opus/788598902476505095" }, { "label": "ArrPeeGeeZ · 斯托姆黑尔圣堂机关总部", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_82.html" }, { "label": "ArrPeeGeeZ · 泰米诺斯 · 斯托姆黑尔篇", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_5.html" }] } },
-      { "kind": "minor", "pts": [[50, 21], [45, 21], [45, 16]], "label": "大彩绘玻璃旁的支架", "route": { "to": "彩绘玻璃旁的支架", "steps": ["跟随人影到二楼西翼书库，再上横梁。", "检查大彩绘玻璃旁的支架，回到楼下找新出现的通道。"], "sources": [{ "label": "ArrPeeGeeZ · 彩绘玻璃旁的支架", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_5.html" }], "from": "二楼西翼书库" } },
+      { "kind": "minor", "pts": [[50, 21], [45, 21], [45, 16]], "label": "大彩绘玻璃旁的支架", "route": { "to": "彩绘玻璃旁的支架", "steps": ["跟随人影去二楼西翼书库。", "回中央彩窗，检查窗前支架。"], "sources": [{ "label": "实录 · 26:35–27:04 彩窗两翼与书库", "url": "https://www.bilibili.com/video/BV1bb411Q72o/?p=48&t=1595" }], "from": "二楼西翼书库" } },
       { "kind": "minor", "pts": [[50, 63], [58, 63], [80, 63], [91, 63]], "label": "一层东走廊" },
       { "kind": "minor", "pts": [[80, 63], [80, 56]], "label": "一层东翼房间" },
       { "kind": "main", "pts": [[33, 35], [33, 21], [50, 26], [70, 21], [70, 35]], "label": "上层左右翼平台的梯廊" },
@@ -995,7 +1002,7 @@ OT2.addDetail("winterlands", {
     ],
     "pois": [
       { "kind": "exit", "at": [50, 73], "to": "stormhail", "label": "正门（往斯托姆黑尔）", "lp": "r", "dir": "西北" },
-      { "kind": "exit", "at": [56, 49], "to": "forbidden_shrine", "label": "往禁忌圣堂", "lp": "l", "dir": "东北" },
+      { "kind": "exit", "at": [45, 10], "to": "forbidden_shrine", "label": "往禁忌圣堂", "lp": "l" },
       { "kind": "npc", "at": [54, 62], "label": "登记处女职员", "npc": [2], "lp": "t", "note": "知道1楼西侧房间隐藏的增强剂。" },
       { "kind": "landmark", "at": [22, 60], "label": "门口的圣堂骑士（先打倒）", "lp": "r", "note": "持白金盾，需先让他气绝/打倒才能进房间。" },
       { "kind": "chest", "at": [19, 54], "tr": [0], "label": "剥皮斧·戒", "lp": "b" },
@@ -1007,9 +1014,11 @@ OT2.addDetail("winterlands", {
       { "kind": "npc", "at": [32, 35], "label": "2楼西侧圣堂骑士", "npc": [4], "lp": "b" },
       { "kind": "npc", "at": [70, 35], "label": "2楼东侧精英骑士", "npc": [3], "lp": "b" },
       { "kind": "npc", "at": [82, 28], "label": "2楼东侧骑士二人（夜）", "npc": [6], "lp": "l" },
-      { "kind": "chest", "at": [82, 27], "tr": [1], "label": "活力石榴", "lp": "l", "note": "2楼东侧房间；夜间西侧第一间房的商人透露这里还有隐藏的古代硬币，2楼另有隐藏的雷之护符（位置未确认）。" },
+      { "kind": "chest", "at": [82, 27], "tr": [1], "label": "活力石榴", "lp": "l", "note": "二楼东侧房间普通宝箱。取得商人的情报后，同室另有隐藏的古币。" },
       { "kind": "chest", "at": [64, 5], "tr": [2], "label": "光之精灵石（特大）", "lp": "b" },
-      { "kind": "landmark", "at": [45, 16], "label": "彩绘玻璃旁的支架", "lp": "t", "note": "调查后回到楼下会出现通往禁忌圣堂的新通道。" }
+      { "kind": "landmark", "at": [45, 16], "label": "彩绘玻璃旁的支架", "lp": "l", "note": "调查后可从打开的通道下到禁忌圣堂。" },
+      { "kind": "hidden", "at": [46, 31], "label": "雷之护符（彩窗附近）", "lp": "b", "note": "白天向一楼接待台东侧的圣堂骑士打听。隐藏道具在二楼大彩绘玻璃附近，图点表示可查找的范围。" },
+      { "kind": "hidden", "at": [76, 26], "label": "古币（东室）", "lp": "t", "note": "晚上向一楼西翼无守卫的房间里的商人获取情报，再到二楼东侧房间。图点表示房间位置。" }
     ],
     "junctions": [
       { "label": "A", "at": [50, 63], "roads": [0, 4, 10], "note": "大厅西侧取斧，沿中间阶梯上二层。", "labelAt": [55, 67] },
@@ -1018,7 +1027,8 @@ OT2.addDetail("winterlands", {
     "sources": [
       { "label": "手绘地图 · 斯托姆黑尔圣堂机关总部", "url": "https://www.bilibili.com/opus/788598902476505095" },
       { "label": "ArrPeeGeeZ · 斯托姆黑尔圣堂机关总部", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough-area_82.html" },
-      { "label": "ArrPeeGeeZ · 泰米诺斯 · 斯托姆黑尔篇", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_5.html" }
+      { "label": "ArrPeeGeeZ · 泰米诺斯 · 斯托姆黑尔篇", "url": "https://www.arrpeegeez.com/2023/03/octopath-traveler-ii-walkthrough_5.html" },
+      { "label": "NightlyGamingBinge · 总部情报来源与二楼隐藏道具", "url": "https://nightlygamingbinge.com/octopath-traveler-ii-winterlands-path-actions-for-info/" }
     ]
   },
   "forbidden_shrine": {
